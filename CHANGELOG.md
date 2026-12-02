@@ -6,6 +6,9 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **A new prayer, *Equip Me for Spiritual Warfare*** (*Uzbrój mnie do walki duchowej*): thanks for what Jesus gave,
+  the verses on the weapons of our warfare, a request for those weapons, for power and for the wisdom to use them, and
+  protection over your family and everyone in your care. In English and Polish, under *Spiritual warfare*.
 - **Teleo invites you to put it on your home screen.** On a phone, after your first finished session a short sheet
   shows how — one tap on Android, the steps drawn as the buttons look on iPhone (new and older Safari, Chrome), the
   menu path in Firefox. "Not now" brings it back a week later, at most three times; an *Install* chip on Today and the

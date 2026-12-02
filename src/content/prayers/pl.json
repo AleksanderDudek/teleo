@@ -7531,5 +7531,49 @@
       "Ojcze, dziękuję Ci, że zawsze mnie wysłuchujesz.",
       "W imieniu Jezusa, amen."
     ]
+  },
+  {
+    "key": "pl.weapons-of-warfare",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzbrój mnie do walki duchowej",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "warfare",
+      "enemies",
+      "protection"
+    ],
+    "note": "Wersety w niej to Ef 6,12 i 2 Kor 10,3-6; słowa o aniołach pochodzą z Ps 103,20.\n\nModlitwa obejmuje twoją rodzinę i wszystkich, którzy są pod twoją ochroną: możesz wymienić ich własnymi słowami albo zrobić kopię tej modlitwy i wpisać ich imiona.",
+    "segments": [
+      "Panie Jezu, dziękuję Ci za Twoją ofiarę za ludzkość.",
+      "Panie, dziękuję Ci, że objawiłeś mi się w chwili mojej potrzeby.",
+      "Panie, dziękuję Ci, że dałeś mi Twoje Słowo, Twojego Ducha i Twoją moc.",
+      "Nie zmagamy się bowiem z krwią i ciałem, lecz ze zwierzchnościami, z władzami, z władcami ciemności tego wieku, z duchowymi zastępami niegodziwości w okręgach niebieskich.",
+      "Choć bowiem żyjemy w świecie, nie prowadzimy wojny tak, jak świat.",
+      "Broń, którą walczymy, nie jest bronią tego świata.",
+      "Przeciwnie, ma ona Bożą moc burzenia warowni.",
+      "Burzymy argumenty i wszelką wyniosłość, która powstaje przeciwko poznaniu Boga, i każdą myśl bierzemy w niewolę, aby była posłuszna Chrystusowi.",
+      "I będziemy gotowi ukarać każde nieposłuszeństwo, gdy wasze posłuszeństwo stanie się pełne.",
+      "Boże Ojcze, Stwórco wszystkiego, co istnieje, najwyższa Mocy, Prawdo i Miłości we wszechświecie, pokornie proszę Cię w imię Twojego umiłowanego Syna, Jezusa Chrystusa.",
+      "Panie, wyposaż mnie w broń do walki.",
+      "Panie, wyposaż mnie w moc.",
+      "Panie, wyposaż mnie w ducha mądrości, wiedzy i zrozumienia, który nauczy mnie władać tą mocą i bronią walki duchowej.",
+      "Panie, pokaż mi, gdzie mam skierować tę broń i w jakim stopniu jej używać.",
+      "Boże Ojcze, niech moja intencja ryczy jak lew w świecie duchowym.",
+      "Boże Ojcze, mocą Twojego Ducha Świętego, przez Chrystusa Jezusa, Twojego umiłowanego Syna, który oddał za nas życie i po trzech dniach powrócił do życia.",
+      "Boże Ojcze, w duchu powalam wszystkich wrogów mojej duszy.",
+      "Niech zostaną rozproszeni.",
+      "Niech ich plany okażą się daremne.",
+      "Niech wpadną we własne pułapki.",
+      "Niech wszystkie kłamstwa wroga opadną ze mnie.",
+      "Precz z mojego umysłu, duszy i ducha.",
+      "Twoi aniołowie są mocni w sile, wykonują Twoje rozkazy, posłuszni głosowi Twojego słowa.",
+      "Niech powalą wszystko, co podnosi się przeciwko poznaniu Boga w moim życiu albo w życiu ludzi, za których się modlę.",
+      "Boże Ojcze, proszę Cię też, aby ta modlitwa objęła każdego członka mojego rodu.",
+      "Mojego współmałżonka, moje dzieci, moich przyjaciół, moich współpracowników, moich wspólników w interesach.",
+      "Każdego, kto jest pod moją ochroną albo ma ze mną do czynienia.",
+      "Boże Ojcze, rozciągnij Twoją łaskę, miłosierdzie i potężną rękę nade mną i nad nimi."
+    ]
   }
 ]
