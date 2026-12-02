@@ -907,3 +907,21 @@ findability instead.
     - e2e: `declineTour` also switches the offer off (`setInstallOffer`, a direct write); `e2e/install.spec.ts` runs
       on the phone projects only.
 
+## A prayer for the weapons of spiritual warfare (owner request, 2026-12-03)
+
+141. **The owner's own prayer for the weapons of spiritual warfare joins the library in both languages**
+    (`*.weapons-of-warfare`, *Equip Me for Spiritual Warfare* / *Uzbrój mnie do walki duchowej*, 28 sentences each,
+    appended to `src/content/prayers/{en,pl}.json`). It belongs to no series, so its key has no series prefix and it
+    carries no tag. Needs *Spiritual warfare*, *Enemies*, *Protection* — not *Generational curses*: it reaches the
+    owner's bloodline as people to protect, not as curses to break.
+    - **Kept as the owner wrote it, with only the edits speech checking needs.** Verse numbers and a footnote mark leave
+      the spoken text; the references (Ephesians 6:12 and 2 Corinthians 10:3-6, in the translations the owner quoted,
+      and Psalm 103:20 behind the line on the angels) go to the note (#132), with the hint to name the people it covers.
+      *3 days* is *three days*; the list of one- and two-word sentences (*My spouse. My children. …*) becomes one
+      sentence (3-word minimum, spec §7.2); the 40-word sentence on the angels becomes two (*Your angels excel in
+      strength…* / *May they strike down…*). Light grammar: commas after a form of address, *gave his life*, *be in
+      vain* for *turn to vain*, *Begone from*. No *amen* is added.
+    - **Polish written from the English, the verses too** — a plain modern rendering, so the spoken Polish reads like the
+      rest of the prayer (the Gdańsk Bible is quoted in notes, not spoken here). *Father God* is *Boże Ojcze*, *through
+      the name of* is *w imię* (#137), *strongholds* are *warownie* and *heavenly places* *okręgi niebieskie*, as in the
+      library. No sentence shows the speaker's gender, so no m/f/n forms (#26). `SEED_VERSION` 14.
