@@ -925,3 +925,23 @@ findability instead.
       rest of the prayer (the Gdańsk Bible is quoted in notes, not spoken here). *Father God* is *Boże Ojcze*, *through
       the name of* is *w imię* (#137), *strongholds* are *warownie* and *heavenly places* *okręgi niebieskie*, as in the
       library. No sentence shows the speaker's gender, so no m/f/n forms (#26). `SEED_VERSION` 14.
+
+## A prayer for freedom in Christ (owner request, 2026-12-03)
+
+142. **The owner's own Polish prayer *Wolność w Chrystusie* joins the library with an English translation** (*Freedom in
+    Christ*, `*.freedom-in-christ`, 61 sentences each). Like #141 it belongs to no series: no prefix, no tag. Needs
+    *Witchcraft & evil altars* (it renounces magic, divination, pacts and breaks spells and curses), *Generational
+    curses* (the part on the family line), *Strongholds & bad patterns* (the strongholds of lies in the mind).
+    - **The Polish is the owner's wording.** The section headings (*Skrucha*, *Przebaczenie* …) are not spoken: the
+      note lists the steps. The 25 references in parentheses leave the sentences for the note, in order (#132). Two
+      sentences over 28 words and the armor of God are split at a colon or comma (#138); *Ufam Tobie* (two words) joins
+      the sentence before it. The opening *In the name of the Father …* joins the next sentence in both languages, since
+      the Orthodox prayer book has it as a text of its own (#130).
+    - **The Catholic addition** (*Maryjo, Matko Jezusa …*, *Święty Michale Archaniele …*), marked optional in the
+      original, goes to the note with the hint to add it to a copy: a builtin sentence is always checked, so it cannot
+      be optional in the spoken text.
+    - **m/f/n forms in seven sentences** (*taki, jaki jestem*, *otrzymałem*, *będę wolny*, *szukałem*, *dałem*, *sam
+      sobie*, *jestem wolny*); the neutral forms rephrase (*z tym, kim jestem*, *mam wolność*) as in #26.
+    - **The English is translated from the Polish**, sentence for sentence, with familiar KJV phrasing for the verses
+      it echoes (*free indeed*, *no weapon formed against … shall prosper*, *it is finished*) and US spelling as in the
+      rest of the library. `SEED_VERSION` 15.
