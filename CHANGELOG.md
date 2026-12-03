@@ -6,6 +6,9 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **A new prayer, *Freedom in Christ*** (*Wolność w Chrystusie*): step by step through repentance, forgiveness,
+  renouncing every occult practice and pact, breaking curses, healing of mind and heart, your family line, the armor
+  of God and your path in God's will. In Polish and English, under *Witchcraft & evil altars*.
 - **A new prayer, *Equip Me for Spiritual Warfare*** (*Uzbrój mnie do walki duchowej*): thanks for what Jesus gave,
   the verses on the weapons of our warfare, a request for those weapons, for power and for the wisdom to use them, and
   protection over your family and everyone in your care. In English and Polish, under *Spiritual warfare*.
