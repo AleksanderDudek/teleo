@@ -148,4 +148,17 @@ describe('relatedTexts', () => {
   it('has nothing for a text without needs', () => {
     expect(relatedTexts(text('mine', []), all)).toEqual([])
   })
+
+  it('leaves out the parts of its own set and takes one part of any other set (DECISIONS #144)', () => {
+    const set = (key: string, part: number) => ({ key, title: key, part, parts: 3 })
+    const part = { ...text('own-2', ['marriage'], 'Own 2'), set: set('own', 2) }
+    const texts = [
+      part,
+      { ...text('own-1', ['marriage'], 'Own 1'), set: set('own', 1) },
+      { ...text('other-1', ['marriage'], 'Other 1'), set: set('other', 1) },
+      { ...text('other-2', ['marriage'], 'Other 2'), set: set('other', 2) },
+      text('plain', ['marriage'], 'Plain'),
+    ]
+    expect(relatedTexts(part, texts).map((other) => other.id)).toEqual(['other-1', 'plain'])
+  })
 })

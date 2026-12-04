@@ -4,7 +4,7 @@ import { parseNeedFilter, type NeedArea, type NeedId } from './needs'
 export type SourceFilter = 'all' | 'builtin' | 'user'
 
 /**
- * What the library shows. It lives in the URL (`/library?area=health&need=sleep&type=prayer&q=…`), so the way back
+ * What the library shows. It lives in the URL (`/library?area=health&need=sleep&type=prayer&sets=1&q=…`), so the way back
  * from a text returns to the same list and a need on a text page is a plain link (DECISIONS #125).
  */
 export interface LibraryFilter {
@@ -13,11 +13,13 @@ export interface LibraryFilter {
   types: readonly TextType[]
   source: SourceFilter
   showHidden: boolean
+  /** Only prayers split into parts (DECISIONS #144). */
+  sets: boolean
   area?: NeedArea
   need?: NeedId
 }
 
-export const NO_FILTER: LibraryFilter = { query: '', types: [], source: 'all', showHidden: false }
+export const NO_FILTER: LibraryFilter = { query: '', types: [], source: 'all', showHidden: false, sets: false }
 
 const isTextType = (value: string): value is TextType => (TEXT_TYPES as readonly string[]).includes(value)
 
@@ -29,6 +31,7 @@ export function readLibraryFilter(params: URLSearchParams): LibraryFilter {
     types: [...new Set(params.getAll('type').filter(isTextType))],
     source: source === 'builtin' || source === 'user' ? source : 'all',
     showHidden: params.get('hidden') === '1',
+    sets: params.get('sets') === '1',
     ...parseNeedFilter(params.get('area'), params.get('need')),
   }
 }
@@ -42,6 +45,7 @@ export function libraryFilterParams(filter: LibraryFilter): URLSearchParams {
   for (const type of filter.types) params.append('type', type)
   if (filter.source !== 'all') params.set('source', filter.source)
   if (filter.showHidden) params.set('hidden', '1')
+  if (filter.sets) params.set('sets', '1')
   return params
 }
 

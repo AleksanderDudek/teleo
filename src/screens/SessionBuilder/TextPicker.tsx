@@ -7,6 +7,7 @@ import type { TextItem } from '@/db/types'
 import { countNeeds, isNeedId, mainNeed, matchesNeed, NEED_AREAS, NEEDS_BY_AREA, type NeedArea, type NeedId } from '@/domain/text/needs'
 import { rankBySearch, searchTerms } from '@/domain/text/librarySearch'
 import { textSearchIndex } from '@/i18n/dynamic'
+import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 
 interface TextPickerProps {
   open: boolean
@@ -21,18 +22,22 @@ export function TextPicker({ open, texts, segmentCounts, onPick, onClose }: Text
   const [query, setQuery] = useState('')
   // Kept between picks: several texts for one need are often added in a row.
   const [need, setNeed] = useState<NeedId | undefined>()
+  // Ranked once the typing stops (DECISIONS #145).
+  const settledQuery = useDebouncedValue(query, 200)
   const pickable = useMemo(
     () =>
       texts
         .filter((text) => !text.archived && (segmentCounts.get(text.id) ?? 0) > 0)
-        .sort((a, b) => a.title.localeCompare(b.title))
-        .map((text) => ({ text, index: textSearchIndex(t, text) })),
+        // The parts of a set stay together, in part order (DECISIONS #144).
+        .map((text) => ({ text, order: text.set ? `${text.set.title} ${String(text.set.part).padStart(3, '0')}` : text.title }))
+        .sort((a, b) => a.order.localeCompare(b.order))
+        .map(({ text }) => ({ text, index: textSearchIndex(t, text) })),
     [texts, segmentCounts, t],
   )
   // Best matches first, as in the library (DECISIONS #130).
   const searched = useMemo(
-    () => rankBySearch(pickable, searchTerms(query), (entry) => entry.index).map((entry) => entry.text),
-    [pickable, query],
+    () => rankBySearch(pickable, searchTerms(settledQuery), (entry) => entry.index).map((entry) => entry.text),
+    [pickable, settledQuery],
   )
   const counts = useMemo(() => countNeeds(searched), [searched])
   const filtered = useMemo(() => searched.filter((text) => matchesNeed(text, { need })), [searched, need])
@@ -96,7 +101,11 @@ export function TextPicker({ open, texts, segmentCounts, onPick, onClose }: Text
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-serif text-lg font-semibold">{text.title}</span>
                   <span className="block text-xs text-ink-soft">
-                    {[mainNeedLabel(text), t('counts.segments', { count: segmentCounts.get(text.id) ?? 0 })]
+                    {[
+                      text.set && t('sets.partShort', { part: text.set.part, parts: text.set.parts }),
+                      mainNeedLabel(text),
+                      t('counts.segments', { count: segmentCounts.get(text.id) ?? 0 }),
+                    ]
                       .filter(Boolean)
                       .join(' · ')}
                   </span>

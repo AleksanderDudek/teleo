@@ -116,7 +116,8 @@
     "startHere": "Start here",
     "allTexts": "All texts",
     "showResults_one": "Show {{count}} text",
-    "showResults_other": "Show {{count}} texts"
+    "showResults_other": "Show {{count}} texts",
+    "multiPart": "In parts"
   },
   "editor": {
     "titleNew": "New text",
@@ -320,7 +321,9 @@
     "nextReading": "Next reading",
     "biblePercent": "{{percent}} of the Bible read aloud",
     "task": "Today {{done}}/{{of}} · day {{day}} of {{days}}",
-    "taskLink": "Tasks"
+    "taskLink": "Tasks",
+    "nextPart": "Next part",
+    "partDone": "Part {{part}} of {{parts}} · {{set}}"
   },
   "progress": {
     "rubric": "Progress",
@@ -1543,5 +1546,20 @@
     "copyFailed": "Couldn't copy the link: {{url}}",
     "inAppIosHint": "Or tap ⋯ (or the compass) and choose to open in Safari.",
     "inAppAndroidHint": "Or tap ⋮ and choose to open in Chrome."
+  },
+  "sets": {
+    "parts_one": "{{count}} part",
+    "parts_other": "{{count}} parts",
+    "said": "{{done}} of {{total}} said",
+    "next": "Next: part {{part}} · {{title}}",
+    "allParts": "All parts",
+    "matchingParts_one": "{{count}} part matches",
+    "matchingParts_other": "{{count}} parts match",
+    "partOf": "Part {{part}} of {{parts}}",
+    "partShort": "Part {{part}}/{{parts}}",
+    "previousPart": "Previous part",
+    "nextPart": "Next part",
+    "saidMark": "said",
+    "region": "Parts of this prayer"
   }
 }

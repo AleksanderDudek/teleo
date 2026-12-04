@@ -226,6 +226,15 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(bad).toEqual({ ok: false, code: 'invalidShape', path: 'data.texts[0].note' })
   })
 
+  it('accepts the set of a part, and rejects a part numbered from zero (DECISIONS #144)', () => {
+    const data = realisticData()
+    const text = data.texts[0]!
+    const set = { key: 'points-against-witchcraft', title: 'Against Witchcraft', part: 3, parts: 14 }
+    expect(validateBackup(backupWith({ ...data, texts: [{ ...text, set }] })).ok).toBe(true)
+    const bad = validateBackup(backupWith({ ...data, texts: [{ ...text, set: { ...set, part: 0 } }] }))
+    expect(bad).toEqual({ ok: false, code: 'invalidShape', path: 'data.texts[0].set.part' })
+  })
+
   it('accepts valid Bible readings and friends', () => {
     const result = validateBackup(backupWith({ ...emptyData(), bibleReadings: [reading], friends: [friend] } as BackupData))
     expect(result.ok).toBe(true)

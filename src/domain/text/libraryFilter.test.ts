@@ -16,6 +16,7 @@ describe('library filter in the URL', () => {
       types: ['prayer', 'text'] as const,
       source: 'builtin' as const,
       showHidden: true,
+      sets: true,
       area: 'health' as const,
       need: 'sleep' as const,
     }
@@ -33,6 +34,12 @@ describe('library filter in the URL', () => {
 
   it('counts a need alone as a filter', () => {
     expect(isFiltered(read('area=family'))).toBe(true)
+  })
+
+  it('lists only prayers in parts with sets=1 (DECISIONS #144)', () => {
+    expect(read('sets=1')).toEqual({ ...NO_FILTER, sets: true })
+    expect(read('sets=yes').sets).toBe(false)
+    expect(libraryFilterParams({ ...NO_FILTER, sets: true }).toString()).toBe('sets=1')
   })
 })
 

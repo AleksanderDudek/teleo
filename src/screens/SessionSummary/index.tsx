@@ -51,13 +51,28 @@ export default function SessionSummary() {
         : db.achievements.where('unlockedAt').between(run.startedAt, until, true, true).toArray(),
       db.texts.toArray(),
     ])
-    const bible = run.textId ? texts.find((x) => x.id === run.textId)?.bible : undefined
+    const said = run.textId ? texts.find((x) => x.id === run.textId) : undefined
+    const bible = said?.bible
+    // A part said on its own leads on to the next part of its prayer (DECISIONS #144).
+    const set = said?.set
+    const nextPart = set && texts.find((x) => x.lang === said.lang && x.set?.key === set.key && x.set.part === set.part + 1 && !x.archived)
     // The daily tasks this run advanced, with where they stand now.
     const advanced = new Set((await db.taskLog.where('runId').equals(run.id).toArray()).map((row) => row.taskId))
     const tasks = advanced.size > 0 ? (await taskViews(now)).filter((view) => advanced.has(view.task.id)) : []
     // Right after the session, not when opened from the history: the moment for the install offer (DECISIONS #140).
     const justEnded = run.endedAt !== undefined && now - run.endedAt < JUST_ENDED_MS
-    return { run, daily, achievements, bible, tasks, justEnded, today: dayKeyFor(now, app.dayStartHour), titles: new Map(texts.map((x) => [x.id, x.title])) }
+    return {
+      run,
+      daily,
+      achievements,
+      bible,
+      set,
+      nextPart,
+      tasks,
+      justEnded,
+      today: dayKeyFor(now, app.dayStartHour),
+      titles: new Map(texts.map((x) => [x.id, x.title])),
+    }
   }, [runId, app.dayStartHour])
 
   if (data === undefined) return null
@@ -70,7 +85,7 @@ export default function SessionSummary() {
     )
   }
 
-  const { run, daily, achievements, titles, today, bible, tasks, justEnded } = data
+  const { run, daily, achievements, titles, today, bible, set, nextPart, tasks, justEnded } = data
   const summary = summarizeRun(run.plan, run.entries)
   const todayStats = daily.find((d) => d.dayKey === today)
   const streak = computeStreak(dayMarksFrom(daily), today).current
@@ -100,6 +115,12 @@ export default function SessionSummary() {
           </Link>
         </p>
         <h1 className="mt-1 text-4xl font-semibold">{clean ? t('summary.title') : t('summary.titleIncomplete')}</h1>
+        {set && (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-ink">
+            <Icon name="stack" size={16} />
+            {t('summary.partDone', { part: set.part, parts: set.parts, set: set.title })}
+          </p>
+        )}
         {summary.skipped > 0 && <p className="mt-2 text-ink-soft">{t('summary.skipped', { count: summary.skipped })}</p>}
         {sameDay && levelNow > levelBefore && (
           <p className="mx-auto mt-4 inline-flex rounded-full bg-gold-soft px-4 py-1.5 font-semibold text-gold-ink shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--gold)_45%,transparent)] animate-rise">
@@ -235,9 +256,31 @@ export default function SessionSummary() {
                 <Icon name="arrow-counter-clockwise" size={22} />
               </button>
             )}
-            <ButtonLink to="/" size="lg" icon="house-simple" className="flex-1">
-              {t('summary.home')}
-            </ButtonLink>
+            {nextPart ? (
+              <>
+                <Link to="/" aria-label={t('summary.home')} title={t('summary.home')} className={buttonClasses({ variant: 'secondary', size: 'lg', className: 'w-14 shrink-0 px-0' })}>
+                  <Icon name="house-simple" size={22} />
+                </Link>
+                <Button
+                  size="lg"
+                  icon="play"
+                  iconFill
+                  className="flex-1"
+                  disabled={startingNext}
+                  onClick={async () => {
+                    setStartingNext(true)
+                    const next = await startRun({ kind: 'text', textId: nextPart.id })
+                    navigate(`/play/${next.id}`, { replace: true })
+                  }}
+                >
+                  {t('summary.nextPart')}
+                </Button>
+              </>
+            ) : (
+              <ButtonLink to="/" size="lg" icon="house-simple" className="flex-1">
+                {t('summary.home')}
+              </ButtonLink>
+            )}
           </>
         )}
       </div>

@@ -114,6 +114,25 @@ describe('builtin content', () => {
     expect(points.filter((def) => builtinSegments(def, 'n').length > 60).map((def) => def.key)).toEqual([])
   })
 
+  it('numbers the parts of every set 1 to n under one name, the same in both languages (DECISIONS #144)', () => {
+    const problems: string[] = []
+    const sets = new Map<string, LibraryTextDef['set'][]>()
+    for (const def of BUILTIN_TEXTS) {
+      if (!def.set) continue
+      const key = `${def.lang}:${def.set.key}`
+      sets.set(key, [...(sets.get(key) ?? []), def.set])
+      const pair = BUILTIN_TEXTS.find((other) => other.key === def.key.replace(/^(en|pl)\./, def.lang === 'en' ? 'pl.' : 'en.'))
+      if (pair?.set?.key !== def.set.key || pair.set.part !== def.set.part) problems.push(`${def.key}: its pair is another part`)
+    }
+    for (const [key, parts] of sets) {
+      const numbers = parts.map((set) => set?.part).sort((a, b) => (a ?? 0) - (b ?? 0))
+      if (numbers.join() !== parts.map((_, i) => i + 1).join()) problems.push(`${key}: parts ${numbers.join()}`)
+      if (parts.length < 2 || parts.some((set) => set?.parts !== parts.length || set.title !== parts[0]?.title)) problems.push(`${key}: count or name`)
+    }
+    expect(problems).toEqual([])
+    expect(sets.size).toBe(46)
+  })
+
   it('holds no duplicates: one title per language, and no two texts sharing half their sentences (DECISIONS #130)', () => {
     const fold = (sentence: string) => sentence.toLowerCase().replace(/[^\p{L} ]/gu, '').replace(/\s+/g, ' ').trim()
     const problems: string[] = []

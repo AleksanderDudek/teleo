@@ -84,6 +84,18 @@ describe('seedBuiltins', { timeout: 20_000 }, () => {
     expect(await db.texts.get(builtinTextId('pl.ojcze-nasz'))).not.toHaveProperty('note')
   })
 
+  it('writes the set of a part of a prayer split for its size, and none elsewhere (DECISIONS #144)', async () => {
+    await seedBuiltins()
+    expect((await db.texts.get(builtinTextId('en.points-witchcraft-burial')))?.set).toEqual({
+      key: 'points-against-witchcraft',
+      title: 'Against Witchcraft',
+      part: 2,
+      parts: 14,
+    })
+    expect((await db.texts.get(builtinTextId('pl.points-witchcraft-burial')))?.set?.title).toBe('Przeciw czarom')
+    expect(await db.texts.get(builtinTextId('pl.ojcze-nasz'))).not.toHaveProperty('set')
+  })
+
   it('gives the texts of an older seed their needs when content is re-seeded', async () => {
     await seedBuiltins()
     await db.texts.update(builtinTextId('en.psalm-91'), { needs: undefined })

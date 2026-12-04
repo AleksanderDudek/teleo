@@ -118,6 +118,7 @@ function withPrefix(name: string, sub: string | undefined): string | undefined {
 const string_: Checker = leaf(isString)
 const finiteNumber: Checker = leaf(isFiniteNumber)
 const nonNegativeInt: Checker = leaf(isNonNegativeInt)
+const positiveInt: Checker = leaf((v) => isInt(v) && v >= 1)
 const boolean_: Checker = leaf(isBoolean)
 const dayKey: Checker = leaf(isDayKeyString)
 const enumOf = <T extends string>(...values: T[]): Checker => leaf(oneOf(...values))
@@ -240,6 +241,18 @@ const texts: Checker = objectFields([
   ['builtinKey', optional(string_)],
   // v1.8 (DECISIONS #132).
   ['note', optional(string_)],
+  // v1.9 (DECISIONS #144).
+  [
+    'set',
+    optional(
+      objectFields([
+        ['key', string_],
+        ['title', string_],
+        ['part', positiveInt],
+        ['parts', positiveInt],
+      ]),
+    ),
+  ],
   [
     'bible',
     optional(

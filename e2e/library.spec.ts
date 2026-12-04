@@ -52,10 +52,12 @@ test('search takes words in any order, puts the best match first, and a text pag
   await page.getByRole('searchbox', { name: 'Search' }).fill('spouse spirit')
   await cards.first().getByRole('link').click()
   const related = page.getByRole('region', { name: 'More for this need' })
-  const renouncing = /Against Evil Marital Magnets: Renouncing the Spirit Spouse/
-  await expect(related.getByRole('link', { name: renouncing })).toBeVisible()
-  await related.getByRole('link', { name: renouncing }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Against Evil Marital Magnets: Renouncing the Spirit Spouse' })).toBeVisible()
+  // One part of another prayer in parts, not all of them (DECISIONS #144).
+  const divorcing = 'Against Spirit Husbands and Wives: Divorcing the Spirit Spouse'
+  await expect(related.getByRole('link', { name: divorcing })).toBeVisible()
+  await expect(related.getByRole('link', { name: /Against Spirit Husbands and Wives/ })).toHaveCount(1)
+  await related.getByRole('link', { name: divorcing }).click()
+  await expect(page.getByRole('heading', { level: 1, name: divorcing })).toBeVisible()
   // The way back still leads to the search the first text was found by.
   await page.getByRole('link', { name: 'Back' }).click()
   await expect(page).toHaveURL(/#\/library\?q=spouse\+spirit$/)
@@ -78,6 +80,43 @@ test('a stronghold is found by its name, and its page says what to read before p
   const text = page.getByRole('region', { name: 'Text', exact: true })
   await expect(text.getByRole('listitem').first()).toContainText('Dear Father, thank You that these words could be spoken to me.')
   await expect(text).not.toContainText('Proverbs')
+})
+
+test('a prayer in parts is one card, its parts lead from one to the next, and the summary to the next part (DECISIONS #144)', async ({
+  page,
+}) => {
+  test.setTimeout(120_000)
+  await installFakeSpeech(page, { live: true, wordDelayMs: 20 })
+  await finishOnboarding(page)
+  await page.getByRole('navigation').getByRole('link', { name: 'Library' }).click()
+
+  // The chip lists the prayers in parts only, each as one card.
+  await page.getByRole('button', { name: /^In parts/ }).click()
+  await expect(page).toHaveURL(/#\/library\?sets=1$/)
+  const poverty = page.locator('[data-set="points-against-poverty"]')
+  await expect(poverty).toContainText('21 parts')
+  await page.getByRole('button', { name: /^In parts/ }).click()
+
+  // A search opens the card on the part that answers it.
+  await page.getByRole('searchbox', { name: 'Search' }).fill('inherited poverty')
+  await poverty.getByRole('link', { name: /Power over Inherited Poverty/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Against Poverty: Power over Inherited Poverty' })).toBeVisible()
+  const parts = page.getByRole('region', { name: 'Parts of this prayer' })
+  await expect(parts).toContainText('Part 8 of 21 · Against Poverty')
+  await parts.getByRole('link', { name: 'Next part' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Against Poverty: Deliverance from Its Spirit' })).toBeVisible()
+  await parts.getByRole('link', { name: 'Previous part' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Against Poverty: Power over Inherited Poverty' })).toBeVisible()
+
+  // Said through, the part leads on to the next one.
+  await page.getByRole('button', { name: 'Say it now' }).click()
+  await page.getByRole('button', { name: 'Speak' }).click()
+  await page.getByRole('button', { name: 'I understand — continue' }).click()
+  await page.waitForURL(/summary$/, { timeout: 60_000 })
+  await expect(page.getByText('Part 8 of 21 · Against Poverty')).toBeVisible()
+  await page.getByRole('button', { name: 'Next part' }).click()
+  await expect(page.getByTestId('segment-text')).toBeVisible()
+  await expect(page.getByText('Against Poverty: Deliverance from Its Spirit')).toBeVisible()
 })
 
 test('the text picker of a new session narrows the list by need', async ({ page }) => {
@@ -121,8 +160,8 @@ test.describe('in Polish', () => {
 
     await page.getByRole('link', { name: /Przeciw duchowym małżonkom atakującym moje małżeństwo/ }).click()
     const related = page.getByRole('region', { name: 'Więcej w tej intencji' })
-    await related.getByRole('link', { name: /Przeciw duchowym mężom i żonom: rozwód z duchowym małżonkiem/ }).click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Przeciw duchowym mężom i żonom: rozwód z duchowym małżonkiem' })).toBeVisible()
+    await related.getByRole('link', { name: /Przeciw duchowym mężom i żonom: koniec każdego złego małżeństwa/ }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Przeciw duchowym mężom i żonom: koniec każdego złego małżeństwa' })).toBeVisible()
     await page.getByRole('link', { name: 'Wstecz' }).click()
     await expect(page).toHaveURL(listUrl)
   })

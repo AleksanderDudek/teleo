@@ -988,3 +988,34 @@ findability instead.
       twenty texts, one indexed query each (`anyOf` over the twenty walks a cursor and was slower). Writing the library after the first start now takes at least ~9 s
       (the 2 s wait, then 47 chunks with the 150 ms pauses that keep the screens responsive, unchanged), longer in
       Firefox; e2e tests allow 60 s each and 45 s for the library.
+
+## Prayer sets, search, gentle checking and the prayer review (owner request, 2026-12-05)
+
+Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](superpowers/specs/2026-12-05-sets-search-gentle-review-design.md).
+
+144. **A prayer split into parts for its size is a set, and its parts lead from one to the next.** Each part of the
+    prayer points (#143) carries `set: { key, title, part, parts }` — written by the build script from the title prefix
+    all the parts share in both languages (*Against Witchcraft* / *Przeciw czarom*), 23 sets of 2–21 parts per language
+    — copied onto the text row by the seed (`SEED_VERSION` 17), optional in backups, never copied into an own copy (a
+    copy is the owner's own prayer). Other series (strongholds, the Orthodox book) are not sets: their texts stand alone.
+    - **Library:** the parts of a set are one card where the first of them would appear (stack icon, *21 parts*, how
+      many said, *Next: part 8 · Power over Inherited Poverty*), its parts listed in order inside; while searching or
+      filtering it lists the parts that answer, open when they are not all. A chip **In parts** (`?sets=1`) next to
+      *Filters* lists the sets only. The status line still counts texts.
+    - **The part to say next** follows the one said last; after the last part (or before any) it is the first part
+      not said yet, else the first — a set is prayed in order, and coming back to it should not need remembering where.
+    - **Text page:** a strip *Part 8 of 21 · Against Poverty* with *Previous part* / *Next part* (replacing the history
+      entry, so the back arrow still returns to the library) and every part listed, said ones ticked.
+    - **Summary:** after a session of one part, the main action is **Next part** — it starts that part at once.
+    - *More for this need* skips the text's own set (the strip lists it) and takes one part per other set, so four
+      suggestions are four prayers, not four parts of one.
+    - The session builder's picker keeps a set's parts together in part order, each marked *Part 3/14*.
+
+145. **The search waits for the typing, and forgives a typo.** The box keeps what is typed and writes the URL 250 ms
+    after the last key (at once on Enter or when cleared); ranking reads a deferred value, so typing never waits for
+    ~470 texts to be ranked. The session builder's picker waits 200 ms the same way.
+    - The **note** (#132) is searched too, at half the weight of the words, and **digits** count as words (*Psalm 91*).
+    - **One typo forgiven** in a title, need label or tag: a query word of five letters or more that matches nothing
+      exactly may match a word one edit away (two from nine letters; a swap of two letters is one edit), at a third of
+      the weight, so an exact match always ranks first. Not in the words of the prayers: across ~17,000 sentences
+      a typo finds too much.

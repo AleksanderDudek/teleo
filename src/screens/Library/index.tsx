@@ -1,8 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
+import { SetCard } from '@/components/SetCard'
 import { TextCard } from '@/components/TextCard'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Chip } from '@/components/ui/Chip'
@@ -24,6 +25,7 @@ import {
 } from '@/domain/text/libraryFilter'
 import { rankBySearch, searchTerms } from '@/domain/text/librarySearch'
 import { countNeeds, matchesNeed, NEED_AREAS, NEEDS_BY_AREA, needRank } from '@/domain/text/needs'
+import { groupBySet, partsOfSet } from '@/domain/text/sets'
 import { TEXT_TYPES } from '@/domain/types'
 import { achievementName, textSearchIndex } from '@/i18n/dynamic'
 import { useLibrary, type LibraryEntry } from '@/hooks/useLibrary'
@@ -51,7 +53,9 @@ export default function Library() {
     () => new Map(entries?.map(({ text }) => [text.id, textSearchIndex(t, text)])),
     [entries, t],
   )
-  const terms = useMemo(() => searchTerms(filter.query), [filter.query])
+  // Ranked from a deferred query: the box answers every key, the list follows when there is time (DECISIONS #145).
+  const query = useDeferredValue(filter.query)
+  const terms = useMemo(() => searchTerms(query), [query])
 
   /** Every filter but the need: what the need chips count. Best matches first while searching (DECISIONS #130). */
   const candidates = useMemo(() => {
@@ -60,6 +64,7 @@ export default function Library() {
       if (!filter.showHidden && text.archived) return false
       if (filter.types.length && !filter.types.includes(text.type)) return false
       if (filter.source !== 'all' && text.source !== filter.source) return false
+      if (filter.sets && !text.set) return false
       return true
     })
     return rankBySearch(kept, terms, ({ text }) => searchIndexes.get(text.id))
@@ -77,7 +82,11 @@ export default function Library() {
   /** Unfiltered, the library opens with what a person uses — own texts, texts said before, texts of their sessions. */
   const starters = useMemo(() => {
     if (filtering || !inSessions) return []
-    return filtered.filter(({ text, stats }) => text.source === 'user' || (stats?.repetitions ?? 0) > 0 || inSessions.has(text.id))
+    const started = filtered.filter(({ text, stats }) => text.source === 'user' || (stats?.repetitions ?? 0) > 0 || inSessions.has(text.id))
+    // A set is started as a whole: one part said brings its card up (DECISIONS #144).
+    const ids = new Set(started.map(({ text }) => text.id))
+    const sets = new Set(started.flatMap(({ text }) => (text.set ? [text.set.key] : [])))
+    return filtered.filter(({ text }) => ids.has(text.id) || (text.set && sets.has(text.set.key)))
   }, [filtering, filtered, inSessions])
   const rest = useMemo(() => {
     const ids = new Set(starters.map((entry) => entry.text.id))
@@ -105,6 +114,13 @@ export default function Library() {
   const sheetFilters = filter.types.length + (filter.source === 'all' ? 0 : 1) + (filter.showHidden ? 1 : 0)
 
   const hasAnyVisible = entries?.some((e) => !e.text.archived) ?? false
+  /** Every listed part of each set, in order: a set's card counts and continues over all of them (DECISIONS #144). */
+  const setParts = useMemo(() => {
+    const listed = (entries ?? []).filter(({ text }) => text.set && (filter.showHidden || !text.archived))
+    const keys = new Set(listed.map(({ text }) => text.set?.key ?? ''))
+    return new Map([...keys].map((key) => [key, partsOfSet(listed.map((entry) => ({ ...entry, id: entry.text.id, set: entry.text.set })), key)]))
+  }, [entries, filter.showHidden])
+  const setCount = setParts.size
   const backTo = `${location.pathname}${location.search}`
 
   /** "12 more to Centurion" once a text has been said at least once (spec §11/3). */
@@ -124,11 +140,20 @@ export default function Library() {
     </button>
   )
 
+  /** Texts as cards, the parts of a set gathered into one card where the first of them stands. */
   const list = (group: readonly LibraryEntry[], offset = 0) => (
     <ul className="space-y-3">
-      {group.map((entry, index) => (
-        <li key={entry.text.id} className="animate-rise" style={{ animationDelay: `${Math.min(index + offset, 8) * 40}ms` }}>
-          <TextCard entry={entry} footnote={milestoneOf(entry)} backTo={backTo} />
+      {groupBySet(group, (entry) => entry.text.set).map((item, index) => (
+        <li
+          key={item.kind === 'set' ? `set:${item.set.key}` : item.item.text.id}
+          className="animate-rise"
+          style={{ animationDelay: `${Math.min(index + offset, 8) * 40}ms` }}
+        >
+          {item.kind === 'set' ? (
+            <SetCard set={item.set} parts={setParts.get(item.set.key) ?? item.items} matching={item.items} narrowed={filtering} backTo={backTo} />
+          ) : (
+            <TextCard entry={item.item} footnote={milestoneOf(item.item)} backTo={backTo} />
+          )}
         </li>
       ))}
     </ul>
@@ -150,6 +175,7 @@ export default function Library() {
         <SearchField
           value={filter.query}
           onChange={(query) => update({ query })}
+          debounceMs={250}
           label={t('common.search')}
           placeholder={t('library.searchPlaceholder')}
         />
@@ -190,6 +216,13 @@ export default function Library() {
             {t('library.filters')}
             {sheetFilters > 0 && <span className="tabular text-xs">{sheetFilters}</span>}
           </Chip>
+          {setCount > 0 && (
+            <Chip pressed={filter.sets} onClick={() => update({ sets: !filter.sets })}>
+              <Icon name="stack" size={16} />
+              {t('library.multiPart')}
+              <span className="tabular text-xs">{setCount}</span>
+            </Chip>
+          )}
           <span className="flex-1" />
           <Link to="/bible" className="inline-flex min-h-11 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
             <IconHalo icon="gospel" size={32} iconSize={16} />
