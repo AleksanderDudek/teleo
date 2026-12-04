@@ -67,7 +67,8 @@ describe('backup', () => {
   })
 })
 
-describe('restore point', () => {
+// Each test copies the whole database, prayer library included, more than once.
+describe('restore point', { timeout: 15_000 }, () => {
   const sayOneMore = async () => {
     const run = await startRun({ kind: 'text', textId: builtinTextId('pl.chwala-ojcu') })
     await recordAttempt({ runId: run.id, entryIndex: 0, evaluation: { accepted: true, coverage: 1, extra: 0, wrong: 0, transcript: 'ok' }, engine: 'webspeech', durationMs: 900 })

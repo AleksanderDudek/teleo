@@ -5,6 +5,9 @@ const PORT = 4173
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  // Every test starts by waiting for the library written in the background (~17,000 sentences, DECISIONS #126, #143):
+  // at least ~9 s (a 2 s wait, then 47 chunks with pauses between them), longer in Firefox and under parallel load.
+  timeout: 60_000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',

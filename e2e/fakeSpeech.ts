@@ -182,5 +182,5 @@ export const seenTour = (page: Page) =>
  * test does not race those writes (lists still growing, transactions queued behind them).
  */
 export async function libraryReady(page: Page) {
-  await expect(page.locator('html')).toHaveAttribute('data-library', 'ready', { timeout: 30_000 })
+  await expect(page.locator('html')).toHaveAttribute('data-library', 'ready', { timeout: 45_000 })
 }

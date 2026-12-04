@@ -12,7 +12,7 @@ test('the library finds a prayer by need, and the filter survives opening it and
   await page.getByRole('group', { name: 'Area of life' }).getByRole('button', { name: /^Health & body/ }).click()
   await page.getByRole('group', { name: 'Need' }).getByRole('button', { name: /^Sleep & nightmares/ }).click()
   await expect(page).toHaveURL(/#\/library\?area=health&need=sleep$/)
-  await expect(page.getByRole('status')).toHaveText('4 texts')
+  await expect(page.getByRole('status')).toHaveText('9 texts')
 
   // The text names what it is prayed for.
   await page.getByRole('link', { name: /Against Nightmares and Night Attacks/ }).click()
@@ -43,7 +43,7 @@ test('search takes words in any order, puts the best match first, and a text pag
   await expect(page).toHaveURL(/#\/library\?q=spouse\+spirit$/)
   const cards = page.getByRole('main').getByRole('listitem')
   await expect(cards.first()).toContainText('Against Spirit Spouses Fighting My Marriage')
-  await expect(cards.nth(1)).toContainText('Breaking Spirit Spouse Bondage')
+  await expect(cards.nth(1)).toContainText(/Spirit Spouse/)
 
   // A need's name is searchable too: nothing in this title says "nightmares".
   await page.getByRole('searchbox', { name: 'Search' }).fill('nightmares')
@@ -52,9 +52,10 @@ test('search takes words in any order, puts the best match first, and a text pag
   await page.getByRole('searchbox', { name: 'Search' }).fill('spouse spirit')
   await cards.first().getByRole('link').click()
   const related = page.getByRole('region', { name: 'More for this need' })
-  await expect(related.getByRole('link', { name: /Breaking Spirit Spouse Bondage/ })).toBeVisible()
-  await related.getByRole('link', { name: /Breaking Spirit Spouse Bondage/ }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Breaking Spirit Spouse Bondage' })).toBeVisible()
+  const renouncing = /Against Evil Marital Magnets: Renouncing the Spirit Spouse/
+  await expect(related.getByRole('link', { name: renouncing })).toBeVisible()
+  await related.getByRole('link', { name: renouncing }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Against Evil Marital Magnets: Renouncing the Spirit Spouse' })).toBeVisible()
   // The way back still leads to the search the first text was found by.
   await page.getByRole('link', { name: 'Back' }).click()
   await expect(page).toHaveURL(/#\/library\?q=spouse\+spirit$/)
@@ -85,8 +86,8 @@ test('the text picker of a new session narrows the list by need', async ({ page 
   await page.goto('./#/sessions/new')
   await page.getByRole('button', { name: 'Add text' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('combobox', { name: 'What it is for' }).selectOption({ label: 'Sleep & nightmares (4)' })
-  await expect(dialog.getByRole('listitem')).toHaveCount(4)
+  await dialog.getByRole('combobox', { name: 'What it is for' }).selectOption({ label: 'Sleep & nightmares (9)' })
+  await expect(dialog.getByRole('listitem')).toHaveCount(9)
   await dialog.getByRole('button', { name: /Against Nightmares and Night Attacks/ }).click()
   await expect(page.getByText('28 / 150 sentences')).toBeVisible()
 })
@@ -111,17 +112,17 @@ test.describe('in Polish', () => {
     await search.fill('koszmary')
     await expect(page.getByRole('link', { name: /Modlitwa wieczorna/ })).toBeVisible()
 
-    // Words in any order and in other forms: both spirit-spouse prayers come first.
+    // Words in any order and in other forms: titles naming a spirit spouse come first.
     await search.fill('małżonek duchowy')
-    const spiritSpouse = /Przeciw duchowym małżonkom atakującym moje małżeństwo|Wyzwolenie z niewoli duchowego małżonka/
+    const spiritSpouse = /duchow\p{L}* małżon|małżon\p{L}* duchow/u
     await expect(cards.nth(0)).toContainText(spiritSpouse)
     await expect(cards.nth(1)).toContainText(spiritSpouse)
     const listUrl = page.url()
 
     await page.getByRole('link', { name: /Przeciw duchowym małżonkom atakującym moje małżeństwo/ }).click()
     const related = page.getByRole('region', { name: 'Więcej w tej intencji' })
-    await related.getByRole('link', { name: /Wyzwolenie z niewoli duchowego małżonka/ }).click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Wyzwolenie z niewoli duchowego małżonka' })).toBeVisible()
+    await related.getByRole('link', { name: /Przeciw duchowym mężom i żonom: rozwód z duchowym małżonkiem/ }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Przeciw duchowym mężom i żonom: rozwód z duchowym małżonkiem' })).toBeVisible()
     await page.getByRole('link', { name: 'Wstecz' }).click()
     await expect(page).toHaveURL(listUrl)
   })

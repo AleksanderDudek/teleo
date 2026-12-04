@@ -951,9 +951,9 @@ findability instead.
 143. **The prayer points of a deliverance-prayer website join the library in both languages** (`*.points-*`, tagged
     *Prayer points* / *Punkty modlitewne*). The owner chose every prayer listed on the site, saved the pages in their own
     browser and supplies them, taking the source on as in #126 (the site states its copyright and grants no licence).
-    50 distinct prayer sets (pages that repeat another's text are folded into it); they arrive in batches, the first
-    being the pilot the owner approved: the fifteen sessions against witchcraft, *Breaking Stubborn Curses* and
-    *Confessions That Bring Prosperity* (17 texts, 166 sentences per language).
+    All 50 distinct prayer sets (pages that repeat another's text are folded into it): 161 texts, 3,706 sentences per
+    language, after a pilot the owner approved (the fifteen sessions against witchcraft, *Breaking Stubborn Curses*,
+    *Confessions That Bring Prosperity*). The library now holds ~17,300 sentences.
     - **The owner overrides the content rules for this series.** The prayers are strong and aimed at the powers of
       darkness, at spirits and at evil people; that is accepted, nothing is aimed at good people. Every fragment that
       was flagged when the site was mapped (harm wished on enemies, in-laws and rivals in a marriage, the womb and
@@ -974,5 +974,17 @@ findability instead.
     - **The Polish is translated sentence for sentence** with the library's glossary (*w imię Jezusa*, #137; *czary*,
       *sabat*, *zły ołtarz*, *duch wieszczy*, *mocarz*, *warownia*, *niemoc*, *odsyłam do nadawcy*); commands to a power
       read *Niech każdy …*. Gender-neutral wording where it reads naturally, m/f/n forms otherwise (#26).
+    - **A block a page reprints from another page stays with the page that owns it** (#130): the session *My Destiny
+      Shall Not Die* of the foundation set, the marine session of the witchcraft set and the second half of *Power
+      Against Evil Patterns* (the points of *War at the Edge of Breakthrough*) are left out, and the note of the
+      neighbouring text points to the other one; likewise where a page repeats confessions or points of another set.
+    - **Where the page is garbled, the reading is a guess** made from the context and listed for the owner's review
+      (a word lost in scanning, a cut-off point, a misprinted verse reference); a point given only as a reference is
+      written out in the KJV when the page says to confess it.
     - The drafts (English and Polish side by side) and the script that checks and writes them stay outside the
       repository, like the trace of #126. `SEED_VERSION` 16.
+    - **A re-seed reads only the segments of the texts it writes.** Each chunk of #126 read the whole segments table,
+      so an upgrade grew with the square of the library; with the library almost doubled, a chunk now queries its own
+      twenty texts, one indexed query each (`anyOf` over the twenty walks a cursor and was slower). Writing the library after the first start now takes at least ~9 s
+      (the 2 s wait, then 47 chunks with the 150 ms pauses that keep the screens responsive, unchanged), longer in
+      Firefox; e2e tests allow 60 s each and 45 s for the library.
