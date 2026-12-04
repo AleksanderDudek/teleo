@@ -7680,5 +7680,514 @@
       "Ty dokonałeś wszystkiego na Krzyżu, gdy Jezus powiedział: „Wykonało się”. Ufam Tobie.",
       "Chwała Ojcu i Synowi, i Duchowi Świętemu. Amen."
     ]
+  },
+  {
+    "key": "pl.points-witchcraft-cauldron",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniszczenie kotła",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 1 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Rozbijam każdy garnek czarów nad moim życiem w imię Jezusa.",
+      "Niech każdy zły garnek ściga swoich właścicieli w imię Jezusa.",
+      "Niech każdy niegodziwy garnek, w którym gotują moje sprawy, spłonie w imię Jezusa.",
+      "Na każdy garnek czarów, który działa przeciwko mnie, sprowadzam Boży sąd w imię Jezusa.",
+      "Niech każdy garnek ciemności postawiony przeciwko mojemu życiu zostanie zniszczony ogniem w imię Jezusa.",
+      "Niech każda moc, która wywołuje moje imię nad jakimkolwiek kotłem, upadnie i zginie w imię Jezusa.",
+      "Niech każda moc, która gotuje mój postęp w złym garnku, otrzyma ogień sądu w imię Jezusa.",
+      "Niech każdy szatański plan wychodzący z kotła ciemności zostanie odwrócony w imię Jezusa.",
+      "Wyplątuję siebie i moją rodzinę z każdej klatki i z każdego garnka czarów w imię Jezusa.",
+      "Rozkazuję, aby każdy zły garnek i każda mikstura użyte przeciwko mojemu życiu rozpadły się na kawałki w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-burial",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: odwrócenie pogrzebania przez czary",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "restoration"
+    ],
+    "note": "Sesja 2 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.\n\nPrzed zdaniem o błogosławieństwach uwięzionych przez grób połóż prawą dłoń na głowie.",
+    "segments": [
+      "Niech każde działanie pogrzebania przez czary w moim życiu zostanie teraz odwrócone w imię Jezusa.",
+      "Niech każde pogrzebanie przez czary wymierzone w moje małżeństwo zostanie teraz odwrócone w imię Jezusa.",
+      "Panie, niech moc pogrzebania przez czary wymierzona w moje finanse zostanie teraz odwrócona w imię Jezusa.",
+      "Panie, niech moc pogrzebania przez czary wymierzona w mój postęp zostanie unieważniona w imię Jezusa.",
+      "Wszystkie błogosławieństwa uwięzione przez grób, wyjdźcie w imię Jezusa.",
+      "Uwalniam moje błogosławieństwo z ręki każdego zmarłego krewnego w imię Jezusa.",
+      "Zabieram moje błogosławieństwo z ręki każdego zmarłego krewnego w imię Jezusa.",
+      "Niech wszystko, co zostało zrobione przeciwko mnie przy użyciu ziemi, zostanie zneutralizowane w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-verdicts",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zwycięstwo ogniem nad wyrokami czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "fertility",
+      "healing"
+    ],
+    "note": "Sesja 3 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.\n\nKilka zdań dotyczy łona: jeśli nie są dla ciebie, zrób kopię tej modlitwy bez nich.\n\nMódl się obok pomocy lekarskiej, nigdy zamiast niej.",
+    "segments": [
+      "Strzało wyzwolenia, odnajdź moją uporczywą niemoc w imię Jezusa.",
+      "Ty fundamencie czarów w moim życiu, zostań rozebrany ogniem w imię Jezusa.",
+      "Niech wszelkie pieniądze czarów wydane w mojej sprawie zostaną wycofane ogniem.",
+      "Niech każde prawo czarów nad moim życiem zniknie w ogniu w imię Jezusa.",
+      "Niech każdy sabat czarowników lub zielarzy, który przetrzymuje moje łono, otrzyma Boży ogień i spłonie w imię Jezusa.",
+      "Niech każde comiesięczne śledzenie mojego łona przez moc czarów rozpłynie się w ogniu.",
+      "Niech każde śledzenie mojego łona co dwa miesiące przez moc czarów rozpłynie się w ogniu w imię Jezusa.",
+      "Niech każdy wyrok czarów wydany przeciwko mojemu życiu obróci się przeciwko nadawcy w imię Jezusa.",
+      "Ty przekleństwo goryczy, rzucone na moje życie przez duchy czarów, zostań złamane w imię Jezusa.",
+      "Ty przekleństwo spustoszenia, rzucone przez czary na moje łono, jajniki i jajowody, zostań złamane krwią Jezusa.",
+      "Ty przekleństwo poronień, rzucone na moje łono, zostań złamane ogniem w imię Jezusa.",
+      "Niech każdy wyrok czarów zostanie unieważniony w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-routes",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniszczenie dróg czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 4 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Niech na drodze, którą wędrują domowe czary, zaczną rosnąć ciernie duszące życie, w imię Jezusa.",
+      "Niech drogi, którymi wędrują domowe czary, staną się miejscem ich pochówku w imię Jezusa.",
+      "Niech anioł zagłady nieustannie działa na każdej drodze czarów przygotowanej przeciwko mnie w imię Jezusa.",
+      "Niech każda droga czarów zbudowana przeciwko mnie stanie się ciemna i śliska w imię Jezusa.",
+      "Piorunie Boży, zacznij rozpraszać drogi każdej czarownicy, która mnie dręczy, w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-communication",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: rozbicie łączności czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 5 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Niech system łączności czarowników z mojego domu zostanie udaremniony w imię Jezusa.",
+      "Niech każda sieć czarów działająca przeciwko mojej pomyślności zostanie rozbita ogniem w imię Jezusa.",
+      "Niech każde urządzenie łączności czarów wysłane przeciwko mojemu życiu zostanie zniszczone ogniem w imię Jezusa.",
+      "Niech każdy komputer czarów wyznaczony przeciwko mojemu życiu zostanie zniszczony ogniem w imię Jezusa.",
+      "Panie, pomieszaj język wszelkich czarów, które mówią przeciwko mojemu przeznaczeniu, w imię Jezusa.",
+      "Niech każdy zły przekaz przeciwko mnie upadnie i zginie w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-transportation",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: rozbicie transportu czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 6 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Niech straszliwy ogień Boży pochłonie środki transportu domowych czarów w imię Jezusa.",
+      "Ustanawiam Bożą nawałnicę przeciwko każdemu systemowi transportu czarów, który zaprojektowano przeciwko mojemu życiu, w imię Jezusa.",
+      "Żaden system transportu czarów wyznaczony przeciwko mojemu życiu nie odniesie powodzenia w imię Jezusa.",
+      "Jak anioł Boży zagrodził drogę Balaamowi, tak niech zostanie zniszczony każdy transport czarów w imię Jezusa.",
+      "Żaden zły system transportu nie odniesie powodzenia przeciwko mojemu życiu w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-altars",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniszczenie ołtarzy czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 7 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Ołtarze, które działacie przeciwko mnie, niech niebiosa ześlą teraz na was sąd w imię Jezusa.",
+      "Złe ołtarze, nadszedł dzień waszego sądu przez ogień w imię Jezusa.",
+      "Niech każdy ołtarz czarów i ducha wieszczego zostanie zburzony w imię Jezusa.",
+      "Rzucamy Boży ogień na demoniczne moce, które jedzą ofiary na rozstajach dróg.",
+      "Rozkazuję, aby każdy ołtarz niegodziwości zbudowany przeciwko mnie został zburzony w imię Jezusa.",
+      "Niech ogień Boży spadnie i pochłonie każdy ołtarz fałszywej religii w tym kraju w imię Jezusa.",
+      "Krwią Jezusa okrywam hańbą każdy ołtarz nieprawości w moim życiu.",
+      "Gromię i zdejmuję z mojej szyi urok każdego garnka czarów w imię Jezusa.",
+      "Wszystkie garnki, w których gotują moje sprawy, niech Pan was zgromi w imię Jezusa.",
+      "Niech ołtarz czarów w moim domu spłonie w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-curses",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zerwanie przekleństw czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "bloodline"
+    ],
+    "note": "Sesja 8 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.\n\nPrzy pierwszym zdaniu podnieś obie ręce, przy drugim połóż obie dłonie na głowie.",
+    "segments": [
+      "Ojcze Panie, ochrzcij moje ręce Twoim płynnym ogniem zmieszanym z krwią Jezusa, aby niszczyły i zrywały przekleństwa czarów.",
+      "Ojcze Panie, zniszcz Twoim ogniem każde przekleństwo czarów ciążące na moim życiu w imię Jezusa.",
+      "Ty, moje przeznaczenie od Boga, nie zostaniesz zaczarowane w imię Jezusa.",
+      "Zbieram razem wszystkie przekleństwa czarów rzucone na moje życie i odsyłam je do nadawcy w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-covens",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniszczenie sabatów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 9 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Panie, niech Twój grom i ogień odnajdą wszystkie sabaty czarownic i czarowników założone przeciwko mnie i doszczętnie je zniszczą.",
+      "Jak wosk topnieje w ogniu, tak niech wszystkie sabaty czarów, które więżą moje życie lub przeznaczenie, wyparują w ogniu w imię Jezusa.",
+      "Niech wszystkie banki i skarbce czarów, które przetrzymują moje błogosławieństwa i skarby, zostaną zburzone ogniem w imię Jezusa.",
+      "Niech każdy sabat czarów, który wzywa moje imię ku złemu, zostanie zniszczony ogniem w imię Jezusa.",
+      "Niech każdy sabat czarów, który ma moje zdjęcie lub wizerunek, zostanie strawiony ogniem w imię Jezusa.",
+      "Rozkazuję mojemu ciału, duszy i duchowi wyskoczyć z każdego sabatu czarów w imię Jezusa.",
+      "Niech każda dziedzina mojego życia uwięziona przez sabaty czarów zostanie teraz uwolniona ogniem w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-marine",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zerwanie uścisku morskich czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 10 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Niech wszelkie morskie czary obecne w mojej rodzinie zostaną okryte hańbą przez ogień w imię Jezusa.",
+      "Rękami ognia łamię kręgosłup wszelkich morskich czarów walczących przeciwko mojemu życiu w imię Jezusa.",
+      "Niech każde dzieło morskich czarów w moim życiu zostanie zniszczone krwią Jezusa.",
+      "Uwalniam moje życie z uścisku morskich czarów w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-evil-food",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zwrócenie pokarmu czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "healing"
+    ],
+    "note": "Sesja 11 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.\n\nMódl się obok pomocy lekarskiej, nigdy zamiast niej.",
+    "segments": [
+      "Ojcze Panie, niech moje jelita i każdy narząd mojego ciała doświadczą ognistych dzieł Ducha Świętego w imię Jezusa.",
+      {
+        "m": "Ojcze Panie, niech nastąpi rozdzielenie między moim ciałem a złym pokarmem, który zjadłem, w imię Jezusa.",
+        "f": "Ojcze Panie, niech nastąpi rozdzielenie między moim ciałem a złym pokarmem, który zjadłam, w imię Jezusa.",
+        "n": "Ojcze Panie, niech nastąpi rozdzielenie między moim ciałem a każdym złym pokarmem, który do niego trafił, w imię Jezusa."
+      },
+      {
+        "m": "Ojcze Panie, w imię Jezusa zwracam każdy zły pokarm, który zjadłem.",
+        "f": "Ojcze Panie, w imię Jezusa zwracam każdy zły pokarm, który zjadłam.",
+        "n": "Ojcze Panie, w imię Jezusa zwracam każdy zły pokarm, który jest we mnie."
+      },
+      "Niech krew Jezusa wypłucze każdą truciznę złożoną w moim krwiobiegu przez zły pokarm w imię Jezusa.",
+      {
+        "m": "Wszystko, co straciłem przez jedzenie złego pokarmu, Ojcze Panie, pozwól mi odzyskać w imię Jezusa.",
+        "f": "Wszystko, co straciłam przez jedzenie złego pokarmu, Ojcze Panie, pozwól mi odzyskać w imię Jezusa.",
+        "n": "Wszystko, co mi odebrano przez zły pokarm, Ojcze Panie, pozwól mi odzyskać w imię Jezusa."
+      }
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-infirmity",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniszczenie niemocy z czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "healing",
+      "bloodline"
+    ],
+    "note": "Sesja 12 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.\n\nMódl się obok pomocy lekarskiej, nigdy zamiast niej.",
+    "segments": [
+      "Demonie, który wspierasz czary w moim życiu, przekoziołkuj, upadnij i zgiń w imię Jezusa.",
+      "Boże, uporządkuj na nowo każdą część mojego ciała, którą rozbiła moc choroby, w imię Jezusa.",
+      "Przeklinam cię na śmierć, mocy choroby działająca w jakiejkolwiek części mojego ciała, w imię Jezusa.",
+      "Ogłaszam zniszczenie korzenia każdej choroby zasianej w moim życiu przez moce czarów w imię Jezusa.",
+      "Niech każda choroba odziedziczona po moim rodzie uschnie aż do korzeni w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-eyes",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: wyłupienie oczu czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "protection"
+    ],
+    "note": "Sesja 13 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Niech każde oko czarów, które śledzi moje interesy, by je zniszczyć, zostanie wyłupione ogniem w imię Jezusa.",
+      "Strzało ognia, wyłup oczy każdego agenta, który śledzi sprawy mojego życia, w imię Jezusa.",
+      "Niech oczy wszelkich domowych czarów, które manipulują moim małżeństwem, zostaną wyłupione ogniem w imię Jezusa.",
+      "Niech każde oko czarów, które manipuluje moimi finansami, zostanie wyłupione w imię Jezusa.",
+      "Niech każde oko czarów, które manipuluje moim życiem duchowym, zostanie odcięte strzałą ognia w imię Jezusa.",
+      "Złe lustra, którymi śledzi się moje życie, rozbijcie się na kawałki w imię Jezusa.",
+      "Oślepiam oczy zawistnych czarów, które śledzą moje życie, w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-embargo",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniesienie blokady moich finansów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "money"
+    ],
+    "note": "Sesja 14 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Wszystko, co we mnie wspiera blokadę czarów nałożoną na moje finanse, wyjdź ze wszystkimi korzeniami w imię Jezusa.",
+      "Domowe czary, które zasilacie blokadę czarów nałożoną na moje finanse, upadnijcie i zgińcie w imię Jezusa.",
+      "Każdą blokadę moich finansów pochodzącą od przodków łamię w imię Jezusa.",
+      "Odzyskuję moje finanse spod blokady czarów w imię Jezusa.",
+      "Właściciele złego ciężaru blokady czarów, dźwigajcie swój ciężar w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-witchcraft-throne",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw czarom: zniszczenie tronu czarów",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "witchcraft",
+      "warfare"
+    ],
+    "note": "Sesja 15 z 15 przeciw czarom. Zanim zaczniesz, przeczytaj Lb 23,23, Ps 18,45-46, Łk 10,19 i Mt 3,10.",
+    "segments": [
+      "Niech każdy tron czarów w mojej okolicy zostanie obalony w imię Jezusa.",
+      "Niech ziemia się otworzy i pochłonie każdy tron czarów ukryty w Ciele Chrystusa w imię Jezusa.",
+      "Niech każdy latający tron czarów zostanie strącony w imię Jezusa.",
+      "Niech każdy tron czarów ustawiony przeciwko mojemu wyniesieniu zostanie zburzony w imię Jezusa.",
+      "Niech tron Jezusa Chrystusa zostanie ustanowiony w każdej dziedzinie mojego życia w imię Jezusa.",
+      "Niech grom Boży odnajdzie i rozbierze tron czarów w moim domu.",
+      "Każdy tron, który wywyższył się przeciwko mojemu życiu, strącam w imię Jezusa."
+    ]
+  },
+  {
+    "key": "pl.points-stubborn-curses",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Zerwanie uporczywych przekleństw",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "bloodline",
+      "witchcraft"
+    ],
+    "note": "Wersety na początku to Ga 3,13-14 i Kol 2,14-15.\n\nGdzie modlitwa mówi o tych dziedzinach, o grzechu, o ludziach, którym przebaczasz lub z którymi zrywasz więzi, o przymierzach albo o duchach, nazwij je własnymi słowami, jeśli je znasz, albo zrób kopię tej modlitwy i wpisz je. Po zdaniu, w którym prosisz Pana o objawienie przyczyn, wyznaj Mu wszystko, co przywiedzie ci na myśl.",
+    "segments": [
+      "Chrystus wykupił nas od przekleństwa Prawa, stawszy się za nas przekleństwem, bo napisano: Przeklęty każdy, kto wisi na drzewie.",
+      "Aby błogosławieństwo Abrahama przyszło na pogan przez Jezusa Chrystusa, abyśmy przez wiarę otrzymali obietnicę Ducha.",
+      "Wymazał obciążający nas zapis, który był nam przeciwny, i usunął go z drogi, przybijając go do swojego krzyża.",
+      "A rozbroiwszy zwierzchności i władze, jawnie wystawił je na widok, triumfując nad nimi na krzyżu.",
+      {
+        "m": "Panie Jezu, wyznaję Ci, że byłem w niewoli w tych dziedzinach, i proszę Cię, abyś objawił mi przyczynę lub przyczyny, które sprowadziły to do mojego życia.",
+        "f": "Panie Jezu, wyznaję Ci, że byłam w niewoli w tych dziedzinach, i proszę Cię, abyś objawił mi przyczynę lub przyczyny, które sprowadziły to do mojego życia.",
+        "n": "Panie Jezu, wyznaję Ci, że te dziedziny mojego życia były w niewoli, i proszę Cię, abyś objawił mi przyczynę lub przyczyny, które to sprowadziły."
+      },
+      "Dziękuję Ci za uwolnienie, które zdobyłeś dla mnie, gdy stałeś się przekleństwem na krzyżu.",
+      "Proszę Cię, przebacz mnie lub moim przodkom każdy grzech, który wystawił mnie na przekleństwo.",
+      "Przyjmuję Twoje przebaczenie i postanawiam przebaczyć tym, którzy zgrzeszyli przeciwko mnie.",
+      "Zrywam wszelkie bezbożne więzi, które wciąż wiążą mnie z kimkolwiek w moim życiu, kto mnie kiedykolwiek zranił lub zawiódł, albo z kim łączyła mnie bezbożna relacja.",
+      "Wyrzekam się wszelkiego kontaktu z okultyzmem i obiecuję zniszczyć wszelkie przedmioty okultystyczne, które mogę posiadać.",
+      "Wyrzekam się wszelkich grzechów seksualnych i łamię moc pornografii, która może mieć nade mną władzę.",
+      "Wyrzekam się wszelkich przekleństw rzuconych przeze mnie na siebie i łamię te wzorce w moim sercu i na moim języku.",
+      "Wyrzekam się wszelkich przekleństw wypowiedzianych przeze mnie przeciwko innym, świadomie lub nieświadomie: plotek, gorzkich słów, gniewu i osądzania.",
+      "Łamię władzę każdej takiej mocy okultystycznej w moim życiu.",
+      "Wyrzekam się wszelkich bezbożnych przymierzy zawartych przeze mnie lub przez moich przodków.",
+      "Wyrzekam się wszelkich wzorców skąpstwa w finansach, obecnych we mnie lub w moich przodkach.",
+      "Postanawiam okazywać Panu posłuszeństwo w sprawie dziesięcin i ofiar.",
+      "Wyrzekam się wszelkiej postawy polegania na człowieku i na ciele.",
+      "Postanawiam pokładać ufność jedynie w Panu, moim Bogu.",
+      "Raz na zawsze uwalniam się spod mocy i władzy każdego przekleństwa.",
+      "Wszystkie zaangażowane w to demoniczne duchy i moce, wiążę was i rozkazuję wam zaprzestać działania w moim życiu i opuścić moje życie, moje ciało, moją duszę, mój umysł, moją rodzinę, mój dom, moją pracę.",
+      "Modlę się o to wszystko mocą imienia Jezusa i składam Ci dziękczynienie i chwałę, Panie, że to wszystko się dokonało."
+    ]
+  },
+  {
+    "key": "pl.points-prosperity-confessions",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyznania przynoszące pomyślność",
+    "splitMode": "sentence",
+    "tags": [
+      "Punkty modlitewne"
+    ],
+    "needs": [
+      "money",
+      "scripture"
+    ],
+    "note": "Program na trzydzieści dni: wypowiadaj te wyznania codziennie, wiele razy, i pozwól, aby Słowo Boże zapadło głęboko w twojego ducha.\n\nWyznania po otwierającej deklaracji pochodzą kolejno z: Ps 112,1-3; Pwt 8,18; Prz 8,18; Prz 14,24; 2 Kor 8,9; Ps 35,27; Ps 23,1; Ps 23,5; Prz 10,22; Koh 5,18; Ps 34,9-11; Łk 6,38; 2 Kor 9,8; 3 J 2; J 16,23; Ga 3,14; Mk 11,24; Ps 37,4; Łk 12,31; Prz 13,22; Ps 37,18-19; Iz 10,27; Ps 1,3; Ga 6,9; Flp 4,19.",
+    "segments": [
+      "Jezus jest Panem tej ziemi.",
+      "Ziemia z całą swoją pełnią należy do Boga.",
+      {
+        "m": "Jako współdziedzic Jezusa upominam się o bogactwo tej ziemi, bo należy ono do Jezusa.",
+        "f": "Jako współdziedziczka Jezusa upominam się o bogactwo tej ziemi, bo należy ono do Jezusa.",
+        "n": "Dziedzicząc razem z Jezusem, upominam się o bogactwo tej ziemi, bo należy ono do Jezusa."
+      },
+      "Upominam się o wszystko, co dzięki śmierci Jezusa mogę otrzymać.",
+      "W imię Jezusa rozkazuję ci, diable, abyś wypuścił bogactwo tej ziemi!",
+      "Zabierz teraz swoje ręce!",
+      "Rozkazuję, aby ustała każda siła, która przeszkadza!",
+      "W imię Jezusa wiążę cię i czynię cię bezsilnym wobec mnie!",
+      "W imię Jezusa rozkazuję, aby bogactwo przyszło do mnie teraz!",
+      "Jezus jest Panem mojego życia.",
+      "Jezus jest Panem moich finansów.",
+      "Jezus jest Panem!",
+      {
+        "m": "Mam upodobanie w Słowie Pana, dlatego jestem błogosławiony.",
+        "f": "Mam upodobanie w Słowie Pana, dlatego jestem błogosławiona.",
+        "n": "Mam upodobanie w Słowie Pana, dlatego spoczywa na mnie błogosławieństwo."
+      },
+      "Dostatek i bogactwo będą w moim domu, a moja sprawiedliwość trwa na wieki.",
+      "Pamiętam o Panu, moim Bogu, bo to On daje mi moc zdobywania bogactwa.",
+      "Ze mną są bogactwo i chwała, trwały dostatek i pomyślność.",
+      {
+        "m": "Jestem ukoronowany bogactwem.",
+        "f": "Jestem ukoronowana bogactwem.",
+        "n": "Bogactwo jest moją koroną."
+      },
+      {
+        "m": "Znam łaskę mojego Pana Jezusa Chrystusa, że będąc bogatym, dla mnie stał się ubogim, abym przez Jego ubóstwo stał się bogaty.",
+        "f": "Znam łaskę mojego Pana Jezusa Chrystusa, że będąc bogatym, dla mnie stał się ubogim, abym przez Jego ubóstwo stała się bogata.",
+        "n": "Znam łaskę mojego Pana Jezusa Chrystusa, że będąc bogatym, dla mnie stał się ubogim, aby przez Jego ubóstwo bogactwo stało się moim udziałem."
+      },
+      "Wykrzykuję z radości: Niech będzie wywyższony Pan, który ma upodobanie w pomyślności swojego sługi.",
+      "Pan jest moim pasterzem.",
+      "Pan zastawia przede mną stół wobec moich wrogów, namaszcza mi głowę olejkiem, mój kielich jest przepełniony.",
+      "Błogosławieństwo Pana mnie wzbogaca, a On nie dodaje do niego żadnego trudu.",
+      "Otrzymuję od Pana bogactwo i dobre zdrowie, aby się nim cieszyć.",
+      {
+        "m": "Jestem błogosławiony, bo ufam Panu.",
+        "f": "Jestem błogosławiona, bo ufam Panu.",
+        "n": "Błogosławieństwo spoczywa na mnie, bo ufam Panu."
+      },
+      "Czczę Pana, dlatego w moim życiu nie ma niedostatku.",
+      "Młode lwy cierpią niedostatek i głód, lecz mnie nie zabraknie żadnego dobra.",
+      {
+        "m": "Dałem i będzie mi dane, miarą dobrą, natłoczoną, utrzęsioną i opływającą wsypią ludzie w moje zanadrze.",
+        "f": "Dałam i będzie mi dane, miarą dobrą, natłoczoną, utrzęsioną i opływającą wsypią ludzie w moje zanadrze.",
+        "n": "Daję i będzie mi dane, miarą dobrą, natłoczoną, utrzęsioną i opływającą wsypią ludzie w moje zanadrze."
+      },
+      "Bo jaką miarą mierzę, taką i mnie odmierzą.",
+      {
+        "m": "Bóg może sprawić, aby obfitowała we mnie wszelka łaska, abym zawsze, mając pod każdym względem wszystkiego dosyć, obfitował w każdy dobry uczynek.",
+        "f": "Bóg może sprawić, aby obfitowała we mnie wszelka łaska, abym zawsze, mając pod każdym względem wszystkiego dosyć, obfitowała w każdy dobry uczynek.",
+        "n": "Bóg może sprawić, aby obfitowała we mnie wszelka łaska, żeby zawsze i pod każdym względem wystarczało mi wszystkiego i starczało na każdy dobry uczynek."
+      },
+      "Powodzi mi się pod każdym względem.",
+      "Moje ciało jest zdrowe, tak jak zdrowa jest moja dusza i dobrze się jej powodzi.",
+      "O cokolwiek poproszę Ojca w imię Jego Syna Jezusa, da mi to.",
+      "Błogosławieństwa Abrahama są moje.",
+      {
+        "m": "O cokolwiek proszę w modlitwie, wierzę, że to otrzymałem, i będę to miał.",
+        "f": "O cokolwiek proszę w modlitwie, wierzę, że to otrzymałam, i będę to miała.",
+        "n": "O cokolwiek proszę w modlitwie, wierzę, że jest mi to dane, i stanie się moje."
+      },
+      "Rozkoszuję się Panem, a On spełnia pragnienia mojego serca.",
+      "Szukam najpierw królestwa Bożego, dlatego wszystko, czego potrzebuję, będzie mi dodane.",
+      "Bogactwo grzesznika jest odłożone dla mnie.",
+      "Moje dziedzictwo będzie trwać na wieki.",
+      {
+        "m": "Nie będę zawstydzony w złym czasie, a w dniach głodu będę nasycony.",
+        "f": "Nie będę zawstydzona w złym czasie, a w dniach głodu będę nasycona.",
+        "n": "Nie spotka mnie wstyd w złym czasie, a w dniach głodu będę mieć dosyć."
+      },
+      "Każdy ciężar zostanie zdjęty z mojego ramienia i każde jarzmo z mojej szyi, a jarzmo zostanie zniszczone z powodu namaszczenia.",
+      "Jestem jak drzewo zasadzone nad strumieniami wód.",
+      "Wszystko, co czynię, będzie mi się udawać.",
+      "Nie ustanę, bo we właściwym czasie, w wyznaczonej porze, będę zbierać plony, jeśli nie ustanę.",
+      "Mój Bóg zaspokaja każdą moją potrzebę według swojego bogactwa w chwale w Chrystusie Jezusie."
+    ]
   }
 ]
