@@ -6,6 +6,12 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Prayers in parts stay together.** A long prayer split into parts is one card in the library — how many parts, how
+  many you said and the part to say next — with its parts listed in order; the *In parts* chip lists only such
+  prayers. A part's page shows *Part 8 of 21* with *Previous part* and *Next part*, and after saying a part the summary
+  offers the next one.
+- **A calmer, smarter search.** The library waits until you stop typing before it searches, finds words in a prayer's
+  note and numbers (*Psalm 91*), and forgives a typo in a title or a need (*wichcraft* still finds *Witchcraft*).
 - **Prayer points against the powers of darkness** (*Punkty modlitewne*), a new series in English and Polish: 161
   texts of short, strong declarations from fifty prayer sets, many of them in sessions you can pray one at a time —
   against witchcraft, curses, evil altars and covenants, spirit spouses and marine powers, evil patterns, fear and

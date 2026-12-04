@@ -13,6 +13,7 @@ import type {
   GrammaticalForm,
   Lang,
   SplitMode,
+  TextSet,
   TextType,
   Tier,
 } from '@/domain/types'
@@ -47,6 +48,8 @@ export interface TextItem {
   note?: string
   /** Where a Bible reading comes from. */
   bible?: { translation: BibleTranslation; book: string; index: number; ofBook: number }
+  /** A part of a prayer split for its size (DECISIONS #144). Builtin texts only; an own copy does not keep it. */
+  set?: TextSet
 }
 
 export interface Segment {

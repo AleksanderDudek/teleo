@@ -60,6 +60,9 @@ npm run typecheck    # tsc -b
   core texts stay in `texts.json`. Every builtin has 1–3 needs; EN/PL library pairs keep the same sentence count (tests).
   Search: `src/domain/text/librarySearch.ts` (ranked, words in any order, need labels searchable — DECISIONS #130,
   index built by `textSearchIndex`); a text page's *More for this need* is `relatedTexts` in `needs.ts`.
+  Prayers split into parts carry `set: { key, title, part, parts }` (DECISIONS #144, written by the prayer-points build
+  script): `src/domain/text/sets.ts` (pure), `SetCard` in the library (`?sets=1`), `SetStrip` on the text page, *Next part*
+  on the summary. The search box debounces (`SearchField debounceMs`, #145).
   A builtin may carry a `note` (read before praying, never spoken — verses with references, cautions; DECISIONS #132);
   sentences hold no digits and no `[fill-ins]` (content tests). Library series: `*.life-*`, `*.stronghold-*`, `*.orthodox-*`; no preacher or series is named in a key, title, tag, note or sentence
   (content test; the old library keys are renamed on upgrade and restore by `src/domain/backup/renamed.ts`, DECISIONS #134).

@@ -18,6 +18,7 @@ import { startRun } from '@/services/sessions'
 import { copyTextAsOwn, deleteUserText, setTextArchived } from '@/services/texts'
 import { toast } from '@/stores/ui'
 import { RelatedTexts } from './RelatedTexts'
+import { SetStrip } from './SetStrip'
 import { TextAchievements } from './TextAchievements'
 
 function Stat({ label, value }: { label: string; value: string | number }) {
@@ -105,6 +106,8 @@ export default function TextDetail() {
           {t('common.more')}
         </Button>
       </div>
+
+      <SetStrip text={text} backTo={backTo} />
 
       {text.archived && <p className="mt-4 rounded-xl bg-sunk px-4 py-3 text-sm text-ink-soft">{t('textDetail.hiddenNote')}</p>}
 

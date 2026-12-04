@@ -33,12 +33,12 @@ export function levelName(t: TFunction, level: number): string {
 /** A text as the library and the text picker search it: with the names of its needs and their areas (DECISIONS #130). */
 export function textSearchIndex(
   t: TFunction,
-  text: { title: string; tags: readonly string[]; body: string; needs?: readonly string[] },
+  text: { title: string; tags: readonly string[]; body: string; needs?: readonly string[]; note?: string },
 ): SearchIndex {
   const needs = needsOf(text)
   const labels = [
     ...needs.map((need) => t(`needs.items.${need}`)),
     ...new Set(needs.map((need) => t(`needs.areas.${areaOf(need)}`))),
   ]
-  return indexForSearch({ title: text.title, labels, tags: text.tags, body: text.body })
+  return indexForSearch({ title: text.title, labels, tags: text.tags, body: text.body, note: text.note })
 }

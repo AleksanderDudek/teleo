@@ -1,4 +1,4 @@
-import type { GrammaticalForm, Lang, SplitMode, TextType } from '@/domain/types'
+import type { GrammaticalForm, Lang, SplitMode, TextSet, TextType } from '@/domain/types'
 import sessionsJson from './sessions.json'
 import textsJson from './texts.json'
 
@@ -16,6 +16,8 @@ export interface BuiltinTextDef {
   variants?: Record<GrammaticalForm, string[]>
   /** Shown on the text page before the text, never spoken (DECISIONS #132). */
   note?: string
+  /** A part of a prayer split for its size (DECISIONS #144). */
+  set?: TextSet
 }
 
 export interface BuiltinSessionDef {

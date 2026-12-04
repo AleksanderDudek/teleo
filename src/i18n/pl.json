@@ -132,7 +132,8 @@
     "showResults_one": "Pokaż {{count}} tekst",
     "showResults_few": "Pokaż {{count}} teksty",
     "showResults_many": "Pokaż {{count}} tekstów",
-    "showResults_other": "Pokaż {{count}} tekstu"
+    "showResults_other": "Pokaż {{count}} tekstu",
+    "multiPart": "W częściach"
   },
   "editor": {
     "titleNew": "Nowy tekst",
@@ -344,7 +345,9 @@
     "nextReading": "Następne czytanie",
     "biblePercent": "{{percent}} Biblii przeczytane na głos",
     "task": "Dziś {{done}}/{{of}} · dzień {{day}} z {{days}}",
-    "taskLink": "Zadania"
+    "taskLink": "Zadania",
+    "nextPart": "Następna część",
+    "partDone": "Część {{part}} z {{parts}} · {{set}}"
   },
   "progress": {
     "rubric": "Postępy",
@@ -1607,5 +1610,24 @@
     "copyFailed": "Nie udało się skopiować linku: {{url}}",
     "inAppIosHint": "Albo stuknij ⋯ (lub kompas) i wybierz otwarcie w Safari.",
     "inAppAndroidHint": "Albo stuknij ⋮ i wybierz otwarcie w Chrome."
+  },
+  "sets": {
+    "parts_one": "{{count}} część",
+    "parts_few": "{{count}} części",
+    "parts_many": "{{count}} części",
+    "parts_other": "{{count}} części",
+    "said": "odmówione: {{done}} z {{total}}",
+    "next": "Dalej: część {{part}} · {{title}}",
+    "allParts": "Wszystkie części",
+    "matchingParts_one": "Pasuje {{count}} część",
+    "matchingParts_few": "Pasują {{count}} części",
+    "matchingParts_many": "Pasuje {{count}} części",
+    "matchingParts_other": "Pasuje {{count}} części",
+    "partOf": "Część {{part}} z {{parts}}",
+    "partShort": "Cz. {{part}}/{{parts}}",
+    "previousPart": "Poprzednia część",
+    "nextPart": "Następna część",
+    "saidMark": "odmówiona",
+    "region": "Części tej modlitwy"
   }
 }

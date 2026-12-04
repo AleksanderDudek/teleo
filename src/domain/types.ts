@@ -15,6 +15,17 @@ export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond'
 export type GrammaticalForm = 'm' | 'f' | 'n'
 export type ContentFocus = 'prayers' | 'affirmations' | 'both' | 'own'
 /** How sentences are checked (DECISIONS #133): gentle (60 %, the default) or strict (the 90/80/70 % ladder). */
+/**
+ * One part of a prayer split for its size (DECISIONS #144): the parts share `key` and `title` (the set's name) and
+ * are said in `part` order, 1 to `parts`.
+ */
+export interface TextSet {
+  key: string
+  title: string
+  part: number
+  parts: number
+}
+
 export type Checking = 'gentle' | 'strict'
 export const CHECKINGS = ['gentle', 'strict'] as const satisfies readonly Checking[]
 /** The figure that stands for the user (four women, four men), shown as their avatar. */

@@ -91,8 +91,13 @@ export function parseNeedFilter(area: string | null, need: string | null): NeedF
  * marriage leads both to other marriage prayers and to the other spirit-spouse prayer. For one need, texts mainly for it
  * come before texts that only touch it, then by title. The caller passes only texts it lists (this language).
  */
-export function relatedTexts<T extends WithNeeds & { id: string; title: string }>(text: T, others: readonly T[], limit = 4): T[] {
-  const candidates = others.filter((other) => other.id !== text.id)
+export function relatedTexts<T extends WithNeeds & { id: string; title: string; set?: { key: string } }>(
+  text: T,
+  others: readonly T[],
+  limit = 4,
+): T[] {
+  // The parts of its own set are listed by the set strip; of another set, one part is enough (DECISIONS #144).
+  const candidates = others.filter((other) => other.id !== text.id && (!text.set || other.set?.key !== text.set.key))
   const queues = needsOf(text).map((need) =>
     candidates
       .filter((other) => needsOf(other).includes(need))
@@ -103,9 +108,10 @@ export function relatedTexts<T extends WithNeeds & { id: string; title: string }
   while (picked.length < limit && queues.some((queue) => queue.length > 0)) {
     for (const queue of queues) {
       let next = queue.shift()
-      while (next && seen.has(next.id)) next = queue.shift()
+      while (next && (seen.has(next.id) || (next.set && seen.has(next.set.key)))) next = queue.shift()
       if (!next) continue
       seen.add(next.id)
+      if (next.set) seen.add(next.set.key)
       picked.push(next)
       if (picked.length === limit) break
     }
