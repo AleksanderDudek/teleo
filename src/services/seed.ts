@@ -18,7 +18,7 @@ import { readSettings, updateMeta } from './settings'
 import { newSegment, replaceSegments, SEGMENT_EDIT_TABLES } from './texts'
 
 /** Bump when builtin content changes; existing installs re-sync on next launch. */
-export const SEED_VERSION = 15
+export const SEED_VERSION = 16
 
 const typeFocus = (type: TextType): 'prayers' | 'affirmations' | null =>
   type === 'prayer' ? 'prayers' : type === 'affirmation' ? 'affirmations' : null
@@ -106,8 +106,11 @@ export async function seedLibrary(now = Date.now(), { delayMs = 0, pauseMs = 0 }
 /** Writes builtin text rows and their segments. Must run inside a transaction covering {@link SEGMENT_EDIT_TABLES}. */
 async function writeBuiltinTexts(defs: readonly BuiltinTextDef[], app: AppSettings, now: number): Promise<void> {
   const existingTexts = await db.texts.bulkGet(defs.map((def) => builtinTextId(def.key)))
-  // A re-seed reads the segments once (one full read beats a query per text, or an `anyOf` over many keys).
-  const active = existingTexts.some(Boolean) ? activeSegmentsByText(await db.segments.toArray()) : new Map<string, Segment[]>()
+  // A re-seed reads only the segments of this chunk's texts: reading the whole table for every chunk of the library
+  // made an upgrade grow with the square of its size.
+  const ids = existingTexts.flatMap((text) => (text ? [text.id] : []))
+  const rows = await Promise.all(ids.map((id) => db.segments.where('textId').equals(id).toArray()))
+  const active = activeSegmentsByText(rows.flat())
   const texts: TextItem[] = []
   const fresh: Segment[] = [] // segments of texts seen for the first time, written in one go
   for (const [index, def] of defs.entries()) {

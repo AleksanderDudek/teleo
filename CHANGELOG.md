@@ -6,6 +6,14 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Prayer points against the powers of darkness** (*Punkty modlitewne*), a new series in English and Polish: 161
+  texts of short, strong declarations from fifty prayer sets, many of them in sessions you can pray one at a time —
+  against witchcraft, curses, evil altars and covenants, spirit spouses and marine powers, evil patterns, fear and
+  bad dreams; for marriage, a spouse and your children's marriages, finances and a breakthrough, healing, the calling
+  and spiritual growth, and for the midnight hour. A note before each says where it stands in its set and what to
+  read first.
+- **Faster upgrades of the built-in content**: refreshing the library after an update no longer rereads every
+  sentence for each batch it writes.
 - **A new prayer, *Freedom in Christ*** (*Wolność w Chrystusie*): step by step through repentance, forgiveness,
   renouncing every occult practice and pact, breaking curses, healing of mind and heart, your family line, the armor
   of God and your path in God's will. In Polish and English, under *Witchcraft & evil altars*.

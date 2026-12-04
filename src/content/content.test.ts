@@ -82,7 +82,7 @@ describe('builtin content', () => {
 
   it('names no preacher or teaching series in a key, a title, a tag, a note or a sentence (DECISIONS #134)', () => {
     // Biblical names (Elijah — Eliasz, Elias in the KJV) stay: only the people and series the library came from are out.
-    const named = /lovy|ceroń|demony burzące|demolishing demons/i
+    const named = /lovy|ceroń|demony burzące|demolishing demons|olukoya|dunamis|nigeria|mountain of fire and miracles/i
     expect(BUILTIN_TEXTS.filter((def) => named.test(JSON.stringify(def))).map((def) => def.key)).toEqual([])
   })
 
@@ -103,6 +103,15 @@ describe('builtin content', () => {
     expect(book).toHaveLength(286)
     const tag = (lang: string) => (lang === 'en' ? 'Orthodox prayer book' : 'Modlitewnik prawosławny')
     expect(book.filter((def) => !def.tags.includes(tag(def.lang))).map((def) => def.key)).toEqual([])
+  })
+
+  it('tags every prayer-point text and says before it where it stands and what to read (DECISIONS #143)', () => {
+    const points = BUILTIN_TEXTS.filter((def) => def.key.includes('.points-'))
+    expect(points.length).toBeGreaterThanOrEqual(34)
+    const tag = (lang: string) => (lang === 'en' ? 'Prayer points' : 'Punkty modlitewne')
+    expect(points.filter((def) => !def.tags.includes(tag(def.lang)) || !def.note).map((def) => def.key)).toEqual([])
+    // A session can hold 150 sentences: long pages become several texts.
+    expect(points.filter((def) => builtinSegments(def, 'n').length > 60).map((def) => def.key)).toEqual([])
   })
 
   it('holds no duplicates: one title per language, and no two texts sharing half their sentences (DECISIONS #130)', () => {

@@ -945,3 +945,46 @@ findability instead.
     - **The English is translated from the Polish**, sentence for sentence, with familiar KJV phrasing for the verses
       it echoes (*free indeed*, *no weapon formed against … shall prosper*, *it is finished*) and US spelling as in the
       rest of the library. `SEED_VERSION` 15.
+
+## Prayer points against the powers of darkness (owner request, 2026-12-04)
+
+143. **The prayer points of a deliverance-prayer website join the library in both languages** (`*.points-*`, tagged
+    *Prayer points* / *Punkty modlitewne*). The owner chose every prayer listed on the site, saved the pages in their own
+    browser and supplies them, taking the source on as in #126 (the site states its copyright and grants no licence).
+    All 50 distinct prayer sets (pages that repeat another's text are folded into it): 161 texts, 3,706 sentences per
+    language, after a pilot the owner approved (the fifteen sessions against witchcraft, *Breaking Stubborn Curses*,
+    *Confessions That Bring Prosperity*). The library now holds ~17,300 sentences.
+    - **The owner overrides the content rules for this series.** The prayers are strong and aimed at the powers of
+      darkness, at spirits and at evil people; that is accepted, nothing is aimed at good people. Every fragment that
+      was flagged when the site was mapped (harm wished on enemies, in-laws and rivals in a marriage, the womb and
+      pregnancy, physical acts such as vomiting evil food, sexuality, a slur) stays as written, by the owner's decision.
+    - **Only what is prayed aloud.** Teaching, testimonies, adverts, verse lists and the lists of named cults and
+      spirits stay out. Every prayer point stays, in order and in its words, with only the edits speech checking needs:
+      typos and scanning errors, US spelling, words a recognizer cannot write (*shew* → *show*), slashes and *etc.*,
+      numbers spelled out, points over 40 words split. KJV forms (*giveth*, *runneth over*) stay.
+    - **No modern names** (#134): the author, the ministry and countries go (*Nigeria* → *my nation*); God's name,
+      angels and every biblical name and place stay. Fill-ins become general words and the note says to name them or
+      write them into a copy (#132); rubrics (*lay your right hand on your head*) move to the note.
+    - **One text per session** where a page has sessions, titled by the session's topic (*Against Witchcraft: Destroying
+      the Cauldron*), never by its number, since the library sorts titles alphabetically; the note opens with *Session 3
+      of 15*. A text has at most 60 sentences: longer runs without headings are split into parts at a change of theme.
+    - **Notes** say where a text stands in its set, which verses to read first, where spoken verses come from, how to
+      pray it, and on every text touching illness or the body: *Pray this alongside medical help, never instead of it*
+      (owner's choice).
+    - **The Polish is translated sentence for sentence** with the library's glossary (*w imię Jezusa*, #137; *czary*,
+      *sabat*, *zły ołtarz*, *duch wieszczy*, *mocarz*, *warownia*, *niemoc*, *odsyłam do nadawcy*); commands to a power
+      read *Niech każdy …*. Gender-neutral wording where it reads naturally, m/f/n forms otherwise (#26).
+    - **A block a page reprints from another page stays with the page that owns it** (#130): the session *My Destiny
+      Shall Not Die* of the foundation set, the marine session of the witchcraft set and the second half of *Power
+      Against Evil Patterns* (the points of *War at the Edge of Breakthrough*) are left out, and the note of the
+      neighbouring text points to the other one; likewise where a page repeats confessions or points of another set.
+    - **Where the page is garbled, the reading is a guess** made from the context and listed for the owner's review
+      (a word lost in scanning, a cut-off point, a misprinted verse reference); a point given only as a reference is
+      written out in the KJV when the page says to confess it.
+    - The drafts (English and Polish side by side) and the script that checks and writes them stay outside the
+      repository, like the trace of #126. `SEED_VERSION` 16.
+    - **A re-seed reads only the segments of the texts it writes.** Each chunk of #126 read the whole segments table,
+      so an upgrade grew with the square of the library; with the library almost doubled, a chunk now queries its own
+      twenty texts, one indexed query each (`anyOf` over the twenty walks a cursor and was slower). Writing the library after the first start now takes at least ~9 s
+      (the 2 s wait, then 47 chunks with the 150 ms pauses that keep the screens responsive, unchanged), longer in
+      Firefox; e2e tests allow 60 s each and 45 s for the library.
