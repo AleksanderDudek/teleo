@@ -1019,3 +1019,22 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       exactly may match a word one edit away (two from nine letters; a swap of two letters is one edit), at a third of
       the weight, so an exact match always ranks first. Not in the words of the prayers: across ~17,000 sentences
       a typo finds too much.
+
+146. **Gentle checking forgives words of one's own** (refines #133). The owner prays with words of their own between
+    the words of a prayer, and a recogniser often hears one word as two; any added word failed the try, so gentle was
+    gentle only on words left out. Gentle checking — the default — now asks whether the words of the sentence were said,
+    in their order: 60 % of them, as before.
+    - **Added words do not fail a try**, before, between or after the words, up to as many as the sentence has and at
+      least six (`extraAllowance`): unlimited additions would let any long talk pass a short sentence. Beyond that the
+      try fails as before (*extra*). They do not stand in for words left out; the words said backwards do not pass.
+    - **Polish: another form of the same word counts as said** (*Jezusie* for *Jezusa*, *duchowym* for *duchowego*): both
+      words of five letters or more, lengths at most three apart, sharing their first letters — at least four, and 70 %
+      of the shorter word (`isInflection`), so *zbawienie*/*zbawiciela* stay apart. A near match, never an exact one; English
+      keeps its rule (an ending there changes the word, and a recogniser rarely confuses it).
+    - **Live mode** reads the same rule: a prefix may hold the added words, but never more than three in a row — a
+      longer run is more likely the next sentence, reached for a word left out at the end of this one, and the pause
+      settles such a try with the whole rule. The overflow rejection waits for the allowance; a pause in the middle of
+      the sentence holds however many words of one's own came before it; **a fresh start after a slip is not a try**
+      (the slip is dropped, where strict rejects it).
+    - The player says nothing about an accepted sentence; the review at the end shows what was said (#148). Strict keeps
+      every rule of #133. XP follows coverage, so added words neither earn nor cost points.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Lang } from '@/domain/types'
-import { CHECKING_LADDERS, COVERAGE_LADDER, coverageNeeded, evaluate } from './evaluate'
+import { CHECKING_LADDERS, COVERAGE_LADDER, coverageNeeded, evaluate, extraAllowance } from './evaluate'
 import type { EvaluateOptions } from './types'
 
 const JESTEM = 'Jestem spokojny i pewny siebie.'
@@ -439,7 +439,7 @@ describe('evaluate — the coverage ladder (owner request 2026-09-27)', () => {
     const gentle = (spoken: string) => evaluate(TEN, [spoken], { lang: 'pl', threshold: coverageNeeded(0, 'gentle') })
     expect(gentle(omitting(TEN, 1, 3, 6, 8))).toMatchObject({ accepted: true, missing: 4, coverage: 0.6 })
     expect(gentle(omitting(TEN, 1, 3, 5, 6, 8))).toMatchObject({ accepted: false, reason: 'coverage' })
-    // Gentle on words left out, not on words added.
+    // The threshold alone keeps the rule on added words; `gentle` forgives them (DECISIONS #146, below).
     expect(gentle(`${spokenWords(TEN).join(' ')} bardzo`)).toMatchObject({ accepted: false, reason: 'extra' })
   })
 
@@ -465,5 +465,61 @@ describe('evaluate — the coverage ladder (owner request 2026-09-27)', () => {
   it('still rejects extra words and reports the coverage it needed', () => {
     expect(tryNo(2, TEN, `${spokenWords(TEN).join(' ')} bardzo`)).toMatchObject({ accepted: false, reason: 'extra', threshold: 0.7 })
     expect(tryNo(1, TEN, spokenWords(TEN).join(' '))).toMatchObject({ accepted: true, threshold: 0.8 })
+  })
+})
+
+describe('evaluate — gentle checking forgives words of one\'s own (DECISIONS #146)', () => {
+  const TEN = 'Każdego dnia rano wstaję wcześnie i dziękuję za nowy dzień.'
+  const gentle = (source: string, spoken: string, lang: Lang = 'pl') =>
+    evaluate(source, [spoken], { lang, threshold: coverageNeeded(0, 'gentle'), gentle: true })
+  const strict = (source: string, spoken: string, lang: Lang = 'pl') =>
+    evaluate(source, [spoken], { lang, threshold: 0.6 })
+
+  it('accepts words added between the words, before them and after them, and still counts them', () => {
+    const spoken = 'Panie każdego dnia rano wstaję bardzo wcześnie i z radością dziękuję Ci za nowy dzień amen'
+    expect(gentle(TEN, spoken)).toMatchObject({ accepted: true, reason: null, coverage: 1, extra: 6 })
+    expect(gentle(TEN, spoken).ops.filter((entry) => entry.op === 'extra').map((entry) => entry.spoken)).toEqual([
+      'panie',
+      'bardzo',
+      'z',
+      'radością',
+      'ci',
+      'amen',
+    ])
+    expect(strict(TEN, spoken)).toMatchObject({ accepted: false, reason: 'extra' })
+  })
+
+  it('allows as many added words as the sentence has, and at least six', () => {
+    expect([1, 2, 6, 7, 10, 25].map(extraAllowance)).toEqual([6, 6, 6, 7, 10, 25])
+    const words = spokenWords(TEN)
+    const adding = (count: number) => [...words, ...Array.from({ length: count }, () => 'bardzo')].join(' ')
+    expect(gentle(TEN, adding(10))).toMatchObject({ accepted: true, extra: 10 })
+    expect(gentle(TEN, adding(11))).toMatchObject({ accepted: false, reason: 'extra', extra: 11 })
+    expect(gentle('Ojcze nasz.', 'ojcze nasz który jesteś w niebie amen')).toMatchObject({ accepted: true, extra: 5 })
+    expect(gentle('Ojcze nasz.', 'ojcze nasz który jesteś w niebie święć się imię')).toMatchObject({ accepted: false, reason: 'extra', extra: 7 })
+  })
+
+  it('still needs 60 % of the words; added words never stand in for missing ones', () => {
+    expect(gentle(TEN, omitting(TEN, 1, 3, 5, 6, 8))).toMatchObject({ accepted: false, reason: 'coverage' })
+    expect(gentle(TEN, `${omitting(TEN, 1, 3, 5, 6, 8)} dziękuję bardzo za wszystko`)).toMatchObject({ accepted: false, reason: 'coverage' })
+  })
+
+  it('needs the words in their order: the same words said backwards do not pass', () => {
+    expect(gentle(TEN, [...spokenWords(TEN)].reverse().join(' '))).toMatchObject({ accepted: false, reason: 'coverage' })
+  })
+
+  it('takes another form of the same Polish word as said (Jezusa / Jezusie, duchowego / duchowym)', () => {
+    const source = 'W imię Jezusa łamię każdy wpływ duchowego zła.'
+    const spoken = 'w imię jezusie łamię każdy wpływ duchowym zła'
+    expect(gentle(source, spoken)).toMatchObject({ accepted: true, near: 2, wrong: 0, coverage: 1 })
+    expect(evaluate(source, [spoken], { lang: 'pl', threshold: 0.9 })).toMatchObject({ accepted: false, wrong: 2 })
+  })
+
+  it('keeps short words and words that only begin alike apart', () => {
+    // Under five letters, or a shared beginning shorter than 70 % of the shorter word: different words.
+    expect(gentle('Ty jesteś ze mną.', 'ty jesteś ze mnie')).toMatchObject({ wrong: 1 })
+    expect(gentle('Dziękuję za zbawienie.', 'dziękuję za zbawiciela')).toMatchObject({ wrong: 1 })
+    // English keeps its own rule: endings carry meaning a recogniser rarely confuses.
+    expect(gentle('I am blessed today.', 'i am blessing today', 'en')).toMatchObject({ wrong: 1 })
   })
 })

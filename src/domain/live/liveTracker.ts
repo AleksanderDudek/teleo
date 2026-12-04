@@ -1,4 +1,4 @@
-import { COVERAGE_LADDER, compareWords, evaluate, matchPrefix, normalize, progressOf, removeFillers, type LiveProgress, type MatchResult } from '@/domain/matcher'
+import { COVERAGE_LADDER, compareWords, evaluate, extraAllowance, matchPrefix, normalize, progressOf, removeFillers, type LiveProgress, type MatchResult } from '@/domain/matcher'
 import type { Lang } from '@/domain/types'
 
 /** The sentence currently expected in live mode. */
@@ -10,6 +10,11 @@ export interface LiveTarget {
    * caller sets the same sentence again with the next rung, and the words already heard are checked again.
    */
   threshold?: number
+  /**
+   * Gentle checking (DECISIONS #146): words of one's own inside the sentence pass, another form of a Polish word
+   * counts as said, a fresh start after a slip is not a try, and the overflow waits for the words one may add.
+   */
+  gentle?: boolean
 }
 
 export type LiveEvent =
@@ -83,7 +88,7 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
   let target: LiveTarget | null = null
   let previousTail: string[] = []
   /** Where the last accepted sentence started (to re-locate its end after revisions). */
-  let lastAccepted: { start: number; source: string; threshold: number; tail: string[] } | null = null
+  let lastAccepted: { start: number; source: string; threshold: number; gentle?: boolean; tail: string[] } | null = null
 
   const allWords = () => (carry.length ? [...carry, ...current] : current)
   const windowText = () => allWords().slice(consumed).join(' ')
@@ -116,7 +121,8 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
     const sourceTokens = normalize(sentence.source, lang)
     const opening = sourceTokens.slice(0, RESTART_WORDS).map((token) => token.text)
     const [first] = opening
-    if (!first || progressOf(sentence.source, window, lang).errors === 0) return null
+    const gentle = sentence.gentle === true
+    if (!first || progressOf(sentence.source, window, lang, gentle).errors === 0) return null
     const raw = splitWords(window)
     const isOpening = (texts: readonly string[]) =>
       texts.length === opening.length && texts.every((text, i) => compareWords(opening[i]!, text) !== 'none')
@@ -126,7 +132,7 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
       .map((token) => token.rawStart)
     const continuesText = (start: number) => {
       if (recurrences.length === 0) return false
-      const next = progressOf(sentence.source, raw.slice(0, start).join(' '), lang).lastCovered + 1
+      const next = progressOf(sentence.source, raw.slice(0, start).join(' '), lang, gentle).lastCovered + 1
       return recurrences.some((at) => Math.abs(at - next) <= MID_SENTENCE_WORDS)
     }
     const starts = spokenTokens(window, sentence.source)
@@ -135,15 +141,18 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
     for (const start of starts.reverse()) {
       const said = spokenTokens(raw.slice(start).join(' '), sentence.source).slice(0, opening.length)
       if (!isOpening(said.map((token) => token.text)) || continuesText(start)) continue
-      if (progressOf(sentence.source, raw.slice(start).join(' '), lang).errors === 0) return start
+      if (progressOf(sentence.source, raw.slice(start).join(' '), lang, gentle).errors === 0) return start
     }
     return null
   }
 
-  /** The speaker stopped well before the end of the sentence (by the words heard, and by how many were said). */
+  /**
+   * The speaker stopped well before the end of the sentence (by the words heard, and by how many were said; gentle,
+   * words of one's own are not counted among them).
+   */
   const midSentence = (sentence: LiveTarget, window: string): boolean => {
-    const { covered, lastCovered } = progressOf(sentence.source, window, lang)
-    const heard = spokenTokens(window, sentence.source).length
+    const { covered, lastCovered, added } = progressOf(sentence.source, window, lang, sentence.gentle)
+    const heard = spokenTokens(window, sentence.source).length - (sentence.gentle ? added : 0)
     return lastCovered < covered.length - MID_SENTENCE_WORDS && heard < normalize(sentence.source, lang).length - 1
   }
 
@@ -154,7 +163,7 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
     if (coverage >= SURE_COVERAGE) return true
     const raw = splitWords(window)
     if (consumedRawWords >= raw.length) return false
-    const said = (text: string) => progressOf(sentence.source, text, lang).covered.filter(Boolean).length
+    const said = (text: string) => progressOf(sentence.source, text, lang, sentence.gentle).covered.filter(Boolean).length
     return said(window) <= said(raw.slice(0, consumedRawWords).join(' '))
   }
 
@@ -164,9 +173,10 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
     const window = windowText()
     const tailBefore = previousTail
     const threshold = thresholdOf(sentence)
-    const match = window ? matchPrefix(sentence.source, window, { lang, threshold, previousTail: tailBefore }) : null
+    const { gentle } = sentence
+    const match = window ? matchPrefix(sentence.source, window, { lang, threshold, gentle, previousTail: tailBefore }) : null
     if (match && isFinished(sentence, window, match.consumedRawWords, match.result.coverage)) {
-      lastAccepted = { start: consumed, source: sentence.source, threshold, tail: tailBefore }
+      lastAccepted = { start: consumed, source: sentence.source, threshold, gentle, tail: tailBefore }
       consumed += match.consumedRawWords
       return accept(sentence, match.result, match.result.transcript)
     }
@@ -178,7 +188,8 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
       const interrupted = consumed + restart <= carry.length
       consumed += restart
       lastAccepted = null
-      if (interrupted) return check()
+      // Gentle checking forgives a fresh start: the slip is dropped, not counted as a try (DECISIONS #146).
+      if (interrupted || gentle) return check()
       const result = evaluate(sentence.source, [slip], { lang, threshold })
       // Words before a clean start that hold nothing of the sentence ("okay", a word to someone else) are not a try.
       if (result.coverage === 0) return check()
@@ -187,12 +198,13 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
 
     const sourceTokens = normalize(sentence.source, lang).length
     const heard = spokenTokens(window, sentence.source)
-    if (heard.length > sourceTokens + overflowWords) {
-      const result = evaluate(sentence.source, [window], { lang, threshold })
+    // Gentle, the words one may add are not overflow (DECISIONS #146).
+    if (heard.length > sourceTokens + Math.max(overflowWords, gentle ? extraAllowance(sourceTokens) : 0)) {
+      const result = evaluate(sentence.source, [window], { lang, threshold, gentle })
       discardWindow()
       return [{ type: 'rejected', entryIndex: sentence.entryIndex, result, transcript: window, cause: 'overflow' }]
     }
-    return [{ type: 'progress', entryIndex: sentence.entryIndex, progress: progressOf(sentence.source, window, lang), window }]
+    return [{ type: 'progress', entryIndex: sentence.entryIndex, progress: progressOf(sentence.source, window, lang, gentle), window }]
   }
 
   return {
@@ -210,6 +222,7 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
         const again = matchPrefix(lastAccepted.source, words.slice(lastAccepted.start).join(' '), {
           lang,
           threshold: lastAccepted.threshold,
+          gentle: lastAccepted.gentle,
           previousTail: lastAccepted.tail,
         })
         if (again) consumed = lastAccepted.start + again.consumedRawWords
@@ -233,7 +246,7 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
       ].filter(Boolean)
       // A plain evaluation also accepts a long sentence whose final word was dropped,
       // which the prefix rule deliberately waits on while the speaker might continue.
-      const result = evaluate(sentence.source, windows, { lang, threshold: thresholdOf(sentence) })
+      const result = evaluate(sentence.source, windows, { lang, threshold: thresholdOf(sentence), gentle: sentence.gentle })
       // Nothing is settled yet: the words stay in the window for the rest of the sentence.
       // A pass below 90 % in the middle of the sentence waits too: the rest of it may follow the breath.
       const settled = result.accepted && result.coverage >= SURE_COVERAGE

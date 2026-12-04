@@ -82,6 +82,8 @@ function Player({ data }: { data: PlayerData }) {
   // Gentle checking needs 60 % on every try; strict climbs down the coverage ladder (90 → 80 → 70 %), DECISIONS #133.
   const failed = run.entries[index]?.attempts ?? 0
   const needed = coverageNeeded(failed, app.checking)
+  // Gentle checking also lets words of one's own pass, and takes another form of a Polish word as said (#146).
+  const gentle = app.checking === 'gentle'
 
   const engineState = useSpeechEngine(SPEECH_LANG[lang])
   const engine = engineState.status === 'ready' ? engineState.engine : null
@@ -143,7 +145,7 @@ function Player({ data }: { data: PlayerData }) {
   }
 
   // --- live mode --------------------------------------------------------------
-  const liveTarget: LiveSentence | null = live && !finished && segment ? { entryIndex: index, source: segment.content, lang, threshold: needed } : null
+  const liveTarget: LiveSentence | null = live && !finished && segment ? { entryIndex: index, source: segment.content, lang, threshold: needed, gentle } : null
   const liveSession = useLiveSession({
     engine: live ? engine : null,
     target: liveTarget,
@@ -159,7 +161,7 @@ function Player({ data }: { data: PlayerData }) {
   // --- tap mode ---------------------------------------------------------------
   const onTapResult = async (speech: SpeechResult) => {
     if (!segment) return
-    const result = evaluate(segment.content, speech.alternatives, { lang, threshold: needed })
+    const result = evaluate(segment.content, speech.alternatives, { lang, threshold: needed, gentle })
     if (result.reason === 'empty') {
       // Nothing was heard (accidental tap, microphone muted): tell the user, but it is not an attempt.
       setFeedback({ entryIndex: index, result, diff: buildDiff(segment.content, lang, result), message: resultMessage(result, t) })

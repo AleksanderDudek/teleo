@@ -117,6 +117,7 @@ describe('progressOf', () => {
     expect(progressOf(JESTEM, 'jestem spokojny', 'pl')).toEqual({
       covered: [true, true, false, false, false],
       errors: 0,
+      added: 0,
       lastCovered: 1,
     })
   })
@@ -125,6 +126,7 @@ describe('progressOf', () => {
     expect(progressOf(JESTEM, 'jestem bardzo spokojny', 'pl')).toEqual({
       covered: [true, true, false, false, false],
       errors: 1,
+      added: 1,
       lastCovered: 1,
     })
   })
@@ -133,6 +135,7 @@ describe('progressOf', () => {
     expect(progressOf('I am calm today', 'I am cold today', 'en')).toEqual({
       covered: [true, true, false, true],
       errors: 1,
+      added: 0,
       lastCovered: 3,
     })
   })
@@ -141,6 +144,7 @@ describe('progressOf', () => {
     expect(progressOf(JESTEM, 'jestem spokojny pewny', 'pl')).toEqual({
       covered: [true, true, false, true, false],
       errors: 0,
+      added: 0,
       lastCovered: 3,
     })
   })
@@ -149,6 +153,7 @@ describe('progressOf', () => {
     expect(progressOf('Zdrowaś Maryjo, łaski pełna', 'yyy zdrowas maryjo', 'pl')).toEqual({
       covered: [true, true, false, false],
       errors: 0,
+      added: 0,
       lastCovered: 1,
     })
   })
@@ -172,6 +177,7 @@ describe('progressOf', () => {
     expect(progressOf(JESTEM, '', 'pl')).toEqual({
       covered: [false, false, false, false, false],
       errors: 0,
+      added: 0,
       lastCovered: -1,
     })
   })
@@ -193,5 +199,31 @@ describe('live mode — speech-recognition artefacts', () => {
   it('marks merged and split words as heard', () => {
     expect(progressOf('Ojcze nasz, któryś jest w niebie.', 'ojcze nasz któryś jest wniebie', 'pl').covered).toEqual([true, true, true, true, true, true])
     expect(progressOf('A ziemia była niekształtowna.', 'a ziemia była nie kształtowna', 'pl').covered).toEqual([true, true, true, true])
+  })
+})
+
+describe('matchPrefix — gentle checking forgives words of one\'s own (DECISIONS #146)', () => {
+  const gentle: PrefixOptions = { lang: 'pl', threshold: 0.6, gentle: true }
+
+  it('ends the sentence after its last word, with the added words inside it', () => {
+    const match = matchPrefix(JESTEM, 'jestem dziś bardzo spokojny i pewny siebie idę dalej', gentle)
+    expect(match?.consumedRawWords).toBe(7)
+    expect(match?.result).toMatchObject({ accepted: true, coverage: 1, extra: 2, transcript: 'jestem dziś bardzo spokojny i pewny siebie' })
+  })
+
+  it('reaches as far as the allowance for a long sentence', () => {
+    const words = spokenWords(PL_20)
+    const said = [...words.slice(0, 10), 'Panie', 'mój', 'Boże', ...words.slice(10)].join(' ')
+    expect(matchPrefix(PL_20, `${said} chleba naszego`, gentle)?.result).toMatchObject({ accepted: true, extra: 3, coverage: 1 })
+  })
+
+  it('does not look past three words of its own for its last word: they are the next sentence', () => {
+    // "siebie" dropped; the next sentence ends with it four words on.
+    expect(matchPrefix(JESTEM, 'jestem spokojny i pewny idę dalej sam z siebie', gentle)).toBeNull()
+    expect(matchPrefix(JESTEM, 'jestem spokojny i pewny Boże mój siebie', gentle)?.consumedRawWords).toBe(7)
+  })
+
+  it('keeps the rule on added words without `gentle`', () => {
+    expect(matchPrefix(JESTEM, 'jestem dziś spokojny i pewny siebie', { lang: 'pl', threshold: 0.6 })).toBeNull()
   })
 })

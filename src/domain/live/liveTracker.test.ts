@@ -253,6 +253,59 @@ describe('LiveTracker', () => {
     })
   })
 
+  describe('gentle checking forgives words of one\'s own (DECISIONS #146)', () => {
+    const TEN = 'Każdego dnia rano wstaję wcześnie i dziękuję za nowy dzień.'
+    const gentle = (entryIndex: number, source: string): LiveTarget => ({ entryIndex, source, threshold: 0.6, gentle: true })
+
+    it('takes a sentence with words of one\'s own as soon as the next one starts', () => {
+      const { events } = stream([gentle(0, S1), gentle(1, S2)], 'Jestem dziś spokojny i pewny siebie Panie Idę dalej z odwagą')
+      expect(accepted(events)).toEqual([0, 1])
+      const [first, second] = events.filter((e) => e.type === 'accepted')
+      expect(first).toMatchObject({ transcript: 'Jestem dziś spokojny i pewny siebie', result: { extra: 1, coverage: 1 } })
+      // A word before a clean start of the next sentence is not part of it (as without gentle, below).
+      expect(second).toMatchObject({ transcript: 'Idę dalej z odwagą', result: { extra: 0, coverage: 1 } })
+    })
+
+    it('takes a stumble and a fresh start as one try', () => {
+      const { events } = stream([gentle(0, S1)], 'Jestem spokojny i Jestem spokojny i pewny siebie')
+      expect(events.filter((e) => e.type !== 'progress').map((e) => e.type)).toEqual(['accepted'])
+    })
+
+    it('takes at once what had a word of one\'s own (strict rejects it on the pause, above)', () => {
+      const tracker = createLiveTracker({ lang: 'pl' })
+      tracker.setTarget(gentle(0, S1))
+      expect(tracker.update('jestem bardzo spokojny i pewny siebie')).toMatchObject([{ type: 'accepted', result: { extra: 1 } }])
+    })
+
+    it('waits for a pause after a longer prayer of one\'s own inside the sentence, then passes it', () => {
+      const tracker = createLiveTracker({ lang: 'pl' })
+      tracker.setTarget(gentle(0, TEN))
+      const words = TEN.replace(/[.,]/g, '').split(' ')
+      const said = [...words.slice(0, 5), 'Panie', 'Jezu', 'dziękuję', 'Ci', 'bardzo', ...words.slice(5)].join(' ')
+      expect(accepted(tracker.update(said))).toEqual([])
+      expect(tracker.pause()).toMatchObject([{ type: 'accepted', result: { extra: 5, coverage: 1 } }])
+    })
+
+    it('holds a breath in the middle of the sentence, however many words of one\'s own came before it', () => {
+      const tracker = createLiveTracker({ lang: 'pl' })
+      tracker.setTarget(gentle(0, TEN))
+      tracker.update('każdego dnia rano Panie mój Boże dziękuję Ci bardzo')
+      expect(tracker.pause()).toEqual([{ type: 'holding', entryIndex: 0 }])
+    })
+
+    it('rejects for words that do not fit only past the allowance', () => {
+      const noise = (count: number) => Array.from({ length: count }, (_, i) => ['kot', 'pies', 'dom', 'las', 'rzeka', 'góra'][i % 6]).join(' ')
+      // 20 words of the sentence and 8 more end a strict try; gentle waits for 20 + 20.
+      const strict = createLiveTracker({ lang: 'pl', overflowWords: 8 })
+      strict.setTarget({ entryIndex: 0, source: TWENTY, threshold: 0.6 })
+      expect(strict.update(noise(35)).at(-1)).toMatchObject({ type: 'rejected', cause: 'overflow' })
+      const tracker = createLiveTracker({ lang: 'pl', overflowWords: 8 })
+      tracker.setTarget(gentle(0, TWENTY))
+      expect(tracker.update(noise(35)).at(-1)).toMatchObject({ type: 'progress' })
+      expect(tracker.update(noise(41)).at(-1)).toMatchObject({ type: 'rejected', cause: 'overflow' })
+    })
+  })
+
   describe('long sentences (Bible readings)', () => {
     /** KJV Genesis 1:7 — 30 words, "and" three times. */
     const FIRMAMENT = 'And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so.'

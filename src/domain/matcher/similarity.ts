@@ -81,6 +81,29 @@ export function isNearMatch(bareSource: string, bareSpoken: string): boolean {
   return editDistance(bareSource, bareSpoken, maxDistance) <= maxDistance
 }
 
+/** Inflected forms: both words at least this long … */
+const MIN_INFLECTED_LENGTH = 5
+/** … their lengths at most this far apart … */
+const MAX_ENDING_DIFFERENCE = 3
+/** … sharing at least this many first letters, and 70 % of the shorter word. */
+const MIN_SHARED_STEM = 4
+
+/**
+ * Two forms of one word (gentle checking in Polish, DECISIONS #146): a shared stem, a different ending —
+ * `jezusa`/`jezusie`, `duchowego`/`duchowym` — which recognisers often confuse. Both at least five letters,
+ * lengths at most three apart, sharing their first letters: at least four, and 70 % of the shorter word, so
+ * `zbawienie`/`zbawiciela` stay different words. Words already stripped of diacritics; numbers never.
+ */
+export function isInflection(bareSource: string, bareSpoken: string): boolean {
+  if (bareSource.length < MIN_INFLECTED_LENGTH || bareSpoken.length < MIN_INFLECTED_LENGTH) return false
+  if (Math.abs(bareSource.length - bareSpoken.length) > MAX_ENDING_DIFFERENCE) return false
+  if (isNumber(bareSource) || isNumber(bareSpoken)) return false
+  const shorter = Math.min(bareSource.length, bareSpoken.length)
+  let shared = 0
+  while (shared < shorter && bareSource.charCodeAt(shared) === bareSpoken.charCodeAt(shared)) shared++
+  return shared >= Math.max(MIN_SHARED_STEM, Math.ceil((7 * shorter) / 10))
+}
+
 /** All digits; the first-character test spares the regex for ordinary words (hot path). */
 function isNumber(word: string): boolean {
   const first = word.charCodeAt(0)

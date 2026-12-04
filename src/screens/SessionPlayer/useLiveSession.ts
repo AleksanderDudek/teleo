@@ -11,6 +11,8 @@ export interface LiveSentence {
   lang: Lang
   /** Coverage the sentence needs now (its rung of the coverage ladder). */
   threshold: number
+  /** Gentle checking: words of one's own pass (DECISIONS #146). */
+  gentle: boolean
 }
 
 interface LiveSessionOptions {
@@ -144,7 +146,7 @@ export function useLiveSession({ engine, target, onVerdict }: LiveSessionOptions
 
   // A new expected sentence — or the same one on a lower rung after a rejection: check the words
   // already heard (spill-over, a fresh start after a slip) right away.
-  const targetKey = target ? `${target.entryIndex}\u0000${target.source}\u0000${target.threshold}` : ''
+  const targetKey = target ? `${target.entryIndex}\u0000${target.source}\u0000${target.threshold}\u0000${target.gentle}` : ''
   useEffect(() => {
     const live = tracker.current
     if (!live) return

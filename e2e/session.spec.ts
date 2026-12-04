@@ -184,6 +184,18 @@ test.describe('how sentences are checked (DECISIONS #133)', () => {
     await expect(page.getByRole('progressbar', { name: 'Zdanie 2 z 4' })).toBeVisible({ timeout: 10_000 })
   })
 
+  test('gentle: words of your own between the words do not fail the sentence (DECISIONS #146)', async ({ page }) => {
+    test.setTimeout(120_000)
+    await installFakeSpeech(page)
+    await finishOnboarding(page)
+    const own = 'ojcze nasz dobry Boże któryś jest w niebie święć się imię twoje przyjdź królestwo twoje bądź wola twoja jako w niebie tak i na ziemi amen'
+    await openOurFather(page, [own])
+    await page.getByRole('button', { name: 'Mów' }).click()
+    await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
+    await expect(page.getByRole('progressbar', { name: 'Zdanie 2 z 4' })).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByTestId('player-feedback').locator('.card')).toHaveCount(0)
+  })
+
   test('strict, chosen in Settings: the same sentence fails at 90 % and passes on the next try at 80 %', async ({ page }, testInfo) => {
     test.setTimeout(120_000)
     await installFakeSpeech(page)
