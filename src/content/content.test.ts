@@ -82,7 +82,7 @@ describe('builtin content', () => {
 
   it('names no preacher or teaching series in a key, a title, a tag, a note or a sentence (DECISIONS #134)', () => {
     // Biblical names (Elijah — Eliasz, Elias in the KJV) stay: only the people and series the library came from are out.
-    const named = /lovy|ceroń|demony burzące|demolishing demons|olukoya|dunamis|nigeria/i
+    const named = /lovy|ceroń|demony burzące|demolishing demons|olukoya|dunamis|nigeria|mountain of fire and miracles/i
     expect(BUILTIN_TEXTS.filter((def) => named.test(JSON.stringify(def))).map((def) => def.key)).toEqual([])
   })
 
