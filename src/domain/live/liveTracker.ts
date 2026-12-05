@@ -202,6 +202,8 @@ export function createLiveTracker(options: LiveTrackerOptions): LiveTracker {
     if (heard.length > sourceTokens + Math.max(overflowWords, gentle ? extraAllowance(sourceTokens) : 0)) {
       const result = evaluate(sentence.source, [window], { lang, threshold, gentle })
       discardWindow()
+      // A run of one's own words longer than a prefix may hold, still within the allowance: settled as a pause would.
+      if (result.accepted) return accept(sentence, result, result.transcript)
       return [{ type: 'rejected', entryIndex: sentence.entryIndex, result, transcript: window, cause: 'overflow' }]
     }
     return [{ type: 'progress', entryIndex: sentence.entryIndex, progress: progressOf(sentence.source, window, lang, gentle), window }]

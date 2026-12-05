@@ -59,6 +59,8 @@ interface Session {
   timers: Set<ReturnType<typeof setTimeout>>
   /** Tap mode: hard cap for the whole utterance (never re-armed). */
   maxTimer?: ReturnType<typeof setTimeout>
+  /** Tap mode: the recogniser refused phrases after it had started; its end starts it again, once, without them. */
+  restartWithoutPhrases?: boolean
 }
 
 /** Hypotheses asked for: the matcher scores each and keeps the best (DECISIONS #147). */
@@ -184,7 +186,11 @@ export class WebSpeechEngine implements SpeechEngine {
         if (event.error === 'phrases-not-supported') {
           // No contextual biasing here after all: listen without it, and never offer it again on this page.
           this.#phrasesRefused = true
-          if (started) return // a live restart: the recogniser ends, and the next restart goes without phrases
+          // Refused after the start (or on a live restart): the recogniser ends, and its end starts it again without them.
+          if (started) {
+            if (!options.continuous) session.restartWithoutPhrases = true
+            return
+          }
           started = true
           this.#teardown(session)
           this.start(options).then(resolve, reject)
@@ -292,6 +298,16 @@ export class WebSpeechEngine implements SpeechEngine {
       this.#teardown(session)
       session.options.onError?.(new SpeechError('network', 'Speech recognition stopped repeatedly'))
       return
+    }
+    if (session.restartWithoutPhrases && !session.heardSinceStart) {
+      session.restartWithoutPhrases = false
+      this.#offerPhrases(session.recognition, session.options, session.onDevice)
+      try {
+        session.recognition.start()
+        return
+      } catch {
+        // fall through: report it as silence
+      }
     }
     // Tap mode: recognition ended before we asked (e.g. "no-speech"); report it as silence.
     session.options.onSilence?.()

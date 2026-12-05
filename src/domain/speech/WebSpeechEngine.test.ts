@@ -67,6 +67,23 @@ describe('WebSpeechEngine — contextual biasing (DECISIONS #147)', () => {
     expect(last().phrases).toEqual([])
   })
 
+  it('starts a tap again without them when the refusal comes after the start, rather than hearing nothing', async () => {
+    FakeRecognition.availability = 'available'
+    const onSilence = vi.fn<() => void>()
+    const onTranscript = vi.fn<(text: string) => void>()
+    await biasing().start({ lang: 'pl-PL', phrases: () => expected, onSilence, onTranscript })
+    last().fail('phrases-not-supported')
+    last().endUnexpectedly()
+    expect(onSilence).not.toHaveBeenCalled()
+    expect(FakeRecognition.instances).toHaveLength(1)
+    expect(last()).toMatchObject({ startCalls: 2, phrases: [], running: true })
+    last().emit([true, 'Ojcze nasz'])
+    expect(onTranscript).toHaveBeenCalledWith('Ojcze nasz', true, [])
+    // Only once: a recogniser that ends again on its own reports silence, as before.
+    last().endUnexpectedly()
+    expect(onSilence).toHaveBeenCalledTimes(1)
+  })
+
   it('reads the phrases again when live recognition restarts', async () => {
     FakeRecognition.availability = 'available'
     let sentence = 'Ojcze nasz'

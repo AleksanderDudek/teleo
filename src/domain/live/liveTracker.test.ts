@@ -304,6 +304,16 @@ describe('LiveTracker', () => {
       expect(tracker.update(noise(35)).at(-1)).toMatchObject({ type: 'progress' })
       expect(tracker.update(noise(41)).at(-1)).toMatchObject({ type: 'rejected', cause: 'overflow' })
     })
+
+    it('passes a try that fills the window to overflow when gentle checking allows it, as a pause would', () => {
+      const ziemia = 'A ziemia była niekształtowna i próżna, i ciemność była nad przepaścią, a Duch Boży unaszał się nad wodami.'
+      const own = 'Panie mój Boże dziękuję Ci za Twoje stworzenie za niebo za ziemię za morze za wszystko co dobre'
+      // 18 words, one heard as two ("nie kształtowna"), and 18 of one's own in a row: 37 words, past 18 + 18.
+      const said = `a ziemia była nie kształtowna i próżna ${own} i ciemność była nad przepaścią a duch boży unaszał się nad wodami`
+      const tracker = createLiveTracker({ lang: 'pl' })
+      tracker.setTarget(gentle(0, ziemia))
+      expect(tracker.update(said).at(-1)).toMatchObject({ type: 'accepted', result: { accepted: true, extra: 18 } })
+    })
   })
 
   describe('long sentences (Bible readings)', () => {
