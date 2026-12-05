@@ -2,6 +2,7 @@ import type { SpeechLang } from '@/domain/types'
 import { SpeechError, type SpeechEngine, type SpeechErrorCode, type SpeechResult, type SpeechStartOptions } from './SpeechEngine'
 import { bestTranscript, collapseCumulative, showsGrowth, transcriptAlternatives, type ResultSnapshot } from './transcript'
 import {
+  getPhraseCtor,
   getRecognitionCtor,
   reportsCumulativeResults,
   type AvailabilityStatus,
@@ -42,6 +43,8 @@ const ERROR_CODES: Record<string, SpeechErrorCode> = {
 interface Session {
   options: SpeechStartOptions
   recognition: RecognitionLike
+  /** Recognition runs on the device (where Chrome offers contextual biasing). */
+  onDevice: boolean
   startedAt: number
   results: ResultSnapshot[]
   stopping: boolean
@@ -58,10 +61,14 @@ interface Session {
   maxTimer?: ReturnType<typeof setTimeout>
 }
 
+/** Hypotheses asked for: the matcher scores each and keeps the best (DECISIONS #147). */
+const MAX_ALTERNATIVES = 5
+
 /**
  * Web Speech API engine (spec §5.2): Chrome/Edge/Safari. Continuous recognition
- * with interim results and 3 alternatives, a silence timer for sentence ends,
- * transparent restarts in live mode and on-device recognition when available.
+ * with interim results and 5 alternatives, a silence timer for sentence ends,
+ * transparent restarts in live mode, on-device recognition when available, and
+ * there contextual biasing toward the sentence being said (DECISIONS #147).
  */
 export class WebSpeechEngine implements SpeechEngine {
   readonly id = 'webspeech' as const
@@ -73,6 +80,8 @@ export class WebSpeechEngine implements SpeechEngine {
   #session: Session | null = null
   /** Identifies the `start()` call that is still checking on-device support. */
   #starting: object | null = null
+  /** Set once a recogniser refused phrases (`phrases-not-supported`): never offered again on this page. */
+  #phrasesRefused = false
 
   constructor(options: { timings?: Partial<WebSpeechTimings>; scope?: object; userAgent?: string } = {}) {
     this.#timings = { ...DEFAULT_TIMINGS, ...options.timings }
@@ -133,12 +142,14 @@ export class WebSpeechEngine implements SpeechEngine {
     recognition.lang = options.lang
     recognition.continuous = true // a single-shot session cuts long sentences short (spec §5.2)
     recognition.interimResults = true
-    recognition.maxAlternatives = 3
+    recognition.maxAlternatives = MAX_ALTERNATIVES
     if (onDevice && 'processLocally' in recognition) recognition.processLocally = true
+    this.#offerPhrases(recognition, options, onDevice)
 
     const session: Session = {
       options,
       recognition,
+      onDevice,
       startedAt: Date.now(),
       results: [],
       stopping: false,
@@ -170,6 +181,15 @@ export class WebSpeechEngine implements SpeechEngine {
       }
       recognition.onresult = (event) => this.#onResult(session, event)
       recognition.onerror = (event) => {
+        if (event.error === 'phrases-not-supported') {
+          // No contextual biasing here after all: listen without it, and never offer it again on this page.
+          this.#phrasesRefused = true
+          if (started) return // a live restart: the recogniser ends, and the next restart goes without phrases
+          started = true
+          this.#teardown(session)
+          this.start(options).then(resolve, reject)
+          return
+        }
         const code = ERROR_CODES[event.error]
         if (event.error === 'no-speech' || event.error === 'aborted') return // handled by onend
         const error = new SpeechError(code ?? 'unknown', event.message || event.error)
@@ -191,6 +211,20 @@ export class WebSpeechEngine implements SpeechEngine {
         reject(new SpeechError('busy', String(cause)))
       }
     })
+  }
+
+  /** Contextual biasing, where it can work: on-device recognition in a browser that has `SpeechRecognitionPhrase`. */
+  #offerPhrases(recognition: RecognitionLike, options: SpeechStartOptions, onDevice: boolean) {
+    const Phrase = getPhraseCtor(this.#scope)
+    if (!onDevice || this.#phrasesRefused || !options.phrases || !Phrase || !('phrases' in recognition)) {
+      if ('phrases' in recognition && recognition.phrases?.length) recognition.phrases = []
+      return
+    }
+    try {
+      recognition.phrases = options.phrases().map(({ phrase, boost }) => new Phrase(phrase, Math.min(Math.max(boost, 0), 10)))
+    } catch {
+      recognition.phrases = [] // a phrase the browser will not take: listen without them
+    }
   }
 
   #arm(session: Session, kind: 'silence' | 'noSpeech') {
@@ -246,6 +280,8 @@ export class WebSpeechEngine implements SpeechEngine {
         session.runStartedAt = now
         session.heardSinceStart = false
         session.options.onRestart?.()
+        // The speaker has moved on since the last start: expect what comes now.
+        this.#offerPhrases(session.recognition, session.options, session.onDevice)
         try {
           session.recognition.start()
           return

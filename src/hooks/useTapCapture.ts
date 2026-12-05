@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { SpeechError, type SpeechEngine, type SpeechErrorCode, type SpeechResult } from '@/domain/speech/SpeechEngine'
+import { SpeechError, type BiasPhrase, type SpeechEngine, type SpeechErrorCode, type SpeechResult } from '@/domain/speech/SpeechEngine'
 import type { SpeechLang } from '@/domain/types'
 
 export type CapturePhase = 'idle' | 'starting' | 'listening' | 'stopping'
@@ -15,15 +15,17 @@ export function useTapCapture(options: {
   lang: SpeechLang
   /** Quiet time that ends the utterance (longer for a long sentence); the engine's default when absent. */
   silenceMs?: number
+  /** What the speaker is about to say, for recognisers that can be told (DECISIONS #147). */
+  phrases?: readonly BiasPhrase[]
   onResult: (result: SpeechResult) => void
 }) {
   const { engine } = options
   const onResult = useRef(options.onResult)
   // Read at start: an auto-listen scheduled before the next sentence rendered must use that sentence's values.
-  const settings = useRef({ lang: options.lang, silenceMs: options.silenceMs })
+  const settings = useRef({ lang: options.lang, silenceMs: options.silenceMs, phrases: options.phrases })
   useLayoutEffect(() => {
     onResult.current = options.onResult
-    settings.current = { lang: options.lang, silenceMs: options.silenceMs }
+    settings.current = { lang: options.lang, silenceMs: options.silenceMs, phrases: options.phrases }
   })
   const [phase, setPhase] = useState<CapturePhase>('idle')
   const [transcript, setTranscript] = useState('')
@@ -64,6 +66,7 @@ export function useTapCapture(options: {
       await engine.start({
         lang,
         silenceMs,
+        phrases: () => settings.current.phrases ?? [],
         onTranscript: (text) => setTranscript(text),
         onSilence: () => void stop(),
         onError: (e) => {

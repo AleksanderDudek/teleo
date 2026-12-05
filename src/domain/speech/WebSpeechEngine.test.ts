@@ -20,6 +20,67 @@ beforeEach(() => {
 })
 afterEach(() => vi.useRealTimers())
 
+/** Stand-in for `SpeechRecognitionPhrase`. */
+class FakePhrase {
+  readonly phrase: string
+  readonly boost: number
+  constructor(phrase: string, boost = 1) {
+    this.phrase = phrase
+    this.boost = boost
+  }
+}
+const biasing = (userAgent = CHROME_UA) =>
+  new WebSpeechEngine({ scope: { SpeechRecognition: FakeRecognition, SpeechRecognitionPhrase: FakePhrase }, userAgent })
+const expected = [
+  { phrase: 'Ojcze nasz', boost: 3 },
+  { phrase: 'niebie', boost: 2 },
+]
+
+describe('WebSpeechEngine — contextual biasing (DECISIONS #147)', () => {
+  it('tells on-device recognition which phrases to expect', async () => {
+    FakeRecognition.availability = 'available'
+    await biasing().start({ lang: 'pl-PL', phrases: () => expected })
+    expect(last().phrases).toEqual([new FakePhrase('Ojcze nasz', 3), new FakePhrase('niebie', 2)])
+  })
+
+  it('leaves cloud recognition and browsers without phrases alone', async () => {
+    await biasing().start({ lang: 'pl-PL', phrases: () => expected })
+    expect(last().phrases).toEqual([])
+    FakeRecognition.availability = 'available'
+    await engine().start({ lang: 'pl-PL', phrases: () => expected })
+    expect(last().phrases).toEqual([])
+  })
+
+  it('listens without them when the recogniser refuses them, and does not offer them again', async () => {
+    FakeRecognition.availability = 'available'
+    FakeRecognition.rejectPhrases = true
+    const e = biasing()
+    const onTranscript = vi.fn<(text: string) => void>()
+    await e.start({ lang: 'pl-PL', phrases: () => expected, onTranscript })
+    expect(FakeRecognition.instances).toHaveLength(2)
+    expect(last()).toMatchObject({ phrases: [], running: true })
+    last().emit([true, 'Ojcze nasz'])
+    expect(onTranscript).toHaveBeenCalledWith('Ojcze nasz', true, [])
+    await e.stop()
+    await e.start({ lang: 'pl-PL', phrases: () => expected })
+    expect(FakeRecognition.instances).toHaveLength(3)
+    expect(last().phrases).toEqual([])
+  })
+
+  it('reads the phrases again when live recognition restarts', async () => {
+    FakeRecognition.availability = 'available'
+    let sentence = 'Ojcze nasz'
+    await biasing().start({ lang: 'pl-PL', continuous: true, phrases: () => [{ phrase: sentence, boost: 3 }] })
+    expect(last().phrases).toEqual([new FakePhrase('Ojcze nasz', 3)])
+    sentence = 'Chleba naszego'
+    last().emit([true, 'Ojcze nasz'])
+    last().endUnexpectedly()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(FakeRecognition.instances).toHaveLength(1)
+    expect(last().phrases).toEqual([new FakePhrase('Chleba naszego', 3)])
+  })
+})
+
 describe('WebSpeechEngine', () => {
   it('reports lack of support', async () => {
     const unsupported = new WebSpeechEngine({ scope: {} })
@@ -27,9 +88,9 @@ describe('WebSpeechEngine', () => {
     await expect(unsupported.start({ lang: 'pl-PL' })).rejects.toMatchObject({ code: 'not-supported' })
   })
 
-  it('configures continuous recognition with interim results and 3 alternatives', async () => {
+  it('configures continuous recognition with interim results and 5 alternatives (DECISIONS #147)', async () => {
     await engine().start({ lang: 'pl-PL' })
-    expect(last()).toMatchObject({ lang: 'pl-PL', continuous: true, interimResults: true, maxAlternatives: 3, processLocally: false })
+    expect(last()).toMatchObject({ lang: 'pl-PL', continuous: true, interimResults: true, maxAlternatives: 5, processLocally: false })
   })
 
   it('prefers on-device recognition when the language pack is available', async () => {

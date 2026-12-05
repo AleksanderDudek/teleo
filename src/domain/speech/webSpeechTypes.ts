@@ -34,6 +34,8 @@ export interface RecognitionLike {
   interimResults: boolean
   maxAlternatives: number
   processLocally?: boolean
+  /** Contextual biasing (Chrome, on-device only; feature-detected). */
+  phrases?: unknown[]
   onstart: (() => void) | null
   onresult: ((event: RecognitionResultEventLike) => void) | null
   onerror: ((event: RecognitionErrorEventLike) => void) | null
@@ -52,6 +54,12 @@ export interface RecognitionCtorLike {
   /** On-device recognition support (Chrome ≥ 139; feature-detected). */
   available?: (options: { langs: string[]; processLocally?: boolean }) => Promise<AvailabilityStatus>
   install?: (options: { langs: string[]; processLocally?: boolean }) => Promise<boolean>
+}
+
+export type PhraseCtorLike = new (phrase: string, boost?: number) => unknown
+
+export function getPhraseCtor(scope: object = globalThis): PhraseCtorLike | undefined {
+  return (scope as { SpeechRecognitionPhrase?: PhraseCtorLike }).SpeechRecognitionPhrase
 }
 
 export function getRecognitionCtor(scope: object = globalThis): RecognitionCtorLike | undefined {

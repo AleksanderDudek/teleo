@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker, useNavigate, useParams } from 'react-router'
 import { Guardian } from '@/components/brand/Guardian'
@@ -17,6 +17,7 @@ import { goldenMultiplier } from '@/domain/gamification'
 import { utteranceSilenceMs } from '@/domain/live/pauses'
 import { buildDiff, coverageNeeded, evaluate, type DiffPart, type MatchResult } from '@/domain/matcher'
 import { firstTryCombo } from '@/domain/session'
+import { biasPhrases } from '@/domain/speech/phrases'
 import type { SpeechResult } from '@/domain/speech/SpeechEngine'
 import { countWords } from '@/domain/text/countWords'
 import { SPEECH_LANG, type EngineId } from '@/domain/types'
@@ -84,6 +85,11 @@ function Player({ data }: { data: PlayerData }) {
   const needed = coverageNeeded(failed, app.checking)
   // Gentle checking also lets words of one's own pass, and takes another form of a Polish word as said (#146).
   const gentle = app.checking === 'gentle'
+  // The recogniser is told what comes: this sentence and the next two (DECISIONS #147).
+  const phrases = useMemo(
+    () => biasPhrases(run.plan.slice(index, index + 3).flatMap(({ segmentId }) => segments.get(segmentId)?.content ?? [])),
+    [run.plan, index, segments],
+  )
 
   const engineState = useSpeechEngine(SPEECH_LANG[lang])
   const engine = engineState.status === 'ready' ? engineState.engine : null
@@ -149,6 +155,7 @@ function Player({ data }: { data: PlayerData }) {
   const liveSession = useLiveSession({
     engine: live ? engine : null,
     target: liveTarget,
+    phrases,
     onVerdict: async (entryIndex, result, durationMs) => {
       const ended = await record(entryIndex, result, durationMs, 'webspeech')
       if (ended) {
@@ -180,6 +187,7 @@ function Player({ data }: { data: PlayerData }) {
     engine: live ? null : engine,
     lang: SPEECH_LANG[lang],
     silenceMs: utteranceSilenceMs(countWords(segment?.content ?? '')),
+    phrases,
     onResult: (speech) => void onTapResult(speech),
   })
 

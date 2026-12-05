@@ -1038,3 +1038,14 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       (the slip is dropped, where strict rejects it).
     - The player says nothing about an accepted sentence; the review at the end shows what was said (#148). Strict keeps
       every rule of #133. XP follows coverage, so added words neither earn nor cost points.
+
+147. **The recogniser hears more, and is told what comes.** Web Speech now returns five hypotheses instead of three; the
+    matcher scores each and keeps the best (#146 absorbs what a hypothesis adds or inflects differently).
+    - **Contextual biasing** (`SpeechRecognition.phrases`, Chrome; on-device recognition only): the player hands the
+      engine the sentence to say and the next two, and their words of five letters or more (`biasPhrases`, at most 40
+      phrases, the sentence to say first), read at every start and every live restart. Moderate boosts (3 for the
+      sentence, 2 for its words, 1.5 and 1 for the next ones, on a 0–10 scale): enough to tip a close call, not to make
+      the recogniser hear words that were not said.
+    - Feature-detected (`SpeechRecognitionPhrase` and `phrases` on the recogniser); cloud recognition and other browsers
+      listen as before. A recogniser that answers `phrases-not-supported` is started again without phrases, and the
+      engine stops offering them for the rest of the page.

@@ -1,5 +1,11 @@
 import type { EngineId, SpeechLang } from '@/domain/types'
 
+/** A word or phrase the recogniser should expect, and how strongly (0–10). */
+export interface BiasPhrase {
+  phrase: string
+  boost: number
+}
+
 export interface SpeechStartOptions {
   lang: SpeechLang
   /**
@@ -18,6 +24,11 @@ export interface SpeechStartOptions {
   silenceMs?: number
   /** Live mode only: recognition restarted, the next transcript starts empty. */
   onRestart?: () => void
+  /**
+   * What the speaker is about to say (contextual biasing, DECISIONS #147), read at every start and restart. Engines
+   * that cannot bias recognition toward it ignore it.
+   */
+  phrases?: () => readonly BiasPhrase[]
   /** Failure after `start()` resolved (e.g. network lost mid-sentence). */
   onError?: (error: SpeechError) => void
 }
