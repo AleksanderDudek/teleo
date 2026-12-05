@@ -405,8 +405,8 @@
     "checking": "How we check",
     "checkingGentle": "Gentle",
     "checkingStrict": "Strict",
-    "checkingGentleHint": "A sentence passes when 60% of its words are said. Points follow what you said: every word earns full points, fewer words earn fewer. A word added to the text still fails the try.",
-    "checkingStrictHint": "Every try of a sentence is gentler than the one before: the first needs 90% of its words, the second 80%, and from the third on 70%. Points follow what you said. A word added to the text still fails the try.",
+    "checkingGentleHint": "A sentence passes when 60% of its words are said, in their order. Words you add of your own don’t fail the try. Points follow what you said: every word earns full points, fewer words earn fewer.",
+    "checkingStrictHint": "Every try of a sentence is gentler than the one before: the first needs 90% of its words, the second 80%, and from the third on 70%. Points follow what you said. A word added to the text fails the try.",
     "handsFree": "Live listening (hands-free)",
     "handsFreeHint": "Keep listening through the whole session and check each sentence as you speak.",
     "saveTranscripts": "Save transcripts",
@@ -586,7 +586,7 @@
       "coverage": "{{percent}}% of the words matched — {{needed}}% needed."
     },
     "howWeCount": "How do we check?",
-    "howWeCountGentle": "A sentence counts when at least 60% of its words were said and you added no extra words. The points follow what you said: all the words earn full points, 60% of them earn 60% of the points — and a first try counts as one from 90% on. For a stricter check, choose “Strict” in Settings. Recognition slips are forgiven: missing Polish letters, one wrong letter in a longer word, the same sound spelled differently (“Bóg” → “bug”), and words written together or apart (“w niebie” → “wniebie”); a word heard as a different one only counts as not said, and filler sounds like “um” are ignored.",
+    "howWeCountGentle": "A sentence counts when at least 60% of its words were said, in their order. Words you add of your own between them are not mistakes — up to as many as the sentence has — and starting a sentence again is not a failed try. The points follow what you said: all the words earn full points, 60% of them earn 60% of the points — and a first try counts as one from 90% on. For a stricter check, choose “Strict” in Settings. Recognition slips are forgiven: missing Polish letters, one wrong letter in a longer word, the same sound spelled differently (“Bóg” → “bug”), and words written together or apart (“w niebie” → “wniebie”); a word heard as a different one only counts as not said, and filler sounds like “um” are ignored.",
     "howWeCountStrict": "A sentence counts when enough of its words were said and you added no extra words. The first try needs 90% of the words, the second 80%, and every try after that 70% — so a short sentence may need every word at first. The points follow what you said: all the words earn full points. Recognition slips are forgiven: missing Polish letters, one wrong letter in a longer word, the same sound spelled differently (“Bóg” → “bug”), and words written together or apart (“w niebie” → “wniebie”); a word heard as a different one only counts as not said, and filler sounds like “um” are ignored.",
     "legendMatch": "said",
     "legendNear": "close enough",
@@ -618,7 +618,9 @@
     },
     "offline": "You’re offline. This browser needs the internet to recognise speech — reconnect, or use on-device recognition where available.",
     "openSettings": "Speech settings",
-    "tapHint": "Tap the microphone to start or stop"
+    "tapHint": "Tap the microphone to start or stop",
+    "legendWrong": "heard differently",
+    "legendOwn": "your own words"
   },
   "achievements": {
     "text": {
@@ -1561,5 +1563,26 @@
     "nextPart": "Next part",
     "saidMark": "said",
     "region": "Parts of this prayer"
+  },
+  "review": {
+    "howItWent": "How it went",
+    "howItWentHint": "What you said, sentence by sentence — words left out are struck through, words heard differently marked.",
+    "lastTimes": "Your last five times",
+    "lastTimesHint": "Each time you said the whole prayer, kept on this device; the oldest goes when a sixth comes.",
+    "region": "What you said",
+    "sentences_one": "{{count}} sentence",
+    "sentences_other": "{{count}} sentences",
+    "slips_one": "{{count}} slip",
+    "slips_other": "{{count}} slips",
+    "noSlips": "Every word in place",
+    "ownWords_one": "{{count}} word of your own",
+    "ownWords_other": "{{count}} words of your own",
+    "onlySlips": "Only the slips",
+    "noneSlipped": "No slips this time.",
+    "skipped": "Skipped",
+    "tries_one": "{{count}} try",
+    "tries_other": "{{count}} tries",
+    "transcriptsOff": "To see what you said at the end of a prayer, turn on “Save transcripts” in Settings.",
+    "openSettings": "Open settings"
   }
 }

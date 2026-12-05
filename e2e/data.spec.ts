@@ -46,7 +46,10 @@ test('backup → delete everything → restore brings the history back, after sh
 
   const file = testInfo.outputPath('backup.json')
   await downloadBackup(page, file)
-  expect(JSON.parse(await readFile(file, 'utf8'))).toMatchObject({ app: 'teleo', schemaVersion: 1 })
+  const saved = JSON.parse(await readFile(file, 'utf8'))
+  expect(saved).toMatchObject({ app: 'teleo', schemaVersion: 1 })
+  // The prayer review travels with the backup (DECISIONS #148).
+  expect(saved.data.recitations).toHaveLength(1)
 
   await page.getByRole('button', { name: 'Usuń wszystkie dane' }).click()
   await page.getByRole('dialog').getByRole('textbox').fill('USUŃ')
@@ -63,6 +66,8 @@ test('backup → delete everything → restore brings the history back, after sh
   await preview.getByRole('button', { name: 'Zastąp i przywróć' }).click()
   await expect(page.getByText('1 dzień z rzędu')).toBeVisible({ timeout: 15_000 })
   await expect(page.getByRole('region', { name: 'Zadania na dziś' })).toContainText('Chwała Ojcu')
+  await page.goto('./#/library/builtin%3Apl.chwala-ojcu')
+  await expect(page.getByRole('region', { name: 'Twoje ostatnie pięć razy' }).locator('details')).toHaveCount(1)
 })
 
 test('a password-protected backup needs its password, and a restore can be undone', async ({ page }, testInfo) => {

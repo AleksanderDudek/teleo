@@ -3,6 +3,7 @@ import type { BibleTranslation } from '@/domain/bible/types'
 import type { InstallOffer } from '@/domain/install/offer'
 import type { FriendCard } from '@/domain/leaderboard/friends'
 import type { MemoryLevel } from '@/domain/memory/mask'
+import type { RecitedSentence } from '@/domain/session/recitation'
 import type { EntryState, PlanEntry, TemplateItem } from '@/domain/session/types'
 import type {
   Checking,
@@ -120,6 +121,8 @@ export interface Attempt {
   firstTry: boolean
   /** The coverage this attempt needed (spec §6.4: stored for honest statistics); absent before 2026-09-27. */
   threshold?: number
+  /** Its place in the run's plan (the prayer review, DECISIONS #148); absent before 2026-12-05. */
+  entryIndex?: number
   engine: EngineId
   durationMs: number
 }
@@ -223,6 +226,24 @@ export interface TaskLogRow {
   dayKey: DayKey
   runId: string
   timestamp: number
+}
+
+/**
+ * A whole text said in a session, kept for the prayer review (DECISIONS #148): each sentence and what was heard on its
+ * last try. Only with transcripts saved, never for Bible readings; the last five per text.
+ */
+export interface RecitationRow {
+  id: string
+  textId: string
+  sessionRunId: string
+  dayKey: DayKey
+  endedAt: number
+  lang: Lang
+  /** The text's title then (a text can be renamed or deleted later). */
+  title: string
+  /** The way of checking it was said under: the review reads added words the same way. */
+  checking: Checking
+  sentences: RecitedSentence[]
 }
 
 /** The latest card received from a friend (friends' leaderboard, no server). */

@@ -20,6 +20,8 @@ interface SegmentStageProps {
    * until the speaker starts the next try.
    */
   diff?: readonly DiffPart[]
+  /** Gentle checking: added words in the verdict are the speaker's own, grey (DECISIONS #146). */
+  ownWords?: boolean
   /** The sentence's paragraph (one span per word while heard words are marked): the player scrolls to it. */
   sentenceRef?: Ref<HTMLParagraphElement>
   /** Changes on every accepted sentence; replays the "Great!" beat. */
@@ -70,7 +72,7 @@ function Sparks() {
  * The "Great!" beat never blocks: the next sentence is shown at once, so a
  * fluent speaker can keep going.
  */
-export function SegmentStage({ previous, previousDone, current, next, covered, diff, sentenceRef, praiseKey, unlockLines, repetition, memoryLevel, reveal, gain }: SegmentStageProps) {
+export function SegmentStage({ previous, previousDone, current, next, covered, diff, ownWords, sentenceRef, praiseKey, unlockLines, repetition, memoryLevel, reveal, gain }: SegmentStageProps) {
   const { t } = useTranslation()
   const words = current.split(/\s+/)
   // The verdict of the last try stays on the sentence until a word of the next try is heard.
@@ -140,7 +142,7 @@ export function SegmentStage({ previous, previousDone, current, next, covered, d
         {praiseKey > 0 && <Sparks key={`s${praiseKey}`} />}
         <p ref={sentenceRef} data-testid="segment-text" data-source={current} className={cn('scripture mandorla px-2 py-[18px]', words.length > LONG_SENTENCE_WORDS && 'scripture-long')}>
           {showDiff && diff ? (
-            <DiffWords parts={diff} />
+            <DiffWords parts={diff} ownWords={ownWords} />
           ) : masked
             ? masked.map((word, i) => (
                 <span key={i} className={cn('transition-colors duration-300', word.masked ? 'tracking-[0.08em] text-ink-faint' : 'text-ink')}>
@@ -173,7 +175,7 @@ export function SegmentStage({ previous, previousDone, current, next, covered, d
         </p>
         {showDiff && (
           <div className="mt-1 flex justify-center">
-            <DiffLegend />
+            <DiffLegend ownWords={ownWords} />
           </div>
         )}
         {covered && !showDiff && (

@@ -139,7 +139,23 @@ function realisticData(): BackupData {
     ],
     tasks: [{ id: 'task1', textId: 't1', timesPerDay: 3, startDay: '2026-10-05', endDay: '2026-10-18', createdAt: 1000, archived: false }],
     taskLog: [{ id: 'log1', taskId: 'task1', dayKey: '2026-10-05', runId: 'sr1', timestamp: 1000 }],
+    recitations: [RECITATION],
   }
+}
+
+const RECITATION = {
+  id: 'rec1',
+  textId: 't1',
+  sessionRunId: 'sr1',
+  dayKey: '2026-12-05',
+  endedAt: 1000,
+  lang: 'pl' as const,
+  title: 'Ojcze nasz',
+  checking: 'gentle' as const,
+  sentences: [
+    { source: 'Ojcze nasz.', said: 'ojcze nasz dobry', status: 'accepted' as const, coverage: 1, tries: 1 },
+    { source: 'Któryś jest w niebie.', said: '', status: 'skipped' as const, coverage: 0, tries: 3 },
+  ],
 }
 
 function cloneJson<T>(value: T): T {
@@ -171,6 +187,21 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(result.ok && result.backup.data.friends).toEqual([])
     expect(result.ok && result.backup.data.tasks).toEqual([])
     expect(result.ok && result.backup.data.taskLog).toEqual([])
+    expect(result.ok && result.backup.data.recitations).toEqual([])
+  })
+
+  it('accepts the recitations of the prayer review and rejects malformed ones with a precise path (DECISIONS #148)', () => {
+    expect(validateBackup(backupWith({ ...emptyData(), recitations: [RECITATION] })).ok).toBe(true)
+    const badStatus = { ...RECITATION, sentences: [{ ...RECITATION.sentences[0]!, status: 'said' }] }
+    expect(validateBackup(backupWith({ ...emptyData(), recitations: [badStatus] } as unknown as BackupData))).toEqual({
+      ok: false,
+      code: 'invalidShape',
+      path: 'data.recitations[0].sentences[0].status',
+    })
+    const badChecking = { ...RECITATION, checking: 'lenient' }
+    expect(validateBackup(backupWith({ ...emptyData(), recitations: [badChecking] } as unknown as BackupData))).toMatchObject({
+      path: 'data.recitations[0].checking',
+    })
   })
 
   it('accepts daily tasks and their log, and rejects malformed ones with a precise path', () => {

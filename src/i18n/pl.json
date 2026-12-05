@@ -429,8 +429,8 @@
     "checking": "Jak sprawdzamy",
     "checkingGentle": "Łagodnie",
     "checkingStrict": "Ściśle",
-    "checkingGentleHint": "Zdanie jest zaliczone, gdy powiesz 60% jego słów. Punkty idą za tym, co powiesz: każde słowo daje pełne punkty, mniej słów – mniej punktów. Słowo dodane spoza tekstu nadal nie zalicza próby.",
-    "checkingStrictHint": "Każda kolejna próba zdania jest łagodniejsza: za pierwszym razem potrzeba 90% jego słów, za drugim 80%, a od trzeciej próby 70%. Punkty idą za tym, co powiesz. Słowo dodane spoza tekstu nadal nie zalicza próby.",
+    "checkingGentleHint": "Zdanie jest zaliczone, gdy powiesz 60% jego słów, w ich kolejności. Słowa dodane od siebie nie psują próby. Punkty idą za tym, co powiesz: każde słowo daje pełne punkty, mniej słów – mniej punktów.",
+    "checkingStrictHint": "Każda kolejna próba zdania jest łagodniejsza: za pierwszym razem potrzeba 90% jego słów, za drugim 80%, a od trzeciej próby 70%. Punkty idą za tym, co powiesz. Słowo dodane spoza tekstu nie zalicza próby.",
     "handsFree": "Słuchanie na żywo (bez rąk)",
     "handsFreeHint": "Słuchaj przez całą sesję i sprawdzaj każde zdanie na bieżąco.",
     "saveTranscripts": "Zapisuj transkrypcje",
@@ -620,7 +620,7 @@
       "coverage": "Dopasowano {{percent}}% słów – potrzeba {{needed}}%."
     },
     "howWeCount": "Jak liczymy?",
-    "howWeCountGentle": "Zdanie jest zaliczone, gdy wypowiesz co najmniej 60% jego słów i nie dodasz żadnego słowa. Punkty idą za tym, co powiesz: wszystkie słowa dają pełne punkty, 60% słów – 60% punktów, a pierwsza próba liczy się jako udana od 90%. Jeśli wolisz dokładniejsze sprawdzanie, wybierz w Ustawieniach „Ściśle”. Potknięcia rozpoznawania wybaczamy: brak polskich znaków, jedną literę w dłuższym słowie, inną pisownię tego samego dźwięku („Bóg” → „bug”) oraz słowa zapisane razem lub osobno („w niebie” → „wniebie”); słowo usłyszane jako inne liczy się tylko jako pominięte, a dźwięki typu „yyy” pomijamy.",
+    "howWeCountGentle": "Zdanie jest zaliczone, gdy wypowiesz co najmniej 60% jego słów, w ich kolejności. Słowa dodane od siebie między nimi nie są błędem – do tylu, ile słów ma zdanie – słowo w innej formie („Jezusie” zamiast „Jezusa”) liczy się jako wypowiedziane, a rozpoczęcie zdania od nowa nie jest nieudaną próbą. Punkty idą za tym, co powiesz: wszystkie słowa dają pełne punkty, 60% słów – 60% punktów, a pierwsza próba liczy się jako udana od 90%. Jeśli wolisz dokładniejsze sprawdzanie, wybierz w Ustawieniach „Ściśle”. Potknięcia rozpoznawania wybaczamy: brak polskich znaków, jedną literę w dłuższym słowie, inną pisownię tego samego dźwięku („Bóg” → „bug”) oraz słowa zapisane razem lub osobno („w niebie” → „wniebie”); słowo usłyszane jako inne liczy się tylko jako pominięte, a dźwięki typu „yyy” pomijamy.",
     "howWeCountStrict": "Zdanie jest zaliczone, gdy wypowiesz wystarczająco dużo jego słów i nie dodasz żadnego słowa. Za pierwszym razem potrzeba 90% słów, za drugim 80%, a przy każdej kolejnej próbie 70% – w krótkim zdaniu na początku oznacza to wszystkie słowa. Punkty idą za tym, co powiesz: wszystkie słowa dają pełne punkty. Potknięcia rozpoznawania wybaczamy: brak polskich znaków, jedną literę w dłuższym słowie, inną pisownię tego samego dźwięku („Bóg” → „bug”) oraz słowa zapisane razem lub osobno („w niebie” → „wniebie”); słowo usłyszane jako inne liczy się tylko jako pominięte, a dźwięki typu „yyy” pomijamy.",
     "legendMatch": "powiedziane",
     "legendNear": "prawie",
@@ -652,7 +652,9 @@
     },
     "offline": "Jesteś offline. Ta przeglądarka potrzebuje internetu do rozpoznawania mowy – połącz się ponownie lub użyj rozpoznawania na urządzeniu, jeśli jest dostępne.",
     "openSettings": "Ustawienia mowy",
-    "tapHint": "Dotknij mikrofonu, by zacząć lub skończyć"
+    "tapHint": "Dotknij mikrofonu, by zacząć lub skończyć",
+    "legendWrong": "usłyszane inaczej",
+    "legendOwn": "słowa od siebie"
   },
   "achievements": {
     "text": {
@@ -1629,5 +1631,34 @@
     "nextPart": "Następna część",
     "saidMark": "odmówiona",
     "region": "Części tej modlitwy"
+  },
+  "review": {
+    "howItWent": "Jak poszło",
+    "howItWentHint": "Twoje słowa, zdanie po zdaniu – pominięte są przekreślone, usłyszane inaczej zaznaczone.",
+    "lastTimes": "Twoje ostatnie pięć razy",
+    "lastTimesHint": "Za każdym razem, gdy mówisz całą modlitwę, zapisuje się na tym urządzeniu; najstarsze znika, gdy przychodzi szóste.",
+    "region": "Twoje słowa",
+    "sentences_one": "{{count}} zdanie",
+    "sentences_few": "{{count}} zdania",
+    "sentences_many": "{{count}} zdań",
+    "sentences_other": "{{count}} zdania",
+    "slips_one": "{{count}} potknięcie",
+    "slips_few": "{{count}} potknięcia",
+    "slips_many": "{{count}} potknięć",
+    "slips_other": "{{count}} potknięcia",
+    "noSlips": "Każde słowo na miejscu",
+    "ownWords_one": "{{count}} słowo od siebie",
+    "ownWords_few": "{{count}} słowa od siebie",
+    "ownWords_many": "{{count}} słów od siebie",
+    "ownWords_other": "{{count}} słowa od siebie",
+    "onlySlips": "Tylko potknięcia",
+    "noneSlipped": "Tym razem bez potknięć.",
+    "skipped": "Pominięte",
+    "tries_one": "{{count}} próba",
+    "tries_few": "{{count}} próby",
+    "tries_many": "{{count}} prób",
+    "tries_other": "{{count}} próby",
+    "transcriptsOff": "Aby na końcu modlitwy zobaczyć swoje słowa, włącz w Ustawieniach „Zapisuj transkrypcje”.",
+    "openSettings": "Otwórz ustawienia"
   }
 }

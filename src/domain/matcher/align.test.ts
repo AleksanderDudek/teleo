@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { align } from './align'
+import { align, alignmentTable } from './align'
 
 const words = (text: string) => (text === '' ? [] : text.split(' '))
 const opsOf = (source: string, spoken: string) =>
@@ -109,5 +109,19 @@ describe('align', () => {
       { op: 'missing', source: 'alpha', sourceIndex: 0 },
       { op: 'wrong', source: 'bravo', spoken: 'xray', sourceIndex: 1 },
     ])
+  })
+})
+
+describe('alignmentTable', () => {
+  it('tells how many leading words an alignment skips (the previous sentence\u2019s tail, live mode)', () => {
+    const table = alignmentTable(words('i am calm'), words('am calm i am calm'), 2)
+    expect(table.skipped(3, 5)).toBe(2)
+    expect(table.ops(3, 5).map((entry) => entry.op)).toEqual(['match', 'match', 'match'])
+  })
+
+  it('skips nothing when the leading words belong to the sentence', () => {
+    const table = alignmentTable(words('i am calm'), words('i am calm i am calm'), 3)
+    expect(table.skipped(3, 3)).toBe(0)
+    expect(table.skipped(0, 0)).toBe(0)
   })
 })

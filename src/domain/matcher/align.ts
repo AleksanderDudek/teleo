@@ -1,5 +1,5 @@
 import type { Lang } from '@/domain/types'
-import { isNearMatch, soundKey, stripDiacritics } from './similarity'
+import { isInflection, isNearMatch, soundKey, stripDiacritics } from './similarity'
 import type { OpEntry } from './types'
 
 type DiagonalOp = 'match' | 'near' | 'wrong'
@@ -26,10 +26,16 @@ function toWord(text: string, lang: Lang | undefined): Word {
   return { text, bare, sound: lang ? soundKey(text, lang) : bare }
 }
 
-/** Same verdict as `compareWords`, plus the sound key: a non-match reads as a substitution. */
-function diagonalOp(source: Word, spoken: Word): DiagonalOp {
+export interface AlignOptions {
+  /** Another form of the same word is near (gentle checking in Polish, DECISIONS #146). */
+  inflections?: boolean
+}
+
+/** Same verdict as `compareWords`, plus the sound key (and inflections when asked): a non-match reads as a substitution. */
+function diagonalOp(source: Word, spoken: Word, inflections: boolean): DiagonalOp {
   if (source.text === spoken.text) return 'match'
-  return source.sound === spoken.sound || isNearMatch(source.bare, spoken.bare) ? 'near' : 'wrong'
+  if (source.sound === spoken.sound || isNearMatch(source.bare, spoken.bare)) return 'near'
+  return inflections && isInflection(source.bare, spoken.bare) ? 'near' : 'wrong'
 }
 
 /**
@@ -49,6 +55,8 @@ export interface AlignmentTable {
   cost(i: number, j: number): number
   /** That alignment's ops in source order; skipped leading words are left out. */
   ops(i: number, j: number): OpEntry[]
+  /** How many leading spoken words that alignment skips (at most `skippable`). */
+  skipped(i: number, j: number): number
 }
 
 /**
@@ -61,7 +69,10 @@ export function alignmentTable(
   spoken: readonly string[],
   skippable = 0,
   lang?: Lang,
+  options: AlignOptions = {},
 ): AlignmentTable {
+  const inflections = options.inflections === true
+  const diagonal = (sourceWord: Word, spokenWord: Word) => diagonalOp(sourceWord, spokenWord, inflections)
   const sourceWords = source.map((text) => toWord(text, lang))
   const spokenWords = spoken.map((text) => toWord(text, lang))
   // Split: source word i-1 said as spoken j-2 + j-1. Merge: source i-2 + i-1 said as spoken j-1.
@@ -92,7 +103,7 @@ export function alignmentTable(
     spokenWords.forEach((spokenWord, t) => {
       const j = t + 1
       table[i * width + j] = Math.min(
-        cost(i - 1, j - 1) + COST[diagonalOp(sourceWord, spokenWord)],
+        cost(i - 1, j - 1) + COST[diagonal(sourceWord, spokenWord)],
         cost(i - 1, j) + COST.missing,
         cost(i, j - 1) + COST.extra,
         split(i, j) ? cost(i - 1, j - 2) + COST.join : Infinity,
@@ -102,8 +113,9 @@ export function alignmentTable(
   })
 
   // Walk back from (i, j); on ties prefer the diagonal, then missing, then extra.
-  const ops = (endI: number, endJ: number): OpEntry[] => {
+  const trace = (endI: number, endJ: number): { ops: OpEntry[]; skipped: number } => {
     const result: OpEntry[] = []
+    let skippedWords = 0
     let i = endI
     let j = endJ
     while (i > 0 || j > 0) {
@@ -111,7 +123,7 @@ export function alignmentTable(
       const spokenWord = spokenWords[j - 1]
       const here = cost(i, j)
       if (sourceWord && spokenWord) {
-        const op = diagonalOp(sourceWord, spokenWord)
+        const op = diagonal(sourceWord, spokenWord)
         if (here === cost(i - 1, j - 1) + COST[op]) {
           result.push({ op, source: sourceWord.text, spoken: spokenWord.text, sourceIndex: i - 1 })
           i--
@@ -139,14 +151,19 @@ export function alignmentTable(
         result.push({ op: 'missing', source: sourceWord.text, sourceIndex: i - 1 })
         i--
       } else if (spokenWord) {
-        if (!skipped(i, j)) result.push({ op: 'extra', spoken: spokenWord.text })
+        if (skipped(i, j)) skippedWords++
+        else result.push({ op: 'extra', spoken: spokenWord.text })
         j--
       }
     }
-    return result.reverse()
+    return { ops: result.reverse(), skipped: skippedWords }
   }
 
-  return { cost, ops }
+  return {
+    cost,
+    ops: (i, j) => trace(i, j).ops,
+    skipped: (i, j) => trace(i, j).skipped,
+  }
 }
 
 /**
@@ -157,8 +174,9 @@ export function align(
   source: readonly string[],
   spoken: readonly string[],
   lang?: Lang,
+  options: AlignOptions = {},
 ): { ops: OpEntry[]; cost: number } {
-  const table = alignmentTable(source, spoken, 0, lang)
+  const table = alignmentTable(source, spoken, 0, lang, options)
   return {
     ops: table.ops(source.length, spoken.length),
     cost: table.cost(source.length, spoken.length) / SCALE,

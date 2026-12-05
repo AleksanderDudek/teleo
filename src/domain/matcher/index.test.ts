@@ -12,6 +12,7 @@ describe('matcher public API', () => {
       'compareWords',
       'coverageNeeded',
       'evaluate',
+      'extraAllowance',
       'levenshtein',
       'matchPrefix',
       'normalize',

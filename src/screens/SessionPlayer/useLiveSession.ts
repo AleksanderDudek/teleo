@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createLiveTracker, type LiveEvent, type LiveTracker } from '@/domain/live/liveTracker'
 import { MID_SENTENCE_HOLD_MS } from '@/domain/live/pauses'
 import type { LiveProgress, MatchResult } from '@/domain/matcher'
-import { SpeechError, type SpeechEngine, type SpeechErrorCode } from '@/domain/speech/SpeechEngine'
+import { SpeechError, type BiasPhrase, type SpeechEngine, type SpeechErrorCode } from '@/domain/speech/SpeechEngine'
 import { SPEECH_LANG, type Lang } from '@/domain/types'
 
 export interface LiveSentence {
@@ -11,12 +11,16 @@ export interface LiveSentence {
   lang: Lang
   /** Coverage the sentence needs now (its rung of the coverage ladder). */
   threshold: number
+  /** Gentle checking: words of one's own pass (DECISIONS #146). */
+  gentle: boolean
 }
 
 interface LiveSessionOptions {
   engine: SpeechEngine | null
   /** Sentence expected now; `null` when the session is over. */
   target: LiveSentence | null
+  /** What the speaker is about to say — this sentence and the next ones — read when recognition (re)starts (#147). */
+  phrases?: readonly BiasPhrase[]
   /** Resolves once the attempt is stored; the next target arrives through `target`. */
   onVerdict: (entryIndex: number, result: MatchResult, durationMs: number) => Promise<void>
 }
@@ -28,13 +32,14 @@ export type LivePhase = 'idle' | 'starting' | 'listening'
  * LiveTracker deciding sentence by sentence, verdicts recorded strictly in order.
  * Restarts recognition only when the language of the expected sentence changes.
  */
-export function useLiveSession({ engine, target, onVerdict }: LiveSessionOptions) {
+export function useLiveSession({ engine, target, phrases, onVerdict }: LiveSessionOptions) {
   const [phase, setPhase] = useState<LivePhase>('idle')
   const [progress, setProgress] = useState<LiveProgress | null>(null)
   const [error, setError] = useState<SpeechErrorCode | null>(null)
   const tracker = useRef<LiveTracker | null>(null)
   const listeningLang = useRef<Lang | null>(null)
   const targetRef = useRef(target)
+  const phrasesRef = useRef(phrases)
   const verdict = useRef(onVerdict)
   const queue = useRef<Promise<void>>(Promise.resolve())
   const sentenceStartedAt = useRef(0)
@@ -49,6 +54,7 @@ export function useLiveSession({ engine, target, onVerdict }: LiveSessionOptions
   useLayoutEffect(() => {
     verdict.current = onVerdict
     targetRef.current = target
+    phrasesRef.current = phrases
   })
 
   const setPhaseBoth = (next: LivePhase) => {
@@ -113,6 +119,7 @@ export function useLiveSession({ engine, target, onVerdict }: LiveSessionOptions
       await engine.start({
         lang: SPEECH_LANG[current.lang],
         continuous: true,
+        phrases: () => phrasesRef.current ?? [],
         onTranscript: (text, _isFinal, alternatives) => {
           if (tracker.current !== liveTracker) return
           // New words: the speaker went on, so whatever the pause was waiting for is being said. The same words
@@ -144,7 +151,7 @@ export function useLiveSession({ engine, target, onVerdict }: LiveSessionOptions
 
   // A new expected sentence — or the same one on a lower rung after a rejection: check the words
   // already heard (spill-over, a fresh start after a slip) right away.
-  const targetKey = target ? `${target.entryIndex}\u0000${target.source}\u0000${target.threshold}` : ''
+  const targetKey = target ? `${target.entryIndex}\u0000${target.source}\u0000${target.threshold}\u0000${target.gentle}` : ''
   useEffect(() => {
     const live = tracker.current
     if (!live) return

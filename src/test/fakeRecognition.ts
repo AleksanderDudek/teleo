@@ -11,11 +11,14 @@ export class FakeRecognition implements RecognitionLike {
   static instances: FakeRecognition[] = []
   static availability: AvailabilityStatus | undefined
   static failOnStart: string | undefined
+  /** A recogniser without contextual biasing: a start with phrases fails with `phrases-not-supported`. */
+  static rejectPhrases = false
 
   static reset() {
     FakeRecognition.instances = []
     FakeRecognition.availability = undefined
     FakeRecognition.failOnStart = undefined
+    FakeRecognition.rejectPhrases = false
   }
 
   static async available(): Promise<AvailabilityStatus> {
@@ -27,6 +30,7 @@ export class FakeRecognition implements RecognitionLike {
   interimResults = false
   maxAlternatives = 1
   processLocally = false
+  phrases: unknown[] = []
   onstart: (() => void) | null = null
   onresult: ((event: RecognitionResultEventLike) => void) | null = null
   onerror: ((event: RecognitionErrorEventLike) => void) | null = null
@@ -42,8 +46,9 @@ export class FakeRecognition implements RecognitionLike {
     this.startCalls++
     this.running = true
     queueMicrotask(() => {
-      if (FakeRecognition.failOnStart) {
-        this.onerror?.({ error: FakeRecognition.failOnStart })
+      const failure = FakeRecognition.failOnStart ?? (FakeRecognition.rejectPhrases && this.phrases.length > 0 ? 'phrases-not-supported' : undefined)
+      if (failure) {
+        this.onerror?.({ error: failure })
         this.running = false
         this.onend?.()
       } else {

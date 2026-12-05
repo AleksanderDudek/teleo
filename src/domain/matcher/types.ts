@@ -42,6 +42,11 @@ export interface EvaluateOptions {
   lang: Lang
   /** Minimum coverage, default the first rung of the coverage ladder (0.9). */
   threshold?: number
+  /**
+   * Gentle checking (DECISIONS #146): words added between the words do not fail a try, up to `extraAllowance`; in
+   * Polish another form of the same word counts as said. Without it every added word fails the try (#133).
+   */
+  gentle?: boolean
 }
 
 export interface PrefixOptions extends EvaluateOptions {
@@ -64,6 +69,8 @@ export interface LiveProgress {
   covered: boolean[]
   /** Extra and wrong words in what was said so far. */
   errors: number
+  /** Of those, the words heard that are not in the sentence (extra). */
+  added: number
   /** Index of the last covered raw word, -1 when none. */
   lastCovered: number
 }

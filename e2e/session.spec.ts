@@ -89,10 +89,14 @@ test.describe('live mode', () => {
     await page.screenshot({ path: testInfo.outputPath('progress.png'), fullPage: true })
   })
 
-  test('a slipped sentence repeated at once counts as one failed and one accepted attempt', async ({ page }) => {
+  test('strict: a slipped sentence repeated at once counts as one failed and one accepted attempt', async ({ page }) => {
     test.setTimeout(180_000)
     await installFakeSpeech(page, { live: true, wordDelayMs: 25 })
     await finishOnboarding(page)
+    // Gentle checking, the default, forgives a fresh start (DECISIONS #146); strict counts the slip as a try (#133).
+    await page.getByRole('navigation').getByRole('link', { name: 'Ustawienia' }).click()
+    await page.getByText('Ściśle', { exact: true }).click()
+    await expect(page.getByRole('radio', { name: 'Ściśle' })).toBeChecked()
     await startPrayers(page)
     await page.evaluate(() => {
       const fake = (window as unknown as { __fakeSpeech: { queue: string[] } }).__fakeSpeech
@@ -182,6 +186,54 @@ test.describe('how sentences are checked (DECISIONS #133)', () => {
     await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
     await expect(page.getByText('82% słów')).toBeVisible()
     await expect(page.getByRole('progressbar', { name: 'Zdanie 2 z 4' })).toBeVisible({ timeout: 10_000 })
+  })
+
+  test('gentle: words of your own between the words do not fail the sentence (DECISIONS #146)', async ({ page }) => {
+    test.setTimeout(120_000)
+    await installFakeSpeech(page)
+    await finishOnboarding(page)
+    const own = 'ojcze nasz dobry Boże któryś jest w niebie święć się imię twoje przyjdź królestwo twoje bądź wola twoja jako w niebie tak i na ziemi amen'
+    await openOurFather(page, [own])
+    await page.getByRole('button', { name: 'Mów' }).click()
+    await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
+    await expect(page.getByRole('progressbar', { name: 'Zdanie 2 z 4' })).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByTestId('player-feedback').locator('.card')).toHaveCount(0)
+  })
+
+  test('the end of a prayer shows how it went, and its page keeps the last times (DECISIONS #148)', async ({ page }, testInfo) => {
+    test.setTimeout(120_000)
+    await installFakeSpeech(page)
+    await finishOnboarding(page)
+    await openOurFather(page, [
+      'ojcze nasz dobry Boże któryś jest w niebie święć się imię twoje przyjdź królestwo twoje bądź wola twoja jako w niebie tak i na ziemi',
+      'chleba naszego powszedniego daj nam dzisiaj',
+      // "nasze" left out: a slip, still 10 of 11 words.
+      'i odpuść nam winy jako i my odpuszczamy naszym winowajcom',
+      'i nie wódź nas na pokuszenie ale nas zbaw ode złego amen',
+    ])
+    const mic = page.getByRole('button', { name: 'Mów' })
+    await mic.click()
+    await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
+    for (const sentence of [2, 3, 4]) {
+      await expect(page.getByRole('progressbar', { name: `Zdanie ${sentence} z 4` })).toBeVisible({ timeout: 10_000 })
+      await mic.click()
+    }
+    await page.waitForURL(/summary$/, { timeout: 30_000 })
+
+    const review = page.getByRole('region', { name: 'Jak poszło' })
+    await expect(review).toContainText('4 zdania · 1 potknięcie · 2 słowa od siebie')
+    // Words of one's own in grey, inside the sentence where they were said; the word left out struck through.
+    await expect(review.getByText('+dobry')).toBeVisible()
+    await expect(review.locator('.line-through', { hasText: 'nasze' })).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('review-summary.png'), fullPage: true })
+    await review.getByRole('button', { name: 'Tylko potknięcia' }).click()
+    await expect(review.locator('li')).toHaveCount(1)
+    await expect(review.locator('li')).toContainText('winowajcom')
+
+    await page.goto('./#/library/builtin%3Apl.ojcze-nasz')
+    const last = page.getByRole('region', { name: 'Twoje ostatnie pięć razy' })
+    await expect(last.locator('details')).toHaveCount(1)
+    await expect(last).toContainText('Ojcze nasz · 1 potknięcie · 2 słowa od siebie')
   })
 
   test('strict, chosen in Settings: the same sentence fails at 90 % and passes on the next try at 80 %', async ({ page }, testInfo) => {

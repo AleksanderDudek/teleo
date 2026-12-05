@@ -29,7 +29,7 @@ describe('useLiveSession', () => {
     const { engine, speech } = liveEngine()
     const verdicts: MatchResult[] = []
     const onVerdict = vi.fn<(entryIndex: number, result: MatchResult) => Promise<void>>(async (_entryIndex, result) => void verdicts.push(result))
-    const sentence = (threshold: number): LiveSentence => ({ entryIndex: 0, source: TEN, lang: 'pl', threshold })
+    const sentence = (threshold: number): LiveSentence => ({ entryIndex: 0, source: TEN, lang: 'pl', threshold, gentle: false })
     const hook = renderHook((target: LiveSentence) => useLiveSession({ engine, target, onVerdict }), { initialProps: sentence(0.9) })
     await act(() => hook.result.current.start())
 
@@ -58,7 +58,7 @@ describe('useLiveSession', () => {
       const { engine, speech } = liveEngine()
       const verdicts: MatchResult[] = []
       const onVerdict = vi.fn<(entryIndex: number, result: MatchResult) => Promise<void>>(async (_entryIndex, result) => void verdicts.push(result))
-      const target: LiveSentence = { entryIndex: 0, source: TEN, lang: 'pl', threshold: 0.9 }
+      const target: LiveSentence = { entryIndex: 0, source: TEN, lang: 'pl', threshold: 0.9, gentle: false }
       const hook = renderHook(() => useLiveSession({ engine, target, onVerdict }))
       await act(() => hook.result.current.start())
       return { speech, verdicts }

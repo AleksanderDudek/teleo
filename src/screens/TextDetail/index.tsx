@@ -17,6 +17,7 @@ import { useText } from '@/hooks/useText'
 import { startRun } from '@/services/sessions'
 import { copyTextAsOwn, deleteUserText, setTextArchived } from '@/services/texts'
 import { toast } from '@/stores/ui'
+import { Recitations } from './Recitations'
 import { RelatedTexts } from './RelatedTexts'
 import { SetStrip } from './SetStrip'
 import { TextAchievements } from './TextAchievements'
@@ -140,6 +141,8 @@ export default function TextDetail() {
           </ol>
         </Card>
       </section>
+
+      <Recitations text={text} />
 
       {needs.length > 0 && (
         <section aria-labelledby="needs-heading" className="mt-6">

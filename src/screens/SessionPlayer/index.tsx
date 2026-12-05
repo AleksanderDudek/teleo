@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker, useNavigate, useParams } from 'react-router'
 import { Guardian } from '@/components/brand/Guardian'
@@ -17,6 +17,7 @@ import { goldenMultiplier } from '@/domain/gamification'
 import { utteranceSilenceMs } from '@/domain/live/pauses'
 import { buildDiff, coverageNeeded, evaluate, type DiffPart, type MatchResult } from '@/domain/matcher'
 import { firstTryCombo } from '@/domain/session'
+import { biasPhrases } from '@/domain/speech/phrases'
 import type { SpeechResult } from '@/domain/speech/SpeechEngine'
 import { countWords } from '@/domain/text/countWords'
 import { SPEECH_LANG, type EngineId } from '@/domain/types'
@@ -82,6 +83,13 @@ function Player({ data }: { data: PlayerData }) {
   // Gentle checking needs 60 % on every try; strict climbs down the coverage ladder (90 → 80 → 70 %), DECISIONS #133.
   const failed = run.entries[index]?.attempts ?? 0
   const needed = coverageNeeded(failed, app.checking)
+  // Gentle checking also lets words of one's own pass, and takes another form of a Polish word as said (#146).
+  const gentle = app.checking === 'gentle'
+  // The recogniser is told what comes: this sentence and the next two (DECISIONS #147).
+  const phrases = useMemo(
+    () => biasPhrases(run.plan.slice(index, index + 3).flatMap(({ segmentId }) => segments.get(segmentId)?.content ?? [])),
+    [run.plan, index, segments],
+  )
 
   const engineState = useSpeechEngine(SPEECH_LANG[lang])
   const engine = engineState.status === 'ready' ? engineState.engine : null
@@ -143,10 +151,11 @@ function Player({ data }: { data: PlayerData }) {
   }
 
   // --- live mode --------------------------------------------------------------
-  const liveTarget: LiveSentence | null = live && !finished && segment ? { entryIndex: index, source: segment.content, lang, threshold: needed } : null
+  const liveTarget: LiveSentence | null = live && !finished && segment ? { entryIndex: index, source: segment.content, lang, threshold: needed, gentle } : null
   const liveSession = useLiveSession({
     engine: live ? engine : null,
     target: liveTarget,
+    phrases,
     onVerdict: async (entryIndex, result, durationMs) => {
       const ended = await record(entryIndex, result, durationMs, 'webspeech')
       if (ended) {
@@ -159,7 +168,7 @@ function Player({ data }: { data: PlayerData }) {
   // --- tap mode ---------------------------------------------------------------
   const onTapResult = async (speech: SpeechResult) => {
     if (!segment) return
-    const result = evaluate(segment.content, speech.alternatives, { lang, threshold: needed })
+    const result = evaluate(segment.content, speech.alternatives, { lang, threshold: needed, gentle })
     if (result.reason === 'empty') {
       // Nothing was heard (accidental tap, microphone muted): tell the user, but it is not an attempt.
       setFeedback({ entryIndex: index, result, diff: buildDiff(segment.content, lang, result), message: resultMessage(result, t) })
@@ -178,6 +187,7 @@ function Player({ data }: { data: PlayerData }) {
     engine: live ? null : engine,
     lang: SPEECH_LANG[lang],
     silenceMs: utteranceSilenceMs(countWords(segment?.content ?? '')),
+    phrases,
     onResult: (speech) => void onTapResult(speech),
   })
 
@@ -418,6 +428,7 @@ function Player({ data }: { data: PlayerData }) {
               next={next}
               covered={covered}
               diff={stageDiff}
+              ownWords={gentle && visibleFeedback?.result.reason !== 'extra'}
               sentenceRef={sentence}
               praiseKey={praiseKey}
               unlockLines={unlockLines}

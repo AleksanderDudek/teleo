@@ -11,11 +11,23 @@ test('a failed try at a long Bible sentence keeps the microphone on screen and t
   await page.getByRole('link', { name: /^Biblia/ }).click()
   await page.getByRole('button', { name: 'Czytaj dalej' }).click()
 
-  // The first sentence is said right; the second (Genesis 1:2, 18 words) again and again with words swapped and added.
+  // The first sentence is said right; the second (Genesis 1:2, 18 words) again and again with words swapped and added —
+  // eight of them swapped, so even gentle checking (60 %, words of one's own forgiven, DECISIONS #146) fails it.
   const stage = page.getByTestId('segment-text')
   const first = (await stage.getAttribute('data-source')) ?? ''
   const second = 'A ziemia była niekształtowna i próżna, i ciemność była nad przepaścią, a Duch Boży unaszał się nad wodami.'
-  const wrong = (n: number) => `${second.replace(/[.,]/g, '').replace('ciemność', 'banan').replace('wodami', 'górami')} raz dwa${' trzy'.repeat(n)}`
+  const swaps: [string, string][] = [
+    ['ziemia', 'kot'],
+    ['niekształtowna', 'pies'],
+    ['próżna', 'dom'],
+    ['ciemność', 'banan'],
+    ['przepaścią', 'las'],
+    ['Duch', 'kura'],
+    ['unaszał', 'rzeka'],
+    ['wodami', 'górami'],
+  ]
+  const swapped = swaps.reduce((text, [word, other]) => text.replace(word, other), second.replace(/[.,]/g, ''))
+  const wrong = (n: number) => `${swapped} raz dwa${' trzy'.repeat(n)}`
   await page.evaluate((queue) => {
     ;(window as unknown as { __fakeSpeech: { queue: string[] } }).__fakeSpeech.queue = queue
   }, [first, ...Array.from({ length: 30 }, (_, n) => wrong(n + 1))])
