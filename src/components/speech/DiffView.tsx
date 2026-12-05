@@ -13,16 +13,23 @@ const SOURCE_STYLE = {
 /**
  * The words of a comparison, coloured (spec §6.5): green said, amber close, grey missing, red extra/different.
  * Words heard but not in the text are small chips relative to the surrounding size, so the same parts read well in
- * a card and on the player's stage.
+ * a card and on the player's stage. With `ownWords` (gentle checking, DECISIONS #146) added words are the speaker's
+ * own: grey, not red.
  */
-export function DiffWords({ parts }: { parts: readonly DiffPart[] }) {
+export function DiffWords({ parts, ownWords = false }: { parts: readonly DiffPart[]; ownWords?: boolean }) {
   return parts.map((part, i) =>
     part.kind === 'source' ? (
       <span key={i} className={SOURCE_STYLE[part.status]}>
         {part.text}{' '}
       </span>
     ) : (
-      <span key={i} className="mr-[0.25em] rounded bg-bad-soft px-[0.25em] align-[0.08em] text-[0.8em] font-semibold text-bad italic">
+      <span
+        key={i}
+        className={cn(
+          'mr-[0.25em] rounded px-[0.25em] align-[0.08em] text-[0.8em] font-semibold italic',
+          ownWords && part.status === 'extra' ? 'bg-sunk text-ink-soft' : 'bg-bad-soft text-bad',
+        )}
+      >
         {part.status === 'extra' ? '+' : '→'}
         {part.text}
       </span>
@@ -39,7 +46,7 @@ export function DiffView({ parts, className }: { parts: readonly DiffPart[]; cla
   )
 }
 
-export function DiffLegend() {
+export function DiffLegend({ ownWords = false }: { ownWords?: boolean }) {
   const { t } = useTranslation()
   const item = (className: string, label: string) => (
     <span className="inline-flex items-center gap-1.5">
@@ -52,7 +59,8 @@ export function DiffLegend() {
       {item('bg-ok', t('speech.legendMatch'))}
       {item('bg-near', t('speech.legendNear'))}
       {item('bg-ink-faint', t('speech.legendMissing'))}
-      {item('bg-bad', t('speech.legendExtra'))}
+      {item('bg-bad', ownWords ? t('speech.legendWrong') : t('speech.legendExtra'))}
+      {ownWords && item('bg-ink-soft/40', t('speech.legendOwn'))}
     </p>
   )
 }

@@ -55,6 +55,8 @@ export interface AlignmentTable {
   cost(i: number, j: number): number
   /** That alignment's ops in source order; skipped leading words are left out. */
   ops(i: number, j: number): OpEntry[]
+  /** How many leading spoken words that alignment skips (at most `skippable`). */
+  skipped(i: number, j: number): number
 }
 
 /**
@@ -111,8 +113,9 @@ export function alignmentTable(
   })
 
   // Walk back from (i, j); on ties prefer the diagonal, then missing, then extra.
-  const ops = (endI: number, endJ: number): OpEntry[] => {
+  const trace = (endI: number, endJ: number): { ops: OpEntry[]; skipped: number } => {
     const result: OpEntry[] = []
+    let skippedWords = 0
     let i = endI
     let j = endJ
     while (i > 0 || j > 0) {
@@ -148,14 +151,19 @@ export function alignmentTable(
         result.push({ op: 'missing', source: sourceWord.text, sourceIndex: i - 1 })
         i--
       } else if (spokenWord) {
-        if (!skipped(i, j)) result.push({ op: 'extra', spoken: spokenWord.text })
+        if (skipped(i, j)) skippedWords++
+        else result.push({ op: 'extra', spoken: spokenWord.text })
         j--
       }
     }
-    return result.reverse()
+    return { ops: result.reverse(), skipped: skippedWords }
   }
 
-  return { cost, ops }
+  return {
+    cost,
+    ops: (i, j) => trace(i, j).ops,
+    skipped: (i, j) => trace(i, j).skipped,
+  }
 }
 
 /**

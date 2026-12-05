@@ -79,7 +79,11 @@ export function matchPrefix(
   if (!best) return null
 
   const consumedRawWords = (candidates[best.end - 1]?.rawEnd ?? -1) + 1
-  const transcript = rawWords(window).slice(0, consumedRawWords).join(' ')
+  // The previous sentence's tail is consumed with this sentence but is not part of what was said for it: the
+  // transcript kept (and read back by the prayer review, DECISIONS #148) starts after it.
+  const skipped = table.skipped(sourceWords.length, best.end)
+  const firstRawWord = skipped > 0 ? (candidates[skipped]?.rawStart ?? 0) : 0
+  const transcript = rawWords(window).slice(firstRawWord, consumedRawWords).join(' ')
   return { result: { ...best.verdict, bestAlternativeIndex: 0, transcript }, consumedRawWords }
 }
 

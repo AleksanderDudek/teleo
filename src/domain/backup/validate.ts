@@ -5,6 +5,7 @@ import type {
   BibleReadingRow,
   FriendRow,
   DailyStats,
+  RecitationRow,
   Segment,
   SessionRun,
   SessionTemplate,
@@ -37,7 +38,7 @@ export const BACKUP_TABLES = [
 export type BackupTable = (typeof BACKUP_TABLES)[number]
 
 /** Tables added after the first backup format: optional on import (read as empty when missing). */
-export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog'] as const
+export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations'] as const
 export type OptionalBackupTable = (typeof OPTIONAL_BACKUP_TABLES)[number]
 
 export interface BackupData {
@@ -56,6 +57,7 @@ export interface BackupData {
   friends?: FriendRow[]
   tasks?: TaskRow[]
   taskLog?: TaskLogRow[]
+  recitations?: RecitationRow[]
 }
 
 export interface BackupFile {
@@ -329,6 +331,8 @@ const attempts: Checker = objectFields([
   ['firstTry', boolean_],
   // The coverage the attempt needed; attempts before the coverage ladder (2026-09-27) kept a strictness instead.
   ['threshold', optional(finiteNumber)],
+  // Its place in the run's plan, for the prayer review (DECISIONS #148); absent before 2026-12-05.
+  ['entryIndex', optional(nonNegativeInt)],
   ['engine', enumOf('webspeech', 'whisper')],
   ['durationMs', finiteNumber],
   ['transcript', optional(string_)],
@@ -440,7 +444,27 @@ const taskLog: Checker = objectFields([
   ['timestamp', finiteNumber],
 ])
 
-const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = { bibleReadings, friends, tasks, taskLog }
+const recitedSentence: Checker = objectFields([
+  ['source', string_],
+  ['said', string_],
+  ['status', enumOf('accepted', 'skipped')],
+  ['coverage', finiteNumber],
+  ['tries', nonNegativeInt],
+])
+
+const recitations: Checker = objectFields([
+  ['id', string_],
+  ['textId', string_],
+  ['sessionRunId', string_],
+  ['dayKey', dayKey],
+  ['endedAt', finiteNumber],
+  ['lang', enumOf('pl', 'en')],
+  ['title', string_],
+  ['checking', enumOf(...CHECKINGS)],
+  ['sentences', arrayOf(recitedSentence)],
+])
+
+const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = { bibleReadings, friends, tasks, taskLog, recitations }
 
 const ROW_CHECKERS: Record<BackupTable, Checker> = {
   texts,

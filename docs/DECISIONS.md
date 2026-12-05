@@ -1033,7 +1033,8 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       keeps its rule (an ending there changes the word, and a recogniser rarely confuses it).
     - **Live mode** reads the same rule: a prefix may hold the added words, but never more than three in a row — a
       longer run is more likely the next sentence, reached for a word left out at the end of this one, and the pause
-      settles such a try with the whole rule. The overflow rejection waits for the allowance; a pause in the middle of
+      settles such a try with the whole rule, as does the overflow — it waits for the allowance, and a try that passes
+      the whole rule when it comes is accepted, not rejected. A pause in the middle of
       the sentence holds however many words of one's own came before it; **a fresh start after a slip is not a try**
       (the slip is dropped, where strict rejects it).
     - The player says nothing about an accepted sentence; the review at the end shows what was said (#148). Strict keeps
@@ -1049,3 +1050,27 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - Feature-detected (`SpeechRecognitionPhrase` and `phrases` on the recogniser); cloud recognition and other browsers
       listen as before. A recogniser that answers `phrases-not-supported` is started again without phrases, and the
       engine stops offering them for the rest of the page.
+
+148. **The prayer review: what was said, with the slips marked, at the end — and the last five times of each text.**
+    While praying the player stays quiet about an accepted sentence (perfectionism hurts there); the review comes when
+    the prayer is done.
+    - **A recitation** is kept when a whole text has been gone through in a session — every sentence of its block said or
+      skipped (`isBlockSettled`), written in the transaction that settled the last one (`recordAttempt`, `skipEntry`):
+      each sentence as written, what was heard on its last try (the accepted one, or the last before a skip), its
+      coverage and tries, the way of checking it was said under, the title then. Attempts now store their place in the
+      plan (`entryIndex`), so a sentence said twice in one session is told apart; older attempts are found by their
+      sentence.
+    - **Only with *Save transcripts* on** (it is what was said) and **never for a Bible reading** (read once, not
+      repeated). **Five per text**: writing a sixth drops the oldest. New table `recitations` (Dexie v8), in backups
+      (optional for older files), restore points and the e2e round trip; rows of retired texts are dropped on restore.
+    - **Shown** on the session summary (*How it went*, one card per text said in full, the first open) and on the text
+      page (*Your last five times*, newest first). Each sentence is drawn from what was heard (`reviewSentence`): words
+      said, said differently (dotted), left out (struck through, in their place), misheard (→ what was heard), and words
+      of one's own in grey — not mistakes under gentle checking, slips under strict. A line counts the sentences, the
+      slips and the words of one's own; *Only the slips* narrows the card to the sentences with one; a sentence with a
+      slip sits on a tinted ground; a skipped one says so, and how many tries it took.
+    - With *Save transcripts* off, both places say that the review needs it, with a link to the setting.
+    - The player's verdict on a failed try draws words of one's own in grey too under gentle checking — unless the try
+      failed for them (more than the allowance): then they are drawn as the mistakes they were, there and in the review.
+    - What is kept is what was said for the sentence: in live mode the previous sentence's tail, heard again at the start
+      and skipped by the matcher (#41), is left out of the transcript (`AlignmentTable.skipped`).

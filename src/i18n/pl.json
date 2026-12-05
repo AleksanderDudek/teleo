@@ -652,7 +652,9 @@
     },
     "offline": "Jesteś offline. Ta przeglądarka potrzebuje internetu do rozpoznawania mowy – połącz się ponownie lub użyj rozpoznawania na urządzeniu, jeśli jest dostępne.",
     "openSettings": "Ustawienia mowy",
-    "tapHint": "Dotknij mikrofonu, by zacząć lub skończyć"
+    "tapHint": "Dotknij mikrofonu, by zacząć lub skończyć",
+    "legendWrong": "usłyszane inaczej",
+    "legendOwn": "słowa od siebie"
   },
   "achievements": {
     "text": {
@@ -1629,5 +1631,34 @@
     "nextPart": "Następna część",
     "saidMark": "odmówiona",
     "region": "Części tej modlitwy"
+  },
+  "review": {
+    "howItWent": "Jak poszło",
+    "howItWentHint": "Twoje słowa, zdanie po zdaniu – pominięte są przekreślone, usłyszane inaczej zaznaczone.",
+    "lastTimes": "Twoje ostatnie pięć razy",
+    "lastTimesHint": "Za każdym razem, gdy mówisz całą modlitwę, zapisuje się na tym urządzeniu; najstarsze znika, gdy przychodzi szóste.",
+    "region": "Twoje słowa",
+    "sentences_one": "{{count}} zdanie",
+    "sentences_few": "{{count}} zdania",
+    "sentences_many": "{{count}} zdań",
+    "sentences_other": "{{count}} zdania",
+    "slips_one": "{{count}} potknięcie",
+    "slips_few": "{{count}} potknięcia",
+    "slips_many": "{{count}} potknięć",
+    "slips_other": "{{count}} potknięcia",
+    "noSlips": "Każde słowo na miejscu",
+    "ownWords_one": "{{count}} słowo od siebie",
+    "ownWords_few": "{{count}} słowa od siebie",
+    "ownWords_many": "{{count}} słów od siebie",
+    "ownWords_other": "{{count}} słowa od siebie",
+    "onlySlips": "Tylko potknięcia",
+    "noneSlipped": "Tym razem bez potknięć.",
+    "skipped": "Pominięte",
+    "tries_one": "{{count}} próba",
+    "tries_few": "{{count}} próby",
+    "tries_many": "{{count}} prób",
+    "tries_other": "{{count}} próby",
+    "transcriptsOff": "Aby na końcu modlitwy zobaczyć swoje słowa, włącz w Ustawieniach „Zapisuj transkrypcje”.",
+    "openSettings": "Otwórz ustawienia"
   }
 }

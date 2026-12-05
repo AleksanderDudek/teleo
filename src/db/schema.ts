@@ -8,6 +8,7 @@ import type {
   BibleReadingRow,
   FriendRow,
   DailyStats,
+  RecitationRow,
   RestorePointRow,
   Segment,
   SessionRun,
@@ -21,7 +22,10 @@ import type {
 } from './types'
 
 export { DB_NAME } from './name'
-export const SCHEMA_VERSION = 7
+export const SCHEMA_VERSION = 8
+
+/** Tables added after version 6, whose upgrade walks every table there was then. */
+const LATER_THAN_V6: ReadonlySet<string> = new Set(['recitations'])
 
 /**
  * IndexedDB schema (spec §10). Boolean fields (`archived`, `pinned`, `accepted`)
@@ -43,6 +47,7 @@ export class TeleoDB extends Dexie {
   declare restorePoints: EntityTable<RestorePointRow, 'key'>
   declare tasks: EntityTable<TaskRow, 'id'>
   declare taskLog: EntityTable<TaskLogRow, 'id'>
+  declare recitations: EntityTable<RecitationRow, 'id'>
 
   constructor(name = DB_NAME) {
     super(name)
@@ -93,7 +98,8 @@ export class TeleoDB extends Dexie {
     this.version(6)
       .stores({})
       .upgrade(async (tx) => {
-        for (const name of ALL_TABLES) {
+        // The tables of this version: those added later (the recitations of v8) do not exist yet in this step.
+        for (const name of ALL_TABLES.filter((table) => !LATER_THAN_V6.has(table))) {
           const table = tx.table(name)
           const rows: object[] = await table.toArray()
           const changed = rows.flatMap((row) => {
@@ -129,6 +135,10 @@ export class TeleoDB extends Dexie {
           template.items = retired.template(template).items
         })
       })
+    // v1.9: the prayer review keeps the last five recitations of each text (DECISIONS #148; new table only).
+    this.version(8).stores({
+      recitations: 'id, textId, sessionRunId, endedAt',
+    })
   }
 }
 
@@ -150,4 +160,5 @@ export const ALL_TABLES = [
   'friends',
   'tasks',
   'taskLog',
+  'recitations',
 ] as const

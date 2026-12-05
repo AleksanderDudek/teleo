@@ -428,6 +428,7 @@ function Player({ data }: { data: PlayerData }) {
               next={next}
               covered={covered}
               diff={stageDiff}
+              ownWords={gentle && visibleFeedback?.result.reason !== 'extra'}
               sentenceRef={sentence}
               praiseKey={praiseKey}
               unlockLines={unlockLines}

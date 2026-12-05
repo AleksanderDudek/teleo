@@ -21,6 +21,7 @@ import type { DayKey, EngineId } from '@/domain/types'
 import { newId } from '@/lib/id'
 import { useSettingsStore } from '@/stores/settings'
 import { emptyDailyStats, PROGRESS_TABLES, unlockAchievements, type UnlockedAchievement } from './progress'
+import { keepRecitation, keepsRecitations, RECITATION_TABLES } from './recitations'
 import { readSettings } from './settings'
 import { logTaskRepetition, type TaskAdvance } from './tasks'
 
@@ -91,7 +92,7 @@ export class PracticeError extends Error {
   }
 }
 
-const TABLES = [db.sessionRuns, db.attempts, db.tasks, db.taskLog, ...PROGRESS_TABLES]
+const TABLES = [...new Set([db.sessionRuns, db.attempts, db.tasks, db.taskLog, ...PROGRESS_TABLES, ...RECITATION_TABLES])]
 
 function emptyTextStats(textId: string): TextStats {
   return {
@@ -191,6 +192,7 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
       accepted,
       firstTry,
       threshold: input.evaluation.threshold,
+      entryIndex: input.entryIndex,
       engine: input.engine,
       durationMs: input.durationMs,
     }
@@ -297,6 +299,10 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
       const advanced = await logTaskRepetition(text.id, dayKey, run.id, now)
       if (advanced.length > 0) result.taskProgress = advanced
     }
+    // The prayer review: the text has been gone through (said, or with sentences skipped) — DECISIONS #148.
+    if (planEntry.fullText && keepsRecitations(text, app.saveTranscripts)) {
+      await keepRecitation({ run, block: planEntry.block, text, checking: app.checking, dayKey, now })
+    }
 
     if (!daily.goalReached && daily.segmentsAccepted >= app.dailyGoal) {
       daily.goalReached = true
@@ -337,9 +343,12 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
   return outcome
 }
 
-/** Skips the current entry after failed attempts (spec §8.3/5): no XP, breaks the text repetition. */
+/**
+ * Skips the current entry after failed attempts (spec §8.3/5): no XP, breaks the text repetition. A skip that ends the
+ * text keeps its recitation, the skipped sentence shown as such (DECISIONS #148).
+ */
 export async function skipEntry(runId: string, entryIndex: number, now = Date.now()): Promise<SessionRun> {
-  return db.transaction('rw', [db.sessionRuns, db.textStats], async () => {
+  return db.transaction('rw', [db.sessionRuns, db.textStats, db.settings, ...RECITATION_TABLES], async () => {
     const run = await loadRunning(runId)
     const entry = run.entries[entryIndex]
     const planEntry = run.plan[entryIndex]
@@ -350,6 +359,13 @@ export async function skipEntry(runId: string, entryIndex: number, now = Date.no
     await db.sessionRuns.put(run)
     const stats = await db.textStats.get(planEntry.textId)
     if (stats) await db.textStats.put({ ...stats, consecutiveFirstTry: 0 })
+    if (planEntry.fullText) {
+      const { app } = await readSettings()
+      const text = await db.texts.get(planEntry.textId)
+      if (text && keepsRecitations(text, app.saveTranscripts)) {
+        await keepRecitation({ run, block: planEntry.block, text, checking: app.checking, dayKey: dayKeyFor(now, app.dayStartHour), now })
+      }
+    }
     return run
   })
 }

@@ -36,13 +36,17 @@ npm run typecheck    # tsc -b
 - Matcher = heart of the app: change it only test-first (`src/domain/matcher/*.test.ts`).
 - Key modules: `src/domain/matcher` (evaluate, diff, live `matchPrefix`/`progressOf`; the coverage a try needs comes
   from `coverageNeeded(failedTries, checking)` — gentle 60 %, the default, or the strict 90/80/70 % ladder; XP follows
-  coverage and a first try counts from 90 %, DECISIONS #93, #133),
+  coverage and a first try counts from 90 %, DECISIONS #93, #133; `gentle` forgives up to `extraAllowance` added words and
+  Polish inflections, live prefixes take no run of more than three added words, #146),
   `src/domain/live/liveTracker.ts` (continuous-listening state machine), `src/services/practice.ts`
   (one transaction per attempt: stats, XP ledger, streaks/freezes, achievements),
   `src/screens/SessionPlayer` (live + tap modes, memory mode, listen-first; a fixed `100dvh` screen — header,
   scrolling sentence, controls — with the verdict drawn on the sentence, DECISIONS #124; live pauses mid-sentence
   `holding`, `src/domain/live/pauses.ts`, #123),
-  `src/domain/speech` (Web Speech engine, offline Whisper engine + worker, registry).
+  `src/domain/speech` (Web Speech engine — 5 alternatives, contextual biasing from `phrases.ts`, #147 — offline Whisper
+  engine + worker, registry). Prayer review (#148): `src/domain/session/recitation.ts` (pure), `src/services/recitations.ts`
+  (written inside `recordAttempt`/`skipEntry` when a full text is settled; 5 per text; table `recitations`),
+  `src/components/review/RecitationReview.tsx` on the summary and the text page.
 - The onnxruntime-web runtime for Whisper is copied to `dist/ort/<version>/` by a Vite plugin and never
   precached; `npm ci` also pulls `onnxruntime-node` (transformers.js dependency, not bundled).
 - Regenerate `package-lock.json` with CI's npm (`npx npm@11.19.0 install`), not an older local npm: npm

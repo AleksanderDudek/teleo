@@ -6,6 +6,10 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **See how your prayer went.** When you finish a prayer, the summary shows it sentence by sentence as Teleo heard
+  it: the words you left out struck through, words heard differently marked, and your own words in grey. *Only the
+  slips* shows just the sentences to look at again. Each prayer's page keeps your last five times; the oldest goes
+  when a sixth comes. Kept on your device, and only while *Save transcripts* is on.
 - **Prayers in parts stay together.** A long prayer split into parts is one card in the library — how many parts, how
   many you said and the part to say next — with its parts listed in order; the *In parts* chip lists only such
   prayers. A part's page shows *Part 8 of 21* with *Previous part* and *Next part*, and after saying a part the summary
@@ -34,6 +38,12 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Changed
 
+- **Gentle checking lets you pray in your own words too.** Words you add between the words of a prayer no longer fail
+  a sentence — it passes when 60% of its words were said in their order — and starting a sentence again is not a
+  failed try. In Polish, a word heard in another form (*Jezusie* for *Jezusa*) counts as said. Strict checking keeps
+  its rules.
+- **Teleo hears you better.** It weighs five readings of what you said instead of three, and where Chrome recognises
+  speech on your device it is told which sentence comes next.
 - **Each prayer against a stronghold is now a full prayer** you can pray on its own, in English and Polish: it names
   what the stronghold does and where it grows from, confesses it, drives out every evil spirit connected with it, asks
   for healing, forgives and declares the truth, with the prayer from the teaching kept inside it. Your points, streak

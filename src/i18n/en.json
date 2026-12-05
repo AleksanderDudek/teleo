@@ -618,7 +618,9 @@
     },
     "offline": "You’re offline. This browser needs the internet to recognise speech — reconnect, or use on-device recognition where available.",
     "openSettings": "Speech settings",
-    "tapHint": "Tap the microphone to start or stop"
+    "tapHint": "Tap the microphone to start or stop",
+    "legendWrong": "heard differently",
+    "legendOwn": "your own words"
   },
   "achievements": {
     "text": {
@@ -1561,5 +1563,26 @@
     "nextPart": "Next part",
     "saidMark": "said",
     "region": "Parts of this prayer"
+  },
+  "review": {
+    "howItWent": "How it went",
+    "howItWentHint": "What you said, sentence by sentence — words left out are struck through, words heard differently marked.",
+    "lastTimes": "Your last five times",
+    "lastTimesHint": "Each time you said the whole prayer, kept on this device; the oldest goes when a sixth comes.",
+    "region": "What you said",
+    "sentences_one": "{{count}} sentence",
+    "sentences_other": "{{count}} sentences",
+    "slips_one": "{{count}} slip",
+    "slips_other": "{{count}} slips",
+    "noSlips": "Every word in place",
+    "ownWords_one": "{{count}} word of your own",
+    "ownWords_other": "{{count}} words of your own",
+    "onlySlips": "Only the slips",
+    "noneSlipped": "No slips this time.",
+    "skipped": "Skipped",
+    "tries_one": "{{count}} try",
+    "tries_other": "{{count}} tries",
+    "transcriptsOff": "To see what you said at the end of a prayer, turn on “Save transcripts” in Settings.",
+    "openSettings": "Open settings"
   }
 }

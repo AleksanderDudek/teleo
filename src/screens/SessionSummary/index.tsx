@@ -15,6 +15,7 @@ import { InstallOffer } from '@/components/install/InstallSheet'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { ProgressRing } from '@/components/ui/Progress'
+import { RecitationReview, ReviewNeedsTranscripts } from '@/components/review/RecitationReview'
 import { db } from '@/db/schema'
 import { computeStreak, dayMarksFrom, levelInfo } from '@/domain/gamification'
 import { summarizeRun } from '@/domain/session'
@@ -61,8 +62,11 @@ export default function SessionSummary() {
     const tasks = advanced.size > 0 ? (await taskViews(now)).filter((view) => advanced.has(view.task.id)) : []
     // Right after the session, not when opened from the history: the moment for the install offer (DECISIONS #140).
     const justEnded = run.endedAt !== undefined && now - run.endedAt < JUST_ENDED_MS
+    // The prayer review: each text said in full, as it was heard (DECISIONS #148).
+    const recitations = await db.recitations.where('sessionRunId').equals(run.id).sortBy('endedAt')
     return {
       run,
+      recitations,
       daily,
       achievements,
       bible,
@@ -85,7 +89,9 @@ export default function SessionSummary() {
     )
   }
 
-  const { run, daily, achievements, titles, today, bible, set, nextPart, tasks, justEnded } = data
+  const { run, daily, achievements, titles, today, bible, set, nextPart, tasks, justEnded, recitations } = data
+  // Reviews are what was said: without transcripts there are none to show, and the summary says how to get them.
+  const reviewsOff = !app.saveTranscripts && !bible && run.plan.some((entry) => entry.fullText)
   const summary = summarizeRun(run.plan, run.entries)
   const todayStats = daily.find((d) => d.dayKey === today)
   const streak = computeStreak(dayMarksFrom(daily), today).current
@@ -165,6 +171,28 @@ export default function SessionSummary() {
             </li>
           ))}
         </ul>
+      )}
+
+      {(recitations.length > 0 || reviewsOff) && (
+        <section aria-labelledby="review-title" className="mt-8 text-left">
+          <h2 id="review-title" className="text-2xl font-semibold">
+            {t('review.howItWent')}
+          </h2>
+          {recitations.length > 0 ? (
+            <>
+              <p className="mt-1 mb-3 text-sm text-ink-soft">{t('review.howItWentHint')}</p>
+              <div className="space-y-3">
+                {recitations.map((recitation, index) => (
+                  <RecitationReview key={recitation.id} recitation={recitation} heading="title" open={index === 0} />
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="mt-3">
+              <ReviewNeedsTranscripts />
+            </div>
+          )}
+        </section>
       )}
 
       {/* The result is worth passing on while it is fresh: right under the numbers. */}

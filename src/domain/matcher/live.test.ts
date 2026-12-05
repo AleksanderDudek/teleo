@@ -59,12 +59,25 @@ describe('matchPrefix', () => {
     expect(match?.result.ops.map((entry) => entry.op)).toEqual(['match', 'match', 'match'])
   })
 
+  it('leaves the skipped tail out of the transcript it keeps (the prayer review reads it, DECISIONS #148)', () => {
+    const match = matchPrefix('Dziękuję za nowy dzień.', 'pewny siebie dziękuję za nowy dzień', {
+      ...pl,
+      previousTail: ['pewny', 'siebie'],
+    })
+    expect(match?.consumedRawWords).toBe(6)
+    expect(match?.result).toMatchObject({ accepted: true, extra: 0, transcript: 'dziękuję za nowy dzień' })
+    expect(matchPrefix('I am calm', 'are so kind I am calm', { ...en, previousTail: ['you', 'are', 'so', 'kind'] })?.result.transcript).toBe(
+      'I am calm',
+    )
+  })
+
   it('does not swallow a genuine repetition as the previous tail', () => {
     const match = matchPrefix('I am calm', 'I am calm I am calm', {
       ...en,
       previousTail: ['i', 'am', 'calm'],
     })
     expect(match?.consumedRawWords).toBe(3)
+    expect(match?.result.transcript).toBe('I am calm')
   })
 
   it('skips at most three tail words', () => {
