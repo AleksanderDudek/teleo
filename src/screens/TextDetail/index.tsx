@@ -8,6 +8,8 @@ import { Dialog } from '@/components/ui/Dialog'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { MemoryStartDialog } from '@/components/MemoryStartDialog'
+import { PrayerShareDialog } from '@/components/share/PrayerShare'
+import { isShareable } from '@/components/share/shareHelpers'
 import { Icon } from '@/components/icons/Icon'
 import { TextTypeIcon } from '@/components/TextTypeIcon'
 import type { MemoryLevel } from '@/domain/memory/mask'
@@ -42,6 +44,7 @@ export default function TextDetail() {
   const [starting, setStarting] = useState(false)
   const [choosingMemory, setChoosingMemory] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
+  const [sharing, setSharing] = useState(false)
 
   if (view === undefined) return null
   if (view === null) {
@@ -84,6 +87,19 @@ export default function TextDetail() {
             {t('counts.segments', { count: segments.length })} · {text.source === 'builtin' ? t('library.builtin') : t('library.own')}
           </span>
         }
+        barAction={
+          isShareable(text) ? (
+            <button
+              type="button"
+              onClick={() => setSharing(true)}
+              aria-label={t('sharePrayer.barLabel')}
+              title={t('sharePrayer.barLabel')}
+              className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sunk active:bg-sunk"
+            >
+              <Icon name="share-network" size={22} />
+            </button>
+          ) : undefined
+        }
       />
 
       <div className="flex flex-wrap items-center gap-2">
@@ -102,6 +118,11 @@ export default function TextDetail() {
         <ButtonLink data-tour="task" to={`/tasks/new?text=${encodedId}`} variant="secondary" icon="list-checks">
           {t('textDetail.setTask')}
         </ButtonLink>
+        {isShareable(text) && (
+          <Button variant="secondary" icon="share-network" onClick={() => setSharing(true)} aria-haspopup="dialog">
+            {t('sharePrayer.button')}
+          </Button>
+        )}
         {/* Copy/edit, hide and delete are kept apart from the practice buttons (DECISIONS #128). */}
         <Button variant="ghost" icon="dots-three" onClick={() => setMoreOpen(true)} aria-haspopup="dialog">
           {t('common.more')}
@@ -251,6 +272,7 @@ export default function TextDetail() {
         </div>
       </Dialog>
 
+      {isShareable(text) && <PrayerShareDialog textId={text.id} open={sharing} onClose={() => setSharing(false)} />}
       <MemoryStartDialog
         open={choosingMemory}
         onClose={() => setChoosingMemory(false)}

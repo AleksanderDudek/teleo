@@ -19,6 +19,7 @@ import { useSpeechEngine } from '@/hooks/useSpeechEngine'
 import { useTapCapture } from '@/hooks/useTapCapture'
 import { cn } from '@/lib/cn'
 import { requestPersistentStorage } from '@/services/backup'
+import { takeReturn } from '@/lib/returnTo'
 import { applyContentPreferences, applyGrammaticalForm } from '@/services/seed'
 import { updateAppSettings } from '@/services/settings'
 import { useAppSettings } from '@/stores/settings'
@@ -116,7 +117,8 @@ export default function Onboarding() {
     await applyContentPreferences(app.uiLang, focus)
     await applyGrammaticalForm(form)
     void requestPersistentStorage()
-    navigate('/', { replace: true })
+    // Opened from a shared link? Back to it (DECISIONS #149).
+    navigate(takeReturn() ?? '/', { replace: true })
   }
 
   const steps: ReactNode[] = [

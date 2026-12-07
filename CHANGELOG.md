@@ -6,6 +6,14 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Pass a prayer on.** Every prayer has *Share* — on its page (and in the bar on top once you scroll) and on the
+  summary after you pray it. Send a link that opens the prayer in your friend's Teleo; your own prayers travel inside
+  the link and are added on the other side with one tap. Or send the words, or a picture and a short film made for
+  Stories, Reels and TikTok, Instagram and Facebook posts, messengers, X and YouTube — the sentences light up word by
+  word, as when you pray with Teleo. Made on your phone; nothing goes through a server.
+- **Send Teleo to your friends.** Under the support window: *Recommend Teleo* opens your phone's share sheet with an
+  invitation, and *Ready materials* has the description with hashtags, pictures in every size and a short film to post.
+  A link to Teleo now shows a picture and a description in messengers and on social networks.
 - **See how your prayer went.** When you finish a prayer, the summary shows it sentence by sentence as Teleo heard
   it: the words you left out struck through, words heard differently marked, and your own words in grey. *Only the
   slips* shows just the sentences to look at again. Each prayer's page keeps your last five times; the oldest goes

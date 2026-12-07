@@ -1584,5 +1584,103 @@
     "tries_other": "{{count}} tries",
     "transcriptsOff": "To see what you said at the end of a prayer, turn on “Save transcripts” in Settings.",
     "openSettings": "Open settings"
+  },
+  "sharePrayer": {
+    "button": "Share",
+    "barLabel": "Share this prayer",
+    "intro": "Send a link, the words, or a ready picture or film.",
+    "link": "Send the link",
+    "linkHint": "It opens this prayer in Teleo for anyone you send it to.",
+    "words": "Send the words",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied — paste it anywhere.",
+    "wordsCopied": "Words copied — paste them anywhere.",
+    "invite": "Pray with me: “{{title}}”.",
+    "wordsFooter": "Pray it aloud with Teleo:",
+    "noLink": "This prayer is too long for a link — send its words, a picture or a film.",
+    "preparingLink": "Preparing the link…",
+    "other": "Or send it with",
+    "telegram": "Telegram",
+    "messenger": "Messenger",
+    "email": "Email",
+    "summaryInvite": "This prayer may help someone else too.",
+    "summaryButton": "Share this prayer"
+  },
+  "media": {
+    "heading": "For social media",
+    "hint": "Pictures and films in the sizes Instagram, Facebook, TikTok, YouTube and X ask for — made on this device.",
+    "images": "Pictures",
+    "videos": "Films",
+    "formats": {
+      "story": {
+        "name": "Upright 9:16",
+        "for": "Stories, Reels, TikTok, Shorts, WhatsApp Status"
+      },
+      "post": {
+        "name": "Post 4:5",
+        "for": "Instagram and Facebook"
+      },
+      "square": {
+        "name": "Square 1:1",
+        "for": "Any feed and messengers"
+      },
+      "wide": {
+        "name": "Wide 16:9",
+        "for": "X, YouTube, LinkedIn, Facebook"
+      }
+    },
+    "share": "Share",
+    "download": "Download",
+    "make": "Make the film",
+    "making": "Making the film… {{percent}}%",
+    "ready": "Film ready · {{seconds}} s",
+    "cancel": "Stop",
+    "unsupported": "This browser cannot make films — try Chrome or Safari.",
+    "failed": "The file could not be made. Please try again.",
+    "downloaded": "Saved: {{name}}",
+    "webm": "A WebM film: Instagram and TikTok prefer MP4, which Chrome and Safari make.",
+    "preview": "Preview: {{name}}",
+    "art": {
+      "more": "The whole prayer is waiting in Teleo",
+      "invite": "Pray it aloud with Teleo",
+      "closing": "Pray aloud. Teleo listens."
+    }
+  },
+  "shareApp": {
+    "rubric": "Tell your friends",
+    "title": "Send Teleo to your friends",
+    "line": "The more of us pray aloud, the easier it is to keep going. Teleo is free, with no ads and no account — a link is enough. The film and the description are ready.",
+    "button": "Recommend Teleo",
+    "kit": "Ready materials",
+    "kitTitle": "Materials to share",
+    "kitHint": "A film and pictures in the sizes of every network, and a description to paste — in the app’s language.",
+    "descriptionHeading": "Description",
+    "copyDescription": "Copy description",
+    "descriptionCopied": "Description copied — paste it under the film or picture.",
+    "text": "I pray aloud with Teleo — it listens and checks every sentence of the prayer. Free, no ads, no account.",
+    "post": "Prayer aloud, sentence by sentence. Teleo listens, checks every sentence and helps you keep a daily prayer. Free, no ads, no account — it works on your phone, even offline.\n\n{{url}}\n\n#prayer #faith #prayaloud #Teleo",
+    "art": {
+      "headline": "Pray aloud",
+      "lead": "Teleo listens and checks every sentence of your prayer.",
+      "demo": "Our Father, who art in heaven, hallowed be thy name.",
+      "demoCaption": "Every word you say lights up",
+      "point1": "Free, no ads, no account",
+      "point2": "Private, on your own phone",
+      "point3": "Hundreds of prayers in English and Polish",
+      "invite": "Send it to friends — pray together"
+    }
+  },
+  "sharedPrayer": {
+    "rubric": "A prayer for you",
+    "lead": "Someone wants to pray with you. Say it aloud in Teleo — it checks every sentence.",
+    "add": "Add to my prayers",
+    "added": "Added to your prayers.",
+    "already": "This prayer is already among yours.",
+    "open": "Open the prayer",
+    "start": "Start with Teleo",
+    "startHint": "A short setup first, then you come back to this prayer.",
+    "invalid": "This link is damaged or incomplete. Ask for a new one.",
+    "notFound": "This prayer is not in this version of Teleo.",
+    "sentences": "Sentences"
   }
 }

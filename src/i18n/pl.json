@@ -1660,5 +1660,103 @@
     "tries_other": "{{count}} próby",
     "transcriptsOff": "Aby na końcu modlitwy zobaczyć swoje słowa, włącz w Ustawieniach „Zapisuj transkrypcje”.",
     "openSettings": "Otwórz ustawienia"
+  },
+  "sharePrayer": {
+    "button": "Udostępnij",
+    "barLabel": "Udostępnij tę modlitwę",
+    "intro": "Wyślij link, słowa albo gotowy obraz lub film.",
+    "link": "Wyślij link",
+    "linkHint": "Otworzy tę modlitwę w Teleo – u każdego, komu go wyślesz.",
+    "words": "Wyślij słowa",
+    "copyLink": "Kopiuj link",
+    "linkCopied": "Link skopiowany – wklej go, gdzie chcesz.",
+    "wordsCopied": "Słowa skopiowane – wklej je, gdzie chcesz.",
+    "invite": "Pomódl się ze mną: „{{title}}”.",
+    "wordsFooter": "Pomódl się na głos z Teleo:",
+    "noLink": "Ta modlitwa jest za długa na link – wyślij jej słowa, obraz albo film.",
+    "preparingLink": "Przygotowuję link…",
+    "other": "Albo wyślij przez",
+    "telegram": "Telegram",
+    "messenger": "Messenger",
+    "email": "E-mail",
+    "summaryInvite": "Ta modlitwa może pomóc też komuś innemu.",
+    "summaryButton": "Udostępnij tę modlitwę"
+  },
+  "media": {
+    "heading": "Na media społecznościowe",
+    "hint": "Obrazy i filmy w rozmiarach, jakich chcą Instagram, Facebook, TikTok, YouTube i X – tworzone na tym urządzeniu.",
+    "images": "Obrazy",
+    "videos": "Filmy",
+    "formats": {
+      "story": {
+        "name": "Pionowy 9:16",
+        "for": "Relacje, Reels, TikTok, Shorts, status WhatsApp"
+      },
+      "post": {
+        "name": "Post 4:5",
+        "for": "Instagram i Facebook"
+      },
+      "square": {
+        "name": "Kwadrat 1:1",
+        "for": "Każdy feed i komunikatory"
+      },
+      "wide": {
+        "name": "Poziomy 16:9",
+        "for": "X, YouTube, LinkedIn, Facebook"
+      }
+    },
+    "share": "Udostępnij",
+    "download": "Pobierz",
+    "make": "Utwórz film",
+    "making": "Tworzę film… {{percent}}%",
+    "ready": "Film gotowy · {{seconds}} s",
+    "cancel": "Przerwij",
+    "unsupported": "Ta przeglądarka nie potrafi tworzyć filmów – spróbuj w Chrome albo Safari.",
+    "failed": "Nie udało się utworzyć pliku. Spróbuj jeszcze raz.",
+    "downloaded": "Zapisano: {{name}}",
+    "webm": "Film w formacie WebM: Instagram i TikTok wolą MP4, który tworzą Chrome i Safari.",
+    "preview": "Podgląd: {{name}}",
+    "art": {
+      "more": "Cała modlitwa czeka w Teleo",
+      "invite": "Pomódl się na głos z Teleo",
+      "closing": "Módl się na głos. Teleo słucha."
+    }
+  },
+  "shareApp": {
+    "rubric": "Poleć znajomym",
+    "title": "Wyślij Teleo znajomym",
+    "line": "Im więcej nas modli się na głos, tym łatwiej wytrwać. Teleo jest za darmo, bez reklam i bez konta – wystarczy link. Film i opis są gotowe.",
+    "button": "Poleć Teleo",
+    "kit": "Gotowe materiały",
+    "kitTitle": "Materiały do udostępnienia",
+    "kitHint": "Film i obrazy w rozmiarach dla każdej sieci oraz opis do wklejenia – w języku aplikacji.",
+    "descriptionHeading": "Opis",
+    "copyDescription": "Kopiuj opis",
+    "descriptionCopied": "Opis skopiowany – wklej go pod filmem albo obrazem.",
+    "text": "Modlę się na głos z Teleo – aplikacja słucha i sprawdza każde zdanie modlitwy. Za darmo, bez reklam i bez konta.",
+    "post": "Modlitwa na głos, zdanie po zdaniu. Teleo słucha, sprawdza każde zdanie i pomaga wytrwać w codziennej modlitwie. Za darmo, bez reklam i bez konta – działa w telefonie, także bez internetu.\n\n{{url}}\n\n#modlitwa #wiara #modlitwanagłos #Teleo",
+    "art": {
+      "headline": "Módl się na głos",
+      "lead": "Teleo słucha i sprawdza każde zdanie Twojej modlitwy.",
+      "demo": "Ojcze nasz, który jesteś w niebie, święć się imię Twoje.",
+      "demoCaption": "Każde wypowiedziane słowo się rozświetla",
+      "point1": "Za darmo, bez reklam i bez konta",
+      "point2": "Prywatnie, na Twoim telefonie",
+      "point3": "Setki modlitw po polsku i angielsku",
+      "invite": "Wyślij znajomym – módlcie się razem"
+    }
+  },
+  "sharedPrayer": {
+    "rubric": "Modlitwa dla Ciebie",
+    "lead": "Ktoś chce pomodlić się z Tobą. Wypowiedz ją na głos w Teleo – aplikacja sprawdzi każde zdanie.",
+    "add": "Dodaj do moich modlitw",
+    "added": "Dodano do Twoich modlitw.",
+    "already": "Ta modlitwa już jest wśród Twoich.",
+    "open": "Otwórz modlitwę",
+    "start": "Zacznij z Teleo",
+    "startHint": "Najpierw krótkie ustawienia, potem wrócisz do tej modlitwy.",
+    "invalid": "Ten link jest uszkodzony albo niepełny. Poproś o nowy.",
+    "notFound": "Tej modlitwy nie ma w tej wersji Teleo.",
+    "sentences": "Zdania"
   }
 }

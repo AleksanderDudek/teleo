@@ -51,6 +51,7 @@ export const routes: RouteObject[] = [
       { path: 'play/:runId/summary', ...screen(() => import('@/screens/SessionSummary')) },
       { path: 'onboarding', ...screen(() => import('@/screens/Onboarding')) },
       { path: 'friend', ...screen(() => import('@/screens/Friend')) },
+      { path: 'p', ...screen(() => import('@/screens/SharedPrayer')) },
       { path: '*', element: <NotFound /> },
     ],
   },

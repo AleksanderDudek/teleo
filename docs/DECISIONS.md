@@ -1074,3 +1074,57 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       failed for them (more than the allowance): then they are drawn as the mistakes they were, there and in the review.
     - What is kept is what was said for the sentence: in live mode the previous sentence's tail, heard again at the start
       and skipped by the matcher (#41), is left out of the transcript (`AlignmentTable.skipped`).
+
+149. **Every prayer can be passed on: a link that opens it in anyone's Teleo.** No server, so the prayer itself is the
+    link (in the `#…` part, never sent to a server).
+    - **A library prayer** travels by its key, `#/p?k=<builtinKey>` (old keys mapped by `renamed.ts`): short, and the
+      recipient's own copy opens, in their grammatical form. **An own prayer** travels whole, `#/p?t=<code>`: JSON
+      `{ v, title, lang, type, split, sentences, needs?, note? }` → UTF-8 → `deflate-raw` (CompressionStream) →
+      base64url, `z` in front; plain base64url JSON (`j`) where the browser cannot compress. Decoded strictly
+      (`decodeOwnPrayer`: exactly those keys, the editor's limits — a 120-character title, 150 sentences of at most 80
+      words, at most six needs, a 4,000-character note — and at most 256 KB unpacked); anything else is "damaged".
+      Past 12,000 characters no link is offered: the words, picture and film are. **A Bible reading is not shared**
+      (a hidden text made when the reading starts).
+    - **Screen `/p`** (`src/screens/SharedPrayer`, open before onboarding like `/friend`): a library prayer this device
+      has opens its page at once; otherwise the prayer is shown whole (title, note, sentences) with *Add to my prayers*
+      (an own prayer — `addSharedPrayer`; the same title, language and words already among one's own open that one
+      instead of a copy) or, on a first visit, *Start with Teleo*: onboarding, then back to the prayer
+      (`src/lib/returnTo.ts`, session storage, only `/p?…` and `/friend?…` paths).
+    - **Where**: *Share* in the text page's action row and an icon in its sticky bar once the row has scrolled away
+      (`PageHeader barAction`); *Share this prayer* on the summary of a session of one prayer. The sheet
+      (`PrayerShareDialog`): *Send the link* (the system share sheet: title, a one-line invitation, the address; copied
+      where there is none), *Send the words* (the whole prayer as text, the address at the end), *Or send through* —
+      copy the link, WhatsApp, Telegram, Facebook, X, e-mail — then the pictures and films (#150).
+
+150. **Pictures and films for the networks, made on the device.** Drawn on a canvas in the "gilded icon" (fixed
+    pigments: a shared picture has no theme), in four formats named by what they suit: **story** 1080 × 1920
+    (Stories, Reels, TikTok, Shorts, WhatsApp Status), **post** 1080 × 1350 (Instagram and Facebook feed), **square**
+    1080 × 1080 (any feed, messengers), **wide** 1600 × 900 (X, YouTube, LinkedIn, links).
+    - **Safe areas**: on 9:16 nothing that matters lies in the top 160 or bottom 240 units, where the networks put
+      their bars, name, caption and buttons (`safeArea`).
+    - **A prayer's picture**: rubric, title, the sentences that fit (the type shrinks to a floor, then "…" and *the
+      whole prayer in Teleo*), the foot (mark, invitation, address). **A prayer's film** (story, post): the title, then
+      each sentence lit word by word at a speaking pace — what Teleo does while one prays — under a running title and a
+      progress rule, then the closing. A sentence lasts 1.4 s + 0.38 s a word (3–8 s), at most 60 s in all; silent
+      (the networks add their own sound).
+    - **Encoding**: MP4/H.264 through WebCodecs and Mediabunny (MPL-2.0, a lazy chunk loaded on *Make the film*),
+      30 fps, 3 Mbit/s, a key frame every 2 s; WebM (VP9, VP8) where H.264 cannot be encoded (Firefox), with a note that
+      some networks want MP4; no films where there is no `VideoEncoder`. A film is made on request and then shared:
+      iOS lets a share sheet open only right after a tap.
+    - **Sharing a file**: `navigator.share({ files })` where the browser can, else a download. Layout and timing are
+      pure (`src/domain/share/media.ts`, text measured through an injected function) and unit-tested; the painters
+      live in `src/components/share/media/`.
+
+151. **Send Teleo to friends: a banner under the support window, with ready materials.** As the cause apps do ("send
+    it to friends; the film and the description are ready"): the simplest help is passing the app on.
+    - **The banner** (`ShareAppBanner`) sits under the support window on the five main screens (#128): *Send Teleo to
+      your friends*, one line, **Recommend Teleo** (the system share sheet: an invitation and the address) and **Ready
+      materials** — a sheet with the post's description and hashtags to copy, the app's pictures in all four formats and
+      its film (story, post): the Guardian, *Pray aloud*, a sentence of the Lord's Prayer lit word by word over a
+      listening microphone, three points (free, no ads, no account; private; hundreds of prayers in two languages),
+      the address. All in the interface language.
+    - **Link previews**: Open Graph and X card tags in `index.html` with `public/og.jpg` (1200 × 630; a JPEG of about
+      100 KB, as WhatsApp drops previews of more than about 600 KB), drawn by the same code: `npm run og` (Vite +
+      headless Chromium on `scripts/social/render.html`, `src/dev/socialRender.tsx`); the picture is committed and kept
+      out of the precache. `npm run og -- --preview <folder>` draws every picture and a few frames of every film, in
+      both languages, to look at.

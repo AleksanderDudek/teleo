@@ -27,6 +27,9 @@ const NAMES = [
   'bird', 'church', 'cross', 'feather', 'flower-lotus', 'heart', 'infinity', 'key', 'tree',
   // support, leaderboard, Bible
   'coffee', 'ranking', 'users', 'user-plus', 'book-open',
+  // sharing: prayers, pictures and films for the networks (DECISIONS #149–#151)
+  'image', 'film-strip', 'envelope-simple', 'paper-plane-tilt', 'megaphone-simple',
+  'whatsapp-logo', 'messenger-logo', 'telegram-logo', 'facebook-logo', 'x-logo',
   // your data: backups and restore
   'cloud-arrow-up', 'file-text', 'clock-counter-clockwise', 'database',
 ]

@@ -1,6 +1,7 @@
 import Dexie from 'dexie'
 import { db } from '@/db/schema'
 import type { Segment, TextItem } from '@/db/types'
+import type { OwnPrayer } from '@/domain/share/prayerLink'
 import { countWords } from '@/domain/text/countWords'
 import { needsOf } from '@/domain/text/needs'
 import type { Lang, SplitMode, TextType } from '@/domain/types'
@@ -206,4 +207,48 @@ export async function deleteUserText(textId: string): Promise<void> {
       template.items = template.items.filter((item) => item.textId !== textId)
     })
   })
+}
+
+/** A text as it travels in a shared link (DECISIONS #149): what the editor needs to make it again. */
+export async function ownPrayerOf(textId: string): Promise<OwnPrayer | null> {
+  const text = await db.texts.get(textId)
+  if (!text) return null
+  const sentences = (await getActiveSegments(textId)).map((segment) => segment.content)
+  const needs = needsOf(text)
+  return {
+    title: text.title,
+    lang: text.lang,
+    type: text.type,
+    splitMode: text.splitMode,
+    sentences,
+    ...(needs.length ? { needs } : {}),
+    ...(text.note ? { note: text.note } : {}),
+  }
+}
+
+/**
+ * A prayer received in a link becomes an own text — unless the same words are already among one's own prayers under
+ * the same title (a link opened twice), which is then returned.
+ */
+export async function addSharedPrayer(prayer: OwnPrayer, now = Date.now()): Promise<{ text: TextItem; added: boolean }> {
+  const body = joinBody(prayer.sentences.map((sentence) => sentence.trim()), prayer.splitMode)
+  const existing = await db.texts
+    .where('source')
+    .equals('user')
+    .filter((text) => text.title === prayer.title.trim() && text.lang === prayer.lang && text.body === body)
+    .first()
+  if (existing) return { text: existing, added: false }
+  const text = await createText(
+    {
+      title: prayer.title,
+      type: prayer.type,
+      lang: prayer.lang,
+      splitMode: prayer.splitMode,
+      segments: prayer.sentences,
+      needs: prayer.needs,
+      note: prayer.note,
+    },
+    now,
+  )
+  return { text, added: true }
 }

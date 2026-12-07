@@ -5,6 +5,8 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { AchievementBadge } from '@/components/AchievementBadge'
 import { Guardian } from '@/components/brand/Guardian'
 import { StatTile } from '@/components/progress/StatTile'
+import { PrayerShareButton } from '@/components/share/PrayerShare'
+import { isShareable } from '@/components/share/shareHelpers'
 import { ShareSessionButton } from '@/components/share/ShareSessionButton'
 import { formatShare } from '@/components/share/shareText'
 import { SupportBanner } from '@/components/support/SupportBanner'
@@ -72,6 +74,8 @@ export default function SessionSummary() {
       bible,
       set,
       nextPart,
+      // A session of one prayer: that prayer can be passed on from here (DECISIONS #149).
+      shareable: said && isShareable(said) ? said.id : undefined,
       tasks,
       justEnded,
       today: dayKeyFor(now, app.dayStartHour),
@@ -89,7 +93,7 @@ export default function SessionSummary() {
     )
   }
 
-  const { run, daily, achievements, titles, today, bible, set, nextPart, tasks, justEnded, recitations } = data
+  const { run, daily, achievements, titles, today, bible, set, nextPart, shareable, tasks, justEnded, recitations } = data
   // Reviews are what was said: without transcripts there are none to show, and the summary says how to get them.
   const reviewsOff = !app.saveTranscripts && !bible && run.plan.some((entry) => entry.fullText)
   const summary = summarizeRun(run.plan, run.entries)
@@ -214,6 +218,12 @@ export default function SessionSummary() {
               bibleShare: bible ? bibleShare : undefined,
             }}
           />
+          {shareable && (
+            <div className="mt-4 border-t border-line pt-4">
+              <p className="mb-3 text-sm text-ink-soft">{t('sharePrayer.summaryInvite')}</p>
+              <PrayerShareButton textId={shareable} label={t('sharePrayer.summaryButton')} size="md" block />
+            </div>
+          )}
         </section>
       )}
 

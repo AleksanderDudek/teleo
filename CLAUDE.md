@@ -79,6 +79,14 @@ npm run typecheck    # tsc -b
   (the Hail Mary and the rosary decades, DECISIONS #135) are dropped by `src/domain/backup/retired.ts` — in the Dexie
   v4/v7 upgrades and on every restore (`replaceAll`).
 - Leaderboard: no server; friends' cards travel in links (`src/domain/leaderboard/friends.ts`, strict decoding).
+- Sharing (DECISIONS #149–#151): a prayer's link `#/p?k=<builtinKey>` or `#/p?t=<code>` (own prayer packed in the link,
+  `src/domain/share/prayerLink.ts`, strict decoding), screen `src/screens/SharedPrayer` (`/p`, open before onboarding;
+  a first visit returns there after onboarding via `src/lib/returnTo.ts`), `addSharedPrayer` in `src/services/texts.ts`.
+  Share sheet `src/components/share/PrayerShare.tsx` (text page, summary); `ShareAppBanner` under the support window.
+  Pictures and films: pure layout/timing in `src/domain/share/media.ts`, canvas painters in
+  `src/components/share/media/` (9:16 safe areas), MP4 via WebCodecs + Mediabunny (lazy import only), WebM fallback.
+  `public/og.jpg` (link preview, not precached) is drawn by `npm run og` (`scripts/render-og.mts`, dev page
+  `scripts/social/render.html` + `src/dev/socialRender.tsx`); `npm run og -- --preview <dir>` draws every format.
 - Daily tasks: rules in `src/domain/tasks` (pure), `src/services/tasks.ts` (`createTask`, `taskViews`,
   `logTaskRepetition` — called inside `recordAttempt` when a full-text block completes), screens `src/screens/Tasks`,
   Today's "Today's tasks" section, `startRun({ kind: 'task' })`. Session history: `src/domain/session/history.ts`

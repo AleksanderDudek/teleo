@@ -3,15 +3,21 @@ import { db } from '@/db/schema'
 import type { Attempt } from '@/db/types'
 import { resetDb } from '@/test/db'
 import {
+  addSharedPrayer,
   copyTextAsOwn,
   createText,
   deleteUserText,
   getActiveSegments,
   setTextArchived,
+  MAX_SEGMENT_WORDS,
+  MAX_SEGMENTS,
+  MAX_TITLE_LENGTH,
+  ownPrayerOf,
   TextValidationError,
   updateText,
   type TextInput,
 } from './texts'
+import { MAX_PRAYER_CODE } from '@/domain/share/prayerLink'
 
 const input = (segments: string[], extra: Partial<TextInput> = {}): TextInput => ({
   title: 'Moje afirmacje',
@@ -161,5 +167,47 @@ describe('other text operations', () => {
     expect((await db.achievements.toCollection().primaryKeys()).sort()).toEqual(['create.1', 'streak.2'])
     expect((await db.sessionTemplates.get('t'))?.items).toEqual([{ textId: 'other', repeat: 1 }])
     expect(await db.attempts.count()).toBe(1)
+  })
+})
+
+describe('shared prayers (DECISIONS #149)', () => {
+  const prayer = {
+    title: 'Modlitwa od przyjaciela',
+    lang: 'pl' as const,
+    type: 'prayer' as const,
+    splitMode: 'sentence' as const,
+    sentences: ['Panie, prowadź nas.', 'Amen.'],
+    needs: ['peace', 'not-a-need'],
+  }
+
+  it('become an own prayer, its needs kept where this version knows them', async () => {
+    const { text, added } = await addSharedPrayer(prayer)
+    expect(added).toBe(true)
+    expect(text).toMatchObject({ source: 'user', title: 'Modlitwa od przyjaciela', type: 'prayer', needs: ['peace'] })
+    expect((await getActiveSegments(text.id)).map((s) => s.content)).toEqual(prayer.sentences)
+  })
+
+  it('are not added twice: the same words open the prayer already there', async () => {
+    const first = await addSharedPrayer(prayer)
+    const again = await addSharedPrayer({ ...prayer, needs: undefined })
+    expect(again).toEqual({ text: first.text, added: false })
+    expect(await db.texts.where('source').equals('user').count()).toBe(1)
+  })
+
+  it('travel with what the editor needs', async () => {
+    const text = await createText(input(['Jestem spokojny.', 'Idę dalej.'], { note: 'Rano.' }))
+    expect(await ownPrayerOf(text.id)).toEqual({
+      title: 'Moje afirmacje',
+      lang: 'pl',
+      type: 'affirmation',
+      splitMode: 'line',
+      sentences: ['Jestem spokojny.', 'Idę dalej.'],
+      note: 'Rano.',
+    })
+  })
+
+  it('are checked against the editor limits the link codec repeats', () => {
+    expect([MAX_TITLE_LENGTH, MAX_SEGMENTS, MAX_SEGMENT_WORDS]).toEqual([120, 150, 80])
+    expect(MAX_PRAYER_CODE).toBeGreaterThan(1000)
   })
 })
