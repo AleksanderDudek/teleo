@@ -17,10 +17,13 @@ import { db } from '@/db/schema'
 import { ACHIEVEMENT_RULES, buildTextMetrics, nextTextMilestone } from '@/domain/gamification'
 import {
   isFiltered,
+  isSaid,
   libraryFilterParams,
+  matchesSaid,
   NO_FILTER,
   readLibraryFilter,
   type LibraryFilter,
+  type SaidFilter,
   type SourceFilter,
 } from '@/domain/text/libraryFilter'
 import { rankBySearch, searchTerms } from '@/domain/text/librarySearch'
@@ -57,8 +60,8 @@ export default function Library() {
   const query = useDeferredValue(filter.query)
   const terms = useMemo(() => searchTerms(query), [query])
 
-  /** Every filter but the need: what the need chips count. Best matches first while searching (DECISIONS #130). */
-  const candidates = useMemo(() => {
+  /** Every filter but the need and said-or-not. Best matches first while searching (DECISIONS #130). */
+  const base = useMemo(() => {
     if (!entries) return []
     const kept = entries.filter(({ text }) => {
       if (!filter.showHidden && text.archived) return false
@@ -69,8 +72,19 @@ export default function Library() {
     })
     return rankBySearch(kept, terms, ({ text }) => searchIndexes.get(text.id))
   }, [entries, filter, searchIndexes, terms])
+  /** Every filter but the need: what the need chips count. */
+  const candidates = useMemo(() => base.filter(({ stats }) => matchesSaid(stats, filter.said)), [base, filter.said])
 
   const counts = useMemo(() => countNeeds(candidates.map((entry) => entry.text)), [candidates])
+  /** Every filter but said-or-not: what its two chips count (DECISIONS #152). */
+  const saidCounts = useMemo(() => {
+    const matching = base.filter(({ text }) => matchesNeed(text, filter))
+    const said = matching.filter(({ stats }) => isSaid(stats)).length
+    return { said, unsaid: matching.length - said }
+  }, [base, filter])
+  // Offered once something has been said: on a fresh library every text is "not yet said".
+  const anySaid = entries?.some(({ stats }) => isSaid(stats)) ?? false
+  const toggleSaid = (said: Exclude<SaidFilter, 'all'>) => update({ said: filter.said === said ? 'all' : said })
   // Texts mainly for the chosen need first (DECISIONS #128); the hook already sorts by title, and the sort is stable.
   // While searching, the search order wins — the need only narrows.
   const filtered = useMemo(() => {
@@ -229,6 +243,21 @@ export default function Library() {
             {t('bible.libraryTitle')}
           </Link>
         </div>
+
+        {(anySaid || filter.said !== 'all') && (
+          <div className="chip-row" role="group" aria-label={t('library.filterSaid')}>
+            <Chip pressed={filter.said === 'said'} onClick={() => toggleSaid('said')}>
+              <Icon name="check-circle" size={16} />
+              {t('library.said')}
+              <span className="tabular text-xs">{saidCounts.said}</span>
+            </Chip>
+            <Chip pressed={filter.said === 'unsaid'} onClick={() => toggleSaid('unsaid')}>
+              <Icon name="circle-dashed" size={16} />
+              {t('library.unsaid')}
+              <span className="tabular text-xs">{saidCounts.unsaid}</span>
+            </Chip>
+          </div>
+        )}
       </div>
 
       <section className="mt-6">

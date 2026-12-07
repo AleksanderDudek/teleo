@@ -133,7 +133,10 @@
     "showResults_few": "Pokaż {{count}} teksty",
     "showResults_many": "Pokaż {{count}} tekstów",
     "showResults_other": "Pokaż {{count}} tekstu",
-    "multiPart": "W częściach"
+    "multiPart": "W częściach",
+    "filterSaid": "Wypowiedziane czy jeszcze nie",
+    "said": "Wypowiedziane",
+    "unsaid": "Niewypowiedziane"
   },
   "editor": {
     "titleNew": "Nowy tekst",

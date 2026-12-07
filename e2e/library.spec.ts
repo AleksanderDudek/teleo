@@ -119,6 +119,42 @@ test('a prayer in parts is one card, its parts lead from one to the next, and th
   await expect(page.getByText('Against Poverty: Deliverance from Its Spirit')).toBeVisible()
 })
 
+test('once a prayer is said, the library lists the said and the not yet said apart (DECISIONS #152)', async ({ page }) => {
+  test.setTimeout(120_000)
+  await installFakeSpeech(page, { live: true, wordDelayMs: 20 })
+  await finishOnboarding(page)
+  await page.getByRole('navigation').getByRole('link', { name: 'Library' }).click()
+  // Nothing said yet: nothing to tell apart.
+  await expect(page.getByRole('group', { name: 'Said or not yet' })).toHaveCount(0)
+
+  await page.goto('./#/library/builtin:en.glory-be')
+  await page.getByRole('button', { name: 'Say it now' }).click()
+  await page.getByRole('button', { name: 'Speak' }).click()
+  await page.getByRole('button', { name: 'I understand — continue' }).click()
+  await page.waitForURL(/summary$/, { timeout: 60_000 })
+
+  await page.goto('./#/library')
+  const said = page.getByRole('group', { name: 'Said or not yet' })
+  await said.getByRole('button', { name: /^Said 1$/ }).click()
+  await expect(page).toHaveURL(/#\/library\?said=yes$/)
+  await expect(page.getByRole('status')).toHaveText('1 text')
+  await expect(page.getByRole('link', { name: /Glory Be/ })).toBeVisible()
+
+  // The other chip swaps the list; the filter survives opening a text and coming back.
+  await said.getByRole('button', { name: /^Not said yet/ }).click()
+  await expect(page).toHaveURL(/#\/library\?said=no$/)
+  await expect(said.getByRole('button', { name: /^Said/ })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByRole('link', { name: /Glory Be/ })).toHaveCount(0)
+  await page.getByRole('searchbox', { name: 'Search' }).fill('lord prayer')
+  await expect(page).toHaveURL(/said=no/)
+  await page.getByRole('link', { name: /The Lord’s Prayer/ }).first().click()
+  await page.getByRole('link', { name: 'Back' }).click()
+  await expect(said.getByRole('button', { name: /^Not said yet/ })).toHaveAttribute('aria-pressed', 'true')
+
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page).toHaveURL(/#\/library$/)
+})
+
 test('the text picker of a new session narrows the list by need', async ({ page }) => {
   await installFakeSpeech(page)
   await finishOnboarding(page)

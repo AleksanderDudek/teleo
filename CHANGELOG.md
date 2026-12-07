@@ -6,6 +6,8 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Said or not yet.** Once you have said a prayer, the library offers two chips: *Said* lists the texts you have
+  gone through in full, *Not said yet* the ones still waiting — with a prayer in parts, the parts still to say.
 - **Join the Teleo Discord.** Buy the author a coffee and the thank-you brings an invite to the Teleo Discord;
   the support window now says so.
 - **Pass a prayer on.** Every prayer has *Share* — on its page (and in the bar on top once you scroll) and on the

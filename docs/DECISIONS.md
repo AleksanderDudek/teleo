@@ -1138,3 +1138,14 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       the invite stays out of the published code. A leaked link is replaced in the thank-yous; the app does not change.
     - **The jars are shared** with Emmanuel, GYM TRACKER and the author's other apps (#80, #119), so the thank-you names
       no app and carries Emmanuel's invite beside Teleo's. Emmanuel works the same way (its DESIGN §21).
+
+152. **The library tells the said from the not yet said.** Owner's request (2026-12-07).
+    - **Said** means gone through in full at least once (`isSaid`: `repetitions > 0`) — the number on a text's card, the
+      check on a part of a set. A text begun and left halfway is not yet said.
+    - Two chips in their own row under *Filters*: **Said** and **Not said yet**, each with how many texts it would show
+      (every other filter applied, the need too); a second tap on the pressed one lets go. In the URL as `said=yes` /
+      `said=no`, so it survives opening a text and coming back, like every library filter (#125). The need chips count
+      within it.
+    - Offered once anything has been said: on a fresh library everything is "not yet said" and the row would only take
+      room. A pressed chip stays while its filter is in the URL.
+    - A set's card shows the parts that match (#144): *Not said yet* on a half-said set lists the parts still to say.
