@@ -1,21 +1,9 @@
 import { APP_URL } from '@/components/support/links'
+import { fontsReady, INK, loadSvg, SANS, SERIF, SMALL_CAPS } from './media/paint'
 
-/** Pigments of the card: fixed (a shared picture has no theme), the light "gilded icon" palette. */
-const INK = {
-  vellum: '#f4ecda',
-  ivory: '#fbf6ea',
-  umber: '#231a14',
-  soft: '#54463a',
-  gold: '#b8862a',
-  goldInk: '#7a5410',
-  goldSoft: '#f1dfae',
-  lapis: '#1f3b8c',
-} as const
+export { standaloneSvg } from './media/paint'
 
 const SIZE = 1080
-const SERIF = '"Alegreya Variable", Alegreya, Georgia, serif'
-const SANS = '"Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif'
-const SMALL_CAPS = '"Alegreya SC", "Alegreya Variable", Georgia, serif'
 
 export interface CardContent {
   /** Rubric at the top, e.g. the date. */
@@ -28,38 +16,6 @@ export interface CardContent {
   motto: string
   /** Markup of a Figure/Character SVG (fixed pigments, so it renders without the page's CSS). */
   figureSvg?: string
-}
-
-function loadSvg(markup: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = () => reject(new Error('figure'))
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`
-  })
-}
-
-/** Makes an inline SVG element a standalone file (namespace, fixed size). */
-export function standaloneSvg(svg: SVGSVGElement, width: number): string {
-  const clone = svg.cloneNode(true) as SVGSVGElement
-  const [, , vw = 200, vh = 220] = (svg.getAttribute('viewBox') ?? '0 0 200 220').split(/\s+/).map(Number)
-  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-  clone.setAttribute('width', String(width))
-  clone.setAttribute('height', String(Math.round((width * vh) / vw)))
-  clone.removeAttribute('style')
-  return new XMLSerializer().serializeToString(clone)
-}
-
-async function fontsReady(): Promise<void> {
-  if (!document.fonts) return
-  // fillText draws with a fallback until a face is loaded, so ask for the exact faces used.
-  await Promise.allSettled([
-    document.fonts.load(`600 64px ${SERIF}`),
-    document.fonts.load(`italic 500 34px ${SERIF}`),
-    document.fonts.load(`700 30px ${SMALL_CAPS}`),
-    document.fonts.load(`600 72px ${SANS}`),
-  ])
-  await document.fonts.ready
 }
 
 function frame(ctx: CanvasRenderingContext2D) {

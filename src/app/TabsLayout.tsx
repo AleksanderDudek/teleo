@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useMatches, useNavigation } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
 import { TeleoMark } from '@/components/Ornaments'
+import { ShareAppBanner } from '@/components/share/ShareAppBanner'
 import { SupportBanner } from '@/components/support/SupportBanner'
 import { SupportStrip } from '@/components/support/SupportStrip'
 import { GuidedTour } from '@/components/tour/GuidedTour'
@@ -119,7 +120,13 @@ export function TabsLayout() {
       <main id="main" tabIndex={-1} className={cn('mx-auto w-full max-w-2xl px-5 outline-none sm:px-8 lg:pb-16', form ? 'pb-8' : 'pb-32')}>
         <Outlet />
         {/* On the five main screens only: not under a text, a reading, or right after "Delete everything" (#128). */}
-        {!form && TABS.some((tab) => tab.to === pathname) && <SupportBanner dayKey={dayKeyFor(openedAt, dayStartHour)} className="mt-14" />}
+        {!form && TABS.some((tab) => tab.to === pathname) && (
+          <>
+            <SupportBanner dayKey={dayKeyFor(openedAt, dayStartHour)} className="mt-14" />
+            {/* Sending Teleo to friends: the simplest help after the coffee (DECISIONS #151). */}
+            <ShareAppBanner className="mt-6" />
+          </>
+        )}
       </main>
       <TabBar active={tabOf(pathname)} hidden={form} />
       <GuidedTour />

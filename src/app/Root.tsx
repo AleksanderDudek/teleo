@@ -5,7 +5,7 @@ import { PwaUpdatePrompt } from './PwaUpdatePrompt'
 import { ReminderEffects } from './ReminderEffects'
 
 /** Routes a first-time visitor may open before onboarding (an invitation link must not be lost). */
-const OPEN_BEFORE_ONBOARDING = new Set(['/onboarding', '/friend'])
+const OPEN_BEFORE_ONBOARDING = new Set(['/onboarding', '/friend', '/p'])
 
 /** Top-level route element: onboarding gate, toasts, update prompt, scroll restoration. */
 export function Root() {

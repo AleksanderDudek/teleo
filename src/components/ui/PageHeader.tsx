@@ -10,6 +10,8 @@ interface PageHeaderProps {
   subtitle?: ReactNode
   backTo?: string
   actions?: ReactNode
+  /** An icon button at the end of the sticky bar, shown once the large title (and the actions under it) scrolled away. */
+  barAction?: ReactNode
 }
 
 /** True once the large title has slid under the compact bar (checked on scroll, once per frame). */
@@ -44,7 +46,7 @@ function useCondensed(bar: RefObject<HTMLElement | null>, marker: RefObject<HTML
  * the title moves into it once the large one below has scrolled away. Then the gilded rubric, the serif
  * title, optional actions and a gilt rule.
  */
-export function PageHeader({ rubric, title, subtitle, backTo, actions }: PageHeaderProps) {
+export function PageHeader({ rubric, title, subtitle, backTo, actions, barAction }: PageHeaderProps) {
   const { t } = useTranslation()
   const bar = useRef<HTMLDivElement>(null)
   const marker = useRef<HTMLDivElement>(null)
@@ -77,6 +79,11 @@ export function PageHeader({ rubric, title, subtitle, backTo, actions }: PageHea
         <p aria-hidden className={cn('min-w-0 flex-1 truncate font-serif text-lg font-semibold text-ink transition-opacity duration-200', condensed ? 'opacity-100' : 'opacity-0')}>
           {title}
         </p>
+        {barAction && (
+          <div className={cn('shrink-0 transition-opacity duration-200', condensed ? 'opacity-100' : 'pointer-events-none opacity-0')} inert={!condensed}>
+            {barAction}
+          </div>
+        )}
       </div>
       <header className={cn('mb-6', backTo ? 'pt-1' : 'pt-6')}>
         <div className="flex items-end justify-between gap-4">
