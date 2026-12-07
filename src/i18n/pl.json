@@ -134,7 +134,7 @@
     "showResults_many": "Pokaż {{count}} tekstów",
     "showResults_other": "Pokaż {{count}} tekstu",
     "multiPart": "W częściach",
-    "filterSaid": "Wypowiedziane czy jeszcze nie",
+    "filterBar": "Zawężanie listy",
     "said": "Wypowiedziane",
     "unsaid": "Niewypowiedziane"
   },
@@ -1732,6 +1732,8 @@
     "line": "Im więcej nas modli się na głos, tym łatwiej wytrwać. Teleo jest za darmo, bez reklam i bez konta – wystarczy link. Film i opis są gotowe.",
     "button": "Poleć Teleo",
     "kit": "Gotowe materiały",
+    "strip": "Poleć Teleo znajomym",
+    "stripKit": "Materiały",
     "kitTitle": "Materiały do udostępnienia",
     "kitHint": "Film i obrazy w rozmiarach dla każdej sieci oraz opis do wklejenia – w języku aplikacji.",
     "descriptionHeading": "Opis",

@@ -1142,10 +1142,30 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
 152. **The library tells the said from the not yet said.** Owner's request (2026-12-07).
     - **Said** means gone through in full at least once (`isSaid`: `repetitions > 0`) — the number on a text's card, the
       check on a part of a set. A text begun and left halfway is not yet said.
-    - Two chips in their own row under *Filters*: **Said** and **Not said yet**, each with how many texts it would show
+    - Two chips beside *Filters* (in the library's sticky bar, #153): **Said** and **Not said yet**, each with how many texts it would show
       (every other filter applied, the need too); a second tap on the pressed one lets go. In the URL as `said=yes` /
       `said=no`, so it survives opening a text and coming back, like every library filter (#125). The need chips count
       within it.
     - Offered once anything has been said: on a fresh library everything is "not yet said" and the row would only take
       room. A pressed chip stays while its filter is in the URL.
     - A set's card shows the parts that match (#144): *Not said yet* on a half-said set lists the parts still to say.
+
+153. **Sharing in sight on every screen, and the library's search and filters in sight while its list scrolls.** Owner's
+    request (2026-12-07): a sticky banner under the support banner that makes sharing more visible; sticky filters
+    while searching for prayers.
+    - **The share ribbon** (`ShareStrip`): a second band under the gold support ribbon, sticky with it, on every screen
+      of the tab layout but a form being filled in (route handle `form`) — and, like the support ribbon, never in a
+      session. Vellum, lapis words, 2.75 rem: the band itself (*Recommend Teleo to friends*) opens the phone's share
+      sheet with the invitation and the address (copied, with a toast, where there is none); a *Materials* pill opens
+      the ready description, pictures and films (#151). Nothing to dismiss, like the support ribbon (#128). The card
+      under the support window stays: it says why.
+    - The chrome grows only where the ribbon is: `--share-h` is 0 and becomes 2.75 rem by `:root:has(.share-strip)`
+      (unlayered, next to `:root`: in a cascade layer the unlayered `:root` would win); `--chrome-top` adds it, so the
+      app bars and the scroll padding follow.
+    - **The library's sticky bar**: the search box and one row of chips — *Filters*, *Said*, *Not said yet* (#152),
+      *In parts* — stick at `--chrome-top`, over the app bar: on this top-level screen it only repeats the title, which
+      the tab bar shows too, and the phone keeps 48 px more of the list. What it adds beyond the app bar joins the
+      page's scroll padding (`--sticky-extra`, measured), so focus and jumps land below it. *What do you pray for?*
+      (areas and needs) stays in the page, with *The Bible* beside its heading. A filter changed while the list was
+      scrolled under the bar starts the list again at its top, right under the bar.
+    - Both bars are opaque: dark words scrolling under a 98 % vellum still showed as ghosts.

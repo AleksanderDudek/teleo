@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
@@ -34,6 +34,25 @@ import { achievementName, textSearchIndex } from '@/i18n/dynamic'
 import { useLibrary, type LibraryEntry } from '@/hooks/useLibrary'
 import { useAppSettings } from '@/stores/settings'
 
+/**
+ * Keeps in-page jumps and focus clear of a bar stuck in the app bar's place: what it adds beyond the app bar joins the
+ * page's scroll padding (`--sticky-extra`, read by `html { scroll-padding-top }`) while it is on screen.
+ */
+function useStickyExtra(bar: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const element = bar.current
+    if (!element) return
+    const root = document.documentElement
+    const appBar = () => document.querySelector<HTMLElement>('.app-bar')?.offsetHeight ?? 0
+    const observer = new ResizeObserver(() => root.style.setProperty('--sticky-extra', `${Math.max(0, element.offsetHeight - appBar())}px`))
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--sticky-extra')
+    }
+  }, [bar])
+}
+
 export default function Library() {
   const { t } = useTranslation()
   const app = useAppSettings()
@@ -48,6 +67,9 @@ export default function Library() {
   const filter = useMemo(() => readLibraryFilter(params), [params])
   const [filtersOpen, setFiltersOpen] = useState(false)
   const needsSection = useRef<HTMLElement>(null)
+  const filtersBar = useRef<HTMLDivElement>(null)
+  const results = useRef<HTMLElement>(null)
+  useStickyExtra(filtersBar)
   // Replacing the entry: typing in the search box must not fill the history.
   const update = (patch: Partial<LibraryFilter>) => setParams(libraryFilterParams({ ...filter, ...patch }), { replace: true })
 
@@ -112,6 +134,16 @@ export default function Library() {
   const needs = filter.area ? NEEDS_BY_AREA[filter.area].filter((need) => counts.needs.has(need) || need === filter.need) : []
 
   const loaded = entries !== undefined
+  // A filter changed while the list was scrolled under the bar: the new list starts at its top, right under the bar.
+  const search = params.toString()
+  const firstSearch = useRef(search)
+  useEffect(() => {
+    if (search === firstSearch.current) return
+    firstSearch.current = search
+    const list = results.current
+    const bar = filtersBar.current
+    if (list && bar && list.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) list.scrollIntoView({ block: 'start' })
+  }, [search])
   // On phones the chip rows scroll sideways: bring the chosen chips into their row (not the page into view).
   useEffect(() => {
     for (const chip of needsSection.current?.querySelectorAll<HTMLElement>('[aria-pressed="true"]') ?? []) {
@@ -185,7 +217,12 @@ export default function Library() {
         }
       />
 
-      <div className="space-y-4">
+      {/* Search and filters stay in sight while the list scrolls (DECISIONS #153). Stuck, they take the app bar's place:
+          on this top-level screen it only repeats the title, which the tab bar shows too. */}
+      <div
+        ref={filtersBar}
+        className="library-filters sticky top-(--chrome-top) z-[21] -mx-5 space-y-2 px-5 pt-2 pb-1 sm:-mx-8 sm:px-8"
+      >
         <SearchField
           value={filter.query}
           onChange={(query) => update({ query })}
@@ -193,43 +230,26 @@ export default function Library() {
           label={t('common.search')}
           placeholder={t('library.searchPlaceholder')}
         />
-
-        {areas.length > 0 && (
-          <section ref={needsSection} data-tour="needs" aria-labelledby="needs-heading" className="space-y-2">
-            <h2 id="needs-heading" className="font-serif text-xl font-semibold">
-              {t('library.needsHeading')}
-            </h2>
-            <div className="chip-row" role="group" aria-label={t('library.filterArea')}>
-              {areas.map((area) => (
-                <Chip
-                  key={area}
-                  pressed={filter.area === area}
-                  onClick={() => update({ area: filter.area === area ? undefined : area, need: undefined })}
-                >
-                  {t(`needs.areas.${area}`)}
-                  <span className="tabular text-xs">{counts.areas.get(area) ?? 0}</span>
-                </Chip>
-              ))}
-            </div>
-            {needs.length > 0 && (
-              <div className="chip-row" role="group" aria-label={t('library.filterNeed')}>
-                {needs.map((need) => (
-                  <Chip key={need} pressed={filter.need === need} onClick={() => update({ need: filter.need === need ? undefined : need })}>
-                    {t(`needs.items.${need}`)}
-                    <span className="tabular text-xs">{counts.needs.get(need) ?? 0}</span>
-                  </Chip>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
-
-        <div className="flex items-center gap-2">
+        <div className="chip-row" role="group" aria-label={t('library.filterBar')}>
           <Chip pressed={sheetFilters > 0} onClick={() => setFiltersOpen(true)} aria-haspopup="dialog">
             <Icon name="sliders-horizontal" size={16} />
             {t('library.filters')}
             {sheetFilters > 0 && <span className="tabular text-xs">{sheetFilters}</span>}
           </Chip>
+          {(anySaid || filter.said !== 'all') && (
+            <>
+              <Chip pressed={filter.said === 'said'} onClick={() => toggleSaid('said')}>
+                <Icon name="check-circle" size={16} />
+                {t('library.said')}
+                <span className="tabular text-xs">{saidCounts.said}</span>
+              </Chip>
+              <Chip pressed={filter.said === 'unsaid'} onClick={() => toggleSaid('unsaid')}>
+                <Icon name="circle-dashed" size={16} />
+                {t('library.unsaid')}
+                <span className="tabular text-xs">{saidCounts.unsaid}</span>
+              </Chip>
+            </>
+          )}
           {setCount > 0 && (
             <Chip pressed={filter.sets} onClick={() => update({ sets: !filter.sets })}>
               <Icon name="stack" size={16} />
@@ -237,30 +257,50 @@ export default function Library() {
               <span className="tabular text-xs">{setCount}</span>
             </Chip>
           )}
-          <span className="flex-1" />
-          <Link to="/bible" className="inline-flex min-h-11 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
+        </div>
+      </div>
+
+      <section ref={needsSection} data-tour="needs" aria-labelledby={areas.length > 0 ? 'needs-heading' : undefined} className="mt-4 space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          {areas.length > 0 ? (
+            <h2 id="needs-heading" className="font-serif text-xl font-semibold">
+              {t('library.needsHeading')}
+            </h2>
+          ) : (
+            <span />
+          )}
+          <Link to="/bible" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
             <IconHalo icon="gospel" size={32} iconSize={16} />
             {t('bible.libraryTitle')}
           </Link>
         </div>
-
-        {(anySaid || filter.said !== 'all') && (
-          <div className="chip-row" role="group" aria-label={t('library.filterSaid')}>
-            <Chip pressed={filter.said === 'said'} onClick={() => toggleSaid('said')}>
-              <Icon name="check-circle" size={16} />
-              {t('library.said')}
-              <span className="tabular text-xs">{saidCounts.said}</span>
-            </Chip>
-            <Chip pressed={filter.said === 'unsaid'} onClick={() => toggleSaid('unsaid')}>
-              <Icon name="circle-dashed" size={16} />
-              {t('library.unsaid')}
-              <span className="tabular text-xs">{saidCounts.unsaid}</span>
-            </Chip>
+        {areas.length > 0 && (
+          <div className="chip-row" role="group" aria-label={t('library.filterArea')}>
+            {areas.map((area) => (
+              <Chip
+                key={area}
+                pressed={filter.area === area}
+                onClick={() => update({ area: filter.area === area ? undefined : area, need: undefined })}
+              >
+                {t(`needs.areas.${area}`)}
+                <span className="tabular text-xs">{counts.areas.get(area) ?? 0}</span>
+              </Chip>
+            ))}
           </div>
         )}
-      </div>
+        {needs.length > 0 && (
+          <div className="chip-row" role="group" aria-label={t('library.filterNeed')}>
+            {needs.map((need) => (
+              <Chip key={need} pressed={filter.need === need} onClick={() => update({ need: filter.need === need ? undefined : need })}>
+                {t(`needs.items.${need}`)}
+                <span className="tabular text-xs">{counts.needs.get(need) ?? 0}</span>
+              </Chip>
+            ))}
+          </div>
+        )}
+      </section>
 
-      <section className="mt-6">
+      <section ref={results} className="mt-6">
         <p role="status" className="sr-only">
           {loaded && t('library.results', { count: filtered.length })}
         </p>

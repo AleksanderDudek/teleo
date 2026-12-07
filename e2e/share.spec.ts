@@ -136,6 +136,33 @@ test('under the support window, Teleo can be sent to friends with a ready descri
   expect(await pngSize(path)).toEqual({ width: 1080, height: 1080 })
 })
 
+test('the share ribbon under the support ribbon sends Teleo in one tap and opens the materials (DECISIONS #153)', async ({ page }) => {
+  // The system share sheet, recorded.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async (data: ShareData) => {
+        ;(window as unknown as { shared?: ShareData }).shared = data
+      },
+    })
+  })
+  await finishOnboarding(page)
+  const ribbon = page.getByRole('button', { name: /^(Poleć Teleo znajomym|Recommend Teleo to friends)$/ })
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500)
+  await expect(ribbon).toBeInViewport()
+  await ribbon.click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { shared?: ShareData }).shared?.url)).toContain('/teleo/')
+
+  await page.getByRole('button', { name: /^(Materiały|Materials)$/ }).click()
+  await expect(page.getByRole('dialog', { name: /Materiały do udostępnienia|Materials to share/ })).toBeVisible()
+
+  // Not over a form being filled in.
+  await page.goto('./#/library/new')
+  await expect(page.getByRole('textbox').first()).toBeVisible()
+  await expect(ribbon).toHaveCount(0)
+})
+
 test.describe('after a prayer', () => {
   test.use({ locale: 'pl-PL' })
 

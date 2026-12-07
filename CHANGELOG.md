@@ -6,6 +6,10 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Recommend Teleo from any screen.** A slim band under the support ribbon sends Teleo to your friends in one tap;
+  *Materials* next to it has the description, pictures and films ready to post.
+- **Search and filters stay with you.** In the library the search box and the filter chips stay at the top while you
+  scroll the list; changing a filter down there brings you back to the start of the new list.
 - **Said or not yet.** Once you have said a prayer, the library offers two chips: *Said* lists the texts you have
   gone through in full, *Not said yet* the ones still waiting — with a prayer in parts, the parts still to say.
 - **Join the Teleo Discord.** Buy the author a coffee and the thank-you brings an invite to the Teleo Discord;
