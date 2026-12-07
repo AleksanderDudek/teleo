@@ -40,6 +40,8 @@ export function SupportBanner({ dayKey, className }: { dayKey: string; className
         {t('support.button')}
       </a>
       <p className="mt-2 text-center text-xs text-(--window-ivory-soft)">{t('support.note')}</p>
+      {/* The supporters' Discord (DECISIONS #152): its invite is in the coffee's thank-you, never in the app. */}
+      <p className="mt-1 text-center text-xs text-(--window-ivory-soft)">{t('support.discord')}</p>
     </aside>
   )
 }

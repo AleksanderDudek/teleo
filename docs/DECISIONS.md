@@ -1128,3 +1128,13 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       headless Chromium on `scripts/social/render.html`, `src/dev/socialRender.tsx`); the picture is committed and kept
       out of the precache. `npm run og -- --preview <folder>` draws every picture and a few frames of every film, in
       both languages, to look at.
+
+152. **The supporters' Discord: the invite comes with the coffee's thank-you, never in the app.** Owner request
+    2026-12-07: whoever pays should be able to join the Teleo Discord (the server *Teleo - prayers and affirmations!*).
+    - **The payment is the gate.** The invite (never expires, no use limit) sits in the thank-you that buycoffee.to and
+      Buy Me a Coffee show after a payment and send by e-mail: two buycoffee.to templates (one-time ranges, subscription
+      tiers) and Buy Me a Coffee's *Thank you message*. No account, no OAuth, no list of payers, no server.
+    - **The app only says so**: one line under the coffee in the support window (`support.discord`), with no link, so
+      the invite stays out of the published code. A leaked link is replaced in the thank-yous; the app does not change.
+    - **The jars are shared** with Emmanuel, GYM TRACKER and the author's other apps (#80, #119), so the thank-you names
+      no app and carries Emmanuel's invite beside Teleo's. Emmanuel works the same way (its DESIGN §21).

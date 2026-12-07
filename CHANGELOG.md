@@ -6,6 +6,8 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Join the Teleo Discord.** Buy the author a coffee and the thank-you brings an invite to the Teleo Discord;
+  the support window now says so.
 - **Pass a prayer on.** Every prayer has *Share* — on its page (and in the bar on top once you scroll) and on the
   summary after you pray it. Send a link that opens the prayer in your friend's Teleo; your own prayers travel inside
   the link and are added on the other side with one tap. Or send the words, or a picture and a short film made for
