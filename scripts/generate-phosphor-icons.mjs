@@ -11,7 +11,7 @@ const NAMES = [
   'magnifying-glass', 'minus', 'pencil-simple', 'plus', 'push-pin', 'push-pin-slash', 'scissors', 'trash',
   'upload-simple', 'x', 'share-network', 'link', 'arrow-up-right', 'dots-three-vertical', 'plus-square', 'compass',
   // status
-  'check-circle', 'info', 'question', 'warning', 'warning-circle',
+  'check-circle', 'circle-dashed', 'info', 'question', 'warning', 'warning-circle',
   // tabs and places
   'book-open-text', 'gear-six', 'house-simple', 'plant', 'sliders-horizontal', 'stack', 'sun',
   // texts, streaks, achievements

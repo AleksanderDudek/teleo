@@ -13,7 +13,7 @@ import { fontsReady, loadSvg, standaloneSvg } from './media/paint'
 import { systemShare } from './shareSheet'
 
 /** The ready materials (DECISIONS #151): the description to paste, the app's film and pictures for every network. */
-function ShareKitDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ShareKitDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation()
   const [note, setNote] = useState<string | null>(null)
   const figureBox = useRef<HTMLDivElement>(null)

@@ -59,7 +59,8 @@ npm run typecheck    # tsc -b
   tested planner in `src/domain/bible/readings.ts` — keep that file import-free). Readings are materialised as hidden
   texts (`source: 'bible'`, filter lists with `isListedText`); finished readings live in `bibleReadings`.
 - Prayer library & needs (DECISIONS #125–#126): taxonomy in `src/domain/text/needs.ts` (labels `needs.*` in i18n), library
-  filters in the URL (`src/domain/text/libraryFilter.ts`). The library prayers are lazy chunks `src/content/prayers/{en,pl}.json` (the Orthodox prayer book in `prayers/orthodox/{en,pl}.json`, DECISIONS #138)
+  filters in the URL (`src/domain/text/libraryFilter.ts`; *Said* / *Not said yet* = `isSaid`, DECISIONS #152); search +
+  filter chips are a sticky bar over the app bar (`--sticky-extra` scroll padding, #153). The library prayers are lazy chunks `src/content/prayers/{en,pl}.json` (the Orthodox prayer book in `prayers/orthodox/{en,pl}.json`, DECISIONS #138)
   (PL gendered sentences inline as `{m,f,n}`), reached only through `loadBuiltinTexts()` — never import them statically;
   core texts stay in `texts.json`. Every builtin has 1–3 needs; EN/PL library pairs keep the same sentence count (tests).
   Search: `src/domain/text/librarySearch.ts` (ranked, words in any order, need labels searchable — DECISIONS #130,
@@ -102,7 +103,8 @@ npm run typecheck    # tsc -b
   `bible/` caches, `SKIP_WAITING`, `periodicsync` + `notificationclick`. It opens the database in Dexie dynamic mode
   through `src/db/name.ts` — never import `@/db/schema` (or anything that instantiates `db`) there.
 - Support link follows the interface language: `src/components/support/links.ts` (`supportUrl(lang)`).
-- App shell (`src/app/TabsLayout.tsx`): support ribbon on top (`SupportStrip`), support window at the end of the five
+- App shell (`src/app/TabsLayout.tsx`): support ribbon on top (`SupportStrip`), share ribbon under it (`ShareStrip`, not on
+  forms; its height `--share-h` is part of `--chrome-top`, DECISIONS #153), support window at the end of the five
   main screens (`SupportBanner`, DECISIONS #128), tab bar (`src/app/tabs.ts` maps screens to tabs), the guided tour host
   (`src/components/tour/`, script in `src/domain/tour/tour.ts`; anchors are `data-tour` attributes, DECISIONS #127). Editing forms set the route handle
   `{ form: true }` (no tab bar/window on phones). Screens start with `PageHeader` (sticky compact bar with back button

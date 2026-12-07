@@ -119,6 +119,71 @@ test('a prayer in parts is one card, its parts lead from one to the next, and th
   await expect(page.getByText('Against Poverty: Deliverance from Its Spirit')).toBeVisible()
 })
 
+test('once a prayer is said, the library lists the said and the not yet said apart (DECISIONS #152)', async ({ page }) => {
+  test.setTimeout(120_000)
+  await installFakeSpeech(page, { live: true, wordDelayMs: 20 })
+  await finishOnboarding(page)
+  await page.getByRole('navigation').getByRole('link', { name: 'Library' }).click()
+  // Nothing said yet: nothing to tell apart.
+  await expect(page.getByRole('group', { name: 'Narrow the list' }).getByRole('button', { name: /^Said/ })).toHaveCount(0)
+
+  await page.goto('./#/library/builtin:en.glory-be')
+  await page.getByRole('button', { name: 'Say it now' }).click()
+  await page.getByRole('button', { name: 'Speak' }).click()
+  await page.getByRole('button', { name: 'I understand — continue' }).click()
+  await page.waitForURL(/summary$/, { timeout: 60_000 })
+
+  await page.goto('./#/library')
+  const said = page.getByRole('group', { name: 'Narrow the list' })
+  await said.getByRole('button', { name: /^Said 1$/ }).click()
+  await expect(page).toHaveURL(/#\/library\?said=yes$/)
+  await expect(page.getByRole('status')).toHaveText('1 text')
+  await expect(page.getByRole('link', { name: /Glory Be/ })).toBeVisible()
+
+  // The other chip swaps the list; the filter survives opening a text and coming back.
+  await said.getByRole('button', { name: /^Not said yet/ }).click()
+  await expect(page).toHaveURL(/#\/library\?said=no$/)
+  await expect(said.getByRole('button', { name: /^Said/ })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByRole('link', { name: /Glory Be/ })).toHaveCount(0)
+  await page.getByRole('searchbox', { name: 'Search' }).fill('lord prayer')
+  await expect(page).toHaveURL(/said=no/)
+  await page.getByRole('link', { name: /The Lord’s Prayer/ }).first().click()
+  await page.getByRole('link', { name: 'Back' }).click()
+  await expect(said.getByRole('button', { name: /^Not said yet/ })).toHaveAttribute('aria-pressed', 'true')
+
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page).toHaveURL(/#\/library$/)
+})
+
+test('search and filters stay in sight while the list scrolls, and a filter set down there starts the list again (DECISIONS #153)', async ({
+  page,
+}) => {
+  await finishOnboarding(page)
+  await page.getByRole('navigation').getByRole('link', { name: 'Library' }).click()
+  const search = page.getByRole('searchbox', { name: 'Search' })
+  const bar = page.getByRole('group', { name: 'Narrow the list' })
+  // The list renders after the screen: scroll until the page is long enough.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        window.scrollTo(0, 4000)
+        return window.scrollY
+      }),
+    )
+    .toBeGreaterThan(2000)
+  await expect(search).toBeInViewport()
+  await expect(bar.getByRole('button', { name: /^Filters/ })).toBeInViewport()
+
+  // Under the ribbons, never behind them; in the app bar's place.
+  const top = await search.evaluate((element) => element.getBoundingClientRect().top)
+  const ribbons = await page.locator('.share-strip').evaluate((element) => element.getBoundingClientRect().bottom)
+  expect(top).toBeGreaterThanOrEqual(ribbons - 1)
+
+  await bar.getByRole('button', { name: /^In parts/ }).click()
+  await expect(page).toHaveURL(/#\/library\?sets=1$/)
+  await expect(page.locator('[data-set]').first()).toBeInViewport()
+})
+
 test('the text picker of a new session narrows the list by need', async ({ page }) => {
   await installFakeSpeech(page)
   await finishOnboarding(page)

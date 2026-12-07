@@ -117,7 +117,10 @@
     "allTexts": "All texts",
     "showResults_one": "Show {{count}} text",
     "showResults_other": "Show {{count}} texts",
-    "multiPart": "In parts"
+    "multiPart": "In parts",
+    "filterBar": "Narrow the list",
+    "said": "Said",
+    "unsaid": "Not said yet"
   },
   "editor": {
     "titleNew": "New text",
@@ -1653,6 +1656,8 @@
     "line": "The more of us pray aloud, the easier it is to keep going. Teleo is free, with no ads and no account — a link is enough. The film and the description are ready.",
     "button": "Recommend Teleo",
     "kit": "Ready materials",
+    "strip": "Recommend Teleo to friends",
+    "stripKit": "Materials",
     "kitTitle": "Materials to share",
     "kitHint": "A film and pictures in the sizes of every network, and a description to paste — in the app’s language.",
     "descriptionHeading": "Description",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isFiltered, libraryBackTo, libraryFilterParams, NO_FILTER, readLibraryFilter } from './libraryFilter'
+import { isFiltered, isSaid, libraryBackTo, libraryFilterParams, matchesSaid, NO_FILTER, readLibraryFilter } from './libraryFilter'
 
 const read = (search: string) => readLibraryFilter(new URLSearchParams(search))
 
@@ -17,6 +17,7 @@ describe('library filter in the URL', () => {
       source: 'builtin' as const,
       showHidden: true,
       sets: true,
+      said: 'unsaid' as const,
       area: 'health' as const,
       need: 'sleep' as const,
     }
@@ -40,6 +41,32 @@ describe('library filter in the URL', () => {
     expect(read('sets=1')).toEqual({ ...NO_FILTER, sets: true })
     expect(read('sets=yes').sets).toBe(false)
     expect(libraryFilterParams({ ...NO_FILTER, sets: true }).toString()).toBe('sets=1')
+  })
+
+  it('lists the texts said or not yet said with said=yes and said=no (DECISIONS #152)', () => {
+    expect(read('said=yes')).toEqual({ ...NO_FILTER, said: 'said' })
+    expect(read('said=no')).toEqual({ ...NO_FILTER, said: 'unsaid' })
+    expect(read('said=maybe').said).toBe('all')
+    expect(libraryFilterParams({ ...NO_FILTER, said: 'said' }).toString()).toBe('said=yes')
+    expect(libraryFilterParams({ ...NO_FILTER, said: 'unsaid' }).toString()).toBe('said=no')
+    expect(isFiltered(read('said=no'))).toBe(true)
+  })
+})
+
+describe('said or not yet said', () => {
+  it('a text is said once it has been gone through in full', () => {
+    expect(isSaid(undefined)).toBe(false)
+    expect(isSaid({ repetitions: 0 })).toBe(false)
+    expect(isSaid({ repetitions: 1 })).toBe(true)
+  })
+
+  it('keeps every text without the filter, else only the said or the not yet said', () => {
+    const never = undefined
+    const begun = { repetitions: 0 }
+    const said = { repetitions: 3 }
+    expect([never, begun, said].map((stats) => matchesSaid(stats, 'all'))).toEqual([true, true, true])
+    expect([never, begun, said].map((stats) => matchesSaid(stats, 'said'))).toEqual([false, false, true])
+    expect([never, begun, said].map((stats) => matchesSaid(stats, 'unsaid'))).toEqual([true, true, false])
   })
 })
 

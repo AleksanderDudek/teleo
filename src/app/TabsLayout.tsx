@@ -4,6 +4,7 @@ import { Link, Outlet, useLocation, useMatches, useNavigation } from 'react-rout
 import { Icon } from '@/components/icons/Icon'
 import { TeleoMark } from '@/components/Ornaments'
 import { ShareAppBanner } from '@/components/share/ShareAppBanner'
+import { ShareStrip } from '@/components/share/ShareStrip'
 import { SupportBanner } from '@/components/support/SupportBanner'
 import { SupportStrip } from '@/components/support/SupportStrip'
 import { GuidedTour } from '@/components/tour/GuidedTour'
@@ -116,6 +117,8 @@ export function TabsLayout() {
   return (
     <div className="lg:pl-24">
       <SupportStrip />
+      {/* Sharing, always in sight under the support ribbon (DECISIONS #153); not over a form being filled in. */}
+      {!form && <ShareStrip />}
       <NavProgress />
       <main id="main" tabIndex={-1} className={cn('mx-auto w-full max-w-2xl px-5 outline-none sm:px-8 lg:pb-16', form ? 'pb-8' : 'pb-32')}>
         <Outlet />
