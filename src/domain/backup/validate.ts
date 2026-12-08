@@ -5,7 +5,9 @@ import type {
   BibleReadingRow,
   FriendRow,
   DailyStats,
+  FavoriteRow,
   RecitationRow,
+  SavedSentenceRow,
   Segment,
   SessionRun,
   SessionTemplate,
@@ -17,7 +19,7 @@ import type {
   XpLedgerRow,
 } from '@/db/types'
 import { BIBLE_TRANSLATIONS } from '@/domain/bible/types'
-import { CHARACTER_IDS, CHECKINGS } from '@/domain/types'
+import { CHARACTER_IDS, CHECKINGS, TEXT_TYPES } from '@/domain/types'
 
 export const BACKUP_APP = 'teleo'
 export const BACKUP_SCHEMA_VERSION = 1
@@ -38,7 +40,7 @@ export const BACKUP_TABLES = [
 export type BackupTable = (typeof BACKUP_TABLES)[number]
 
 /** Tables added after the first backup format: optional on import (read as empty when missing). */
-export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations'] as const
+export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences'] as const
 export type OptionalBackupTable = (typeof OPTIONAL_BACKUP_TABLES)[number]
 
 export interface BackupData {
@@ -58,6 +60,8 @@ export interface BackupData {
   tasks?: TaskRow[]
   taskLog?: TaskLogRow[]
   recitations?: RecitationRow[]
+  favorites?: FavoriteRow[]
+  savedSentences?: SavedSentenceRow[]
 }
 
 export interface BackupFile {
@@ -464,7 +468,32 @@ const recitations: Checker = objectFields([
   ['sentences', arrayOf(recitedSentence)],
 ])
 
-const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = { bibleReadings, friends, tasks, taskLog, recitations }
+const favorites: Checker = objectFields([
+  ['textId', string_],
+  ['createdAt', finiteNumber],
+])
+
+const savedSentences: Checker = objectFields([
+  ['id', string_],
+  ['textId', string_],
+  ['segmentId', string_],
+  ['order', nonNegativeInt],
+  ['content', string_],
+  ['lang', enumOf('pl', 'en')],
+  ['type', enumOf(...TEXT_TYPES)],
+  ['title', string_],
+  ['createdAt', finiteNumber],
+])
+
+const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
+  bibleReadings,
+  friends,
+  tasks,
+  taskLog,
+  recitations,
+  favorites,
+  savedSentences,
+}
 
 const ROW_CHECKERS: Record<BackupTable, Checker> = {
   texts,

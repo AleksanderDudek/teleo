@@ -3,6 +3,7 @@ import type { BibleTranslation } from '@/domain/bible/types'
 import type { InstallOffer } from '@/domain/install/offer'
 import type { FriendCard } from '@/domain/leaderboard/friends'
 import type { MemoryLevel } from '@/domain/memory/mask'
+import type { SavedSentence } from '@/domain/favorites/sentences'
 import type { RecitedSentence } from '@/domain/session/recitation'
 import type { EntryState, PlanEntry, TemplateItem } from '@/domain/session/types'
 import type {
@@ -245,6 +246,15 @@ export interface RecitationRow {
   checking: Checking
   sentences: RecitedSentence[]
 }
+
+/** A text starred as a favourite (DECISIONS #154). Its own table: a re-seed rewrites the builtin text rows. */
+export interface FavoriteRow {
+  textId: string
+  createdAt: number
+}
+
+/** A sentence starred on its text's page (DECISIONS #154): see {@link SavedSentence}. */
+export type SavedSentenceRow = SavedSentence
 
 /** The latest card received from a friend (friends' leaderboard, no server). */
 export interface FriendRow extends FriendCard {

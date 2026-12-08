@@ -6,6 +6,10 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Favourites.** Star a prayer on its page and find it under *Favourites* in the library (it also comes first
+  under *Start here*). Star single sentences in any prayer to keep them; *Favourite sentences* lists them by prayer.
+  Tap the ones you want in the order you want to pray them, set the order, and open them in the editor as your own
+  prayer — it only needs a title. Stars travel with your backup.
 - **Recommend Teleo from any screen.** A slim band under the support ribbon sends Teleo to your friends in one tap;
   *Materials* next to it has the description, pictures and films ready to post.
 - **Search and filters stay with you.** In the library the search box and the filter chips stay at the top while you

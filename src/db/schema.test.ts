@@ -60,7 +60,7 @@ describe('schema version 4: language dialogues left Teleo (DECISIONS #118)', () 
     const db = new TeleoDB(NAME)
     await db.open()
     expect(db.verno).toBe(SCHEMA_VERSION)
-    expect(SCHEMA_VERSION).toBe(8)
+    expect(SCHEMA_VERSION).toBe(9)
 
     expect(byId(await db.texts.toArray())).toEqual(byId([bible.text, own.text]))
     expect(await db.segments.orderBy('id').toArray()).toEqual(byId([...bible.segments, ...own.segments]))

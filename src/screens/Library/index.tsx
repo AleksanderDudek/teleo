@@ -31,6 +31,7 @@ import { countNeeds, matchesNeed, NEED_AREAS, NEEDS_BY_AREA, needRank } from '@/
 import { groupBySet, partsOfSet } from '@/domain/text/sets'
 import { TEXT_TYPES } from '@/domain/types'
 import { achievementName, textSearchIndex } from '@/i18n/dynamic'
+import { useSavedSentences } from '@/hooks/useFavorites'
 import { useLibrary, type LibraryEntry } from '@/hooks/useLibrary'
 import { useAppSettings } from '@/stores/settings'
 
@@ -58,6 +59,7 @@ export default function Library() {
   const app = useAppSettings()
   const location = useLocation()
   const entries = useLibrary(app.uiLang)
+  const savedCount = useSavedSentences(app.uiLang)?.length ?? 0
   // Texts used by a visible session belong to "Start here" (the morning affirmations, Psalm 91…).
   const inSessions = useLiveQuery(async () => {
     const templates = await db.sessionTemplates.toArray()
@@ -85,8 +87,9 @@ export default function Library() {
   /** Every filter but the need and said-or-not. Best matches first while searching (DECISIONS #130). */
   const base = useMemo(() => {
     if (!entries) return []
-    const kept = entries.filter(({ text }) => {
+    const kept = entries.filter(({ text, favorite }) => {
       if (!filter.showHidden && text.archived) return false
+      if (filter.favorites && !favorite) return false
       if (filter.types.length && !filter.types.includes(text.type)) return false
       if (filter.source !== 'all' && text.source !== filter.source) return false
       if (filter.sets && !text.set) return false
@@ -107,6 +110,12 @@ export default function Library() {
   // Offered once something has been said: on a fresh library every text is "not yet said".
   const anySaid = entries?.some(({ stats }) => isSaid(stats)) ?? false
   const toggleSaid = (said: Exclude<SaidFilter, 'all'>) => update({ said: filter.said === said ? 'all' : said })
+  /** The favourite texts in sight (DECISIONS #154); the chip shows once there is a star — on a text or a sentence. */
+  const favoriteCount = useMemo(
+    () => entries?.filter(({ text, favorite }) => favorite && (filter.showHidden || !text.archived)).length ?? 0,
+    [entries, filter.showHidden],
+  )
+  const showFavorites = favoriteCount > 0 || savedCount > 0 || filter.favorites
   // Texts mainly for the chosen need first (DECISIONS #128); the hook already sorts by title, and the sort is stable.
   // While searching, the search order wins — the need only narrows.
   const filtered = useMemo(() => {
@@ -115,14 +124,20 @@ export default function Library() {
   }, [candidates, filter, terms])
 
   const filtering = isFiltered(filter)
-  /** Unfiltered, the library opens with what a person uses — own texts, texts said before, texts of their sessions. */
+  /**
+   * Unfiltered, the library opens with what a person uses — favourites first, then own texts, texts said before, texts
+   * of their sessions.
+   */
   const starters = useMemo(() => {
     if (filtering || !inSessions) return []
-    const started = filtered.filter(({ text, stats }) => text.source === 'user' || (stats?.repetitions ?? 0) > 0 || inSessions.has(text.id))
+    const started = filtered.filter(
+      ({ text, stats, favorite }) => favorite || text.source === 'user' || (stats?.repetitions ?? 0) > 0 || inSessions.has(text.id),
+    )
     // A set is started as a whole: one part said brings its card up (DECISIONS #144).
     const ids = new Set(started.map(({ text }) => text.id))
     const sets = new Set(started.flatMap(({ text }) => (text.set ? [text.set.key] : [])))
-    return filtered.filter(({ text }) => ids.has(text.id) || (text.set && sets.has(text.set.key)))
+    // Stable: within favourites and the rest the order stays by title.
+    return filtered.filter(({ text }) => ids.has(text.id) || (text.set && sets.has(text.set.key))).sort((a, b) => Number(b.favorite) - Number(a.favorite))
   }, [filtering, filtered, inSessions])
   const rest = useMemo(() => {
     const ids = new Set(starters.map((entry) => entry.text.id))
@@ -236,6 +251,13 @@ export default function Library() {
             {t('library.filters')}
             {sheetFilters > 0 && <span className="tabular text-xs">{sheetFilters}</span>}
           </Chip>
+          {showFavorites && (
+            <Chip pressed={filter.favorites} onClick={() => update({ favorites: !filter.favorites })}>
+              <Icon name="star" size={16} />
+              {t('favorites.chip')}
+              <span className="tabular text-xs">{favoriteCount}</span>
+            </Chip>
+          )}
           {(anySaid || filter.said !== 'all') && (
             <>
               <Chip pressed={filter.said === 'said'} onClick={() => toggleSaid('said')}>
@@ -304,6 +326,19 @@ export default function Library() {
         <p role="status" className="sr-only">
           {loaded && t('library.results', { count: filtered.length })}
         </p>
+        {/* Among the favourites, the way to the saved sentences and the prayers put together from them. */}
+        {filter.favorites && (
+          <Link to="/library/sentences" className="card card-lift mb-4 flex items-center gap-4 p-4">
+            <IconHalo icon="quotes" size={44} iconSize={22} />
+            <span className="min-w-0 flex-1">
+              <span className="block font-serif text-xl leading-tight font-semibold">
+                {t('favorites.sentencesTitle')} <span className="tabular text-gold-ink">· {savedCount}</span>
+              </span>
+              <span className="mt-0.5 block text-sm text-ink-soft">{savedCount > 0 ? t('favorites.sentencesCardHint') : t('favorites.sentencesCardEmpty')}</span>
+            </span>
+            <Icon name="caret-right" size={20} className="shrink-0 text-ink-faint" />
+          </Link>
+        )}
         {entries === undefined ? null : !hasAnyVisible && !filter.showHidden && filter.source !== 'builtin' ? (
           <EmptyState
             title={t('library.emptyTitle')}
@@ -314,6 +349,10 @@ export default function Library() {
               </ButtonLink>
             }
           />
+        ) : filtered.length === 0 && filter.favorites && favoriteCount === 0 ? (
+          <p className="py-6 text-center text-ink-soft">
+            {t('favorites.emptyTexts')} {clear}
+          </p>
         ) : filtered.length === 0 ? (
           <p className="py-10 text-center text-ink-soft">
             {t('library.noResults')} {filtering && clear}

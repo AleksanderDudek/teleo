@@ -1169,3 +1169,30 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       (areas and needs) stays in the page, with *The Bible* beside its heading. A filter changed while the list was
       scrolled under the bar starts the list again at its top, right under the bar.
     - Both bars are opaque: dark words scrolling under a 98 % vellum still showed as ghosts.
+
+154. **Favourite prayers, favourite sentences, and an own prayer put together from them.** Owner's request
+    (2026-12-08): star favourite prayers and have a list of them; star favourite sentences in any prayer and have a
+    list of those; then compose own prayers from those sentences.
+    - **Own tables, not fields on a text** (Dexie v9): `favorites` (`textId`, `createdAt`) and `savedSentences`. A
+      re-seed of the library rewrites the builtin text rows and may give their sentences new rows; a star must survive
+      both. In the backup (optional for older files), dropped with a retired builtin (`retired.ts`) like every row of
+      a text. Deleting an own text takes its star away; its saved sentences stay, with the title kept beside them.
+    - **A saved sentence keeps its words** (`SavedSentence`: text, sentence row, place, words, language, type, title).
+      A text's page finds it by the sentence row, or — once that row was replaced — by the same words
+      (`savedFor`). Listed in the interface language only (one language at a time).
+    - **Where the stars are:** on a text's page beside the large title (and in the compact bar once it scrolled away),
+      and one per sentence (44 px, `aria-pressed`, a gold-tinted row when kept). A star given says so in a toast with
+      the way to the list (one favourites toast at a time); a star taken away says nothing — the star itself shows it.
+      Library cards of favourite texts carry a small gold star.
+    - **The favourite prayers are a library filter**, not a screen: the chip *Favourites N* in the sticky bar (#153),
+      `fav=1` in the URL, shown once anything is starred. Favourites also lead *Start here* in the unfiltered library.
+      With the filter on, a card above the list leads to the favourite sentences.
+    - **Favourite sentences** (`/library/sentences`, library tab): grouped by text (latest saved first, each text's
+      sentences in its order), the text's title a link back to it (its back arrow returns here). A star there takes a
+      sentence off the list, with *Undo*.
+    - **Composing is choosing, not a new editor:** tap sentences in the order they are to be prayed (numbered as
+      tapped; *Choose all* per text), then *Make a prayer* opens a sheet to set the order (up/down, take out) and *Open
+      in the editor* hands the sentences to the usual new-text editor in the router state (`ComposedDraft`, checked on
+      arrival): split by line so no sentence is split at its commas or joined to the next, a prayer unless every
+      sentence is from an affirmation. The person only gives it a title and can still change everything; it is then an
+      own text like any other (sharing, tasks, sessions, review).

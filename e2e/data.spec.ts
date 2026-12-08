@@ -4,10 +4,14 @@ import { finishOnboarding, installFakeSpeech } from './fakeSpeech.ts'
 
 test.use({ locale: 'pl-PL', acceptDownloads: true })
 
-/** Says "Chwała Ojcu" once, so the device has a day of progress. */
+/** Says "Chwała Ojcu" once, so the device has a day of progress; stars it and its first sentence on the way. */
 async function practiseOnce(page: Page) {
   await page.getByRole('navigation').getByRole('link', { name: 'Biblioteka' }).click()
   await page.getByRole('link', { name: /^Chwała Ojcu(?! \()/ }).click()
+  // Favourites travel with the backup too (DECISIONS #154).
+  await page.locator('header').getByRole('button', { name: 'Ulubiona', exact: true }).click()
+  await page.getByRole('button', { name: 'Ulubione zdanie 1' }).click()
+  await expect(page.getByRole('button', { name: 'Ulubione zdanie 1' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Powiedz teraz' }).click()
   await page.getByRole('button', { name: 'Mów' }).click()
   await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
@@ -50,6 +54,8 @@ test('backup → delete everything → restore brings the history back, after sh
   expect(saved).toMatchObject({ app: 'teleo', schemaVersion: 1 })
   // The prayer review travels with the backup (DECISIONS #148).
   expect(saved.data.recitations).toHaveLength(1)
+  expect(saved.data.favorites).toHaveLength(1)
+  expect(saved.data.savedSentences).toMatchObject([{ textId: 'builtin:pl.chwala-ojcu', order: 0 }])
 
   await page.getByRole('button', { name: 'Usuń wszystkie dane' }).click()
   await page.getByRole('dialog').getByRole('textbox').fill('USUŃ')
@@ -68,6 +74,8 @@ test('backup → delete everything → restore brings the history back, after sh
   await expect(page.getByRole('region', { name: 'Zadania na dziś' })).toContainText('Chwała Ojcu')
   await page.goto('./#/library/builtin%3Apl.chwala-ojcu')
   await expect(page.getByRole('region', { name: 'Twoje ostatnie pięć razy' }).locator('details')).toHaveCount(1)
+  await expect(page.locator('header').getByRole('button', { name: 'Ulubiona', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Ulubione zdanie 1' })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('a password-protected backup needs its password, and a restore can be undone', async ({ page }, testInfo) => {

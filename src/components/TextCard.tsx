@@ -42,6 +42,9 @@ export function TextCard({ entry, footnote, backTo }: TextCardProps) {
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className="line-clamp-2 font-serif text-xl leading-tight font-semibold text-ink">{text.title}</span>
+          {entry.favorite && (
+            <Icon name="star" size={16} tone="gilded" fillOpacity={1} label={t('favorites.star')} className="shrink-0 self-center text-gold-ink" />
+          )}
           {text.archived && <Icon name="eye-slash" size={16} label={t('library.hidden')} className="text-ink-faint" />}
         </span>
         <span className="mt-0.5 block text-[0.8rem] font-medium text-ink-soft">
