@@ -142,6 +142,20 @@ describe('withoutRetiredRows', () => {
     })
   })
 
+  it('drops the favourite and the saved sentences of a retired prayer, and keeps the others (DECISIONS #154)', () => {
+    const hail = retiredBuiltinRows()
+    const own = textRows('own', 'user')
+    const saved = (id: string, textId: string) => ({ id, textId, segmentId: 's', order: 0, content: 'x', lang: 'en' as const, type: 'prayer' as const, title: 't', createdAt: 1 })
+    const data: BackupData = {
+      ...withTextRows(empty(), own, hail),
+      favorites: [{ textId: hail.text.id, createdAt: 1 }, { textId: own.text.id, createdAt: 2 }],
+      savedSentences: [saved('a', hail.text.id), saved('b', own.text.id)],
+    }
+    const kept = withoutRetiredRows(data)
+    expect(kept.favorites).toEqual([{ textId: own.text.id, createdAt: 2 }])
+    expect(kept.savedSentences).toEqual([saved('b', own.text.id)])
+  })
+
   it('drops a retired builtin session even when its texts are not in the file', () => {
     const decade = template('builtin:pl.dziesiatka-rozanca', [], 'pl.dziesiatka-rozanca')
     expect(withoutRetiredRows({ ...empty(), sessionTemplates: [decade] }).sessionTemplates).toEqual([])

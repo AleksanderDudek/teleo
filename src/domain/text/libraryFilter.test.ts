@@ -18,6 +18,7 @@ describe('library filter in the URL', () => {
       showHidden: true,
       sets: true,
       said: 'unsaid' as const,
+      favorites: true,
       area: 'health' as const,
       need: 'sleep' as const,
     }
@@ -51,6 +52,12 @@ describe('library filter in the URL', () => {
     expect(libraryFilterParams({ ...NO_FILTER, said: 'unsaid' }).toString()).toBe('said=no')
     expect(isFiltered(read('said=no'))).toBe(true)
   })
+
+  it('lists only the favourite texts with fav=1 (DECISIONS #154)', () => {
+    expect(read('fav=1')).toEqual({ ...NO_FILTER, favorites: true })
+    expect(read('fav=yes').favorites).toBe(false)
+    expect(libraryFilterParams({ ...NO_FILTER, favorites: true }).toString()).toBe('fav=1')
+  })
 })
 
 describe('said or not yet said', () => {
@@ -78,5 +85,11 @@ describe('libraryBackTo', () => {
     expect(libraryBackTo({ backTo: '/library-of-alexandria' })).toBe('/library')
     expect(libraryBackTo(null)).toBe('/library')
     expect(libraryBackTo('x')).toBe('/library')
+  })
+
+  it('returns to the saved sentences a text was opened from (DECISIONS #154), and not to another page of the library', () => {
+    expect(libraryBackTo({ backTo: '/library/sentences' })).toBe('/library/sentences')
+    expect(libraryBackTo({ backTo: '/library/new' })).toBe('/library')
+    expect(libraryBackTo({ backTo: '/library/sentences-x' })).toBe('/library')
   })
 })

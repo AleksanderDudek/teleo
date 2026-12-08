@@ -30,6 +30,7 @@ export const routes: RouteObject[] = [
           { index: true, ...screen(() => import('@/screens/Today')) },
           { path: 'library', ...screen(() => import('@/screens/Library')) },
           { path: 'library/new', handle: FORM, ...screen(() => import('@/screens/TextEditor')) },
+          { path: 'library/sentences', ...screen(() => import('@/screens/SavedSentences')) },
           { path: 'library/:textId', ...screen(() => import('@/screens/TextDetail')) },
           { path: 'library/:textId/edit', handle: FORM, ...screen(() => import('@/screens/TextEditor')) },
           { path: 'sessions', ...screen(() => import('@/screens/Sessions')) },

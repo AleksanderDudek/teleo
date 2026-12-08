@@ -47,6 +47,8 @@ export function retiredRows(texts: ReadonlyArray<{ id: string; source: string; b
       ofRetired(row.textId) || (row.status !== 'completed' && row.plan.some((entry) => ofRetired(entry.textId))),
     task: (row: Pick<TaskRow, 'textId'>) => ofRetired(row.textId),
     recitation: (row: { textId: string }) => ofRetired(row.textId),
+    /** Favourites and saved sentences of a text no one can open any more (DECISIONS #154). */
+    ofText: (row: { textId: string }) => ofRetired(row.textId),
     /** `template` without the retired texts — the same object when it holds none (#28: a deleted text leaves them). */
     template: <T extends Pick<SessionTemplate, 'items'>>(template: T): T =>
       template.items.some((item) => ofRetired(item.textId))
@@ -77,5 +79,7 @@ export function withoutRetiredRows(data: BackupData): BackupData {
     ...(data.tasks ? { tasks: data.tasks.filter((row) => !retired.task(row)) } : {}),
     ...(data.taskLog ? { taskLog: logOfKept(data.taskLog, droppedTasks) } : {}),
     ...(data.recitations ? { recitations: data.recitations.filter((row) => !retired.recitation(row)) } : {}),
+    ...(data.favorites ? { favorites: data.favorites.filter((row) => !retired.ofText(row)) } : {}),
+    ...(data.savedSentences ? { savedSentences: data.savedSentences.filter((row) => !retired.ofText(row)) } : {}),
   }
 }

@@ -193,10 +193,12 @@ export async function copyTextAsOwn(textId: string, title: string, now = Date.no
  * text (DECISIONS #28).
  */
 export async function deleteUserText(textId: string): Promise<void> {
-  await db.transaction('rw', [db.texts, db.segments, db.textStats, db.achievements, db.sessionTemplates, db.tasks, db.taskLog], async () => {
+  await db.transaction('rw', [db.texts, db.segments, db.textStats, db.achievements, db.sessionTemplates, db.tasks, db.taskLog, db.favorites], async () => {
     const text = await db.texts.get(textId)
     if (!text || text.source !== 'user') throw new TextValidationError('notEditable')
     await db.texts.delete(textId)
+    // Its star goes with it; its saved sentences stay, with their words and its title (DECISIONS #154).
+    await db.favorites.delete(textId)
     await db.segments.where('textId').equals(textId).delete()
     await db.textStats.delete(textId)
     await db.achievements.where('textId').equals(textId).delete()

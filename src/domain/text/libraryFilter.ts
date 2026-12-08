@@ -6,7 +6,7 @@ export type SourceFilter = 'all' | 'builtin' | 'user'
 export type SaidFilter = 'all' | 'said' | 'unsaid'
 
 /**
- * What the library shows. It lives in the URL (`/library?area=health&need=sleep&type=prayer&sets=1&said=no&q=…`), so the way back
+ * What the library shows. It lives in the URL (`/library?area=health&need=sleep&type=prayer&sets=1&said=no&fav=1&q=…`), so the way back
  * from a text returns to the same list and a need on a text page is a plain link (DECISIONS #125).
  */
 export interface LibraryFilter {
@@ -18,11 +18,13 @@ export interface LibraryFilter {
   /** Only prayers split into parts (DECISIONS #144). */
   sets: boolean
   said: SaidFilter
+  /** Only the texts starred as favourites (DECISIONS #154). */
+  favorites: boolean
   area?: NeedArea
   need?: NeedId
 }
 
-export const NO_FILTER: LibraryFilter = { query: '', types: [], source: 'all', showHidden: false, sets: false, said: 'all' }
+export const NO_FILTER: LibraryFilter = { query: '', types: [], source: 'all', showHidden: false, sets: false, said: 'all', favorites: false }
 
 const isTextType = (value: string): value is TextType => (TEXT_TYPES as readonly string[]).includes(value)
 
@@ -37,6 +39,7 @@ export function readLibraryFilter(params: URLSearchParams): LibraryFilter {
     showHidden: params.get('hidden') === '1',
     sets: params.get('sets') === '1',
     said: said === 'yes' ? 'said' : said === 'no' ? 'unsaid' : 'all',
+    favorites: params.get('fav') === '1',
     ...parseNeedFilter(params.get('area'), params.get('need')),
   }
 }
@@ -52,6 +55,7 @@ export function libraryFilterParams(filter: LibraryFilter): URLSearchParams {
   if (filter.showHidden) params.set('hidden', '1')
   if (filter.sets) params.set('sets', '1')
   if (filter.said !== 'all') params.set('said', filter.said === 'said' ? 'yes' : 'no')
+  if (filter.favorites) params.set('fav', '1')
   return params
 }
 
@@ -67,8 +71,11 @@ export const matchesSaid = (stats: { repetitions: number } | undefined, said: Sa
 /** Whether anything narrows the list (the results line then offers to clear it). */
 export const isFiltered = (filter: LibraryFilter): boolean => libraryFilterParams(filter).toString() !== ''
 
-/** Where a text page's back arrow goes: the filtered library it was opened from (link state), else the library. */
+/**
+ * Where a text page's back arrow goes: the filtered library or the saved sentences it was opened from (link state),
+ * else the library.
+ */
 export function libraryBackTo(state: unknown): string {
   const backTo = typeof state === 'object' && state !== null ? (state as { backTo?: unknown }).backTo : undefined
-  return typeof backTo === 'string' && /^\/library(\?|$)/.test(backTo) ? backTo : '/library'
+  return typeof backTo === 'string' && /^\/library(\/sentences)?(\?|$)/.test(backTo) ? backTo : '/library'
 }

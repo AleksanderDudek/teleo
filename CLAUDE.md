@@ -79,6 +79,11 @@ npm run typecheck    # tsc -b
   the e2e round trip. Rows of retired features (language dialogues, moved to the separate app Fluentum) and retired builtins
   (the Hail Mary and the rosary decades, DECISIONS #135) are dropped by `src/domain/backup/retired.ts` — in the Dexie
   v4/v7 upgrades and on every restore (`replaceAll`).
+- Favourites (DECISIONS #154): tables `favorites` and `savedSentences` (Dexie v9) — never fields on a text, a re-seed
+  rewrites those rows. Pure rules in `src/domain/favorites/sentences.ts` (`savedFor` finds a sentence by row or words,
+  `groupByText`, `composeDraft`), `src/services/favorites.ts`, hooks `src/hooks/useFavorites.ts`, `StarButton`
+  (`src/components/favorites/`). Favourite texts are the library filter `fav=1`; screen `src/screens/SavedSentences`
+  (`/library/sentences`) composes an own prayer and hands it to the editor as router state (`isComposedDraft`).
 - Leaderboard: no server; friends' cards travel in links (`src/domain/leaderboard/friends.ts`, strict decoding).
 - Sharing (DECISIONS #149–#151): a prayer's link `#/p?k=<builtinKey>` or `#/p?t=<code>` (own prayer packed in the link,
   `src/domain/share/prayerLink.ts`, strict decoding), screen `src/screens/SharedPrayer` (`/p`, open before onboarding;

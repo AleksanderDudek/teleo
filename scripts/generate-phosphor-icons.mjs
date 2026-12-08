@@ -10,6 +10,7 @@ const NAMES = [
   'download-simple', 'export', 'eye', 'eye-slash', 'funnel', 'list', 'list-checks', 'lock-simple',
   'magnifying-glass', 'minus', 'pencil-simple', 'plus', 'push-pin', 'push-pin-slash', 'scissors', 'trash',
   'upload-simple', 'x', 'share-network', 'link', 'arrow-up-right', 'dots-three-vertical', 'plus-square', 'compass',
+  'star', 'note-pencil',
   // status
   'check-circle', 'circle-dashed', 'info', 'question', 'warning', 'warning-circle',
   // tabs and places

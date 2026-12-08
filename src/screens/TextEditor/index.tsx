@@ -1,7 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
+import { Icon } from '@/components/icons/Icon'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -18,6 +19,7 @@ import {
   splitSegmentAt,
   type SegmentIssue,
 } from '@/domain/segmenter'
+import { isComposedDraft, type ComposedDraft } from '@/domain/favorites/sentences'
 import { NEED_AREAS, NEEDS_BY_AREA, needsOf, type NeedId } from '@/domain/text/needs'
 import type { Lang, SplitMode, TextType } from '@/domain/types'
 import { TEXT_TYPES } from '@/domain/types'
@@ -28,29 +30,39 @@ import { SegmentRow } from './SegmentRow'
 
 const joinBody = (segments: readonly string[], mode: SplitMode) => segments.join(mode === 'line' ? '\n' : ' ')
 
+/** A new text put together from favourite sentences arrives with its sentences in the router state (DECISIONS #154). */
+const draftFrom = (state: unknown): ComposedDraft | undefined => {
+  const draft = typeof state === 'object' && state !== null ? (state as { draft?: unknown }).draft : undefined
+  return isComposedDraft(draft) ? draft : undefined
+}
+
 export default function TextEditor() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { textId } = useParams()
+  const location = useLocation()
   const app = useAppSettings()
+  // Read once: the editor keeps what the person changes, whatever the history state says later.
+  const [draft] = useState(() => (textId ? undefined : draftFrom(location.state)))
   const existing = useLiveQuery(() => (textId ? db.texts.get(textId) : undefined), [textId])
 
   const [title, setTitle] = useState('')
   // A new text is what the person came to practise (a prayer for a prayers focus).
-  const [type, setType] = useState<TextType>(app.contentFocus === 'prayers' ? 'prayer' : 'affirmation')
+  const [type, setType] = useState<TextType>(draft?.type ?? (app.contentFocus === 'prayers' ? 'prayer' : 'affirmation'))
   // A text speaks the interface language (one language at a time); an existing text keeps its own.
-  const [lang, setLang] = useState<Lang>(app.uiLang)
-  const [splitMode, setSplitMode] = useState<SplitMode>('sentence')
-  const [body, setBody] = useState('')
+  const [lang, setLang] = useState<Lang>(draft?.lang ?? app.uiLang)
+  // A composed prayer keeps one chosen sentence per line: none split at its commas, none joined to the next.
+  const [splitMode, setSplitMode] = useState<SplitMode>(draft?.splitMode ?? 'sentence')
+  const [body, setBody] = useState(() => (draft ? joinBody(draft.segments, draft.splitMode) : ''))
   /** In the order chosen: the first is the main need, shown on the card. */
   const [needs, setNeeds] = useState<NeedId[]>([])
   const [needsOpen, setNeedsOpen] = useState(false)
-  const [segments, setSegments] = useState<string[]>([])
+  const [segments, setSegments] = useState<string[]>(() => draft?.segments ?? [])
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const loadedFor = useRef<string | null>(null)
   /** True after split/merge/edit: the list, not the textarea, holds the user's intent. */
-  const manual = useRef(false)
+  const manual = useRef(draft !== undefined)
 
   // Load an existing text once (keeps its current segmentation, which may be hand-made).
   useEffect(() => {
@@ -128,7 +140,7 @@ export default function TextEditor() {
   return (
     <>
       <PageHeader
-        backTo={textId ? `/library/${encodeURIComponent(textId)}` : '/library'}
+        backTo={textId ? `/library/${encodeURIComponent(textId)}` : draft ? '/library/sentences' : '/library'}
         rubric={textId ? t('editor.titleEdit') : t('editor.titleNew')}
         title={title.trim() || (textId ? t('editor.titleEdit') : t('editor.titleNew'))}
       />
@@ -141,6 +153,12 @@ export default function TextEditor() {
           void save()
         }}
       >
+        {draft && (
+          <p className="flex items-start gap-3 rounded-2xl bg-gold-soft/40 px-4 py-3 text-sm text-ink">
+            <Icon name="quotes" size={20} className="mt-0.5 shrink-0 text-gold-ink" />
+            {t('favorites.draftNote')}
+          </p>
+        )}
         <Card className="space-y-6">
           <label className="block">
             <span className="mb-2 block font-medium text-ink">{t('editor.fieldTitle')}</span>

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { chipClass } from '@/components/ui/chipClasses'
 import { Dialog } from '@/components/ui/Dialog'
+import { StarButton } from '@/components/favorites/StarButton'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { MemoryStartDialog } from '@/components/MemoryStartDialog'
@@ -12,13 +13,17 @@ import { PrayerShareDialog } from '@/components/share/PrayerShare'
 import { isShareable } from '@/components/share/shareHelpers'
 import { Icon } from '@/components/icons/Icon'
 import { TextTypeIcon } from '@/components/TextTypeIcon'
+import { savedFor } from '@/domain/favorites/sentences'
 import type { MemoryLevel } from '@/domain/memory/mask'
 import { libraryBackTo } from '@/domain/text/libraryFilter'
 import { needsOf } from '@/domain/text/needs'
+import { useIsFavorite, useSavedOfText } from '@/hooks/useFavorites'
 import { useText } from '@/hooks/useText'
+import { cn } from '@/lib/cn'
+import { toggleFavorite, toggleSavedSentence } from '@/services/favorites'
 import { startRun } from '@/services/sessions'
 import { copyTextAsOwn, deleteUserText, setTextArchived } from '@/services/texts'
-import { toast } from '@/stores/ui'
+import { toast, useUiStore } from '@/stores/ui'
 import { Recitations } from './Recitations'
 import { RelatedTexts } from './RelatedTexts'
 import { SetStrip } from './SetStrip'
@@ -45,6 +50,10 @@ export default function TextDetail() {
   const [choosingMemory, setChoosingMemory] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const [sharing, setSharing] = useState(false)
+  const favorite = useIsFavorite(textId)
+  const saved = useSavedOfText(textId)
+  // One toast about favourites at a time: starring sentence after sentence must not pile them up.
+  const lastToast = useRef<string | null>(null)
 
   if (view === undefined) return null
   if (view === null) {
@@ -64,6 +73,31 @@ export default function TextDetail() {
   const lastPracticed = stats?.lastPracticedAt
     ? new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(stats.lastPracticedAt)
     : t('textDetail.never')
+
+  const dismissLast = () => {
+    if (lastToast.current) useUiStore.getState().dismissToast(lastToast.current)
+  }
+  /** A star given says so, with the way to its list; a star taken away only clears that word (DECISIONS #154). */
+  const announce = (given: boolean, title: string, link: { label: string; to: string }) => {
+    dismissLast()
+    lastToast.current = given ? toast({ kind: 'success', title, action: { label: link.label, run: () => navigate(link.to) } }) : null
+  }
+  const toggleStar = async () =>
+    announce(await toggleFavorite(text.id), t('favorites.starred'), { label: t('favorites.seeFavorites'), to: '/library?fav=1' })
+  const toggleSentence = async (segmentId: string) =>
+    announce(await toggleSavedSentence(text.id, segmentId), t('favorites.sentenceSaved'), {
+      label: t('favorites.seeSentences'),
+      to: '/library/sentences',
+    })
+
+  const star = (
+    <StarButton
+      on={favorite === true}
+      onToggle={() => void toggleStar()}
+      label={t('favorites.star')}
+      hint={favorite ? t('favorites.unstarHint') : t('favorites.starHint')}
+    />
+  )
 
   const sayNow = async (memoryLevel?: MemoryLevel) => {
     setStarting(true)
@@ -87,18 +121,22 @@ export default function TextDetail() {
             {t('counts.segments', { count: segments.length })} · {text.source === 'builtin' ? t('library.builtin') : t('library.own')}
           </span>
         }
+        actions={star}
         barAction={
-          isShareable(text) ? (
-            <button
-              type="button"
-              onClick={() => setSharing(true)}
-              aria-label={t('sharePrayer.barLabel')}
-              title={t('sharePrayer.barLabel')}
-              className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sunk active:bg-sunk"
-            >
-              <Icon name="share-network" size={22} />
-            </button>
-          ) : undefined
+          <div className="flex">
+            {star}
+            {isShareable(text) && (
+              <button
+                type="button"
+                onClick={() => setSharing(true)}
+                aria-label={t('sharePrayer.barLabel')}
+                title={t('sharePrayer.barLabel')}
+                className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sunk active:bg-sunk"
+              >
+                <Icon name="share-network" size={22} />
+              </button>
+            )}
+          </div>
         }
       />
 
@@ -148,17 +186,37 @@ export default function TextDetail() {
 
       {/* The text itself first; statistics and achievements below, folded (DECISIONS #128). */}
       <section aria-labelledby="segments-heading" className="mt-8">
-        <h2 id="segments-heading" className="mb-3 text-2xl font-semibold">
+        <h2 id="segments-heading" className="text-2xl font-semibold">
           {t('textDetail.segmentsHeading')}
         </h2>
-        <Card className="p-0">
+        {/* Sentences starred here are the stuff an own prayer is put together from (DECISIONS #154). */}
+        <p className="mt-1 mb-3 flex flex-wrap items-center gap-x-2 text-sm text-ink-soft">
+          <span>{t('favorites.sentenceHint')}</span>
+          {saved && saved.length > 0 && (
+            <Link to="/library/sentences" className="inline-flex min-h-11 items-center gap-1 font-semibold text-gold-ink underline-offset-4 hover:underline">
+              {t('favorites.savedHere', { count: saved.length })}
+              <Icon name="caret-right" size={14} />
+            </Link>
+          )}
+        </p>
+        <Card className="overflow-hidden p-0">
           <ol className="divide-y divide-line">
-            {segments.map((segment, index) => (
-              <li key={segment.id} className="flex gap-4 px-5 py-4">
-                <span className="tabular mt-1 w-5 shrink-0 text-right text-sm font-bold text-gold-ink">{index + 1}</span>
-                <p className="font-serif text-lg leading-snug text-ink">{segment.content}</p>
-              </li>
-            ))}
+            {segments.map((segment, index) => {
+              const on = saved !== undefined && savedFor(saved, text.id, segment) !== undefined
+              return (
+                <li key={segment.id} className={cn('flex items-start gap-3 py-2 pr-2 pl-5 transition-colors', on && 'bg-gold-soft/35')}>
+                  <span className="tabular mt-3 w-5 shrink-0 text-right text-sm font-bold text-gold-ink">{index + 1}</span>
+                  <p className="min-w-0 flex-1 py-2 font-serif text-lg leading-snug text-ink">{segment.content}</p>
+                  <StarButton
+                    on={on}
+                    onToggle={() => void toggleSentence(segment.id)}
+                    label={t('favorites.sentenceStar', { n: index + 1 })}
+                    hint={on ? t('favorites.unsaveSentenceHint') : t('favorites.saveSentenceHint')}
+                    size={20}
+                  />
+                </li>
+              )
+            })}
           </ol>
         </Card>
       </section>

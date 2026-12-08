@@ -140,7 +140,21 @@ function realisticData(): BackupData {
     tasks: [{ id: 'task1', textId: 't1', timesPerDay: 3, startDay: '2026-10-05', endDay: '2026-10-18', createdAt: 1000, archived: false }],
     taskLog: [{ id: 'log1', taskId: 'task1', dayKey: '2026-10-05', runId: 'sr1', timestamp: 1000 }],
     recitations: [RECITATION],
+    favorites: [{ textId: 't1', createdAt: 1000 }],
+    savedSentences: [SAVED],
   }
+}
+
+const SAVED = {
+  id: 'saved1',
+  textId: 't1',
+  segmentId: 's1',
+  order: 0,
+  content: 'Ojcze nasz, który jesteś w niebie.',
+  lang: 'pl' as const,
+  type: 'prayer' as const,
+  title: 'Ojcze nasz',
+  createdAt: 1000,
 }
 
 const RECITATION = {
@@ -188,6 +202,18 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(result.ok && result.backup.data.tasks).toEqual([])
     expect(result.ok && result.backup.data.taskLog).toEqual([])
     expect(result.ok && result.backup.data.recitations).toEqual([])
+    expect(result.ok && result.backup.data.favorites).toEqual([])
+    expect(result.ok && result.backup.data.savedSentences).toEqual([])
+  })
+
+  it('accepts favourites and saved sentences and rejects malformed ones with a precise path (DECISIONS #154)', () => {
+    expect(validateBackup(backupWith({ ...emptyData(), favorites: [{ textId: 't1', createdAt: 1 }], savedSentences: [SAVED] })).ok).toBe(true)
+    expect(validateBackup(backupWith({ ...emptyData(), favorites: [{ textId: 1 }] } as unknown as BackupData))).toMatchObject({
+      path: 'data.favorites[0].textId',
+    })
+    expect(validateBackup(backupWith({ ...emptyData(), savedSentences: [{ ...SAVED, type: 'psalm' }] } as unknown as BackupData))).toMatchObject({
+      path: 'data.savedSentences[0].type',
+    })
   })
 
   it('accepts the recitations of the prayer review and rejects malformed ones with a precise path (DECISIONS #148)', () => {

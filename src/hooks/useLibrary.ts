@@ -10,16 +10,20 @@ export interface LibraryEntry {
   segmentCount: number
   /** First active segment, used as a preview line. */
   preview: string
+  /** Starred as a favourite (DECISIONS #154). */
+  favorite: boolean
 }
 
 /** The texts of one language with their stats and active segment counts, kept live. `undefined` while loading. */
 export function useLibrary(lang: Lang): LibraryEntry[] | undefined {
   return useLiveQuery(async () => {
-    const [texts, stats, segments] = await Promise.all([
+    const [texts, stats, segments, favorites] = await Promise.all([
       db.texts.toArray(),
       db.textStats.toArray(),
       db.segments.toArray(),
+      db.favorites.toArray(),
     ])
+    const favoriteIds = new Set(favorites.map((row) => row.textId))
     const statsById = new Map(stats.map((s) => [s.textId, s]))
     const counts = new Map<string, number>()
     const previews = new Map<string, { order: number; content: string }>()
@@ -36,6 +40,7 @@ export function useLibrary(lang: Lang): LibraryEntry[] | undefined {
         stats: statsById.get(text.id),
         segmentCount: counts.get(text.id) ?? 0,
         preview: previews.get(text.id)?.content ?? '',
+        favorite: favoriteIds.has(text.id),
       }))
       .sort((a, b) => a.text.title.localeCompare(b.text.title))
   }, [lang])
