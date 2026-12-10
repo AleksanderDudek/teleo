@@ -22,6 +22,9 @@ function revises(earlier: readonly string[], later: readonly string[]): boolean 
   return kept >= 2 && later.length >= earlier.length && startsWith(later, earlier.slice(0, kept))
 }
 
+/** Reports in a row, each growing the one before, that show the same words being said again. */
+const SAID_AGAIN_REPORTS = 3
+
 /**
  * Some recognisers report one utterance cumulatively in continuous mode: WebKit (Safari, every iOS browser) and the
  * Chrome-family recognisers on Android, which add a new — often already final — result for every growth step
@@ -29,13 +32,28 @@ function revises(earlier: readonly string[], later: readonly string[]): boolean 
  * would look like the user repeated words (→ "extra word" rejections), so each result that grows or revises the one
  * before replaces it, and one that repeats or shortens it is dropped. Apply it only to such recognisers: elsewhere
  * two identical results mean a genuine repetition.
+ *
+ * The same words said again (a text that repeats a sentence) grow anew from their first words: reports that open
+ * with at most half of the last kept words and then grow, three in a row, are a new utterance — not a late copy, which
+ * comes once and holds most of the words (DECISIONS #156).
  */
 export function collapseCumulative(results: readonly ResultSnapshot[]): ResultSnapshot[] {
   const kept: ResultSnapshot[] = []
+  /** Dropped reports since the last kept one, each growing the one before: the same words, maybe said again. */
+  let again: string[][] = []
   for (const result of results) {
     const words = wordsOf(result)
     const previous = wordsOf(kept.at(-1))
-    if (previous.length > 0 && words.length <= previous.length && startsWith(previous, words)) continue
+    if (previous.length > 0 && words.length <= previous.length && startsWith(previous, words)) {
+      const before = again.at(-1)
+      if (before && grows(before, words)) again.push(words)
+      else again = words.length * 2 <= previous.length ? [words] : []
+      if (again.length < SAID_AGAIN_REPORTS) continue
+      again = []
+      kept.push(result)
+      continue
+    }
+    again = []
     if (grows(previous, words) || revises(previous, words)) kept.pop()
     kept.push(result)
   }

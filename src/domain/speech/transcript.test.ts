@@ -39,6 +39,24 @@ describe('transcripts', () => {
     expect(bestTranscript(collapseCumulative([r(true, 'I am calm'), r(true, 'and focused')]))).toBe('I am calm and focused')
   })
 
+  it('keeps the same words said again: they grow anew from their first words (a prayer that repeats a sentence)', () => {
+    const chain = [r(true, 'Jestem'), r(true, 'Jestem spokojny'), r(true, 'Jestem spokojny i pewny siebie')]
+    // Two steps are not enough yet: a late copy and one more report look the same.
+    expect(bestTranscript(collapseCumulative([...chain, ...chain.slice(0, 2)]))).toBe('Jestem spokojny i pewny siebie')
+    expect(bestTranscript(collapseCumulative([...chain, ...chain]))).toBe('Jestem spokojny i pewny siebie Jestem spokojny i pewny siebie')
+  })
+
+  it('keeps the sentence before when the next one opens with the same words (Android growth steps)', () => {
+    const first = [r(true, 'Ojcze'), r(true, 'Ojcze dziękuję'), r(true, 'Ojcze dziękuję Ci'), r(true, 'Ojcze dziękuję Ci za wszystko')]
+    const next = [r(true, 'Ojcze'), r(true, 'Ojcze dziękuję'), r(true, 'Ojcze dziękuję Ci'), r(true, 'Ojcze dziękuję Ci za'), r(true, 'Ojcze dziękuję Ci za zdrowie')]
+    expect(bestTranscript(collapseCumulative([...first, ...next]))).toBe('Ojcze dziękuję Ci za wszystko Ojcze dziękuję Ci za zdrowie')
+  })
+
+  it('does not take a late copy that grows again from most of the words for the same words said again', () => {
+    const results = [r(true, 'I'), r(true, 'I am'), r(true, 'I am calm and focused'), r(true, 'I am calm'), r(true, 'I am calm and'), r(true, 'I am calm and focused')]
+    expect(bestTranscript(collapseCumulative(results))).toBe('I am calm and focused')
+  })
+
   it('tells cumulative reports by a chain of three growing results, not by one repeated start', () => {
     expect(showsGrowth([r(true, 'I'), r(true, 'I am'), r(false, 'I am calm')])).toBe(true)
     expect(showsGrowth([r(true, 'Hail Mary'), r(true, 'Hail Mary full of grace')])).toBe(false)

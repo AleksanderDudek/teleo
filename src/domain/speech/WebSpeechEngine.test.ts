@@ -277,6 +277,43 @@ describe('WebSpeechEngine', () => {
     ])
   })
 
+  it('hears a sentence said again on Android when the text repeats it, even after a misheard first word', async () => {
+    const tracker = createLiveTracker({ lang: 'pl' })
+    const sentence = 'Boże Ojcze, dziękuję Ci za to, że spełniłeś wszystkie moje marzenia.'
+    const events: LiveEvent[] = []
+    let next = 0
+    const take = (found: LiveEvent[]) => {
+      events.push(...found)
+      if (found.some((event) => event.type === 'accepted') && ++next < 3) take(tracker.setTarget({ entryIndex: next, source: sentence }))
+    }
+    const e = engine(ANDROID_UA)
+    await e.start({ lang: 'pl-PL', continuous: true, onTranscript: (text, _final, others) => take(tracker.update(text, others)) })
+    take(tracker.setTarget({ entryIndex: 0, source: sentence }))
+    // Android: one new final result per growth step of an utterance, all kept in the list.
+    const words = 'Boże Ojcze dziękuję Ci za to że spełniłeś wszystkie moje marzenia'.split(' ')
+    const growth = words.map((_, i): [boolean, string] => [true, words.slice(0, i + 1).join(' ')])
+    const heard: Array<[boolean, string]> = []
+    const say = (steps: Array<[boolean, string]>) => {
+      for (const step of steps) {
+        heard.push(step)
+        last().emit(...heard)
+      }
+    }
+    say(growth)
+    // The second time the first word is misheard, then corrected in place.
+    heard.push([false, 'Może'])
+    last().emit(...heard)
+    heard[heard.length - 1] = growth[0]!
+    last().emit(...heard)
+    say(growth.slice(1))
+    say(growth)
+    expect(events.filter((event) => event.type !== 'progress')).toMatchObject([
+      { type: 'accepted', entryIndex: 0 },
+      { type: 'accepted', entryIndex: 1 },
+      { type: 'accepted', entryIndex: 2 },
+    ])
+  })
+
   it('learns that results are cumulative when the user agent does not say Android', async () => {
     const transcripts: string[] = []
     const e = engine(ANDROID_DESKTOP_SITE_UA)
