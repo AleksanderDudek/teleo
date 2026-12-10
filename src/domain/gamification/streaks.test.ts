@@ -354,6 +354,11 @@ describe('nextDayRepetitions', () => {
     expect(nextDayRepetitions(prev, '2026-09-25')).toEqual({ dayRepetitions: 1, bestDayRepetitions: 12 })
   })
 
+  it('keeps counting when today lies before the last day (day start or time zone changed)', () => {
+    const prev = { dayRepetitions: 4, bestDayRepetitions: 4, lastDayKey: '2026-03-11' }
+    expect(nextDayRepetitions(prev, '2026-03-10')).toEqual({ dayRepetitions: 5, bestDayRepetitions: 5 })
+  })
+
   it('counts a row written before the counter existed from 0', () => {
     expect(nextDayRepetitions({ lastDayKey: '2026-09-25' }, '2026-09-25')).toEqual({ dayRepetitions: 1, bestDayRepetitions: 1 })
   })
