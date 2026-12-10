@@ -145,7 +145,7 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.ts',
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,mp3}'],
         // Never precached: install-sheet screenshots, the link-preview picture (for the networks' crawlers only),
         // and the Whisper runtime (tens of MB, cached at runtime by `src/sw.ts`).
         globIgnores: ['screenshots/**', 'og.jpg', '**/ort/**'],
