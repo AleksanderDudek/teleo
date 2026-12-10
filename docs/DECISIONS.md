@@ -1196,3 +1196,22 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       arrival): split by line so no sentence is split at its commas or joined to the next, a prayer unless every
       sentence is from an affirmation. The person only gives it a title and can still change everything; it is then an
       own text like any other (sharing, tasks, sessions, review).
+
+## A prayer of thanks for fulfilled dreams (owner request, 2026-12-10)
+
+155. **The owner's own Polish prayer of thanks joins the library with an English translation** (*Dziękczynienie za
+    spełnione marzenia* / *Thanksgiving for Fulfilled Dreams*, `*.dreams-fulfilled`, 34 sentences each). Like #141–#142
+    it belongs to no series: no prefix, no tag. Needs *Thanksgiving & joy* (first) and *Breakthrough*.
+    - **The repetition is the prayer**: one opening in the name of Jesus Christ, then the same thanks eleven times to God
+      the Father, eleven to Jesus Christ and eleven to the Holy Spirit — kept as 33 sentences, not folded into a count,
+      so a full pass is one text repetition (#22) and the player shows where one is. The note says so, so the repeats
+      do not read as a mistake. The tracker never swallows a genuine repetition (#41).
+    - **The Polish is the owner's wording**, punctuated: a comma after each address (*Boże Ojcze, dziękuję Ci …*) and
+      before *co jest*; the owner's dash after *W imię Jezusa Chrystusa* becomes the library's em dash. *Spełniłeś* is
+      said to God, so no sentence shows the speaker's gender: no m/f/n forms (#26).
+    - **The English** keeps the perfect tense of the thanks (*I thank you that you have fulfilled all my dreams*) and
+      *Father God* for *Boże Ojcze* (#141).
+    - **Known limit**: on recognisers that report cumulatively (Chrome-family on Android), #131 drops a result that
+      repeats the one before within the same recognition run, so a second identical sentence may not be heard until the
+      run restarts; iOS restarts per phrase, desktop keeps repeats, tap mode starts fresh each time. To be checked on an
+      Android phone. `SEED_VERSION` 18.

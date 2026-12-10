@@ -6,6 +6,9 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **A new prayer, *Thanksgiving for Fulfilled Dreams*** (*Dziękczynienie za spełnione marzenia*): in the name of
+  Jesus Christ, thanks for every dream fulfilled, said eleven times to God the Father, to Jesus Christ and to the Holy
+  Spirit. In Polish and English, under *Thanksgiving & joy*.
 - **Favourites.** Star a prayer on its page and find it under *Favourites* in the library (it also comes first
   under *Start here*). Star single sentences in any prayer to keep them; *Favourite sentences* lists them by prayer.
   Tap the ones you want in the order you want to pray them, set the order, and open them in the editor as your own
