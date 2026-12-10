@@ -14,6 +14,7 @@ import { Button, ButtonLink, IconButton } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { ProgressBar } from '@/components/ui/Progress'
 import { goldenMultiplier } from '@/domain/gamification'
+import { fanfarePlan } from '@/domain/feedback/fanfare'
 import { utteranceSilenceMs } from '@/domain/live/pauses'
 import { buildDiff, coverageNeeded, evaluate, type DiffPart, type MatchResult } from '@/domain/matcher'
 import { firstTryCombo } from '@/domain/session'
@@ -27,12 +28,13 @@ import { useSpeechEngine } from '@/hooks/useSpeechEngine'
 import { useTapCapture } from '@/hooks/useTapCapture'
 import { useWakeLock } from '@/hooks/useWakeLock'
 import { cn } from '@/lib/cn'
-import { playChime, unlockAudio } from '@/lib/sound'
+import { playChime, preloadFanfare, unlockAudio } from '@/lib/sound'
 import { speak, stopSpeaking, ttsSupported } from '@/lib/tts'
 import { finishRun, markHinted, pauseRun, PracticeError, recordAttempt, skipEntry } from '@/services/practice'
 import { updateAppSettings } from '@/services/settings'
 import { useAppSettings } from '@/stores/settings'
 import { celebrationLines } from './celebrate'
+import { GoalFanfare } from './GoalFanfare'
 import { repetitionLabel } from './repetition'
 import { SegmentStage } from './SegmentStage'
 import { useLiveSession, type LiveSentence } from './useLiveSession'
@@ -66,6 +68,15 @@ interface Feedback {
   result: MatchResult
   diff: DiffPart[]
   message: string
+}
+
+/** The fanfare on screen, and what to give back when it closes (DECISIONS #159). */
+interface FanfareState {
+  goalDays: number
+  /** Live listening was on: start it again. */
+  resumeLive: boolean
+  /** Tap mode hands-free: listen for the next sentence. */
+  resumeTap: boolean
 }
 
 function Player({ data }: { data: PlayerData }) {
@@ -107,6 +118,12 @@ function Player({ data }: { data: PlayerData }) {
   const [busy, setBusy] = useState(false)
   const [speaking, setSpeaking] = useState(false)
   const [hint, setHint] = useState(false)
+  const [fanfare, setFanfare] = useState<FanfareState | null>(null)
+  /** Read by callbacks that outlive a render (verdicts, timers). */
+  const fanfareRef = useRef<FanfareState | null>(null)
+  /** The run ended while the fanfare played: go to the summary once it closes. */
+  const finishAfterFanfare = useRef(false)
+  const spokenIndex = useRef(-1)
   const allowLeave = useRef(false)
   const finishing = useRef(false)
   const timers = useRef<number[]>([])
@@ -127,6 +144,17 @@ function Player({ data }: { data: PlayerData }) {
     navigate(`/play/${run.id}/summary`, { replace: true })
   }, [navigate, run.id])
 
+  /** Ends the run — after the fanfare when one is playing, which the summary would otherwise cut short. */
+  const finishWhenCelebrated = async () => {
+    if (fanfareRef.current) finishAfterFanfare.current = true
+    else await finish()
+  }
+
+  // Today's fanfare is fetched while the goal is still ahead, so it starts at once (DECISIONS #159).
+  useEffect(() => {
+    if (app.sounds && !data.goalReachedToday) preloadFanfare(fanfarePlan(data.goalDays + 1))
+  }, [app.sounds, data.goalReachedToday, data.goalDays])
+
   /** Stores a verdict; returns whether the session just reached its end. */
   const record = async (entryIndex: number, result: MatchResult, durationMs: number, engineId: EngineId): Promise<boolean> => {
     const outcome = await recordAttempt({ runId: run.id, entryIndex, evaluation: result, engine: engineId, durationMs })
@@ -140,7 +168,8 @@ function Player({ data }: { data: PlayerData }) {
       setFeedback(null)
       const combo = firstTryCombo(outcome.run.entries, entryIndex)
       setGain({ xp: outcome.xpGained, golden: outcome.golden > 1, combo, accuracy: outcome.accuracy })
-      if (app.sounds) playChime(outcome.goalReached || outcome.levelUp ? 'goal' : outcome.textCompleted ? 'text' : 'sentence', Math.max(0, combo - 1))
+      if (outcome.goalReached) openFanfare(outcome.goalDays ?? data.goalDays + 1)
+      else if (app.sounds) playChime(outcome.levelUp ? 'goal' : outcome.textCompleted ? 'text' : 'sentence', Math.max(0, combo - 1))
       setPraiseKey((k) => k + 1)
       return outcome.run.cursor >= total
     }
@@ -160,7 +189,7 @@ function Player({ data }: { data: PlayerData }) {
       const ended = await record(entryIndex, result, durationMs, 'webspeech')
       if (ended) {
         liveSession.stop()
-        await finish()
+        await finishWhenCelebrated()
       }
     },
   })
@@ -177,8 +206,8 @@ function Player({ data }: { data: PlayerData }) {
     setBusy(true)
     try {
       const ended = await record(index, result, speech.durationMs, speech.engine)
-      if (ended) await finish()
-      else if (result.accepted && app.handsFree && !app.listenFirst) later(() => void capture.start(), AUTO_LISTEN_DELAY_MS)
+      if (ended) await finishWhenCelebrated()
+      else if (result.accepted && app.handsFree && !app.listenFirst && !fanfareRef.current) later(() => void capture.start(), AUTO_LISTEN_DELAY_MS)
     } finally {
       setBusy(false)
     }
@@ -203,6 +232,30 @@ function Player({ data }: { data: PlayerData }) {
     capture.cancel()
   }
 
+  /** The daily goal is met: pause the microphone as listen-first does, and celebrate (DECISIONS #159). */
+  const openFanfare = (goalDays: number) => {
+    const state: FanfareState = {
+      goalDays,
+      resumeLive: live && liveSession.phase !== 'idle',
+      resumeTap: !live && app.handsFree && !app.listenFirst,
+    }
+    fanfareRef.current = state
+    spokenIndex.current = -1 // listen-first reads the next sentence once the fanfare is over
+    stopAll()
+    setFanfare(state)
+  }
+
+  const closeFanfare = () => {
+    const state = fanfareRef.current
+    fanfareRef.current = null
+    setFanfare(null)
+    if (finishAfterFanfare.current) return void finish()
+    // Never open the microphone in the background (the overlay may close by itself while the page is hidden).
+    if (document.visibilityState === 'hidden') return
+    if (state?.resumeLive) void liveSession.start()
+    else if (state?.resumeTap) later(() => void capture.start(), AUTO_LISTEN_DELAY_MS)
+  }
+
   // --- listen first (spec §7.3) -------------------------------------------------
   /** Reads the current sentence aloud with the microphone paused, so it can't hear itself. */
   const readAloud = async (auto: boolean) => {
@@ -214,6 +267,8 @@ function Player({ data }: { data: PlayerData }) {
     setSpeaking(true)
     await speak(segment.content, SPEECH_LANG[lang])
     setSpeaking(false)
+    // The goal was met while this was read: the fanfare gives the microphone back when it closes.
+    if (fanfareRef.current) return
     if (resumeLive) void liveSession.start()
     else if (resumeTap) void capture.start()
   }
@@ -221,12 +276,11 @@ function Player({ data }: { data: PlayerData }) {
   useLayoutEffect(() => {
     readAloudRef.current = readAloud
   })
-  const spokenIndex = useRef(-1)
   useEffect(() => {
-    if (!app.listenFirst || finished || spokenIndex.current === index) return
+    if (!app.listenFirst || finished || fanfare || spokenIndex.current === index) return
     spokenIndex.current = index
     void readAloudRef.current(true)
-  }, [app.listenFirst, finished, index])
+  }, [app.listenFirst, finished, index, fanfare])
   useEffect(() => () => stopSpeaking(), [])
 
   // --- memory mode --------------------------------------------------------------
@@ -237,7 +291,7 @@ function Player({ data }: { data: PlayerData }) {
   }
 
   const toggleMic = () => {
-    if (busy || finished || speaking) return
+    if (busy || finished || speaking || fanfareRef.current) return
     unlockAudio()
     const idle = live ? liveSession.phase === 'idle' : capture.phase === 'idle'
     if (idle && !app.speechPrivacyAcknowledged) return setAskPrivacy(true)
@@ -557,6 +611,7 @@ function Player({ data }: { data: PlayerData }) {
           </>
         }
       />
+      {fanfare && <GoalFanfare goalDays={fanfare.goalDays} sounds={app.sounds} onClose={closeFanfare} />}
     </div>
   )
 }
