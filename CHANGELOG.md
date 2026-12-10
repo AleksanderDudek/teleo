@@ -6,6 +6,11 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **A new prayer, *The Power of the Spirit in Me*** (*Moc Ducha we mnie*): a declaration, in the first person, of what
+  Scripture says the Holy Spirit does in you — the same Spirit who raised Jesus lives in me, I am more than a
+  conqueror, greater is the one in me — and thanks to the Father, Jesus Christ and the Holy Spirit for power, victory,
+  the desires of your heart and dreams come true. In Polish and English, under *Faith & identity*; the verses are in
+  its note.
 - **A new prayer, *Thanksgiving for Fulfilled Dreams*** (*Dziękczynienie za spełnione marzenia*): in the name of
   Jesus Christ, thanks for every dream fulfilled, said eleven times to God the Father, to Jesus Christ and to the Holy
   Spirit. In Polish and English, under *Thanksgiving & joy*.

@@ -1235,3 +1235,25 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - **Trade-off**: the first two reports of a sentence said again (a word or two) show a moment later. A recogniser
       that sends the repeated sentence whole in one or two reports is still taken for a late copy — only a new
       recognition run helps there. Desktop Chrome, Edge and Opera keep their results as they come, unchanged.
+
+## The power of the Spirit in me (owner request, 2026-12-10)
+
+157. **A declaration of the Holy Spirit's power, with thanks, joins the library in Polish and English** (*Moc Ducha we
+    mnie — wyznanie i dziękczynienie* / *The Power of the Spirit in Me — Declaration and Thanksgiving*,
+    `*.spirit-power`, 59 sentences each). Asked for "like *Dziękczynienie za spełnione marzenia* (#155)": first the
+    strongest biblical affirmations of the Spirit whom Jesus gave and of God's power, then thanks for power, victory,
+    the desires of the heart and fulfilled dreams. Like #141–#142 and #155 it belongs to no series: no prefix, no tag.
+    Needs *Faith & identity* (first), *Thanksgiving & joy*, *Scripture*.
+    - **Wording chosen with the owner**: 45 verses (Rom 8, 1 Cor, 2 Cor, Eph 1–3, John 7/14/16, 1 John, Isaiah …)
+      gathered, phrased in modern Polish, then turned into the first person; the owner dropped one (2 Cor 4:7, the
+      treasure in jars of clay). Paraphrases are our own — no modern copyrighted translation is quoted. Verse
+      references go to the note (no digits in sentences, #132), in prayer order.
+    - **The opening and the thanks follow #155**: *W imię Jezusa Chrystusa — Boże Ojcze, Stwórco wszystkiego, co jest …*;
+      the thanks go to the Father, to Jesus Christ (who gave the Spirit, John 16:7) and to the Holy Spirit, four each,
+      plus one thanks for *far more than I ask* (Eph 3:20) and a doxology. Each is said once, not eleven times.
+    - **Few gendered forms**: sentences were phrased so that the speaker's gender rarely shows (*Duch Święty zstąpił na
+      mnie i dał mi swoją moc* instead of *Otrzymałem moc*); two keep m/f/n variants (*Jestem pełen / pełna mocy …*,
+      *Narodziłem / Narodziłam się z Boga …*), the neutral one says it without a participle (#26).
+    - **English thanks for dreams say *made all my dreams come true***, not #155's *fulfilled all my dreams*: three
+      identical sentences would make the duplicate check (#130) take the new prayer for a copy of the four distinct
+      sentences of #155. The Polish already differs (#155 says *dziękuję Ci za to, że …*). `SEED_VERSION` 19.
