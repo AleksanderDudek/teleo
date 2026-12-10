@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TFunction } from 'i18next'
+import { FANFARE_QUIPS } from '@/domain/feedback/fanfare'
 import { ACHIEVEMENT_RULES } from '@/domain/gamification'
 import { achievementQuip } from './dynamic'
 import en from './en.json'
@@ -9,6 +10,12 @@ const lookup = (dict: unknown, path: string) =>
   path.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], dict)
 
 describe('runtime translation keys', () => {
+  it('has every fanfare line in both languages', () => {
+    for (const dict of [en, pl]) {
+      for (let n = 1; n <= FANFARE_QUIPS; n++) expect(typeof lookup(dict, `fanfare.quips.${n}`)).toBe('string')
+    }
+  })
+
   it('every achievement rule has a name, a description and a quip in both languages', () => {
     const missing = ACHIEVEMENT_RULES.flatMap((rule) =>
       [en, pl].flatMap((dict, i) =>

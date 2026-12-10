@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next'
+import { fanfarePlan } from '@/domain/feedback/fanfare'
 import { toRoman } from '@/domain/gamification'
 import type { AchievementRule } from '@/domain/gamification'
 import { indexForSearch, type SearchIndex } from '@/domain/text/librarySearch'
@@ -23,6 +24,11 @@ export function achievementDescription(t: TFunction, ruleId: string, textTitle?:
 /** The line of humour shown once an achievement is unlocked (DECISIONS #158). */
 export function achievementQuip(t: TFunction, ruleId: string): string {
   return tKey(t, `achievements.${ruleId}.quip`)
+}
+
+/** The fanfare's line of the day (DECISIONS #159). */
+export function fanfareQuip(t: TFunction, goalDays: number): string {
+  return tKey(t, `fanfare.quips.${fanfarePlan(goalDays).quip}`)
 }
 
 export function tierName(t: TFunction, tier: AchievementRule['tier']): string {
