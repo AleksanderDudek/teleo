@@ -184,3 +184,21 @@ export function nextTextDayStreak(
   if (days <= 0) return { current, best, lastDayKey }
   return saidToday(days === 1 ? current + 1 : 1)
 }
+
+export interface DayRepetitions {
+  dayRepetitions: number
+  bestDayRepetitions: number
+}
+
+/**
+ * Per-text "said N times today" (`text.day.*`, DECISIONS #158), updated when a full text is settled on `today` —
+ * before `lastDayKey` moves, so it still names the day of the previous repetition: the same day → +1, any other
+ * day → 1. Rows written before the counter existed count from 0.
+ */
+export function nextDayRepetitions(
+  prev: { dayRepetitions?: number; bestDayRepetitions?: number; lastDayKey?: DayKey },
+  today: DayKey,
+): DayRepetitions {
+  const dayRepetitions = prev.lastDayKey === today ? (prev.dayRepetitions ?? 0) + 1 : 1
+  return { dayRepetitions, bestDayRepetitions: Math.max(prev.bestDayRepetitions ?? 0, dayRepetitions) }
+}
