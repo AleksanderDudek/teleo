@@ -1214,4 +1214,24 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - **Known limit**: on recognisers that report cumulatively (Chrome-family on Android), #131 drops a result that
       repeats the one before within the same recognition run, so a second identical sentence may not be heard until the
       run restarts; iOS restarts per phrase, desktop keeps repeats, tap mode starts fresh each time. To be checked on an
-      Android phone. `SEED_VERSION` 18.
+      Android phone. `SEED_VERSION` 18. — Seen on the owner's phone the same day, fixed by #156.
+
+## A sentence said again on a phone (owner report, 2026-12-10)
+
+156. **A sentence the text repeats is heard again on recognisers that report cumulatively.** Owner report on
+    *Thanksgiving for Fulfilled Dreams* (#155): the first of identical sentences in a row was taken, the next one
+    started to show, vanished and was never heard; switching the microphone off and on helped. Cause: live mode keeps
+    one recognition run (#39), and `collapseCumulative` (#131) dropped every result that repeats or shortens the last
+    one it kept, as a late copy. Said again, a sentence arrives as reports of its growth (*Boże*, *Boże Ojcze*, …) — each
+    of them a prefix of the sentence before, so all were dropped; a misheard first word (*Może*) showed until the
+    recogniser corrected it into a prefix. A new recognition run starts from an empty list, hence the workaround.
+    - **The same words said again grow anew from their first words.** Dropped reports in a row, each growing the one
+      before and opening with at most half of the last kept words, are a new utterance once there are three of them
+      (`SAID_AGAIN_REPORTS`, as `showsGrowth` asks three reports for cumulative reporting). A late copy comes once and
+      holds most of the words, so it is still dropped; a revision that grows again from most of the words too.
+    - **The same rule keeps the sentence before** when the next one opens with its words (*Ojcze, dziękuję Ci za
+      wszystko* → *Ojcze, dziękuję Ci za zdrowie*): its growth reports used to be dropped until one counted as a revision
+      of the sentence before and replaced it.
+    - **Trade-off**: the first two reports of a sentence said again (a word or two) show a moment later. A recogniser
+      that sends the repeated sentence whole in one or two reports is still taken for a late copy — only a new
+      recognition run helps there. Desktop Chrome, Edge and Opera keep their results as they come, unchanged.

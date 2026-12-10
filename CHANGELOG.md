@@ -61,6 +61,9 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Changed
 
+- **A sentence said again is heard again on Android.** In a prayer that repeats a sentence, the repeats no longer
+  start to show and vanish in live mode until you switch the microphone off and on. A sentence that opens with the
+  words of the one before no longer pushes that one out either.
 - **Gentle checking lets you pray in your own words too.** Words you add between the words of a prayer no longer fail
   a sentence — it passes when 60% of its words were said in their order — and starting a sentence again is not a
   failed try. In Polish, a word heard in another form (*Jezusie* for *Jezusa*) counts as said. Strict checking keeps
