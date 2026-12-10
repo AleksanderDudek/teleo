@@ -273,3 +273,17 @@ describe('repetitions in one day and goal days (DECISIONS #158, #159)', () => {
     expect(second.at(-1)).toMatchObject({ goalReached: true, goalDays: 2 })
   })
 })
+
+describe('frequency achievements (DECISIONS #158)', () => {
+  it('a prayer said ten times in a day earns its day, repetition and goal achievements', async () => {
+    const id = builtinTextId('pl.chwala-ojcu')
+    const template = await createTemplate('Dziesiątka', [{ textId: id, repeat: 10 }])
+    const run = await startRun({ kind: 'template', templateId: template.id }, at(25))
+    await speakAll(run, at(25))
+    const keys = await unlockedKeys()
+    const expected = [`text.reps.3:${id}`, `text.day.10:${id}`, 'reps.total.10', 'goal.days.1']
+    expect(expected.filter((key) => !keys.has(key))).toEqual([])
+    expect(keys.has(`text.reps.12:${id}`)).toBe(false) // ten, not twelve
+    expect(keys.has('weekly.5of7.x1')).toBe(false) // one day is not a week
+  })
+})

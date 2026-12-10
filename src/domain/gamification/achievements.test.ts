@@ -107,7 +107,51 @@ const ADDED_GLOBAL_RULES: SpecRow<GlobalMetric>[] = [
   ['bible.whole', 'bibleWhole', 1, 'diamond', 'bible'],
 ]
 
-const SPEC_HIDDEN = ['comeback', 'time.evening.7', 'time.morning.7']
+/** Owner request 2026-12-10: frequency, repetitions and regularity (DECISIONS #158). */
+const FREQUENCY_TEXT_RULES: SpecRow<TextMetric>[] = [
+  ['text.reps.3', 'textRepetitions', 3, 'bronze', 'text'],
+  ['text.reps.12', 'textRepetitions', 12, 'bronze', 'text'],
+  ['text.reps.77', 'textRepetitions', 77, 'silver', 'text'],
+  ['text.reps.153', 'textRepetitions', 153, 'gold', 'text'],
+  ['text.day.10', 'textBestDayRepetitions', 10, 'silver', 'text'],
+  ['text.day.25', 'textBestDayRepetitions', 25, 'gold', 'text'],
+]
+
+const FREQUENCY_GLOBAL_RULES: SpecRow<GlobalMetric>[] = [
+  ['streak.40', 'bestStreak', 40, 'gold', 'streak'],
+  ['streak.1000', 'bestStreak', 1000, 'diamond', 'streak'],
+  ['weekly.5of7.x1', 'weeklyRhythmBest', 1, 'bronze', 'consistency'],
+  ['weekly.5of7.x12', 'weeklyRhythmBest', 12, 'platinum', 'consistency'],
+  ['weekly.5of7.x52', 'weeklyRhythmBest', 52, 'diamond', 'consistency'],
+  ['goal.days.1', 'goalDays', 1, 'bronze', 'consistency'],
+  ['goal.days.7', 'goalDays', 7, 'bronze', 'consistency'],
+  ['goal.days.100', 'goalDays', 100, 'platinum', 'consistency'],
+  ['goal.days.365', 'goalDays', 365, 'diamond', 'consistency'],
+  ['goal.streak.3', 'goalStreakBest', 3, 'bronze', 'consistency'],
+  ['goal.streak.7', 'goalStreakBest', 7, 'silver', 'consistency'],
+  ['goal.streak.21', 'goalStreakBest', 21, 'gold', 'consistency'],
+  ['goal.streak.40', 'goalStreakBest', 40, 'platinum', 'consistency'],
+  ['days.10', 'activeDays', 10, 'bronze', 'consistency'],
+  ['days.40', 'activeDays', 40, 'silver', 'consistency'],
+  ['days.100', 'activeDays', 100, 'gold', 'consistency'],
+  ['days.365', 'activeDays', 365, 'platinum', 'consistency'],
+  ['days.1000', 'activeDays', 1000, 'diamond', 'consistency'],
+  ['month.full.1', 'fullMonths', 1, 'gold', 'consistency'],
+  ['month.full.12', 'fullMonths', 12, 'diamond', 'consistency'],
+  ['reps.total.10', 'totalRepetitions', 10, 'bronze', 'volume'],
+  ['reps.total.100', 'totalRepetitions', 100, 'silver', 'volume'],
+  ['reps.total.1000', 'totalRepetitions', 1000, 'gold', 'volume'],
+  ['reps.total.10000', 'totalRepetitions', 10000, 'platinum', 'volume'],
+  ['day.sessions.3', 'dailySessionsMax', 3, 'silver', 'sessions'],
+  ['day.sessions.7', 'dailySessionsMax', 7, 'gold', 'sessions'],
+  ['sunday.4', 'activeSundays', 4, 'bronze', 'time'],
+  ['sunday.52', 'activeSundays', 52, 'gold', 'time'],
+  ['hours.both.1', 'morningAndEveningDays', 1, 'bronze', 'time'],
+  ['hours.both.30', 'morningAndEveningDays', 30, 'gold', 'time'],
+  ['freeze.1', 'frozenDays', 1, 'bronze', 'other'],
+]
+
+const SPEC_HIDDEN = ['comeback', 'freeze.1', 'text.day.25', 'time.evening.7', 'time.morning.7']
 
 function specRule(scope: 'global' | 'text') {
   return ([id, metric, threshold, tier, category]: SpecRow<GlobalMetric | TextMetric>) => ({
@@ -136,7 +180,7 @@ function globalMetrics(values: Partial<Record<GlobalMetric, number>> = {}) {
 }
 
 function textMetrics(values: Partial<Record<TextMetric, number>> = {}): Record<TextMetric, number> {
-  return { textRepetitions: 0, textBestDayStreak: 0, textFlawless: 0, textMemoryRuns: 0, ...values }
+  return { textRepetitions: 0, textBestDayStreak: 0, textFlawless: 0, textMemoryRuns: 0, textBestDayRepetitions: 0, ...values }
 }
 
 describe('ACHIEVEMENT_RULES', () => {
@@ -147,9 +191,20 @@ describe('ACHIEVEMENT_RULES', () => {
       ...SPEC_TEXT_RULES.map(specRule('text')),
       ...SPEC_GLOBAL_RULES.map(specRule('global')),
       ...ADDED_GLOBAL_RULES.map(specRule('global')),
+      ...FREQUENCY_TEXT_RULES.map(specRule('text')),
+      ...FREQUENCY_GLOBAL_RULES.map(specRule('global')),
     ]
-    expect(ACHIEVEMENT_RULES).toHaveLength(65)
+    expect(ACHIEVEMENT_RULES).toHaveLength(102)
     expect([...ACHIEVEMENT_RULES].sort(byId)).toEqual(expected.sort(byId))
+  })
+
+  it('lists each family of achievements in rising thresholds, as the gallery shows them', () => {
+    const families = new Map<string, number[]>()
+    for (const r of ACHIEVEMENT_RULES) {
+      const family = `${r.scope}:${r.metric}`
+      families.set(family, [...(families.get(family) ?? []), r.threshold])
+    }
+    for (const [family, thresholds] of families) expect([family, thresholds]).toEqual([family, [...thresholds].sort((a, b) => a - b)])
   })
 
   it('measures text rules with text metrics and global rules with global metrics', () => {
@@ -296,6 +351,7 @@ describe('evaluateAchievements', () => {
       'streak.5',
       'streak.7',
       'text.reps.1:t1',
+      'text.reps.3:t1',
       'total.100',
     ])
     const unlocked = new Set([...input.unlocked, ...first.map((u) => u.key)])
@@ -327,6 +383,9 @@ describe('evaluateAchievements', () => {
     })
     const expected = [
       unlock('text.reps.100', 'our-father', 'gold'),
+      unlock('text.reps.3', 'our-father', 'bronze'),
+      unlock('text.reps.12', 'our-father', 'bronze'),
+      unlock('text.reps.77', 'our-father', 'silver'),
       unlock('text.streak.3', 'our-father', 'bronze'),
       unlock('text.reps.1', 'brand-new', 'bronze'),
     ]
@@ -361,7 +420,7 @@ describe('nextTextMilestone', () => {
   it('names the next repetition milestone and how many repetitions are left', () => {
     expect(next(88)).toEqual({ rule: rule('text.reps.100'), remaining: 12 })
     expect(next(0)).toEqual({ rule: rule('text.reps.1'), remaining: 1 })
-    expect(next(7)).toEqual({ rule: rule('text.reps.21'), remaining: 14 })
+    expect(next(7)).toEqual({ rule: rule('text.reps.12'), remaining: 5 })
   })
 
   it('is null once every repetition milestone is reached', () => {

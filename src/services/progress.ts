@@ -62,6 +62,8 @@ export async function unlockAchievements(input: {
   const unlockedKeys = new Set((await db.achievements.toCollection().primaryKeys()) as string[])
   const ownTexts = await db.texts.where('source').equals('user').count()
   const bible = bibleMetrics(await db.bibleReadings.toArray())
+  // Full repetitions of every text, for `reps.total.*` (per-text stats do not change while this runs).
+  const totalRepetitions = (await db.textStats.toArray()).reduce((sum, stats) => sum + stats.repetitions, 0)
   const texts: Array<{ textId: string; metrics: Record<TextMetric, number> }> = []
   for (const textId of input.textIds) {
     const stats = await db.textStats.get(textId)
@@ -73,7 +75,7 @@ export async function unlockAchievements(input: {
   const all: UnlockedAchievement[] = []
   for (let round = 0; round < 5; round++) {
     const daily = await db.dailyStats.toArray()
-    const global = buildGlobalMetrics({ daily, game, ownTexts, level: levelInfo(game.totalXp).level, today: dayKey, bible })
+    const global = buildGlobalMetrics({ daily, game, ownTexts, level: levelInfo(game.totalXp).level, today: dayKey, bible, totalRepetitions })
     const fresh = evaluateAchievements({ rules: ACHIEVEMENT_RULES, global, texts, unlocked: unlockedKeys })
     if (fresh.length === 0) break
 
