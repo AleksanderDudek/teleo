@@ -184,3 +184,9 @@ export const seenTour = (page: Page) =>
 export async function libraryReady(page: Page) {
   await expect(page.locator('html')).toHaveAttribute('data-library', 'ready', { timeout: 45_000 })
 }
+
+/** Closes the daily-goal fanfare (DECISIONS #159); it opens when a session crosses the goal — 10 sentences by default. */
+export async function closeFanfare(page: Page) {
+  await page.getByRole('button', { name: /^(Amen, dalej|Amen, onwards)$/ }).click({ timeout: 60_000 })
+  await expect(page.getByTestId('goal-fanfare')).toHaveCount(0)
+}

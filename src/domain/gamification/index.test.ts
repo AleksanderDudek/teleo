@@ -95,6 +95,10 @@ describe('from stats to unlocked achievements', () => {
       'bilingual',
       'create.1',
       'daily.10',
+      'goal.days.1',
+      'goal.days.7',
+      'goal.streak.3',
+      'goal.streak.7',
       'session.first',
       'streak.2',
       'streak.5',
@@ -102,9 +106,11 @@ describe('from stats to unlocked achievements', () => {
       'text.perfect:our-father',
       'text.reps.1:our-father',
       'text.reps.1:own-1',
+      'text.reps.3:our-father',
       'text.reps.7:our-father',
       'text.streak.3:our-father',
       'text.streak.7:our-father',
+      'weekly.5of7.x1',
     ])
   })
 })

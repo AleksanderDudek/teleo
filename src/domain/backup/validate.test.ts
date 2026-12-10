@@ -230,6 +230,15 @@ describe('validateBackup: tables added later (v1.3)', () => {
     })
   })
 
+  it('accepts the per-day repetition counters on text stats, and rejects them when not numbers (DECISIONS #158)', () => {
+    const stats = { textId: 't1', repetitions: 3, segmentsAccepted: 6, currentDayStreak: 1, bestDayStreak: 1, perfectRuns: 0, consecutiveFirstTry: 0, bestConsecutiveFirstTry: 0, memoryRuns: 0, dayRepetitions: 3, bestDayRepetitions: 3 }
+    expect(validateBackup(backupWith({ ...emptyData(), textStats: [stats] })).ok).toBe(true)
+    expect(validateBackup(backupWith({ ...emptyData(), textStats: [{ ...stats, bestDayRepetitions: 'many' }] } as unknown as BackupData))).toMatchObject({
+      ok: false,
+      path: 'data.textStats[0].bestDayRepetitions',
+    })
+  })
+
   it('accepts daily tasks and their log, and rejects malformed ones with a precise path', () => {
     const task = { id: 'task1', textId: 't1', timesPerDay: 3, startDay: '2026-10-05', endDay: '2026-10-18', createdAt: 1000, archived: false }
     const log = { id: 'log1', taskId: 'task1', dayKey: '2026-10-05', runId: 'sr1', timestamp: 1000 }

@@ -164,6 +164,10 @@ export interface TextStats {
   bestConsecutiveFirstTry: number
   /** Full-text repetitions completed in memory mode at the "hidden" level (v1.1). */
   memoryRuns: number
+  /** Full repetitions on `lastDayKey`; counted from the version that added it (DECISIONS #158). */
+  dayRepetitions?: number
+  /** Most full repetitions in one day (`text.day.*`). */
+  bestDayRepetitions?: number
   lastPracticedAt?: number
 }
 

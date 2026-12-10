@@ -1,6 +1,7 @@
 import type { DayKey, Lang } from '@/domain/types'
 import type { DayMarks } from './streaks'
 import { computeStreak, weeklyRhythmBest } from './streaks'
+import { isoWeekday } from '@/domain/time/dayKey'
 
 /** Values measured by global achievement rules (spec §9.6). */
 export const GLOBAL_METRICS = [
@@ -24,6 +25,14 @@ export const GLOBAL_METRICS = [
   'bibleOldTestament',
   'bibleNewTestament',
   'bibleWhole',
+  'goalStreakBest',
+  'activeDays',
+  'fullMonths',
+  'activeSundays',
+  'morningAndEveningDays',
+  'dailySessionsMax',
+  'totalRepetitions',
+  'frozenDays',
 ] as const
 export type GlobalMetric = (typeof GLOBAL_METRICS)[number]
 
@@ -33,6 +42,7 @@ export const TEXT_METRICS = [
   'textBestDayStreak',
   'textFlawless',
   'textMemoryRuns',
+  'textBestDayRepetitions',
 ] as const
 export type TextMetric = (typeof TEXT_METRICS)[number]
 
@@ -90,6 +100,8 @@ export interface TextStatsLike {
   perfectRuns: number
   bestConsecutiveFirstTry: number
   memoryRuns: number
+  /** Most full repetitions in one day; missing on rows written before it was tracked. */
+  bestDayRepetitions?: number
 }
 
 /** Streak view of the daily history: active = at least one accepted segment. */
@@ -99,6 +111,24 @@ export function dayMarksFrom(daily: readonly DailyStatsLike[]): DayMarks {
   )
 }
 
+const daysInMonth = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate()
+
+/** Calendar months in which every day was active (a frozen day keeps a streak, not a full month). */
+function fullMonths(daily: readonly DailyStatsLike[]): number {
+  const activeByMonth = new Map<string, number>()
+  for (const day of daily) {
+    if (day.segmentsAccepted === 0) continue
+    const month = day.dayKey.slice(0, 7)
+    activeByMonth.set(month, (activeByMonth.get(month) ?? 0) + 1)
+  }
+  let full = 0
+  for (const [month, active] of activeByMonth) {
+    const [year, monthNumber] = month.split('-').map(Number)
+    if (active === daysInMonth(year!, monthNumber!)) full++
+  }
+  return full
+}
+
 export function buildGlobalMetrics(input: {
   daily: readonly DailyStatsLike[]
   game: GameCountersLike
@@ -106,8 +136,10 @@ export function buildGlobalMetrics(input: {
   level: number
   today: DayKey
   bible?: BibleMetricsLike
+  /** Sum of every text's full repetitions (`reps.total.*`). */
+  totalRepetitions?: number
 }): Record<GlobalMetric, number> {
-  const { daily, game, ownTexts, level, today, bible } = input
+  const { daily, game, ownTexts, level, today, bible, totalRepetitions } = input
   const marks = dayMarksFrom(daily)
   const count = (test: (day: DailyStatsLike) => boolean) => daily.filter(test).length
   const sum = (value: (day: DailyStatsLike) => number) =>
@@ -133,6 +165,15 @@ export function buildGlobalMetrics(input: {
     bibleOldTestament: bible?.oldTestament ?? 0,
     bibleNewTestament: bible?.newTestament ?? 0,
     bibleWhole: bible?.whole ?? 0,
+    // The goal streak: days with the goal met, bridged by frozen days like the activity streak.
+    goalStreakBest: computeStreak(new Map(daily.map((day) => [day.dayKey, { active: day.goalReached, frozen: day.frozen }])), today).best,
+    activeDays: count((day) => day.segmentsAccepted > 0),
+    fullMonths: fullMonths(daily),
+    activeSundays: count((day) => day.segmentsAccepted > 0 && isoWeekday(day.dayKey) === 7),
+    morningAndEveningDays: count((day) => day.morning && day.evening),
+    dailySessionsMax: daily.reduce((max, day) => Math.max(max, day.sessionsCompleted), 0),
+    totalRepetitions: totalRepetitions ?? 0,
+    frozenDays: count((day) => day.frozen),
   }
 }
 
@@ -150,5 +191,6 @@ export function buildTextMetrics(
     textBestDayStreak: stats.bestDayStreak,
     textFlawless: flawless ? 1 : 0,
     textMemoryRuns: stats.memoryRuns,
+    textBestDayRepetitions: stats.bestDayRepetitions ?? 0,
   }
 }

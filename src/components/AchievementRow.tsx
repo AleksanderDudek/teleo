@@ -3,7 +3,7 @@ import { AchievementBadge } from '@/components/AchievementBadge'
 import { ProgressBar } from '@/components/ui/Progress'
 import type { AchievementRow as AchievementRowData } from '@/db/types'
 import { ruleProgress, type AchievementRule } from '@/domain/gamification'
-import { achievementDescription, achievementName, tierName } from '@/i18n/dynamic'
+import { achievementDescription, achievementName, achievementQuip, tierName } from '@/i18n/dynamic'
 import { cn } from '@/lib/cn'
 
 /** One achievement: medallion, name (or ??? while hidden), description, unlock date or progress. */
@@ -21,9 +21,12 @@ export function AchievementRow({ rule, row, current, textTitle }: { rule: Achiev
         </p>
         <p className="mt-0.5 text-sm text-ink-soft">{hidden ? t('progress.hiddenBody') : achievementDescription(t, rule.id, textTitle)}</p>
         {row ? (
-          <p className="mt-1 text-xs text-ink-faint">
-            {t('progress.unlockedOn', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(row.unlockedAt) })}
-          </p>
+          <>
+            <p className="mt-1 font-serif text-sm text-ink italic">{achievementQuip(t, rule.id)}</p>
+            <p className="mt-1 text-xs text-ink-faint">
+              {t('progress.unlockedOn', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(row.unlockedAt) })}
+            </p>
+          </>
         ) : (
           !hidden && (
             <div className="mt-2 flex items-center gap-2">

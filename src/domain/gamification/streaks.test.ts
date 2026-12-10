@@ -8,6 +8,7 @@ import {
   freezeAward,
   isComeback,
   MAX_FREEZES,
+  nextDayRepetitions,
   nextTextDayStreak,
   reconcileFreezes,
   weeklyRhythmBest,
@@ -335,5 +336,30 @@ describe('nextTextDayStreak', () => {
     const prev = { current: 4, best: 6, lastDayKey: '2026-09-25' }
     expect(nextTextDayStreak(prev, '2026-09-24')).toEqual(prev)
     expect(nextTextDayStreak(prev, '2026-08-01')).toEqual(prev)
+  })
+})
+
+describe('nextDayRepetitions', () => {
+  it('starts at 1 on a text never said', () => {
+    expect(nextDayRepetitions({}, '2026-09-25')).toEqual({ dayRepetitions: 1, bestDayRepetitions: 1 })
+  })
+
+  it('counts on within the same day and raises the best', () => {
+    const prev = { dayRepetitions: 4, bestDayRepetitions: 4, lastDayKey: '2026-09-25' }
+    expect(nextDayRepetitions(prev, '2026-09-25')).toEqual({ dayRepetitions: 5, bestDayRepetitions: 5 })
+  })
+
+  it('starts again at 1 on another day and keeps the best', () => {
+    const prev = { dayRepetitions: 9, bestDayRepetitions: 12, lastDayKey: '2026-09-24' }
+    expect(nextDayRepetitions(prev, '2026-09-25')).toEqual({ dayRepetitions: 1, bestDayRepetitions: 12 })
+  })
+
+  it('keeps counting when today lies before the last day (day start or time zone changed)', () => {
+    const prev = { dayRepetitions: 4, bestDayRepetitions: 4, lastDayKey: '2026-03-11' }
+    expect(nextDayRepetitions(prev, '2026-03-10')).toEqual({ dayRepetitions: 5, bestDayRepetitions: 5 })
+  })
+
+  it('counts a row written before the counter existed from 0', () => {
+    expect(nextDayRepetitions({ lastDayKey: '2026-09-25' }, '2026-09-25')).toEqual({ dayRepetitions: 1, bestDayRepetitions: 1 })
   })
 })

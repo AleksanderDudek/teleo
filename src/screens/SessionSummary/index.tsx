@@ -22,7 +22,7 @@ import { db } from '@/db/schema'
 import { computeStreak, dayMarksFrom, levelInfo } from '@/domain/gamification'
 import { summarizeRun } from '@/domain/session'
 import { dayKeyFor } from '@/domain/time/dayKey'
-import { achievementDescription, achievementName, levelName } from '@/i18n/dynamic'
+import { achievementDescription, achievementName, achievementQuip, levelName } from '@/i18n/dynamic'
 import { startRun, type StartRunInput } from '@/services/sessions'
 import { taskViews } from '@/services/tasks'
 import { useAppSettings, useGameState } from '@/stores/settings'
@@ -237,6 +237,7 @@ export default function SessionSummary() {
                 <div className="min-w-0 flex-1">
                   <p className="font-serif text-lg font-semibold">{achievementName(t, a.ruleId)}</p>
                   <p className="text-sm text-ink-soft">{achievementDescription(t, a.ruleId, a.textId ? titles.get(a.textId) : undefined)}</p>
+                  <p className="mt-0.5 font-serif text-sm text-ink italic">{achievementQuip(t, a.ruleId)}</p>
                 </div>
                 <span className="tabular text-sm font-semibold text-gold-ink">+{a.xp}</span>
               </li>

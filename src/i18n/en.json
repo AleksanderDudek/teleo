@@ -629,252 +629,405 @@
     "text": {
       "reps": {
         "1": {
-          "name": "First Word",
-          "desc": "{{title}} — said once in full"
+          "name": "In the Beginning Was the Word",
+          "desc": "{{title}} — said once in full",
+          "quip": "And now there is your voice too."
+        },
+        "3": {
+          "name": "A Threefold Cord",
+          "desc": "{{title}} — 3 repetitions",
+          "quip": "Not quickly broken, says Ecclesiastes. We agree."
         },
         "7": {
-          "name": "Seven Times",
-          "desc": "{{title}} — 7 repetitions"
+          "name": "Perfect Seven",
+          "desc": "{{title}} — 7 repetitions",
+          "quip": "In Scripture seven means complete. Here it also means seven times aloud."
+        },
+        "12": {
+          "name": "Twelve Baskets",
+          "desc": "{{title}} — 12 repetitions",
+          "quip": "Like the leftovers of the loaves: twelve, and nothing wasted."
         },
         "21": {
-          "name": "Habit Forming",
-          "desc": "{{title}} — 21 repetitions"
+          "name": "Habit on the Horizon",
+          "desc": "{{title}} — 21 repetitions",
+          "quip": "They say a habit takes twenty-one goes. Congratulations, it's a habit."
         },
         "50": {
-          "name": "Half Hundred",
-          "desc": "{{title}} — 50 repetitions"
+          "name": "Jubilee",
+          "desc": "{{title}} — 50 repetitions",
+          "quip": "Fifty is the year of jubilee. Somebody fetch the trumpets."
+        },
+        "77": {
+          "name": "Seventy-Seven Times",
+          "desc": "{{title}} — 77 repetitions",
+          "quip": "That's how often to forgive. Turns out it works for praying too."
         },
         "100": {
-          "name": "Centurion",
-          "desc": "{{title}} — 100 repetitions"
+          "name": "A Hundredfold",
+          "desc": "{{title}} — 100 repetitions",
+          "quip": "Seed on good soil yields a hundredfold. This one just did."
+        },
+        "153": {
+          "name": "A Hundred and Fifty-Three Fish",
+          "desc": "{{title}} — 153 repetitions",
+          "quip": "The net held all of them by the Sea of Tiberias. You're holding up too."
         },
         "365": {
-          "name": "A Year of Words",
-          "desc": "{{title}} — 365 repetitions"
+          "name": "Daily Bread",
+          "desc": "{{title}} — 365 repetitions",
+          "quip": "As many repetitions as days in a year. Daily, like bread."
         },
         "1000": {
-          "name": "Thousandfold",
-          "desc": "{{title}} — 1000 repetitions"
+          "name": "A Thousand Years as a Day",
+          "desc": "{{title}} — 1000 repetitions",
+          "quip": "To the Lord a thousand years are as a day. A thousand prayers, as one breath."
         }
       },
       "streak": {
         "3": {
-          "name": "Three Faithful Days",
-          "desc": "{{title}} — 3 days in a row"
+          "name": "On the Third Day",
+          "desc": "{{title}} — 3 days in a row",
+          "quip": "Three days in a row. In Scripture the third day tends to bring good news."
         },
         "7": {
-          "name": "Faithful Week",
-          "desc": "{{title}} — 7 days in a row"
+          "name": "A Faithful Week",
+          "desc": "{{title}} — 7 days in a row",
+          "quip": "Seven days with the same text. That's no fling, that's commitment."
         },
         "30": {
-          "name": "Faithful Month",
-          "desc": "{{title}} — 30 days in a row"
+          "name": "Manna Every Morning",
+          "desc": "{{title}} — 30 days in a row",
+          "quip": "A fresh portion daily for a month. Like manna, minus the quails."
         },
         "100": {
-          "name": "Hundred Days",
-          "desc": "{{title}} — 100 days in a row"
+          "name": "Persistent as the Widow",
+          "desc": "{{title}} — 100 days in a row",
+          "quip": "A hundred days of knocking. The judge in the parable gave in much sooner."
         }
       },
       "perfect": {
-        "name": "Flawless",
-        "desc": "{{title}} — the whole text without a single retry"
+        "name": "Note-Perfect",
+        "desc": "{{title}} — the whole text without a single retry",
+        "quip": "The whole text without a single retry. The angel choir applauds."
       },
       "memory": {
-        "name": "By Heart",
-        "desc": "{{title}} — said from memory, fully hidden"
+        "name": "Written on the Heart",
+        "desc": "{{title}} — said from memory, fully hidden",
+        "quip": "The text was hidden and the words still came. They live where they belong."
+      },
+      "day": {
+        "10": {
+          "name": "Ten Times Today",
+          "desc": "{{title}} — 10 times in one day",
+          "quip": "The same text ten times in one day. The words have started saying themselves."
+        },
+        "25": {
+          "name": "The Friend at Midnight",
+          "desc": "{{title}} — 25 times in one day",
+          "quip": "Twenty-five times in one day. Like the friend who knocks until the door opens."
+        }
       }
     },
     "streak": {
       "2": {
-        "name": "Day Two",
-        "desc": "2 days in a row"
+        "name": "Evening and Morning, Day Two",
+        "desc": "2 days in a row",
+        "quip": "Creation also went one day at a time."
       },
       "5": {
-        "name": "Five Days",
-        "desc": "5 days in a row"
+        "name": "Five Loaves",
+        "desc": "5 days in a row",
+        "quip": "Five days doesn't sound like much? Five loaves fed thousands."
       },
       "7": {
-        "name": "Full Week",
-        "desc": "7 days in a row"
+        "name": "Rested on Day Seven? Not You",
+        "desc": "7 days in a row",
+        "quip": "Seven days straight. Rest is recommended; so is the streak."
       },
       "14": {
-        "name": "Fortnight",
-        "desc": "14 days in a row"
+        "name": "Fourteen Generations",
+        "desc": "14 days in a row",
+        "quip": "Abraham to David: fourteen generations. You: fourteen days in a row."
       },
       "30": {
-        "name": "Month Strong",
-        "desc": "30 days in a row"
+        "name": "Thirty Days Strong",
+        "desc": "30 days in a row",
+        "quip": "Thirty days in a row. Your calendar is starting to respect you."
+      },
+      "40": {
+        "name": "Forty Days in the Desert",
+        "desc": "40 days in a row",
+        "quip": "Same number, better snacks."
       },
       "60": {
-        "name": "Two Months",
-        "desc": "60 days in a row"
+        "name": "Two Months in the Saddle",
+        "desc": "60 days in a row",
+        "quip": "Sixty days. That's not a spurt any more, that's a way of life."
       },
       "100": {
-        "name": "100 Days",
-        "desc": "100 days in a row"
+        "name": "A Hundred Sheep, None Lost",
+        "desc": "100 days in a row",
+        "quip": "A hundred days and not one went astray."
       },
       "365": {
-        "name": "One Full Year",
-        "desc": "365 days in a row"
+        "name": "The Year of the Lord's Favour",
+        "desc": "365 days in a row",
+        "quip": "Every single day for a year. A year of grace indeed."
+      },
+      "1000": {
+        "name": "To a Thousand Generations",
+        "desc": "1,000 days in a row",
+        "quip": "A thousand days without a break. Someone takes 'faithful' literally."
       }
     },
     "weekly": {
       "5of7": {
         "x4": {
-          "name": "Steady Rhythm",
-          "desc": "4 weeks in a row with at least 5 active days"
+          "name": "Steady as a Church Bell",
+          "desc": "4 weeks in a row with at least 5 active days",
+          "quip": "Four weeks of five days or more. The bell-ringer is taking notes."
+        },
+        "x1": {
+          "name": "Five Out of Seven",
+          "desc": "A week with at least 5 active days",
+          "quip": "Five days of the week. The rest is grace and the weekend."
+        },
+        "x12": {
+          "name": "A Quarter Like Clockwork",
+          "desc": "12 weeks in a row with at least 5 active days",
+          "quip": "Twelve weeks of rhythm. Clockmakers are asking for your secret."
+        },
+        "x52": {
+          "name": "A Year in Rhythm",
+          "desc": "52 weeks in a row with at least 5 active days",
+          "quip": "Fifty-two weeks. The seasons change; the rhythm doesn't."
         }
       }
     },
     "goal": {
       "days": {
+        "1": {
+          "name": "Hallelujah!",
+          "desc": "Daily goal reached for the first time",
+          "quip": "Your first daily goal. The choir has warmed up."
+        },
+        "7": {
+          "name": "Seven Hallelujahs",
+          "desc": "Daily goal reached 7 times",
+          "quip": "The choir knows your name by now."
+        },
         "30": {
-          "name": "Goal Crusher",
-          "desc": "Daily goal reached 30 times"
+          "name": "Thirty Times Yes",
+          "desc": "Daily goal reached 30 times",
+          "quip": "Thirty daily goals. The trumpets are asking for a holiday."
+        },
+        "100": {
+          "name": "A Hundred Hallelujahs",
+          "desc": "Daily goal reached 100 times",
+          "quip": "A hundred fanfares. The neighbours hum along now."
+        },
+        "365": {
+          "name": "A Year of Hallelujahs",
+          "desc": "Daily goal reached 365 times",
+          "quip": "Three hundred and sixty-five goals. Handel would be proud."
+        }
+      },
+      "streak": {
+        "3": {
+          "name": "Hat Trick of Goals",
+          "desc": "Daily goal 3 days in a row",
+          "quip": "Three full goals in a row. That's what we call momentum."
+        },
+        "7": {
+          "name": "A Week Without Shortcuts",
+          "desc": "Daily goal 7 days in a row",
+          "quip": "Seven days, seven full goals. Nobody cut a corner."
+        },
+        "21": {
+          "name": "Daniel's Three Weeks",
+          "desc": "Daily goal 21 days in a row",
+          "quip": "Daniel prayed for three weeks. You met your goal three weeks running."
+        },
+        "40": {
+          "name": "Elijah's Forty Days",
+          "desc": "Daily goal 40 days in a row",
+          "quip": "Elijah walked forty days on one meal. You hit forty goals in a row."
         }
       }
     },
     "daily": {
       "10": {
-        "name": "Ten Today",
-        "desc": "10 sentences in one day"
+        "name": "A Tithe of Sentences",
+        "desc": "10 sentences in one day",
+        "quip": "Ten sentences in one day. Tithe paid."
       },
       "25": {
-        "name": "Twenty-Five",
-        "desc": "25 sentences in one day"
+        "name": "Quarter of a Hundred",
+        "desc": "25 sentences in one day",
+        "quip": "Twenty-five sentences. A quarter of the way to a hundred."
       },
       "50": {
-        "name": "Fifty in a Day",
-        "desc": "50 sentences in one day"
+        "name": "Pentecost",
+        "desc": "50 sentences in one day",
+        "quip": "Fifty sentences in a day. Tongues of fire? Well, one tongue on fire."
       },
       "100": {
-        "name": "Hundred in a Day",
-        "desc": "100 sentences in one day"
+        "name": "A Hundred Before Sunset",
+        "desc": "100 sentences in one day",
+        "quip": "A hundred sentences in one day. The sun sets respectfully."
       },
       "150": {
-        "name": "Marathon",
-        "desc": "150 sentences in one day"
+        "name": "The Whole Psalter in a Day",
+        "desc": "150 sentences in one day",
+        "quip": "A hundred and fifty sentences, as many as the psalms. David sends his harp."
       }
     },
     "total": {
       "100": {
-        "name": "First Hundred",
-        "desc": "100 sentences in total"
+        "name": "A Mustard Seed",
+        "desc": "100 sentences in total",
+        "quip": "A hundred sentences. Small? Mustard seeds grow into trees."
       },
       "500": {
-        "name": "Five Hundred",
-        "desc": "500 sentences in total"
+        "name": "Five Hundred Strong",
+        "desc": "500 sentences in total",
+        "quip": "Five hundred sentences aloud. Your throat says thanks, and so does your soul."
       },
       "1000": {
-        "name": "One Thousand",
-        "desc": "1,000 sentences in total"
+        "name": "The First Thousand",
+        "desc": "1,000 sentences in total",
+        "quip": "A thousand sentences. A picture is worth that much. Prayer is worth more."
       },
       "5000": {
-        "name": "Five Thousand",
-        "desc": "5,000 sentences in total"
+        "name": "Feeding the Five Thousand",
+        "desc": "5,000 sentences in total",
+        "quip": "Five thousand sentences — as many as were fed by the lake."
       },
       "10000": {
-        "name": "Ten Thousand",
-        "desc": "10,000 sentences in total"
+        "name": "Myriads",
+        "desc": "10,000 sentences in total",
+        "quip": "Ten thousand sentences. The ancients called that a myriad. Fair enough."
       },
       "50000": {
-        "name": "Legend",
-        "desc": "50,000 sentences in total"
+        "name": "Stars in the Sky",
+        "desc": "50,000 sentences in total",
+        "quip": "Count the stars, if you can. Your sentences are counted: fifty thousand."
       }
     },
     "session": {
       "10": {
-        "name": "Sessions ×10",
-        "desc": "10 completed sessions"
+        "name": "Oil in the Lamp",
+        "desc": "10 completed sessions",
+        "quip": "Ten sessions done. Lamp full, ready when the bridegroom comes."
       },
       "50": {
-        "name": "Sessions ×50",
-        "desc": "50 completed sessions"
+        "name": "Fifty Meetings",
+        "desc": "50 completed sessions",
+        "quip": "Fifty sessions. That's not chance any more, that's friendship."
       },
       "100": {
-        "name": "Sessions ×100",
-        "desc": "100 completed sessions"
+        "name": "A Hundred Meetings",
+        "desc": "100 completed sessions",
+        "quip": "A hundred sessions. Paul wrote fewer letters, and they turned out fine."
       },
       "first": {
-        "name": "First Session",
-        "desc": "Your first completed session"
+        "name": "The First Step",
+        "desc": "Your first completed session",
+        "quip": "Your first completed session. Every pilgrimage starts with one step."
       },
       "perfect": {
-        "name": "Clean Session",
-        "desc": "A session of 10+ sentences, all on the first try"
+        "name": "First Time, Every Time",
+        "desc": "A session of 10+ sentences, all on the first try",
+        "quip": "Every sentence on the first try. The microphone wants an autograph."
       },
       "long": {
-        "name": "The Full 150",
-        "desc": "A 150-sentence session without skipping"
+        "name": "One-Fifty, Non-Stop",
+        "desc": "A 150-sentence session without skipping",
+        "quip": "A hundred and fifty sentences, nothing skipped. Marathon runners nod."
       }
     },
     "time": {
       "morning": {
         "7": {
-          "name": "Early Bird",
-          "desc": "7 days with practice before 8:00"
+          "name": "In the Morning, My Voice",
+          "desc": "7 days with practice before 8:00",
+          "quip": "Seven days before eight a.m. The rooster is checking his alarm."
         }
       },
       "evening": {
         "7": {
-          "name": "Evening Calm",
-          "desc": "7 days with practice after 21:00"
+          "name": "Compline Club",
+          "desc": "7 days with practice after 21:00",
+          "quip": "Seven evenings after nine p.m. The owls have voted you in."
         }
       }
     },
     "create": {
       "1": {
-        "name": "My Own Words",
-        "desc": "Added your first own text"
+        "name": "In Your Own Words",
+        "desc": "Added your first own text",
+        "quip": "Your first own text. Someone wrote the first psalm once, too."
       },
       "5": {
-        "name": "Author",
-        "desc": "Added 5 own texts"
+        "name": "Your Own Pentateuch",
+        "desc": "Added 5 own texts",
+        "quip": "Five texts of your own. A home-made Pentateuch."
       }
     },
     "bilingual": {
-      "name": "Bilingual",
-      "desc": "Polish and English on the same day"
+      "name": "The Gift of Tongues",
+      "desc": "Polish and English on the same day",
+      "quip": "Polish and English on the same day. Babel is in retreat."
     },
     "comeback": {
-      "name": "Welcome Back",
-      "desc": "Returned after 3+ days away"
+      "name": "The Prodigal Returns",
+      "desc": "Returned after 3+ days away",
+      "quip": "Back after a few days away. The Father was already watching the road."
     },
     "level": {
       "5": {
-        "name": "Level 5",
-        "desc": "Reached level 5"
+        "name": "Five Talents",
+        "desc": "Reached level 5",
+        "quip": "Level five. Talents not buried — they're working."
       },
       "10": {
-        "name": "Level 10",
-        "desc": "Reached level 10"
+        "name": "Ten Cities",
+        "desc": "Reached level 10",
+        "quip": "Level ten. In the parable that earns you ten cities."
       },
       "20": {
-        "name": "Level 20",
-        "desc": "Reached level 20 — Teleo"
+        "name": "Teleo: Complete",
+        "desc": "Reached level 20 — Teleo",
+        "quip": "Level twenty. Teleo is Greek for 'to complete'. Completed."
       }
     },
     "golden": {
       "days": {
         "1": {
-          "name": "Golden Quarter-Hour",
-          "desc": "15 minutes of reading aloud in one day"
+          "name": "The Golden Quarter-Hour",
+          "desc": "15 minutes of reading aloud in one day",
+          "quip": "Fifteen minutes aloud. Every minute gold-edged."
         },
         "7": {
-          "name": "Seven Golden Days",
-          "desc": "The golden quarter-hour on 7 days"
+          "name": "A Golden Week",
+          "desc": "The golden quarter-hour on 7 days",
+          "quip": "Seven golden quarter-hours. The Magi brought gold too."
         },
         "30": {
-          "name": "Golden Month",
-          "desc": "The golden quarter-hour on 30 days"
+          "name": "A Golden Month",
+          "desc": "The golden quarter-hour on 30 days",
+          "quip": "Thirty golden days. Treasure no moth can touch."
         },
         "100": {
-          "name": "Hundred Golden Days",
-          "desc": "The golden quarter-hour on 100 days"
+          "name": "A Hundred Golden Days",
+          "desc": "The golden quarter-hour on 100 days",
+          "quip": "A hundred golden days. Streets of gold are laid one stone at a time."
         },
         "365": {
           "name": "A Golden Year",
-          "desc": "The golden quarter-hour on 365 days"
+          "desc": "The golden quarter-hour on 365 days",
+          "quip": "A year of golden quarter-hours. That's not minutes, that's a gold mine."
         }
       }
     },
@@ -882,50 +1035,173 @@
       "readings": {
         "1": {
           "name": "Take Up and Read",
-          "desc": "Your first Bible reading said aloud"
+          "desc": "Your first Bible reading said aloud",
+          "quip": "Your first reading aloud. That's how it started for Saint Augustine."
         },
         "7": {
-          "name": "Seven Readings",
-          "desc": "7 Bible readings said aloud"
+          "name": "A Week in the Word",
+          "desc": "7 Bible readings said aloud",
+          "quip": "Seven readings. The lamp for your feet is getting brighter."
         },
         "30": {
           "name": "A Month in the Word",
-          "desc": "30 Bible readings said aloud"
+          "desc": "30 Bible readings said aloud",
+          "quip": "Thirty readings. Not by bread alone, clearly."
         },
         "100": {
-          "name": "Hundred Readings",
-          "desc": "100 Bible readings said aloud"
+          "name": "Sweeter Than Honey",
+          "desc": "100 Bible readings said aloud",
+          "quip": "A hundred readings. The psalmist compared the Word to honey. Bees agree."
         },
         "365": {
           "name": "A Year of Scripture",
-          "desc": "365 Bible readings said aloud"
+          "desc": "365 Bible readings said aloud",
+          "quip": "A reading for every day of the year. The dust never stood a chance."
         },
         "1000": {
-          "name": "Thousand Readings",
-          "desc": "1000 Bible readings said aloud"
+          "name": "The Word Stands Forever",
+          "desc": "1000 Bible readings said aloud",
+          "quip": "A thousand readings. Grass withers, flowers fade, and the reading goes on."
         }
       },
       "books": {
         "1": {
-          "name": "First Book",
-          "desc": "A whole book of the Bible read aloud"
+          "name": "Cover to Cover",
+          "desc": "A whole book of the Bible read aloud",
+          "quip": "A whole book aloud. The bookmark can rest now."
         },
         "10": {
-          "name": "Ten Books",
-          "desc": "10 books of the Bible read aloud"
+          "name": "A Little Library",
+          "desc": "10 books of the Bible read aloud",
+          "quip": "Ten books. 'Bible' means 'books' in Greek, and now you see why."
         }
       },
       "nt": {
-        "name": "The New Testament",
-        "desc": "All 27 books of the New Testament read aloud"
+        "name": "The Whole New Testament",
+        "desc": "All 27 books of the New Testament read aloud",
+        "quip": "Every book from Matthew to Revelation. Maranatha!"
       },
       "ot": {
-        "name": "The Old Testament",
-        "desc": "All 39 books of the Old Testament read aloud"
+        "name": "The Whole Old Testament",
+        "desc": "All 39 books of the Old Testament read aloud",
+        "quip": "Every book, genealogies included. Respect."
       },
       "whole": {
         "name": "The Whole Bible",
-        "desc": "Every book of the Bible read aloud"
+        "desc": "Every book of the Bible read aloud",
+        "quip": "Every book aloud, from 'In the beginning' to the final 'Amen'."
+      }
+    },
+    "days": {
+      "10": {
+        "name": "Ten Good Days",
+        "desc": "10 days with practice (not necessarily in a row)",
+        "quip": "Not necessarily in a row, but every one counted."
+      },
+      "40": {
+        "name": "Forty Days of Rain",
+        "desc": "40 days with practice (not necessarily in a row)",
+        "quip": "Not all in a row, but it certainly poured. Ark ready?"
+      },
+      "100": {
+        "name": "A Hundred Days on the Road",
+        "desc": "100 days with practice (not necessarily in a row)",
+        "quip": "A hundred days of prayer. A road is measured in steps, not records."
+      },
+      "365": {
+        "name": "A Calendar's Worth",
+        "desc": "365 days with practice (not necessarily in a row)",
+        "quip": "As many days of prayer as a year has. You could wallpaper a calendar."
+      },
+      "1000": {
+        "name": "Better Than a Thousand",
+        "desc": "1,000 days with practice (not necessarily in a row)",
+        "quip": "One day in God's courts beats a thousand elsewhere. You have a thousand."
+      }
+    },
+    "month": {
+      "full": {
+        "1": {
+          "name": "Full Moon",
+          "desc": "Practice on every day of a calendar month",
+          "quip": "A whole month, first day to last. No gaps, no freezes."
+        },
+        "12": {
+          "name": "Twelve Full Moons",
+          "desc": "12 calendar months with practice on every day",
+          "quip": "Twelve full months, like the twelve gates of the New Jerusalem."
+        }
+      }
+    },
+    "reps": {
+      "total": {
+        "10": {
+          "name": "The One Who Came Back",
+          "desc": "10 texts said in full (in total)",
+          "quip": "Of ten healed, one came back to say thanks. You keep coming back."
+        },
+        "100": {
+          "name": "A Hundred Amens",
+          "desc": "100 texts said in full (in total)",
+          "quip": "A hundred times from the first word to Amen. No shortcuts."
+        },
+        "1000": {
+          "name": "A Thousand Amens",
+          "desc": "1,000 texts said in full (in total)",
+          "quip": "A thousand texts said in full. 'Amen' is officially your favourite word."
+        },
+        "10000": {
+          "name": "As the Sand on the Shore",
+          "desc": "10,000 texts said in full (in total)",
+          "quip": "Ten thousand full prayers. Someone is still counting the sand."
+        }
+      }
+    },
+    "day": {
+      "sessions": {
+        "3": {
+          "name": "Three Times a Day, Like Daniel",
+          "desc": "3 completed sessions in one day",
+          "quip": "Daniel prayed three times a day, window open. No lions today."
+        },
+        "7": {
+          "name": "Seven Times a Day",
+          "desc": "7 completed sessions in one day",
+          "quip": "Psalm 119 says seven times a day. Someone read it closely."
+        }
+      }
+    },
+    "sunday": {
+      "4": {
+        "name": "The Lord's Day",
+        "desc": "Practice on 4 Sundays",
+        "quip": "Four Sundays of prayer. Rest, served twice."
+      },
+      "52": {
+        "name": "A Year of Sundays",
+        "desc": "Practice on 52 Sundays",
+        "quip": "Fifty-two Sundays. The parish would be proud."
+      }
+    },
+    "hours": {
+      "both": {
+        "1": {
+          "name": "From Dawn to Dusk",
+          "desc": "Practice in the morning (before 8:00) and the evening (after 21:00) of one day",
+          "quip": "Morning and evening on the same day. The psalmist would approve."
+        },
+        "30": {
+          "name": "Morning and Evening Offering",
+          "desc": "30 days with practice both morning and evening",
+          "quip": "Thirty days of prayer at dawn and at dusk. Smells like incense."
+        }
+      }
+    },
+    "freeze": {
+      "1": {
+        "name": "The Sun Stood Still",
+        "desc": "A streak freeze saved a day",
+        "quip": "Your streak survived a day off. Joshua knows the feeling."
       }
     }
   },
@@ -969,7 +1245,8 @@
     "unlocked": "Achievement unlocked",
     "freezeEarned": "You earned a streak freeze ❄",
     "goalReached": "Daily goal reached! +{{xp}} XP",
-    "task": "Task: {{done}}/{{of}} today"
+    "task": "Task: {{done}}/{{of}} today",
+    "more": "…and {{n}} more"
   },
   "memory": {
     "button": "From memory",
@@ -1728,5 +2005,22 @@
     "removed": "Removed from favourite sentences",
     "undo": "Undo",
     "draftNote": "A prayer put together from your favourite sentences. Give it a title — you can still change every sentence."
+  },
+  "fanfare": {
+    "title": "Daily goal reached! Hallelujah!",
+    "xp": "+{{xp}} XP",
+    "close": "Amen, onwards",
+    "quips": {
+      "1": "Heaven is applauding. Earth may join in.",
+      "2": "The angel choir just took a deep breath.",
+      "3": "Trumpets like Jericho's — the walls stay up this time.",
+      "4": "David danced before the ark. Go on, nobody's watching.",
+      "5": "Psalm 150 says praise with the trumpet. Doing that now.",
+      "6": "Goal met. The angels are writing it down.",
+      "7": "If heaven had confetti, it would be falling now.",
+      "8": "Miriam has grabbed her tambourine. Shall we dance?",
+      "9": "The microphone rests; the heart sings.",
+      "10": "Today's goal: done. Tomorrow's is already waiting with coffee."
+    }
   }
 }

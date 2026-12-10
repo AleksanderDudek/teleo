@@ -372,6 +372,8 @@ const textStats: Checker = objectFields([
   ['memoryRuns', finiteNumber],
   ['lastDayKey', optional(dayKey)],
   ['lastPracticedAt', optional(finiteNumber)],
+  ['dayRepetitions', optional(finiteNumber)],
+  ['bestDayRepetitions', optional(finiteNumber)],
 ])
 
 const achievements: Checker = objectFields([

@@ -1,0 +1,462 @@
+{
+  "achievements": {
+    "text.reps.1": {
+      "pl": { "name": "Na początku było Słowo", "quip": "A teraz jest też Twój głos." },
+      "en": { "name": "In the Beginning Was the Word", "quip": "And now there is your voice too." }
+    },
+    "text.reps.3": {
+      "pl": { "name": "Potrójny sznur", "desc": "{{title}} – 3 powtórzenia", "quip": "Nieprędko się zerwie — tak mówi Kohelet. Potwierdzamy." },
+      "en": { "name": "A Threefold Cord", "desc": "{{title}} — 3 repetitions", "quip": "Not quickly broken, says Ecclesiastes. We agree." }
+    },
+    "text.reps.7": {
+      "pl": { "name": "Siódemka doskonała", "quip": "Siedem to w Biblii pełnia. Tu: siedem razy w całości, na głos." },
+      "en": { "name": "Perfect Seven", "quip": "In Scripture seven means complete. Here it also means seven times aloud." }
+    },
+    "text.reps.12": {
+      "pl": { "name": "Dwanaście koszów", "desc": "{{title}} – 12 powtórzeń", "quip": "Jak ułomki po rozmnożeniu chleba: dwanaście i nic się nie zmarnowało." },
+      "en": { "name": "Twelve Baskets", "desc": "{{title}} — 12 repetitions", "quip": "Like the leftovers of the loaves: twelve, and nothing wasted." }
+    },
+    "text.reps.21": {
+      "pl": { "name": "Nawyk na horyzoncie", "quip": "Podobno nawyk rodzi się po dwudziestu jeden razach. Właśnie się rodzi." },
+      "en": { "name": "Habit on the Horizon", "quip": "They say a habit takes twenty-one goes. Congratulations, it's a habit." }
+    },
+    "text.reps.50": {
+      "pl": { "name": "Jubileusz", "quip": "Pięćdziesiątka to w Biblii rok jubileuszowy. Trąby w gotowości." },
+      "en": { "name": "Jubilee", "quip": "Fifty is the year of jubilee. Somebody fetch the trumpets." }
+    },
+    "text.reps.77": {
+      "pl": { "name": "Siedemdziesiąt siedem razy", "desc": "{{title}} – 77 powtórzeń", "quip": "Tyle razy trzeba przebaczać. Powtarzać modlitwę też można." },
+      "en": { "name": "Seventy-Seven Times", "desc": "{{title}} — 77 repetitions", "quip": "That's how often to forgive. Turns out it works for praying too." }
+    },
+    "text.reps.100": {
+      "pl": { "name": "Plon stokrotny", "quip": "Ziarno w dobrej ziemi wydaje plon stokrotny. To właśnie wydało." },
+      "en": { "name": "A Hundredfold", "quip": "Seed on good soil yields a hundredfold. This one just did." }
+    },
+    "text.reps.153": {
+      "pl": { "name": "Sto pięćdziesiąt trzy ryby", "desc": "{{title}} – 153 powtórzenia", "quip": "Tyle ryb było w sieci nad Jeziorem Tyberiadzkim. Sieć wytrzymała, Ty też." },
+      "en": { "name": "A Hundred and Fifty-Three Fish", "desc": "{{title}} — 153 repetitions", "quip": "The net held all of them by the Sea of Tiberias. You're holding up too." }
+    },
+    "text.reps.365": {
+      "pl": { "name": "Chleb powszedni", "quip": "Tyle powtórzeń, ile dni w roku. Powszedni jak chleb." },
+      "en": { "name": "Daily Bread", "quip": "As many repetitions as days in a year. Daily, like bread." }
+    },
+    "text.reps.1000": {
+      "pl": { "name": "Tysiąc lat jak jeden dzień", "quip": "Dla Pana tysiąc lat jak jeden dzień. Tysiąc modlitw — jak jeden oddech." },
+      "en": { "name": "A Thousand Years as a Day", "quip": "To the Lord a thousand years are as a day. A thousand prayers, as one breath." }
+    },
+    "text.streak.3": {
+      "pl": { "name": "Trzeciego dnia", "quip": "Trzy dni z rzędu. W Biblii trzeci dzień zwykle przynosi dobre wieści." },
+      "en": { "name": "On the Third Day", "quip": "Three days in a row. In Scripture the third day tends to bring good news." }
+    },
+    "text.streak.7": {
+      "pl": { "name": "Tydzień wierności", "quip": "Siedem dni z tym samym tekstem. To już nie flirt, to związek." },
+      "en": { "name": "A Faithful Week", "quip": "Seven days with the same text. That's no fling, that's commitment." }
+    },
+    "text.streak.30": {
+      "pl": { "name": "Manna na każdy dzień", "quip": "Codziennie świeża porcja przez miesiąc. Jak manna, tylko bez przepiórek." },
+      "en": { "name": "Manna Every Morning", "quip": "A fresh portion daily for a month. Like manna, minus the quails." }
+    },
+    "text.streak.100": {
+      "pl": { "name": "Wytrwałość wdowy", "quip": "Sto dni pukania do tych samych drzwi. Sędzia z przypowieści uległ szybciej." },
+      "en": { "name": "Persistent as the Widow", "quip": "A hundred days of knocking. The judge in the parable gave in much sooner." }
+    },
+    "text.day.10": {
+      "pl": { "name": "Dziesięć razy dziś", "desc": "{{title}} – 10 razy w jednym dniu", "quip": "Ten sam tekst dziesięć razy w jeden dzień. Słowa zaczynają mówić same." },
+      "en": { "name": "Ten Times Today", "desc": "{{title}} — 10 times in one day", "quip": "The same text ten times in one day. The words have started saying themselves." }
+    },
+    "text.day.25": {
+      "pl": { "name": "Przyjaciel o północy", "desc": "{{title}} – 25 razy w jednym dniu", "quip": "Dwadzieścia pięć razy jednego dnia. Jak przyjaciel, który puka, aż otworzą." },
+      "en": { "name": "The Friend at Midnight", "desc": "{{title}} — 25 times in one day", "quip": "Twenty-five times in one day. Like the friend who knocks until the door opens." }
+    },
+    "text.perfect": {
+      "pl": { "name": "Jak z nut", "quip": "Cały tekst bez jednej poprawki. Chór anielski bije brawo." },
+      "en": { "name": "Note-Perfect", "quip": "The whole text without a single retry. The angel choir applauds." }
+    },
+    "text.memory": {
+      "pl": { "name": "Wypisane na sercu", "quip": "Tekst ukryty, a słowa i tak płyną. Są tam, gdzie powinny — w sercu." },
+      "en": { "name": "Written on the Heart", "quip": "The text was hidden and the words still came. They live where they belong." }
+    },
+
+    "streak.2": {
+      "pl": { "name": "Wieczór i poranek: dzień drugi", "quip": "Stworzenie świata też szło dzień po dniu." },
+      "en": { "name": "Evening and Morning, Day Two", "quip": "Creation also went one day at a time." }
+    },
+    "streak.5": {
+      "pl": { "name": "Pięć chlebów", "quip": "Pięć dni to niewiele? Pięcioma chlebami nakarmiono tysiące." },
+      "en": { "name": "Five Loaves", "quip": "Five days doesn't sound like much? Five loaves fed thousands." }
+    },
+    "streak.7": {
+      "pl": { "name": "Siódmego dnia odpoczął. Ty nie.", "quip": "Siedem dni z rzędu. Odpoczynek zalecany, seria też." },
+      "en": { "name": "Rested on Day Seven? Not You", "quip": "Seven days straight. Rest is recommended; so is the streak." }
+    },
+    "streak.14": {
+      "pl": { "name": "Czternaście pokoleń", "quip": "Od Abrahama do Dawida czternaście pokoleń. Od Ciebie — czternaście dni." },
+      "en": { "name": "Fourteen Generations", "quip": "Abraham to David: fourteen generations. You: fourteen days in a row." }
+    },
+    "streak.30": {
+      "pl": { "name": "Miesiąc bez przerwy", "quip": "Trzydzieści dni z rzędu. Kalendarz zaczyna Cię szanować." },
+      "en": { "name": "Thirty Days Strong", "quip": "Thirty days in a row. Your calendar is starting to respect you." }
+    },
+    "streak.40": {
+      "pl": { "name": "Czterdzieści dni na pustyni", "desc": "40 dni z rzędu", "quip": "Tyle że z Wi-Fi." },
+      "en": { "name": "Forty Days in the Desert", "desc": "40 days in a row", "quip": "Same number, better snacks." }
+    },
+    "streak.60": {
+      "pl": { "name": "Dwa miesiące w siodle", "quip": "Sześćdziesiąt dni. To już nie zryw, to styl życia." },
+      "en": { "name": "Two Months in the Saddle", "quip": "Sixty days. That's not a spurt any more, that's a way of life." }
+    },
+    "streak.100": {
+      "pl": { "name": "Sto owiec, żadna nie zginęła", "quip": "Sto dni i ani jeden nie zabłąkał się po drodze." },
+      "en": { "name": "A Hundred Sheep, None Lost", "quip": "A hundred days and not one went astray." }
+    },
+    "streak.365": {
+      "pl": { "name": "Rok łaski Pańskiej", "quip": "Cały rok, dzień w dzień. Prawdziwy rok łaski." },
+      "en": { "name": "The Year of the Lord's Favour", "quip": "Every single day for a year. A year of grace indeed." }
+    },
+    "streak.1000": {
+      "pl": { "name": "Na tysiąc pokoleń", "desc": "1000 dni z rzędu", "quip": "Tysiąc dni bez przerwy. Ktoś tu traktuje słowo »wierność« dosłownie." },
+      "en": { "name": "To a Thousand Generations", "desc": "1,000 days in a row", "quip": "A thousand days without a break. Someone takes 'faithful' literally." }
+    },
+
+    "weekly.5of7.x1": {
+      "pl": { "name": "Pięć z siedmiu", "desc": "Tydzień z co najmniej 5 aktywnymi dniami", "quip": "Pięć dni z tygodnia. Reszta to łaska i weekend." },
+      "en": { "name": "Five Out of Seven", "desc": "A week with at least 5 active days", "quip": "Five days of the week. The rest is grace and the weekend." }
+    },
+    "weekly.5of7.x4": {
+      "pl": { "name": "Rytm jak dzwon", "quip": "Cztery tygodnie po pięć dni i więcej. Dzwonnik robi notatki." },
+      "en": { "name": "Steady as a Church Bell", "quip": "Four weeks of five days or more. The bell-ringer is taking notes." }
+    },
+    "weekly.5of7.x12": {
+      "pl": { "name": "Kwartał jak w zegarku", "desc": "12 tygodni z rzędu, w każdym co najmniej 5 aktywnych dni", "quip": "Dwanaście tygodni rytmu. Zegarmistrzowie pytają o sekret." },
+      "en": { "name": "A Quarter Like Clockwork", "desc": "12 weeks in a row with at least 5 active days", "quip": "Twelve weeks of rhythm. Clockmakers are asking for your secret." }
+    },
+    "weekly.5of7.x52": {
+      "pl": { "name": "Cały rok w rytmie", "desc": "52 tygodnie z rzędu, w każdym co najmniej 5 aktywnych dni", "quip": "Pięćdziesiąt dwa tygodnie. Pory roku się zmieniają, rytm nie." },
+      "en": { "name": "A Year in Rhythm", "desc": "52 weeks in a row with at least 5 active days", "quip": "Fifty-two weeks. The seasons change; the rhythm doesn't." }
+    },
+    "goal.days.1": {
+      "pl": { "name": "Alleluja!", "desc": "Cel dzienny osiągnięty pierwszy raz", "quip": "Pierwszy cel dzienny. Chór już się rozśpiewał." },
+      "en": { "name": "Hallelujah!", "desc": "Daily goal reached for the first time", "quip": "Your first daily goal. The choir has warmed up." }
+    },
+    "goal.days.7": {
+      "pl": { "name": "Siedem razy alleluja", "desc": "Cel dzienny osiągnięty 7 razy", "quip": "Chór zna już Twoje imię." },
+      "en": { "name": "Seven Hallelujahs", "desc": "Daily goal reached 7 times", "quip": "The choir knows your name by now." }
+    },
+    "goal.days.30": {
+      "pl": { "name": "Trzydzieści razy tak", "quip": "Trzydzieści celów dziennych. Trąby proszą o urlop." },
+      "en": { "name": "Thirty Times Yes", "quip": "Thirty daily goals. The trumpets are asking for a holiday." }
+    },
+    "goal.days.100": {
+      "pl": { "name": "Sto razy alleluja", "desc": "Cel dzienny osiągnięty 100 razy", "quip": "Sto fanfar. Sąsiedzi już nucą razem z Tobą." },
+      "en": { "name": "A Hundred Hallelujahs", "desc": "Daily goal reached 100 times", "quip": "A hundred fanfares. The neighbours hum along now." }
+    },
+    "goal.days.365": {
+      "pl": { "name": "Rok alleluja", "desc": "Cel dzienny osiągnięty 365 razy", "quip": "Trzysta sześćdziesiąt pięć celów. Händel byłby dumny." },
+      "en": { "name": "A Year of Hallelujahs", "desc": "Daily goal reached 365 times", "quip": "Three hundred and sixty-five goals. Handel would be proud." }
+    },
+    "goal.streak.3": {
+      "pl": { "name": "Do trzech razy cel", "desc": "Cel dzienny 3 dni z rzędu", "quip": "Trzy pełne cele z rzędu. To się nazywa rozpęd." },
+      "en": { "name": "Hat Trick of Goals", "desc": "Daily goal 3 days in a row", "quip": "Three full goals in a row. That's what we call momentum." }
+    },
+    "goal.streak.7": {
+      "pl": { "name": "Tydzień bez skrótów", "desc": "Cel dzienny 7 dni z rzędu", "quip": "Siedem dni, siedem pełnych celów. Nikt tu nie szedł na skróty." },
+      "en": { "name": "A Week Without Shortcuts", "desc": "Daily goal 7 days in a row", "quip": "Seven days, seven full goals. Nobody cut a corner." }
+    },
+    "goal.streak.21": {
+      "pl": { "name": "Trzy tygodnie Daniela", "desc": "Cel dzienny 21 dni z rzędu", "quip": "Daniel trwał w modlitwie trzy tygodnie. Ty — trzy tygodnie pełnych celów." },
+      "en": { "name": "Daniel's Three Weeks", "desc": "Daily goal 21 days in a row", "quip": "Daniel prayed for three weeks. You met your goal three weeks running." }
+    },
+    "goal.streak.40": {
+      "pl": { "name": "Czterdzieści dni Eliasza", "desc": "Cel dzienny 40 dni z rzędu", "quip": "Eliasz szedł czterdzieści dni o jednym posiłku. Ty — czterdzieści celów." },
+      "en": { "name": "Elijah's Forty Days", "desc": "Daily goal 40 days in a row", "quip": "Elijah walked forty days on one meal. You hit forty goals in a row." }
+    },
+    "days.10": {
+      "pl": { "name": "Dziesięć dobrych dni", "desc": "10 dni z praktyką (nie muszą być z rzędu)", "quip": "Niekoniecznie z rzędu, ale każdy się liczy." },
+      "en": { "name": "Ten Good Days", "desc": "10 days with practice (not necessarily in a row)", "quip": "Not necessarily in a row, but every one counted." }
+    },
+    "days.40": {
+      "pl": { "name": "Czterdzieści dni deszczu", "desc": "40 dni z praktyką (nie muszą być z rzędu)", "quip": "Nie wszystkie z rzędu, ale lało obficie. Arka gotowa?" },
+      "en": { "name": "Forty Days of Rain", "desc": "40 days with practice (not necessarily in a row)", "quip": "Not all in a row, but it certainly poured. Ark ready?" }
+    },
+    "days.100": {
+      "pl": { "name": "Sto dni w drodze", "desc": "100 dni z praktyką (nie muszą być z rzędu)", "quip": "Sto dni z modlitwą. Drogę mierzy się krokami, nie rekordami." },
+      "en": { "name": "A Hundred Days on the Road", "desc": "100 days with practice (not necessarily in a row)", "quip": "A hundred days of prayer. A road is measured in steps, not records." }
+    },
+    "days.365": {
+      "pl": { "name": "Kalendarz pełen modlitwy", "desc": "365 dni z praktyką (nie muszą być z rzędu)", "quip": "Tyle dni z modlitwą, ile ma rok. Można by nimi wytapetować kalendarz." },
+      "en": { "name": "A Calendar's Worth", "desc": "365 days with practice (not necessarily in a row)", "quip": "As many days of prayer as a year has. You could wallpaper a calendar." }
+    },
+    "days.1000": {
+      "pl": { "name": "Lepszy dzień niż tysiąc", "desc": "1000 dni z praktyką (nie muszą być z rzędu)", "quip": "Psalmista wolał jeden dzień w przybytkach Pana niż tysiąc. Ty masz tysiąc." },
+      "en": { "name": "Better Than a Thousand", "desc": "1,000 days with practice (not necessarily in a row)", "quip": "One day in God's courts beats a thousand elsewhere. You have a thousand." }
+    },
+    "month.full.1": {
+      "pl": { "name": "Pełnia", "desc": "Każdy dzień miesiąca kalendarzowego z praktyką", "quip": "Cały miesiąc, od pierwszego do ostatniego. Bez dziur, bez zamrożeń." },
+      "en": { "name": "Full Moon", "desc": "Practice on every day of a calendar month", "quip": "A whole month, first day to last. No gaps, no freezes." }
+    },
+    "month.full.12": {
+      "pl": { "name": "Dwanaście pełni", "desc": "12 miesięcy kalendarzowych z praktyką każdego dnia", "quip": "Dwanaście pełnych miesięcy — jak dwanaście bram Nowego Jeruzalem." },
+      "en": { "name": "Twelve Full Moons", "desc": "12 calendar months with practice on every day", "quip": "Twelve full months, like the twelve gates of the New Jerusalem." }
+    },
+
+    "daily.10": {
+      "pl": { "name": "Dziesięcina zdań", "quip": "Dziesięć zdań w jeden dzień. Dziesięcina oddana." },
+      "en": { "name": "A Tithe of Sentences", "quip": "Ten sentences in one day. Tithe paid." }
+    },
+    "daily.25": {
+      "pl": { "name": "Ćwierć setki", "quip": "Dwadzieścia pięć zdań. Ćwierć drogi do setki, cała droga do uśmiechu." },
+      "en": { "name": "Quarter of a Hundred", "quip": "Twenty-five sentences. A quarter of the way to a hundred." }
+    },
+    "daily.50": {
+      "pl": { "name": "Pięćdziesiątnica", "quip": "Pięćdziesiąt zdań jednego dnia. Język płonie, choć bez ognistych języków." },
+      "en": { "name": "Pentecost", "quip": "Fifty sentences in a day. Tongues of fire? Well, one tongue on fire." }
+    },
+    "daily.100": {
+      "pl": { "name": "Setka przed zachodem", "quip": "Sto zdań w jeden dzień. Słońce zachodzi z szacunkiem." },
+      "en": { "name": "A Hundred Before Sunset", "quip": "A hundred sentences in one day. The sun sets respectfully." }
+    },
+    "daily.150": {
+      "pl": { "name": "Psałterz w jeden dzień", "quip": "Sto pięćdziesiąt zdań — tyle, ile psalmów. Dawid przesyła harfę." },
+      "en": { "name": "The Whole Psalter in a Day", "quip": "A hundred and fifty sentences, as many as the psalms. David sends his harp." }
+    },
+
+    "total.100": {
+      "pl": { "name": "Ziarnko gorczycy", "quip": "Sto zdań. Mało? Z ziarnka gorczycy wyrasta drzewo." },
+      "en": { "name": "A Mustard Seed", "quip": "A hundred sentences. Small? Mustard seeds grow into trees." }
+    },
+    "total.500": {
+      "pl": { "name": "Pół tysiąca", "quip": "Pięćset zdań na głos. Gardło dziękuje, dusza też." },
+      "en": { "name": "Five Hundred Strong", "quip": "Five hundred sentences aloud. Your throat says thanks, and so does your soul." }
+    },
+    "total.1000": {
+      "pl": { "name": "Pierwszy tysiąc", "quip": "Tysiąc zdań. Obraz jest wart tyle słów, a modlitwa — więcej." },
+      "en": { "name": "The First Thousand", "quip": "A thousand sentences. A picture is worth that much. Prayer is worth more." }
+    },
+    "total.5000": {
+      "pl": { "name": "Pięć tysięcy nakarmionych", "quip": "Pięć tysięcy zdań — tylu ludzi najadło się do syta nad jeziorem." },
+      "en": { "name": "Feeding the Five Thousand", "quip": "Five thousand sentences — as many as were fed by the lake." }
+    },
+    "total.10000": {
+      "pl": { "name": "Miriady", "quip": "Dziesięć tysięcy zdań. Starożytni mówili na to »miriada« — i mieli rację." },
+      "en": { "name": "Myriads", "quip": "Ten thousand sentences. The ancients called that a myriad. Fair enough." }
+    },
+    "total.50000": {
+      "pl": { "name": "Gwiazdy na niebie", "quip": "Policz gwiazdy, jeśli potrafisz. Zdania już policzone: pięćdziesiąt tysięcy." },
+      "en": { "name": "Stars in the Sky", "quip": "Count the stars, if you can. Your sentences are counted: fifty thousand." }
+    },
+    "reps.total.10": {
+      "pl": { "name": "Ten, który wrócił", "desc": "10 tekstów wypowiedzianych w całości (łącznie)", "quip": "Z dziesięciu uzdrowionych jeden wrócił podziękować. Ty wracasz za każdym razem." },
+      "en": { "name": "The One Who Came Back", "desc": "10 texts said in full (in total)", "quip": "Of ten healed, one came back to say thanks. You keep coming back." }
+    },
+    "reps.total.100": {
+      "pl": { "name": "Sto razy amen", "desc": "100 tekstów wypowiedzianych w całości (łącznie)", "quip": "Sto razy od pierwszego słowa do »Amen«. Bez skrótów." },
+      "en": { "name": "A Hundred Amens", "desc": "100 texts said in full (in total)", "quip": "A hundred times from the first word to Amen. No shortcuts." }
+    },
+    "reps.total.1000": {
+      "pl": { "name": "Tysiąc razy amen", "desc": "1000 tekstów wypowiedzianych w całości (łącznie)", "quip": "Tysiąc tekstów w całości. »Amen« to oficjalnie Twoje ulubione słowo." },
+      "en": { "name": "A Thousand Amens", "desc": "1,000 texts said in full (in total)", "quip": "A thousand texts said in full. 'Amen' is officially your favourite word." }
+    },
+    "reps.total.10000": {
+      "pl": { "name": "Jak piasek nad morzem", "desc": "10 000 tekstów wypowiedzianych w całości (łącznie)", "quip": "Dziesięć tysięcy pełnych modlitw. Ziarnka piasku ktoś jeszcze liczy." },
+      "en": { "name": "As the Sand on the Shore", "desc": "10,000 texts said in full (in total)", "quip": "Ten thousand full prayers. Someone is still counting the sand." }
+    },
+
+    "session.first": {
+      "pl": { "name": "Pierwszy krok", "quip": "Pierwsza ukończona sesja. Każda pielgrzymka zaczyna się od jednego kroku." },
+      "en": { "name": "The First Step", "quip": "Your first completed session. Every pilgrimage starts with one step." }
+    },
+    "session.10": {
+      "pl": { "name": "Oliwa w lampie", "quip": "Dziesięć sesji, lampa pełna oliwy. Oblubieniec może przychodzić." },
+      "en": { "name": "Oil in the Lamp", "quip": "Ten sessions done. Lamp full, ready when the bridegroom comes." }
+    },
+    "session.50": {
+      "pl": { "name": "Pół setki spotkań", "quip": "Pięćdziesiąt sesji. To już nie przypadek, to przyjaźń." },
+      "en": { "name": "Fifty Meetings", "quip": "Fifty sessions. That's not chance any more, that's friendship." }
+    },
+    "session.100": {
+      "pl": { "name": "Setka spotkań", "quip": "Sto sesji. Święty Paweł napisał mniej listów — i też dobrze wyszło." },
+      "en": { "name": "A Hundred Meetings", "quip": "A hundred sessions. Paul wrote fewer letters, and they turned out fine." }
+    },
+    "session.perfect": {
+      "pl": { "name": "Za pierwszym podejściem", "quip": "Każde zdanie za pierwszym razem. Mikrofon prosi o autograf." },
+      "en": { "name": "First Time, Every Time", "quip": "Every sentence on the first try. The microphone wants an autograph." }
+    },
+    "session.long": {
+      "pl": { "name": "Sto pięćdziesiąt bez przystanku", "quip": "Sto pięćdziesiąt zdań bez pominięć. Maratończycy kiwają głową." },
+      "en": { "name": "One-Fifty, Non-Stop", "quip": "A hundred and fifty sentences, nothing skipped. Marathon runners nod." }
+    },
+    "day.sessions.3": {
+      "pl": { "name": "Trzy razy dziennie, jak Daniel", "desc": "3 ukończone sesje w jednym dniu", "quip": "Daniel modlił się trzy razy dziennie przy otwartym oknie. Lwów dziś brak." },
+      "en": { "name": "Three Times a Day, Like Daniel", "desc": "3 completed sessions in one day", "quip": "Daniel prayed three times a day, window open. No lions today." }
+    },
+    "day.sessions.7": {
+      "pl": { "name": "Siedem razy na dzień", "desc": "7 ukończonych sesji w jednym dniu", "quip": "Psalm sto dziewiętnasty mówi: siedem razy na dzień. Ktoś czytał uważnie." },
+      "en": { "name": "Seven Times a Day", "desc": "7 completed sessions in one day", "quip": "Psalm 119 says seven times a day. Someone read it closely." }
+    },
+
+    "time.morning.7": {
+      "pl": { "name": "Z rana mój głos", "quip": "Siedem dni przed ósmą. Kogut sprawdza, czy nie zaspał." },
+      "en": { "name": "In the Morning, My Voice", "quip": "Seven days before eight a.m. The rooster is checking his alarm." }
+    },
+    "time.evening.7": {
+      "pl": { "name": "Klub komplety", "quip": "Siedem wieczorów po dwudziestej pierwszej. Sowy przyjmują Cię do klubu." },
+      "en": { "name": "Compline Club", "quip": "Seven evenings after nine p.m. The owls have voted you in." }
+    },
+    "sunday.4": {
+      "pl": { "name": "Dzień Pański", "desc": "Praktyka w 4 niedziele", "quip": "Cztery niedziele z modlitwą. Odpoczynek w podwójnej porcji." },
+      "en": { "name": "The Lord's Day", "desc": "Practice on 4 Sundays", "quip": "Four Sundays of prayer. Rest, served twice." }
+    },
+    "sunday.52": {
+      "pl": { "name": "Rok niedziel", "desc": "Praktyka w 52 niedziele", "quip": "Pięćdziesiąt dwie niedziele. Parafia byłaby dumna." },
+      "en": { "name": "A Year of Sundays", "desc": "Practice on 52 Sundays", "quip": "Fifty-two Sundays. The parish would be proud." }
+    },
+    "hours.both.1": {
+      "pl": { "name": "Od świtu do zmierzchu", "desc": "Praktyka rano (przed 8:00) i wieczorem (po 21:00) tego samego dnia", "quip": "Rano i wieczorem tego samego dnia. Psalmista byłby zadowolony." },
+      "en": { "name": "From Dawn to Dusk", "desc": "Practice in the morning (before 8:00) and the evening (after 21:00) of one day", "quip": "Morning and evening on the same day. The psalmist would approve." }
+    },
+    "hours.both.30": {
+      "pl": { "name": "Ofiara poranna i wieczorna", "desc": "30 dni z praktyką rano i wieczorem", "quip": "Trzydzieści dni modlitwy o świcie i o zmroku. W powietrzu woń kadzidła." },
+      "en": { "name": "Morning and Evening Offering", "desc": "30 days with practice both morning and evening", "quip": "Thirty days of prayer at dawn and at dusk. Smells like incense." }
+    },
+
+    "create.1": {
+      "pl": { "name": "Własnymi słowami", "quip": "Pierwszy własny tekst. Pierwszy psalm też ktoś kiedyś napisał." },
+      "en": { "name": "In Your Own Words", "quip": "Your first own text. Someone wrote the first psalm once, too." }
+    },
+    "create.5": {
+      "pl": { "name": "Własny Pięcioksiąg", "quip": "Pięć własnych tekstów. Pięcioksiąg domowej roboty." },
+      "en": { "name": "Your Own Pentateuch", "quip": "Five texts of your own. A home-made Pentateuch." }
+    },
+    "bilingual": {
+      "pl": { "name": "Dar języków", "quip": "Polski i angielski jednego dnia. Wieża Babel w odwrocie." },
+      "en": { "name": "The Gift of Tongues", "quip": "Polish and English on the same day. Babel is in retreat." }
+    },
+    "comeback": {
+      "pl": { "name": "Syn marnotrawny", "quip": "Po kilku dniach przerwy — z powrotem. Ojciec już wypatrywał z daleka." },
+      "en": { "name": "The Prodigal Returns", "quip": "Back after a few days away. The Father was already watching the road." }
+    },
+    "freeze.1": {
+      "pl": { "name": "I słońce się zatrzymało", "desc": "Zamrożenie serii uratowało dzień", "quip": "Seria przetrwała dzień przerwy. Jozue wie, jak to jest." },
+      "en": { "name": "The Sun Stood Still", "desc": "A streak freeze saved a day", "quip": "Your streak survived a day off. Joshua knows the feeling." }
+    },
+
+    "level.5": {
+      "pl": { "name": "Pięć talentów", "quip": "Poziom piąty. Talenty nie zakopane — pracują." },
+      "en": { "name": "Five Talents", "quip": "Level five. Talents not buried — they're working." }
+    },
+    "level.10": {
+      "pl": { "name": "Dziesięć miast", "quip": "Poziom dziesiąty. W przypowieści dostaje się za to dziesięć miast." },
+      "en": { "name": "Ten Cities", "quip": "Level ten. In the parable that earns you ten cities." }
+    },
+    "level.20": {
+      "pl": { "name": "Teleo: dopełnione", "quip": "Poziom dwudziesty. Teleo to po grecku »dopełnić«. Dopełnione." },
+      "en": { "name": "Teleo: Complete", "quip": "Level twenty. Teleo is Greek for 'to complete'. Completed." }
+    },
+
+    "golden.days.1": {
+      "pl": { "name": "Złoty kwadrans", "quip": "Piętnaście minut na głos. Każda minuta ze złotym brzegiem." },
+      "en": { "name": "The Golden Quarter-Hour", "quip": "Fifteen minutes aloud. Every minute gold-edged." }
+    },
+    "golden.days.7": {
+      "pl": { "name": "Złoty tydzień", "quip": "Siedem złotych kwadransów. Mędrcy ze Wschodu też przynieśli złoto." },
+      "en": { "name": "A Golden Week", "quip": "Seven golden quarter-hours. The Magi brought gold too." }
+    },
+    "golden.days.30": {
+      "pl": { "name": "Złoty miesiąc", "quip": "Trzydzieści złotych dni. Skarb, którego mól nie zje." },
+      "en": { "name": "A Golden Month", "quip": "Thirty golden days. Treasure no moth can touch." }
+    },
+    "golden.days.100": {
+      "pl": { "name": "Sto złotych dni", "quip": "Sto dni po kwadransie. Złote ulice układa się kamień po kamieniu." },
+      "en": { "name": "A Hundred Golden Days", "quip": "A hundred golden days. Streets of gold are laid one stone at a time." }
+    },
+    "golden.days.365": {
+      "pl": { "name": "Złoty rok", "quip": "Rok złotych kwadransów. To już nie kwadranse, to złoże." },
+      "en": { "name": "A Golden Year", "quip": "A year of golden quarter-hours. That's not minutes, that's a gold mine." }
+    },
+
+    "bible.readings.1": {
+      "pl": { "name": "Weź i czytaj", "quip": "Pierwsze czytanie na głos. Tak to się zaczęło u świętego Augustyna." },
+      "en": { "name": "Take Up and Read", "quip": "Your first reading aloud. That's how it started for Saint Augustine." }
+    },
+    "bible.readings.7": {
+      "pl": { "name": "Tydzień ze Słowem", "quip": "Siedem czytań. Lampa dla stóp świeci coraz jaśniej." },
+      "en": { "name": "A Week in the Word", "quip": "Seven readings. The lamp for your feet is getting brighter." }
+    },
+    "bible.readings.30": {
+      "pl": { "name": "Miesiąc ze Słowem", "quip": "Trzydzieści czytań. Nie samym chlebem — i to widać." },
+      "en": { "name": "A Month in the Word", "quip": "Thirty readings. Not by bread alone, clearly." }
+    },
+    "bible.readings.100": {
+      "pl": { "name": "Słodsze niż miód", "quip": "Sto czytań. Psalmista porównał Słowo do miodu. Pszczoły się zgadzają." },
+      "en": { "name": "Sweeter Than Honey", "quip": "A hundred readings. The psalmist compared the Word to honey. Bees agree." }
+    },
+    "bible.readings.365": {
+      "pl": { "name": "Rok z Pismem", "quip": "Czytanie na każdy dzień roku. Kurz na okładce nie miał szans." },
+      "en": { "name": "A Year of Scripture", "quip": "A reading for every day of the year. The dust never stood a chance." }
+    },
+    "bible.readings.1000": {
+      "pl": { "name": "Słowo trwa na wieki", "quip": "Tysiąc czytań. Trawa usycha, kwiat więdnie, a czytanie trwa." },
+      "en": { "name": "The Word Stands Forever", "quip": "A thousand readings. Grass withers, flowers fade, and the reading goes on." }
+    },
+    "bible.books.1": {
+      "pl": { "name": "Od deski do deski", "quip": "Cała księga na głos. Zakładka może odpocząć." },
+      "en": { "name": "Cover to Cover", "quip": "A whole book aloud. The bookmark can rest now." }
+    },
+    "bible.books.10": {
+      "pl": { "name": "Mała biblioteka", "quip": "Dziesięć ksiąg. Biblia to po grecku »księgi« — teraz widać dlaczego." },
+      "en": { "name": "A Little Library", "quip": "Ten books. 'Bible' means 'books' in Greek, and now you see why." }
+    },
+    "bible.nt": {
+      "pl": { "name": "Cały Nowy Testament", "quip": "Od Mateusza po Apokalipsę, każda księga. Marana tha!" },
+      "en": { "name": "The Whole New Testament", "quip": "Every book from Matthew to Revelation. Maranatha!" }
+    },
+    "bible.ot": {
+      "pl": { "name": "Cały Stary Testament", "quip": "Każda księga, łącznie z rodowodami. Szacunek." },
+      "en": { "name": "The Whole Old Testament", "quip": "Every book, genealogies included. Respect." }
+    },
+    "bible.whole": {
+      "pl": { "name": "Całe Pismo Święte", "quip": "Każda księga na głos, od »Na początku« po ostatnie »Amen«." },
+      "en": { "name": "The Whole Bible", "quip": "Every book aloud, from 'In the beginning' to the final 'Amen'." }
+    }
+  },
+  "fanfare": {
+    "pl": {
+      "title": "Cel dzienny osiągnięty! Alleluja!",
+      "xp": "+{{xp}} XP",
+      "close": "Amen, dalej",
+      "quips": {
+        "1": "Niebo klaszcze. Ziemia też mogłaby.",
+        "2": "Chór anielski właśnie nabrał powietrza.",
+        "3": "Trąby jak pod Jerychem — tylko mury zostają.",
+        "4": "Dawid tańczył przed arką. Śmiało, nikt nie patrzy.",
+        "5": "Psalm sto pięćdziesiąty: chwalcie Go dźwiękiem trąby. Właśnie to robimy.",
+        "6": "Cel zaliczony. Aniołowie wpisują to do kroniki.",
+        "7": "Gdyby niebo miało konfetti, właśnie by spadało.",
+        "8": "Miriam chwyta bębenek. Tańczymy?",
+        "9": "Mikrofon odpoczywa, serce śpiewa.",
+        "10": "Dzisiejszy cel — gotowe. Jutrzejszy już czeka z kawą."
+      }
+    },
+    "en": {
+      "title": "Daily goal reached! Hallelujah!",
+      "xp": "+{{xp}} XP",
+      "close": "Amen, onwards",
+      "quips": {
+        "1": "Heaven is applauding. Earth may join in.",
+        "2": "The angel choir just took a deep breath.",
+        "3": "Trumpets like Jericho's — the walls stay up this time.",
+        "4": "David danced before the ark. Go on, nobody's watching.",
+        "5": "Psalm 150 says praise with the trumpet. Doing that now.",
+        "6": "Goal met. The angels are writing it down.",
+        "7": "If heaven had confetti, it would be falling now.",
+        "8": "Miriam has grabbed her tambourine. Shall we dance?",
+        "9": "The microphone rests; the heart sings.",
+        "10": "Today's goal: done. Tomorrow's is already waiting with coffee."
+      }
+    }
+  },
+  "celebrate": {
+    "pl": { "more": "…i jeszcze {{n}}" },
+    "en": { "more": "…and {{n}} more" }
+  }
+}

@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import type { DayKey } from '@/domain/types'
+import { dayKeyFor } from '@/domain/time/dayKey'
 import {
   buildGlobalMetrics,
   buildTextMetrics,
@@ -64,6 +65,14 @@ describe('metric names', () => {
       'bibleOldTestament',
       'bibleNewTestament',
       'bibleWhole',
+      'goalStreakBest',
+      'activeDays',
+      'fullMonths',
+      'activeSundays',
+      'morningAndEveningDays',
+      'dailySessionsMax',
+      'totalRepetitions',
+      'frozenDays',
     ])
     expectTypeOf<GlobalMetric>().toEqualTypeOf<
       | 'bestStreak'
@@ -86,6 +95,14 @@ describe('metric names', () => {
       | 'bibleOldTestament'
       | 'bibleNewTestament'
       | 'bibleWhole'
+      | 'goalStreakBest'
+      | 'activeDays'
+      | 'fullMonths'
+      | 'activeSundays'
+      | 'morningAndEveningDays'
+      | 'dailySessionsMax'
+      | 'totalRepetitions'
+      | 'frozenDays'
     >()
   })
 
@@ -95,9 +112,10 @@ describe('metric names', () => {
       'textBestDayStreak',
       'textFlawless',
       'textMemoryRuns',
+      'textBestDayRepetitions',
     ])
     expectTypeOf<TextMetric>().toEqualTypeOf<
-      'textRepetitions' | 'textBestDayStreak' | 'textFlawless' | 'textMemoryRuns'
+      'textRepetitions' | 'textBestDayStreak' | 'textFlawless' | 'textMemoryRuns' | 'textBestDayRepetitions'
     >()
   })
 
@@ -169,7 +187,78 @@ describe('buildGlobalMetrics', () => {
       bibleOldTestament: 0,
       bibleNewTestament: 0,
       bibleWhole: 0,
+      goalStreakBest: 2, // 20, 21 met the goal; 22 frozen bridges; 23 did not meet it
+      activeDays: 3,
+      fullMonths: 0,
+      activeSundays: 1,
+      morningAndEveningDays: 1,
+      dailySessionsMax: 2,
+      totalRepetitions: 0,
+      frozenDays: 1,
     })
+  })
+
+  const build = (daily: DailyStatsLike[], today: DayKey = '2028-03-31', totalRepetitions?: number) =>
+    buildGlobalMetrics({ daily, game: NO_COUNTERS, ownTexts: 0, level: 1, today, totalRepetitions })
+
+  const monthOf = (year: number, month: number, days: number, overrides: Partial<DailyStatsLike> = {}) =>
+    Array.from({ length: days }, (_, i) =>
+      dayRow(`${year}-${String(month).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}` as DayKey, { segmentsAccepted: 1, ...overrides }),
+    )
+
+  it('is all zeros for an empty history (but the level, which starts at 1)', () => {
+    const metrics = build([])
+    expect(Object.entries(metrics).filter(([metric, value]) => metric !== 'level' && value !== 0)).toEqual([])
+  })
+
+  it('counts the best run of days with the goal met; a frozen day bridges it, a day short of the goal ends it', () => {
+    const daily = [
+      dayRow('2026-09-01', { segmentsAccepted: 10, goalReached: true }),
+      dayRow('2026-09-02', { frozen: true }),
+      dayRow('2026-09-03', { segmentsAccepted: 10, goalReached: true }),
+      dayRow('2026-09-04', { segmentsAccepted: 10, goalReached: true }),
+      dayRow('2026-09-05', { segmentsAccepted: 3 }),
+      dayRow('2026-09-06', { segmentsAccepted: 10, goalReached: true }),
+    ]
+    expect(build(daily, '2026-09-06').goalStreakBest).toBe(3)
+  })
+
+  it('counts active days whether or not they follow each other', () => {
+    const daily = [dayRow('2026-09-01', { segmentsAccepted: 1 }), dayRow('2026-09-09', { segmentsAccepted: 4 }), dayRow('2026-09-10'), dayRow('2026-09-11', { frozen: true })]
+    expect(build(daily, '2026-09-11')).toMatchObject({ activeDays: 2, frozenDays: 1 })
+  })
+
+  it('counts a calendar month only when every one of its days was active — leap February too', () => {
+    expect(build(monthOf(2028, 2, 29)).fullMonths).toBe(1)
+    expect(build(monthOf(2028, 2, 28)).fullMonths).toBe(0)
+    expect(build(monthOf(2026, 9, 30), '2026-09-30').fullMonths).toBe(1)
+    expect(build([...monthOf(2026, 9, 30), ...monthOf(2026, 10, 31)], '2026-10-31').fullMonths).toBe(2)
+  })
+
+  it('does not count a month with a frozen day as full', () => {
+    const september = monthOf(2026, 9, 30)
+    september[14] = dayRow('2026-09-15', { frozen: true })
+    expect(build(september, '2026-09-30').fullMonths).toBe(0)
+  })
+
+  it('counts Sundays by the day key, so a prayer after midnight belongs to the day before (day start 03:00)', () => {
+    const sundayNight = dayKeyFor(new Date(2026, 8, 28, 1, 30).getTime(), 3) // Monday 01:30 → Sunday 27th
+    expect(sundayNight).toBe('2026-09-27')
+    const daily = [dayRow(sundayNight, { segmentsAccepted: 2 }), dayRow('2026-09-20', { segmentsAccepted: 1 }), dayRow('2026-09-13'), dayRow('2026-09-26', { segmentsAccepted: 5 })]
+    expect(build(daily, '2026-09-28').activeSundays).toBe(2)
+  })
+
+  it('counts days with both a morning and an evening prayer, and the most sessions in one day', () => {
+    const daily = [
+      dayRow('2026-09-20', { segmentsAccepted: 4, morning: true, evening: true, sessionsCompleted: 3 }),
+      dayRow('2026-09-21', { segmentsAccepted: 4, morning: true, sessionsCompleted: 7 }),
+      dayRow('2026-09-22', { segmentsAccepted: 4, evening: true, sessionsCompleted: 1 }),
+    ]
+    expect(build(daily, '2026-09-22')).toMatchObject({ morningAndEveningDays: 1, dailySessionsMax: 7 })
+  })
+
+  it('passes the total of full repetitions through', () => {
+    expect(build([], '2026-09-22', 120).totalRepetitions).toBe(120)
   })
 
   it('counts golden days: days with at least 15 minutes of reading', () => {
@@ -221,6 +310,11 @@ describe('buildGlobalMetrics', () => {
 })
 
 describe('buildTextMetrics', () => {
+  it('reads the best day of repetitions, 0 on rows written before it was tracked', () => {
+    expect(buildTextMetrics(textStats({ bestDayRepetitions: 11 }), 3).textBestDayRepetitions).toBe(11)
+    expect(buildTextMetrics(textStats(), 3).textBestDayRepetitions).toBe(0)
+  })
+
   it('passes the per-text counters through', () => {
     const stats = textStats({ repetitions: 88, bestDayStreak: 12, memoryRuns: 2 })
     expect(buildTextMetrics(stats, 4)).toEqual({
@@ -228,6 +322,7 @@ describe('buildTextMetrics', () => {
       textBestDayStreak: 12,
       textFlawless: 0,
       textMemoryRuns: 2,
+      textBestDayRepetitions: 0,
     })
   })
 
