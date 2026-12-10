@@ -1257,3 +1257,38 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - **English thanks for dreams say *made all my dreams come true***, not #155's *fulfilled all my dreams*: three
       identical sentences would make the duplicate check (#130) take the new prayer for a copy of the four distinct
       sentences of #155. The Polish already differs (#155 says *dziękuję Ci za to, że …*). `SEED_VERSION` 19.
+
+## Humorous achievements and the daily-goal fanfare (owner request, 2026-12-10)
+
+158. **Every achievement has a funny name and a quip; 37 new ones reward frequency, repetitions and regularity.**
+    Rule ids do not change, so no unlock is lost; each rule now has `name`, `desc` (the plain condition, so progress
+    stays readable) and `quip` (shown once unlocked: gallery, summary, text page). Warm, biblical humour that laughs
+    with the person, never at prayer, God, Scripture or the saints; no preachers (#134). Polish names and quips use no
+    gendered verb forms (a test rejects *-łeś/-łaś/-łem/-łam*), because every grammatical form shares them.
+    - **New metrics derive from rows Teleo already keeps** (`dailyStats`, `textStats`): goal streak (a frozen day
+      bridges, as for the streak), active days, full calendar months (frozen days do not count), Sundays, days with
+      morning and evening, most sessions in a day, total full repetitions, frozen days. The one new measure — a
+      text's repetitions in one day — is two optional `TextStats` fields (`dayRepetitions`, `bestDayRepetitions`),
+      counted from this version on; old rows and backups stay valid; no Dexie version.
+    - **New rules sit next to their relatives** in `rules.json`, in rising thresholds; no new category.
+    - **A veteran may unlock many at once** after the update: the player names three and counts the rest; the summary
+      lists them all.
+
+159. **Reaching the daily goal plays a fanfare: a harp, a brass call and a hallelujah or gospel clip.** The player
+    pauses the microphone (as *listen first* does), shows a full-screen overlay — turning gilt rays, *Daily goal
+    reached! Hallelujah!*, +50 XP, a line of the day — and gives the microphone back when it closes (*Amen*, a tap,
+    Escape, or a second after the music). A session that ends on the goal goes to the summary after the overlay.
+    - **Rotation without state**: clip = `(goalDays − 1) mod 4` (hallelujah and gospel in turn), harp transition and
+      line by the same count (`src/domain/feedback/fanfare.ts`).
+    - **Sounds are public domain, from Wikimedia Commons**, because Pixabay refuses automated downloads (Cloudflare
+      challenge, not bypassed): the 1916 Edison *Hallelujah Chorus* (published 1916), *Gospel Train* by the US Navy Band
+      Sea Chanters (a US government work) and two harp glissandos released by their author. Rejected: the 1953
+      Scherchen *Messiah* (protected in the US until 2063 under the Music Modernization Act), a "closing bars" file with
+      unknown performer rights, CC BY-SA recordings (attribution and share-alike).
+    - **`npm run sounds`** (dev only, ffmpeg) downloads politely into `node_modules/.cache/teleo-sounds`, cuts, cleans
+      the 1916 record (high-pass, low-pass, FFT denoise), fades, normalises (targets −16 LUFS music, −20 LUFS harp,
+      −1.5 dBTP) and writes six MP3s (~470 KB) to `public/sounds/`, committed and precached for offline use. The
+      shipped harp files measure about −17 to −19 LUFS; the owner approved them as they are.
+    - **Without sound** (setting off, audio unavailable — a suspended AudioContext that does not resume within 300 ms
+      counts — or clip not loaded) the overlay shows for five seconds, with the old goal chime when sounds are on;
+      under `prefers-reduced-motion` the rays stand still.

@@ -97,6 +97,10 @@ npm run typecheck    # tsc -b
   `logTaskRepetition` — called inside `recordAttempt` when a full-text block completes), screens `src/screens/Tasks`,
   Today's "Today's tasks" section, `startRun({ kind: 'task' })`. Session history: `src/domain/session/history.ts`
   (row derived from a run), `src/hooks/useHistory.ts`, `src/screens/Progress/History.tsx`.
+- Achievements (DECISIONS #158–#159): rules in `src/domain/gamification/rules.json` (ids never change), copy
+  `achievements.<id>.{name,desc,quip}` (no gendered forms in PL names/quips — test). Daily-goal fanfare: pure plan in
+  `src/domain/feedback/fanfare.ts`, playback in `src/lib/sound.ts`, overlay `src/screens/SessionPlayer/GoalFanfare.tsx`;
+  sounds in `public/sounds/` are built by `npm run sounds` (`scripts/build-sounds.mjs`, public-domain Commons sources).
 - Reminders (DECISIONS #122): `src/domain/reminders/` (`times` — 1–3 fixed hours, `nudge` — what a notification
   says, bilingual copy kept there on purpose, `ics` — multi-event calendar), `src/services/reminders.ts` (permission,
   badge, periodic sync), `src/app/ReminderEffects.tsx` (while open), `src/screens/Settings/RemindersSettings.tsx`.

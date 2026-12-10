@@ -6,6 +6,12 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Hallelujah!** Reaching your daily goal now plays a short fanfare — a harp, trumpets and a hallelujah or gospel
+  choir, a different one each day — while the microphone takes a break. *Amen, onwards* carries on.
+- **Achievements with a sense of humour.** Every achievement has a new name and a one-line joke you see once you
+  earn it — *Forty Days in the Desert*, *The Whole Psalter in a Day*, *The Prodigal Returns* — and 37 new ones reward
+  coming back: days with prayer, full months, Sundays, morning and evening, a prayer said ten times in one day, a
+  hundred amens and more.
 - **A new prayer, *The Power of the Spirit in Me*** (*Moc Ducha we mnie*): a declaration, in the first person, of what
   Scripture says the Holy Spirit does in you — the same Spirit who raised Jesus lives in me, I am more than a
   conqueror, greater is the one in me — and thanks to the Father, Jesus Christ and the Holy Spirit for power, victory,
