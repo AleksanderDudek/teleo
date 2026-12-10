@@ -243,3 +243,33 @@ describe('memory mode (spec §7.3)', () => {
     expect((await db.textStats.get(textId))?.repetitions).toBe(2)
   })
 })
+
+describe('repetitions in one day and goal days (DECISIONS #158, #159)', () => {
+  async function sayTimes(textKey: string, times: number, day: number) {
+    const template = await createTemplate(`x${day}`, [{ textId: builtinTextId(textKey), repeat: times }])
+    const run = await startRun({ kind: 'template', templateId: template.id }, at(day))
+    let now = at(day)
+    const outcomes = []
+    for (let i = 0; i < run.plan.length; i++) {
+      outcomes.push(await recordAttempt({ runId: run.id, entryIndex: i, evaluation: ok, engine: 'webspeech', durationMs: 900, now: (now += 1000) }))
+    }
+    return outcomes
+  }
+
+  it('counts a text said several times on one day, and keeps the best day', async () => {
+    const id = builtinTextId('pl.chwala-ojcu')
+    await sayTimes('pl.chwala-ojcu', 3, 25)
+    expect(await db.textStats.get(id)).toMatchObject({ repetitions: 3, dayRepetitions: 3, bestDayRepetitions: 3, lastDayKey: '2026-09-25' })
+    await sayTimes('pl.chwala-ojcu', 2, 26)
+    expect(await db.textStats.get(id)).toMatchObject({ repetitions: 5, dayRepetitions: 2, bestDayRepetitions: 3, lastDayKey: '2026-09-26' })
+  })
+
+  it('tells the player how many days have met the goal, today included', async () => {
+    // Glory Be has 2 sentences; 5 repetitions = 10 sentences = the daily goal set in beforeEach.
+    const first = await sayTimes('pl.chwala-ojcu', 5, 25)
+    expect(first.at(-1)).toMatchObject({ goalReached: true, goalDays: 1 })
+    expect(first.slice(0, -1).every((o) => o.goalDays === undefined)).toBe(true)
+    const second = await sayTimes('pl.chwala-ojcu', 5, 26)
+    expect(second.at(-1)).toMatchObject({ goalReached: true, goalDays: 2 })
+  })
+})

@@ -7,6 +7,7 @@ import {
   isCleanFirstTry,
   isComeback,
   levelInfo,
+  nextDayRepetitions,
   nextTextDayStreak,
   reconcileFreezes,
   segmentXp,
@@ -52,6 +53,8 @@ export interface ProgressOutcome {
   levelUp?: { from: number; to: number }
   streak: number
   goalReached: boolean
+  /** Days with the daily goal met, today included — set only when `goalReached` (picks the fanfare, #159). */
+  goalDays?: number
   goalProgress: { done: number; goal: number }
   freezeEarned: boolean
 }
@@ -284,6 +287,10 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
       if (run.mode === 'memory' && run.memoryLevel === 'hidden' && indices.every((i) => !run.entries[i]?.hinted)) {
         textStats.memoryRuns += 1
       }
+      // Before `lastDayKey` moves: it still names the day of the previous repetition.
+      const sameDay = nextDayRepetitions(textStats, dayKey)
+      textStats.dayRepetitions = sameDay.dayRepetitions
+      textStats.bestDayRepetitions = sameDay.bestDayRepetitions
       const dayStreak = nextTextDayStreak(
         { current: textStats.currentDayStreak, best: textStats.bestDayStreak, lastDayKey: textStats.lastDayKey },
         dayKey,
@@ -316,6 +323,7 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
     run.xpEarned += gained
     run.cursor = nextPending(run, input.entryIndex + 1)
     await db.dailyStats.put(daily)
+    if (result.goalReached) result.goalDays = await db.dailyStats.filter((d) => d.goalReached).count()
     await db.textStats.put(textStats)
 
     // Bible readings are not texts one repeats: no per-text achievements for them (they would flood the gallery).
