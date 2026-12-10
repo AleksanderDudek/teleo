@@ -663,252 +663,405 @@
     "text": {
       "reps": {
         "1": {
-          "name": "Pierwsze słowo",
-          "desc": "{{title}} – wypowiedziany w całości"
+          "name": "Na początku było Słowo",
+          "desc": "{{title}} – wypowiedziany w całości",
+          "quip": "A teraz jest też Twój głos."
+        },
+        "3": {
+          "name": "Potrójny sznur",
+          "desc": "{{title}} – 3 powtórzenia",
+          "quip": "Nieprędko się zerwie — tak mówi Kohelet. Potwierdzamy."
         },
         "7": {
-          "name": "Tydzień słów",
-          "desc": "{{title}} – 7 powtórzeń"
+          "name": "Siódemka doskonała",
+          "desc": "{{title}} – 7 powtórzeń",
+          "quip": "Siedem to w Biblii pełnia. Tu: siedem razy w całości, na głos."
+        },
+        "12": {
+          "name": "Dwanaście koszów",
+          "desc": "{{title}} – 12 powtórzeń",
+          "quip": "Jak ułomki po rozmnożeniu chleba: dwanaście i nic się nie zmarnowało."
         },
         "21": {
-          "name": "Nawyk w drodze",
-          "desc": "{{title}} – 21 powtórzeń"
+          "name": "Nawyk na horyzoncie",
+          "desc": "{{title}} – 21 powtórzeń",
+          "quip": "Podobno nawyk rodzi się po dwudziestu jeden razach. Właśnie się rodzi."
         },
         "50": {
-          "name": "Pół setki",
-          "desc": "{{title}} – 50 powtórzeń"
+          "name": "Jubileusz",
+          "desc": "{{title}} – 50 powtórzeń",
+          "quip": "Pięćdziesiątka to w Biblii rok jubileuszowy. Trąby w gotowości."
+        },
+        "77": {
+          "name": "Siedemdziesiąt siedem razy",
+          "desc": "{{title}} – 77 powtórzeń",
+          "quip": "Tyle razy trzeba przebaczać. Powtarzać modlitwę też można."
         },
         "100": {
-          "name": "Setka",
-          "desc": "{{title}} – 100 powtórzeń"
+          "name": "Plon stokrotny",
+          "desc": "{{title}} – 100 powtórzeń",
+          "quip": "Ziarno w dobrej ziemi wydaje plon stokrotny. To właśnie wydało."
+        },
+        "153": {
+          "name": "Sto pięćdziesiąt trzy ryby",
+          "desc": "{{title}} – 153 powtórzenia",
+          "quip": "Tyle ryb było w sieci nad Jeziorem Tyberiadzkim. Sieć wytrzymała, Ty też."
         },
         "365": {
-          "name": "Rok słów",
-          "desc": "{{title}} – 365 powtórzeń"
+          "name": "Chleb powszedni",
+          "desc": "{{title}} – 365 powtórzeń",
+          "quip": "Tyle powtórzeń, ile dni w roku. Powszedni jak chleb."
         },
         "1000": {
-          "name": "Tysiąc razy",
-          "desc": "{{title}} – 1000 powtórzeń"
+          "name": "Tysiąc lat jak jeden dzień",
+          "desc": "{{title}} – 1000 powtórzeń",
+          "quip": "Dla Pana tysiąc lat jak jeden dzień. Tysiąc modlitw — jak jeden oddech."
         }
       },
       "streak": {
         "3": {
-          "name": "Trzy dni wierności",
-          "desc": "{{title}} – 3 dni z rzędu"
+          "name": "Trzeciego dnia",
+          "desc": "{{title}} – 3 dni z rzędu",
+          "quip": "Trzy dni z rzędu. W Biblii trzeci dzień zwykle przynosi dobre wieści."
         },
         "7": {
           "name": "Tydzień wierności",
-          "desc": "{{title}} – 7 dni z rzędu"
+          "desc": "{{title}} – 7 dni z rzędu",
+          "quip": "Siedem dni z tym samym tekstem. To już nie flirt, to związek."
         },
         "30": {
-          "name": "Miesiąc wierności",
-          "desc": "{{title}} – 30 dni z rzędu"
+          "name": "Manna na każdy dzień",
+          "desc": "{{title}} – 30 dni z rzędu",
+          "quip": "Codziennie świeża porcja przez miesiąc. Jak manna, tylko bez przepiórek."
         },
         "100": {
-          "name": "Sto dni",
-          "desc": "{{title}} – 100 dni z rzędu"
+          "name": "Wytrwałość wdowy",
+          "desc": "{{title}} – 100 dni z rzędu",
+          "quip": "Sto dni pukania do tych samych drzwi. Sędzia z przypowieści uległ szybciej."
         }
       },
       "perfect": {
-        "name": "Bez zająknięcia",
-        "desc": "{{title}} – cały tekst bez żadnej poprawki"
+        "name": "Jak z nut",
+        "desc": "{{title}} – cały tekst bez żadnej poprawki",
+        "quip": "Cały tekst bez jednej poprawki. Chór anielski bije brawo."
       },
       "memory": {
-        "name": "Na pamięć",
-        "desc": "{{title}} – wypowiedziany z pamięci, w pełni ukryty"
+        "name": "Wypisane na sercu",
+        "desc": "{{title}} – wypowiedziany z pamięci, w pełni ukryty",
+        "quip": "Tekst ukryty, a słowa i tak płyną. Są tam, gdzie powinny — w sercu."
+      },
+      "day": {
+        "10": {
+          "name": "Dziesięć razy dziś",
+          "desc": "{{title}} – 10 razy w jednym dniu",
+          "quip": "Ten sam tekst dziesięć razy w jeden dzień. Słowa zaczynają mówić same."
+        },
+        "25": {
+          "name": "Przyjaciel o północy",
+          "desc": "{{title}} – 25 razy w jednym dniu",
+          "quip": "Dwadzieścia pięć razy jednego dnia. Jak przyjaciel, który puka, aż otworzą."
+        }
       }
     },
     "streak": {
       "2": {
-        "name": "Drugi dzień",
-        "desc": "2 dni z rzędu"
+        "name": "Wieczór i poranek: dzień drugi",
+        "desc": "2 dni z rzędu",
+        "quip": "Stworzenie świata też szło dzień po dniu."
       },
       "5": {
-        "name": "Pięć dni",
-        "desc": "5 dni z rzędu"
+        "name": "Pięć chlebów",
+        "desc": "5 dni z rzędu",
+        "quip": "Pięć dni to niewiele? Pięcioma chlebami nakarmiono tysiące."
       },
       "7": {
-        "name": "Pełny tydzień",
-        "desc": "7 dni z rzędu"
+        "name": "Siódmego dnia odpoczął. Ty nie.",
+        "desc": "7 dni z rzędu",
+        "quip": "Siedem dni z rzędu. Odpoczynek zalecany, seria też."
       },
       "14": {
-        "name": "Dwa tygodnie",
-        "desc": "14 dni z rzędu"
+        "name": "Czternaście pokoleń",
+        "desc": "14 dni z rzędu",
+        "quip": "Od Abrahama do Dawida czternaście pokoleń. Od Ciebie — czternaście dni."
       },
       "30": {
-        "name": "Miesiąc",
-        "desc": "30 dni z rzędu"
+        "name": "Miesiąc bez przerwy",
+        "desc": "30 dni z rzędu",
+        "quip": "Trzydzieści dni z rzędu. Kalendarz zaczyna Cię szanować."
+      },
+      "40": {
+        "name": "Czterdzieści dni na pustyni",
+        "desc": "40 dni z rzędu",
+        "quip": "Tyle że z Wi-Fi."
       },
       "60": {
-        "name": "Dwa miesiące",
-        "desc": "60 dni z rzędu"
+        "name": "Dwa miesiące w siodle",
+        "desc": "60 dni z rzędu",
+        "quip": "Sześćdziesiąt dni. To już nie zryw, to styl życia."
       },
       "100": {
-        "name": "Setka dni",
-        "desc": "100 dni z rzędu"
+        "name": "Sto owiec, żadna nie zginęła",
+        "desc": "100 dni z rzędu",
+        "quip": "Sto dni i ani jeden nie zabłąkał się po drodze."
       },
       "365": {
-        "name": "Rok",
-        "desc": "365 dni z rzędu"
+        "name": "Rok łaski Pańskiej",
+        "desc": "365 dni z rzędu",
+        "quip": "Cały rok, dzień w dzień. Prawdziwy rok łaski."
+      },
+      "1000": {
+        "name": "Na tysiąc pokoleń",
+        "desc": "1000 dni z rzędu",
+        "quip": "Tysiąc dni bez przerwy. Ktoś tu traktuje słowo »wierność« dosłownie."
       }
     },
     "weekly": {
       "5of7": {
         "x4": {
-          "name": "Stały rytm",
-          "desc": "4 tygodnie z rzędu, w każdym co najmniej 5 aktywnych dni"
+          "name": "Rytm jak dzwon",
+          "desc": "4 tygodnie z rzędu, w każdym co najmniej 5 aktywnych dni",
+          "quip": "Cztery tygodnie po pięć dni i więcej. Dzwonnik robi notatki."
+        },
+        "x1": {
+          "name": "Pięć z siedmiu",
+          "desc": "Tydzień z co najmniej 5 aktywnymi dniami",
+          "quip": "Pięć dni z tygodnia. Reszta to łaska i weekend."
+        },
+        "x12": {
+          "name": "Kwartał jak w zegarku",
+          "desc": "12 tygodni z rzędu, w każdym co najmniej 5 aktywnych dni",
+          "quip": "Dwanaście tygodni rytmu. Zegarmistrzowie pytają o sekret."
+        },
+        "x52": {
+          "name": "Cały rok w rytmie",
+          "desc": "52 tygodnie z rzędu, w każdym co najmniej 5 aktywnych dni",
+          "quip": "Pięćdziesiąt dwa tygodnie. Pory roku się zmieniają, rytm nie."
         }
       }
     },
     "goal": {
       "days": {
+        "1": {
+          "name": "Alleluja!",
+          "desc": "Cel dzienny osiągnięty pierwszy raz",
+          "quip": "Pierwszy cel dzienny. Chór już się rozśpiewał."
+        },
+        "7": {
+          "name": "Siedem razy alleluja",
+          "desc": "Cel dzienny osiągnięty 7 razy",
+          "quip": "Chór zna już Twoje imię."
+        },
         "30": {
-          "name": "Cel osiągnięty ×30",
-          "desc": "Cel dzienny osiągnięty 30 razy"
+          "name": "Trzydzieści razy tak",
+          "desc": "Cel dzienny osiągnięty 30 razy",
+          "quip": "Trzydzieści celów dziennych. Trąby proszą o urlop."
+        },
+        "100": {
+          "name": "Sto razy alleluja",
+          "desc": "Cel dzienny osiągnięty 100 razy",
+          "quip": "Sto fanfar. Sąsiedzi już nucą razem z Tobą."
+        },
+        "365": {
+          "name": "Rok alleluja",
+          "desc": "Cel dzienny osiągnięty 365 razy",
+          "quip": "Trzysta sześćdziesiąt pięć celów. Händel byłby dumny."
+        }
+      },
+      "streak": {
+        "3": {
+          "name": "Do trzech razy cel",
+          "desc": "Cel dzienny 3 dni z rzędu",
+          "quip": "Trzy pełne cele z rzędu. To się nazywa rozpęd."
+        },
+        "7": {
+          "name": "Tydzień bez skrótów",
+          "desc": "Cel dzienny 7 dni z rzędu",
+          "quip": "Siedem dni, siedem pełnych celów. Nikt tu nie szedł na skróty."
+        },
+        "21": {
+          "name": "Trzy tygodnie Daniela",
+          "desc": "Cel dzienny 21 dni z rzędu",
+          "quip": "Daniel trwał w modlitwie trzy tygodnie. Ty — trzy tygodnie pełnych celów."
+        },
+        "40": {
+          "name": "Czterdzieści dni Eliasza",
+          "desc": "Cel dzienny 40 dni z rzędu",
+          "quip": "Eliasz szedł czterdzieści dni o jednym posiłku. Ty — czterdzieści celów."
         }
       }
     },
     "daily": {
       "10": {
-        "name": "Dziesiątka",
-        "desc": "10 zdań w jednym dniu"
+        "name": "Dziesięcina zdań",
+        "desc": "10 zdań w jednym dniu",
+        "quip": "Dziesięć zdań w jeden dzień. Dziesięcina oddana."
       },
       "25": {
         "name": "Ćwierć setki",
-        "desc": "25 zdań w jednym dniu"
+        "desc": "25 zdań w jednym dniu",
+        "quip": "Dwadzieścia pięć zdań. Ćwierć drogi do setki, cała droga do uśmiechu."
       },
       "50": {
-        "name": "Pięćdziesiątka",
-        "desc": "50 zdań w jednym dniu"
+        "name": "Pięćdziesiątnica",
+        "desc": "50 zdań w jednym dniu",
+        "quip": "Pięćdziesiąt zdań jednego dnia. Język płonie, choć bez ognistych języków."
       },
       "100": {
-        "name": "Setka dnia",
-        "desc": "100 zdań w jednym dniu"
+        "name": "Setka przed zachodem",
+        "desc": "100 zdań w jednym dniu",
+        "quip": "Sto zdań w jeden dzień. Słońce zachodzi z szacunkiem."
       },
       "150": {
-        "name": "Maraton",
-        "desc": "150 zdań w jednym dniu"
+        "name": "Psałterz w jeden dzień",
+        "desc": "150 zdań w jednym dniu",
+        "quip": "Sto pięćdziesiąt zdań — tyle, ile psalmów. Dawid przesyła harfę."
       }
     },
     "total": {
       "100": {
-        "name": "Pierwsza setka",
-        "desc": "100 zdań łącznie"
+        "name": "Ziarnko gorczycy",
+        "desc": "100 zdań łącznie",
+        "quip": "Sto zdań. Mało? Z ziarnka gorczycy wyrasta drzewo."
       },
       "500": {
-        "name": "Pięćset",
-        "desc": "500 zdań łącznie"
+        "name": "Pół tysiąca",
+        "desc": "500 zdań łącznie",
+        "quip": "Pięćset zdań na głos. Gardło dziękuje, dusza też."
       },
       "1000": {
-        "name": "Tysiąc",
-        "desc": "1000 zdań łącznie"
+        "name": "Pierwszy tysiąc",
+        "desc": "1000 zdań łącznie",
+        "quip": "Tysiąc zdań. Obraz jest wart tyle słów, a modlitwa — więcej."
       },
       "5000": {
-        "name": "Pięć tysięcy",
-        "desc": "5000 zdań łącznie"
+        "name": "Pięć tysięcy nakarmionych",
+        "desc": "5000 zdań łącznie",
+        "quip": "Pięć tysięcy zdań — tylu ludzi najadło się do syta nad jeziorem."
       },
       "10000": {
-        "name": "Dziesięć tysięcy",
-        "desc": "10 000 zdań łącznie"
+        "name": "Miriady",
+        "desc": "10 000 zdań łącznie",
+        "quip": "Dziesięć tysięcy zdań. Starożytni mówili na to »miriada« — i mieli rację."
       },
       "50000": {
-        "name": "Legenda",
-        "desc": "50 000 zdań łącznie"
+        "name": "Gwiazdy na niebie",
+        "desc": "50 000 zdań łącznie",
+        "quip": "Policz gwiazdy, jeśli potrafisz. Zdania już policzone: pięćdziesiąt tysięcy."
       }
     },
     "session": {
       "10": {
-        "name": "Sesje ×10",
-        "desc": "10 ukończonych sesji"
+        "name": "Oliwa w lampie",
+        "desc": "10 ukończonych sesji",
+        "quip": "Dziesięć sesji, lampa pełna oliwy. Oblubieniec może przychodzić."
       },
       "50": {
-        "name": "Sesje ×50",
-        "desc": "50 ukończonych sesji"
+        "name": "Pół setki spotkań",
+        "desc": "50 ukończonych sesji",
+        "quip": "Pięćdziesiąt sesji. To już nie przypadek, to przyjaźń."
       },
       "100": {
-        "name": "Sesje ×100",
-        "desc": "100 ukończonych sesji"
+        "name": "Setka spotkań",
+        "desc": "100 ukończonych sesji",
+        "quip": "Sto sesji. Święty Paweł napisał mniej listów — i też dobrze wyszło."
       },
       "first": {
-        "name": "Pierwsza sesja",
-        "desc": "Twoja pierwsza ukończona sesja"
+        "name": "Pierwszy krok",
+        "desc": "Twoja pierwsza ukończona sesja",
+        "quip": "Pierwsza ukończona sesja. Każda pielgrzymka zaczyna się od jednego kroku."
       },
       "perfect": {
-        "name": "Czysta sesja",
-        "desc": "Sesja z 10+ zdaniami, każde za pierwszym razem"
+        "name": "Za pierwszym podejściem",
+        "desc": "Sesja z 10+ zdaniami, każde za pierwszym razem",
+        "quip": "Każde zdanie za pierwszym razem. Mikrofon prosi o autograf."
       },
       "long": {
-        "name": "Pełna setka i pół",
-        "desc": "Sesja 150 zdań bez pominięć"
+        "name": "Sto pięćdziesiąt bez przystanku",
+        "desc": "Sesja 150 zdań bez pominięć",
+        "quip": "Sto pięćdziesiąt zdań bez pominięć. Maratończycy kiwają głową."
       }
     },
     "time": {
       "morning": {
         "7": {
-          "name": "Ranny ptaszek",
-          "desc": "7 dni z praktyką przed 8:00"
+          "name": "Z rana mój głos",
+          "desc": "7 dni z praktyką przed 8:00",
+          "quip": "Siedem dni przed ósmą. Kogut sprawdza, czy nie zaspał."
         }
       },
       "evening": {
         "7": {
-          "name": "Wieczorna cisza",
-          "desc": "7 dni z praktyką po 21:00"
+          "name": "Klub komplety",
+          "desc": "7 dni z praktyką po 21:00",
+          "quip": "Siedem wieczorów po dwudziestej pierwszej. Sowy przyjmują Cię do klubu."
         }
       }
     },
     "create": {
       "1": {
-        "name": "Własne słowa",
-        "desc": "Dodany pierwszy własny tekst"
+        "name": "Własnymi słowami",
+        "desc": "Dodany pierwszy własny tekst",
+        "quip": "Pierwszy własny tekst. Pierwszy psalm też ktoś kiedyś napisał."
       },
       "5": {
-        "name": "Autor",
-        "desc": "Dodanych 5 własnych tekstów"
+        "name": "Własny Pięcioksiąg",
+        "desc": "Dodanych 5 własnych tekstów",
+        "quip": "Pięć własnych tekstów. Pięcioksiąg domowej roboty."
       }
     },
     "bilingual": {
-      "name": "Dwujęzyczny",
-      "desc": "Polski i angielski tego samego dnia"
+      "name": "Dar języków",
+      "desc": "Polski i angielski tego samego dnia",
+      "quip": "Polski i angielski jednego dnia. Wieża Babel w odwrocie."
     },
     "comeback": {
-      "name": "Powrót",
-      "desc": "Powrót po co najmniej 3 dniach przerwy"
+      "name": "Syn marnotrawny",
+      "desc": "Powrót po co najmniej 3 dniach przerwy",
+      "quip": "Po kilku dniach przerwy — z powrotem. Ojciec już wypatrywał z daleka."
     },
     "level": {
       "5": {
-        "name": "Poziom 5",
-        "desc": "Osiągnięty poziom 5"
+        "name": "Pięć talentów",
+        "desc": "Osiągnięty poziom 5",
+        "quip": "Poziom piąty. Talenty nie zakopane — pracują."
       },
       "10": {
-        "name": "Poziom 10",
-        "desc": "Osiągnięty poziom 10"
+        "name": "Dziesięć miast",
+        "desc": "Osiągnięty poziom 10",
+        "quip": "Poziom dziesiąty. W przypowieści dostaje się za to dziesięć miast."
       },
       "20": {
-        "name": "Poziom 20",
-        "desc": "Osiągnięty poziom 20 – Teleo"
+        "name": "Teleo: dopełnione",
+        "desc": "Osiągnięty poziom 20 – Teleo",
+        "quip": "Poziom dwudziesty. Teleo to po grecku »dopełnić«. Dopełnione."
       }
     },
     "golden": {
       "days": {
         "1": {
           "name": "Złoty kwadrans",
-          "desc": "15 minut czytania na głos w jeden dzień"
+          "desc": "15 minut czytania na głos w jeden dzień",
+          "quip": "Piętnaście minut na głos. Każda minuta ze złotym brzegiem."
         },
         "7": {
-          "name": "Siedem złotych dni",
-          "desc": "Złoty kwadrans w 7 dni"
+          "name": "Złoty tydzień",
+          "desc": "Złoty kwadrans w 7 dni",
+          "quip": "Siedem złotych kwadransów. Mędrcy ze Wschodu też przynieśli złoto."
         },
         "30": {
           "name": "Złoty miesiąc",
-          "desc": "Złoty kwadrans w 30 dni"
+          "desc": "Złoty kwadrans w 30 dni",
+          "quip": "Trzydzieści złotych dni. Skarb, którego mól nie zje."
         },
         "100": {
           "name": "Sto złotych dni",
-          "desc": "Złoty kwadrans w 100 dni"
+          "desc": "Złoty kwadrans w 100 dni",
+          "quip": "Sto dni po kwadransie. Złote ulice układa się kamień po kamieniu."
         },
         "365": {
           "name": "Złoty rok",
-          "desc": "Złoty kwadrans w 365 dni"
+          "desc": "Złoty kwadrans w 365 dni",
+          "quip": "Rok złotych kwadransów. To już nie kwadranse, to złoże."
         }
       }
     },
@@ -916,50 +1069,173 @@
       "readings": {
         "1": {
           "name": "Weź i czytaj",
-          "desc": "Pierwsze czytanie Biblii na głos"
+          "desc": "Pierwsze czytanie Biblii na głos",
+          "quip": "Pierwsze czytanie na głos. Tak to się zaczęło u świętego Augustyna."
         },
         "7": {
-          "name": "Siedem czytań",
-          "desc": "7 czytań Biblii na głos"
+          "name": "Tydzień ze Słowem",
+          "desc": "7 czytań Biblii na głos",
+          "quip": "Siedem czytań. Lampa dla stóp świeci coraz jaśniej."
         },
         "30": {
           "name": "Miesiąc ze Słowem",
-          "desc": "30 czytań Biblii na głos"
+          "desc": "30 czytań Biblii na głos",
+          "quip": "Trzydzieści czytań. Nie samym chlebem — i to widać."
         },
         "100": {
-          "name": "Sto czytań",
-          "desc": "100 czytań Biblii na głos"
+          "name": "Słodsze niż miód",
+          "desc": "100 czytań Biblii na głos",
+          "quip": "Sto czytań. Psalmista porównał Słowo do miodu. Pszczoły się zgadzają."
         },
         "365": {
           "name": "Rok z Pismem",
-          "desc": "365 czytań Biblii na głos"
+          "desc": "365 czytań Biblii na głos",
+          "quip": "Czytanie na każdy dzień roku. Kurz na okładce nie miał szans."
         },
         "1000": {
-          "name": "Tysiąc czytań",
-          "desc": "1000 czytań Biblii na głos"
+          "name": "Słowo trwa na wieki",
+          "desc": "1000 czytań Biblii na głos",
+          "quip": "Tysiąc czytań. Trawa usycha, kwiat więdnie, a czytanie trwa."
         }
       },
       "books": {
         "1": {
-          "name": "Pierwsza księga",
-          "desc": "Cała księga Biblii przeczytana na głos"
+          "name": "Od deski do deski",
+          "desc": "Cała księga Biblii przeczytana na głos",
+          "quip": "Cała księga na głos. Zakładka może odpocząć."
         },
         "10": {
-          "name": "Dziesięć ksiąg",
-          "desc": "10 ksiąg Biblii przeczytanych na głos"
+          "name": "Mała biblioteka",
+          "desc": "10 ksiąg Biblii przeczytanych na głos",
+          "quip": "Dziesięć ksiąg. Biblia to po grecku »księgi« — teraz widać dlaczego."
         }
       },
       "nt": {
-        "name": "Nowy Testament",
-        "desc": "Wszystkie 27 ksiąg Nowego Testamentu przeczytane na głos"
+        "name": "Cały Nowy Testament",
+        "desc": "Wszystkie 27 ksiąg Nowego Testamentu przeczytane na głos",
+        "quip": "Od Mateusza po Apokalipsę, każda księga. Marana tha!"
       },
       "ot": {
-        "name": "Stary Testament",
-        "desc": "Wszystkie 39 ksiąg Starego Testamentu przeczytane na głos"
+        "name": "Cały Stary Testament",
+        "desc": "Wszystkie 39 ksiąg Starego Testamentu przeczytane na głos",
+        "quip": "Każda księga, łącznie z rodowodami. Szacunek."
       },
       "whole": {
         "name": "Całe Pismo Święte",
-        "desc": "Każda księga Biblii przeczytana na głos"
+        "desc": "Każda księga Biblii przeczytana na głos",
+        "quip": "Każda księga na głos, od »Na początku« po ostatnie »Amen«."
+      }
+    },
+    "days": {
+      "10": {
+        "name": "Dziesięć dobrych dni",
+        "desc": "10 dni z praktyką (nie muszą być z rzędu)",
+        "quip": "Niekoniecznie z rzędu, ale każdy się liczy."
+      },
+      "40": {
+        "name": "Czterdzieści dni deszczu",
+        "desc": "40 dni z praktyką (nie muszą być z rzędu)",
+        "quip": "Nie wszystkie z rzędu, ale lało obficie. Arka gotowa?"
+      },
+      "100": {
+        "name": "Sto dni w drodze",
+        "desc": "100 dni z praktyką (nie muszą być z rzędu)",
+        "quip": "Sto dni z modlitwą. Drogę mierzy się krokami, nie rekordami."
+      },
+      "365": {
+        "name": "Kalendarz pełen modlitwy",
+        "desc": "365 dni z praktyką (nie muszą być z rzędu)",
+        "quip": "Tyle dni z modlitwą, ile ma rok. Można by nimi wytapetować kalendarz."
+      },
+      "1000": {
+        "name": "Lepszy dzień niż tysiąc",
+        "desc": "1000 dni z praktyką (nie muszą być z rzędu)",
+        "quip": "Psalmista wolał jeden dzień w przybytkach Pana niż tysiąc. Ty masz tysiąc."
+      }
+    },
+    "month": {
+      "full": {
+        "1": {
+          "name": "Pełnia",
+          "desc": "Każdy dzień miesiąca kalendarzowego z praktyką",
+          "quip": "Cały miesiąc, od pierwszego do ostatniego. Bez dziur, bez zamrożeń."
+        },
+        "12": {
+          "name": "Dwanaście pełni",
+          "desc": "12 miesięcy kalendarzowych z praktyką każdego dnia",
+          "quip": "Dwanaście pełnych miesięcy — jak dwanaście bram Nowego Jeruzalem."
+        }
+      }
+    },
+    "reps": {
+      "total": {
+        "10": {
+          "name": "Ten, który wrócił",
+          "desc": "10 tekstów wypowiedzianych w całości (łącznie)",
+          "quip": "Z dziesięciu uzdrowionych jeden wrócił podziękować. Ty wracasz za każdym razem."
+        },
+        "100": {
+          "name": "Sto razy amen",
+          "desc": "100 tekstów wypowiedzianych w całości (łącznie)",
+          "quip": "Sto razy od pierwszego słowa do »Amen«. Bez skrótów."
+        },
+        "1000": {
+          "name": "Tysiąc razy amen",
+          "desc": "1000 tekstów wypowiedzianych w całości (łącznie)",
+          "quip": "Tysiąc tekstów w całości. »Amen« to oficjalnie Twoje ulubione słowo."
+        },
+        "10000": {
+          "name": "Jak piasek nad morzem",
+          "desc": "10 000 tekstów wypowiedzianych w całości (łącznie)",
+          "quip": "Dziesięć tysięcy pełnych modlitw. Ziarnka piasku ktoś jeszcze liczy."
+        }
+      }
+    },
+    "day": {
+      "sessions": {
+        "3": {
+          "name": "Trzy razy dziennie, jak Daniel",
+          "desc": "3 ukończone sesje w jednym dniu",
+          "quip": "Daniel modlił się trzy razy dziennie przy otwartym oknie. Lwów dziś brak."
+        },
+        "7": {
+          "name": "Siedem razy na dzień",
+          "desc": "7 ukończonych sesji w jednym dniu",
+          "quip": "Psalm sto dziewiętnasty mówi: siedem razy na dzień. Ktoś czytał uważnie."
+        }
+      }
+    },
+    "sunday": {
+      "4": {
+        "name": "Dzień Pański",
+        "desc": "Praktyka w 4 niedziele",
+        "quip": "Cztery niedziele z modlitwą. Odpoczynek w podwójnej porcji."
+      },
+      "52": {
+        "name": "Rok niedziel",
+        "desc": "Praktyka w 52 niedziele",
+        "quip": "Pięćdziesiąt dwie niedziele. Parafia byłaby dumna."
+      }
+    },
+    "hours": {
+      "both": {
+        "1": {
+          "name": "Od świtu do zmierzchu",
+          "desc": "Praktyka rano (przed 8:00) i wieczorem (po 21:00) tego samego dnia",
+          "quip": "Rano i wieczorem tego samego dnia. Psalmista byłby zadowolony."
+        },
+        "30": {
+          "name": "Ofiara poranna i wieczorna",
+          "desc": "30 dni z praktyką rano i wieczorem",
+          "quip": "Trzydzieści dni modlitwy o świcie i o zmroku. W powietrzu woń kadzidła."
+        }
+      }
+    },
+    "freeze": {
+      "1": {
+        "name": "I słońce się zatrzymało",
+        "desc": "Zamrożenie serii uratowało dzień",
+        "quip": "Seria przetrwała dzień przerwy. Jozue wie, jak to jest."
       }
     }
   },
@@ -1003,7 +1279,8 @@
     "unlocked": "Nowe osiągnięcie",
     "freezeEarned": "Zdobywasz zamrożenie serii ❄",
     "goalReached": "Cel dzienny osiągnięty! +{{xp}} XP",
-    "task": "Zadanie: dziś {{done}}/{{of}}"
+    "task": "Zadanie: dziś {{done}}/{{of}}",
+    "more": "…i jeszcze {{n}}"
   },
   "memory": {
     "button": "Z pamięci",
@@ -1808,5 +2085,22 @@
     "removed": "Usunięto z ulubionych zdań",
     "undo": "Cofnij",
     "draftNote": "Modlitwa ułożona z ulubionych zdań. Nadaj jej tytuł — każde zdanie możesz jeszcze zmienić."
+  },
+  "fanfare": {
+    "title": "Cel dzienny osiągnięty! Alleluja!",
+    "xp": "+{{xp}} XP",
+    "close": "Amen, dalej",
+    "quips": {
+      "1": "Niebo klaszcze. Ziemia też mogłaby.",
+      "2": "Chór anielski właśnie nabrał powietrza.",
+      "3": "Trąby jak pod Jerychem — tylko mury zostają.",
+      "4": "Dawid tańczył przed arką. Śmiało, nikt nie patrzy.",
+      "5": "Psalm sto pięćdziesiąty: chwalcie Go dźwiękiem trąby. Właśnie to robimy.",
+      "6": "Cel zaliczony. Aniołowie wpisują to do kroniki.",
+      "7": "Gdyby niebo miało konfetti, właśnie by spadało.",
+      "8": "Miriam chwyta bębenek. Tańczymy?",
+      "9": "Mikrofon odpoczywa, serce śpiewa.",
+      "10": "Dzisiejszy cel — gotowe. Jutrzejszy już czeka z kawą."
+    }
   }
 }

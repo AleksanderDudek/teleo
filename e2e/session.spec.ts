@@ -113,7 +113,7 @@ test.describe('live mode', () => {
 test.describe('memory mode', () => {
   test.use({ locale: 'pl-PL' })
 
-  test('a text said from memory at the hidden level earns “Na pamięć”', async ({ page }) => {
+  test('a text said from memory at the hidden level earns “Wypisane na sercu”', async ({ page }) => {
     test.setTimeout(120_000)
     await installFakeSpeech(page, { live: true, wordDelayMs: 20 })
     await finishOnboarding(page)
@@ -133,7 +133,7 @@ test.describe('memory mode', () => {
     await page.getByRole('button', { name: 'Mów' }).click()
     await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
     await page.waitForURL(/summary$/, { timeout: 60_000 })
-    await expect(page.getByText('Na pamięć', { exact: true })).toBeVisible()
+    await expect(page.getByText('Wypisane na sercu', { exact: true })).toBeVisible()
   })
 })
 
@@ -157,7 +157,7 @@ test.describe('English', () => {
     await page.getByRole('button', { name: 'I understand — continue' }).click()
     await page.waitForURL(/summary$/, { timeout: 60_000 })
     await expect(page.getByText('10/10')).toBeVisible()
-    await expect(page.getByText('First Word')).toBeVisible()
+    await expect(page.getByText('In the Beginning Was the Word')).toBeVisible()
   })
 })
 

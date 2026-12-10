@@ -20,6 +20,11 @@ export function achievementDescription(t: TFunction, ruleId: string, textTitle?:
   return tKey(t, `achievements.${ruleId}.desc`, { title: textTitle ?? '' })
 }
 
+/** The line of humour shown once an achievement is unlocked (DECISIONS #158). */
+export function achievementQuip(t: TFunction, ruleId: string): string {
+  return tKey(t, `achievements.${ruleId}.quip`)
+}
+
 export function tierName(t: TFunction, tier: AchievementRule['tier']): string {
   return tKey(t, `tiers.${tier}`)
 }
