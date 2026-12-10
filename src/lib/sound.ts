@@ -50,6 +50,9 @@ export function playChime(kind: ChimeKind, step = 0): void {
 /** Decoded clips by URL; a failed load is forgotten, so the next fanfare tries again. */
 const clips = new Map<string, Promise<AudioBuffer | null>>()
 
+// Without a user gesture `resume()` may never settle; `null` lets the overlay fall back to the chime and its silent timer.
+const RESUME_TIMEOUT_MS = 300
+
 const soundUrl = (name: string) => `${import.meta.env.BASE_URL}sounds/${name}.mp3`
 
 function loadClip(name: string): Promise<AudioBuffer | null> {
@@ -84,13 +87,17 @@ export interface FanfareHandle {
 
 /**
  * Plays the daily-goal fanfare: the harp, the brass call over it, then the day's music (DECISIONS #159). Resolves
- * `null` — nothing plays — when audio is unavailable, the page is hidden or the music cannot be loaded. Never throws.
+ * `null` — nothing plays — when audio is unavailable, the page is hidden, the context will not resume or the music cannot be loaded. Never throws.
  */
 export async function playFanfare(plan: FanfarePlan): Promise<FanfareHandle | null> {
   try {
     const ctx = audio()
     if (!ctx || document.visibilityState === 'hidden') return null
-    if (ctx.state === 'suspended') await ctx.resume().catch(() => {})
+    const running = () => ctx.state === 'running'
+    if (!running()) {
+      await Promise.race([ctx.resume().catch(() => {}), new Promise((resolve) => setTimeout(resolve, RESUME_TIMEOUT_MS))])
+      if (!running()) return null
+    }
     const [tune, transition] = await Promise.all([loadClip(plan.tune), loadClip(plan.transition)])
     if (!tune) return null
     const master = ctx.createGain()
