@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { declineTour, finishOnboarding, installFakeSpeech, libraryReady } from './fakeSpeech.ts'
+import { closeFanfare, declineTour, finishOnboarding, installFakeSpeech, libraryReady } from './fakeSpeech.ts'
 
 /** Builds and starts a session with a repeated prayer: Our Father, then Glory Be ten times — 4 + 2 × 10 sentences. */
 async function startPrayers(page: Page) {
@@ -87,6 +87,29 @@ test.describe('live mode', () => {
     await expect(page.getByRole('heading', { name: 'Twój ogród' })).toBeVisible()
     await page.waitForTimeout(1200) // let entrance animations settle for the screenshot
     await page.screenshot({ path: testInfo.outputPath('progress.png'), fullPage: true })
+  })
+
+  test('the daily goal plays the fanfare, pauses the microphone and listens again after Amen (DECISIONS #159)', async ({ page }, testInfo) => {
+    test.setTimeout(180_000)
+    await installFakeSpeech(page, { live: true, wordDelayMs: 25 })
+    await finishOnboarding(page)
+    await startPrayers(page)
+    await page.getByRole('button', { name: 'Mów' }).click()
+    await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
+
+    const fanfare = page.getByTestId('goal-fanfare')
+    await expect(fanfare.getByRole('heading', { name: 'Cel dzienny osiągnięty! Alleluja!' })).toBeVisible({ timeout: 60_000 })
+    await expect(fanfare.getByText('+50 XP')).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('fanfare.png') })
+    const startsDuringFanfare = await page.evaluate(() => (window as unknown as { __fakeSpeech: { started: number } }).__fakeSpeech.started)
+
+    await closeFanfare(page)
+    // The live recognition starts again by itself: no tap on the microphone.
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __fakeSpeech: { started: number } }).__fakeSpeech.started))
+      .toBeGreaterThan(startsDuringFanfare)
+    await page.waitForURL(/summary$/, { timeout: 120_000 })
+    await expect(page.getByText('24/24')).toBeVisible()
   })
 
   test('strict: a slipped sentence repeated at once counts as one failed and one accepted attempt', async ({ page }) => {
