@@ -4,6 +4,9 @@ import { achievementName, levelName } from '@/i18n/dynamic'
 import type { ProgressOutcome } from '@/services/practice'
 import type { TaskAdvance } from '@/services/tasks'
 
+/** Unlock lines the player shows at most; the summary lists them all. */
+export const MAX_UNLOCK_LINES = 3
+
 /**
  * One quiet line per thing a practice event unlocked (goal, freeze, achievements,
  * level). Shown inside the player instead of toasts, which would cover the text
@@ -14,7 +17,8 @@ export function celebrationLines(outcome: ProgressOutcome & { taskProgress?: Tas
   if (outcome.goalReached) lines.push(t('celebrate.goalReached', { xp: XP_RULES.dailyGoal }))
   if (outcome.freezeEarned) lines.push(t('celebrate.freezeEarned'))
   for (const task of outcome.taskProgress ?? []) lines.push(t('celebrate.task', { done: task.done, of: task.of }))
-  for (const unlock of outcome.unlocked) lines.push(`${t('celebrate.unlocked')}: ${achievementName(t, unlock.ruleId)}`)
+  for (const unlock of outcome.unlocked.slice(0, MAX_UNLOCK_LINES)) lines.push(`${t('celebrate.unlocked')}: ${achievementName(t, unlock.ruleId)}`)
+  if (outcome.unlocked.length > MAX_UNLOCK_LINES) lines.push(t('celebrate.more', { n: outcome.unlocked.length - MAX_UNLOCK_LINES }))
   if (outcome.levelUp) lines.push(t('level.up', { name: levelName(t, outcome.levelUp.to) }))
   return lines
 }
