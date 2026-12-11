@@ -6,6 +6,9 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Fifteen new prayers in the library**, in English and Polish: the Prayer of Saint Francis, the Serenity Prayer, the
+  Benedictus, a prayer of Saint John Chrysostom, a morning offering, prayers for joy and inner peace, for healing and
+  for a loved one who is ill, for good humour, for genuine friends and for real love.
 - **Hallelujah!** Reaching your daily goal now plays a short fanfare — a harp, trumpets and a hallelujah or gospel
   choir, a different one each day — while the microphone takes a break. *Amen, onwards* carries on.
 - **Achievements with a sense of humour.** Every achievement has a new name and a one-line joke you see once you

@@ -144,6 +144,7 @@ Needs: `thanksgiving`, `peace`, `traditional`. No note.
 Needs: `traditional`, `scripture`, `morning`.
 Note EN: The song of Zechariah at the birth of his son John (Luke 1:68-79), prayed in the morning, with the Glory Be.
 Note PL: Pieśń Zachariasza po narodzeniu jego syna Jana (Łk 1,68-79), odmawiana rano, z „Chwała Ojcu”.
+The Glory Be is one sentence here: said as two, it would make this text a copy of the core *Glory Be* for the duplicate check (#130).
 
 1. Blessed be the Lord God of Israel, for he has visited his people and redeemed them.
    Błogosławiony Pan, Bóg Izraela, bo nawiedził swój lud i go odkupił.
@@ -161,10 +162,8 @@ Note PL: Pieśń Zachariasza po narodzeniu jego syna Jana (Łk 1,68-79), odmawia
    Przez serdeczne miłosierdzie naszego Boga nawiedzi nas Jutrzenka z wysoka.
 8. To shine on those who sit in darkness and those in the shadow of death, to guide our feet into the way of peace.
    By zajaśnieć tym, którzy siedzą w ciemności i w cieniu śmierci, i skierować nasze stopy na drogę pokoju.
-9. Glory be to the Father and to the Son and to the Holy Spirit.
-   Chwała Ojcu i Synowi, i Duchowi Świętemu.
-10. As it was in the beginning, is now, and ever shall be, world without end. Amen.
-    Jak była na początku, teraz i zawsze, i na wieki wieków. Amen.
+9. Glory be to the Father and to the Son and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen.
+   Chwała Ojcu i Synowi, i Duchowi Świętemu, jak była na początku, teraz i zawsze, i na wieki wieków. Amen.
 
 ### 7. `*.healing-in-illness` — For Healing in Illness / O uzdrowienie w chorobie
 First person, as the owner chose. Needs: `healing`, `strength`.

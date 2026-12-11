@@ -15249,5 +15249,335 @@
       "Dziękuję Ci, Boże, że uczyniłeś dla mnie nieskończenie więcej, niż sięgają moje prośby i myśli.",
       "Chwała Ojcu i Synowi, i Duchowi Świętemu, w imię Jezusa Chrystusa. Amen."
     ]
+  },
+  {
+    "key": "pl.joy-peace",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O radość i wewnętrzny pokój",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "peace",
+      "anxiety",
+      "sadness"
+    ],
+    "note": "Wersety w niej: Ps 143,4; Łk 21,19; Prz 4,23; Ps 34,18-19.",
+    "segments": [
+      "Panie, pomóż mi żyć w Twojej radości i pokoju.",
+      "Daj mi siłę i zrozumienie, by opierać się niepokojowi, gniewowi, zazdrości, przygnębieniu, goryczy, beznadziei, samotności, lękowi i poczuciu winy.",
+      "Ratuj mnie, gdy mój duch we mnie słabnie, a serce we mnie drży z niepokoju.",
+      "Nie pozwolę, by takie negatywne emocje przygniatały moje życie.",
+      "Gdy przychodzi pokusa, by im ulec, pokaż mi swoją Prawdę.",
+      "Powiedziałeś w swoim Słowie, że przez cierpliwość posiądziemy nasze dusze.",
+      "Daj mi cierpliwość, by tak się stało.",
+      "Pomóż mi strzec mojego serca z całą pilnością, bo wiem, że z niego wypływają źródła życia.",
+      "Sprawiedliwi wołają, a Pan ich słyszy i wybawia ze wszystkich ich utrapień.",
+      "Pan jest blisko tych, którzy mają złamane serce, i ratuje tych, których duch jest skruszony."
+    ]
+  },
+  {
+    "key": "pl.gods-power",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O Bożą moc w moim życiu",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "breakthrough",
+      "faith"
+    ],
+    "segments": [
+      "Ojcze, potrzebuję Twojej mocy w moim życiu.",
+      "Stoję wobec niemożliwych okoliczności i rozpaczliwie potrzebuję cudu.",
+      "Czy pokażesz mi dziś swoją moc w moim życiu?",
+      "Boże, tym, którzy mają o Tobie małe wyobrażenie, pomóż znaleźć pocieszenie w poznaniu, jak potężny i ogromny naprawdę jesteś.",
+      "Dziękuję Ci, że posłałeś swojego Syna.",
+      "Modlę się we wszechmocnym imieniu Jezusa, amen."
+    ]
+  },
+  {
+    "key": "pl.morning-offering",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Poranne oddanie się Bogu",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "morning",
+      "closeness"
+    ],
+    "segments": [
+      "Panie, oddaję Ci moje ręce, by wykonywały Twoje dzieło.",
+      "Oddaję Ci moje nogi, by szły Twoją drogą.",
+      "Oddaję Ci moje oczy, by widziały tak, jak Ty widzisz.",
+      "Oddaję Ci mój język, by mówił Twoje słowa.",
+      "Oddaję Ci mój umysł, abyś Ty myślał we mnie.",
+      "Oddaję Ci mojego ducha, abyś Ty modlił się we mnie.",
+      "Nade wszystko oddaję Ci moje serce, abyś Ty kochał we mnie — kochał Ojca i kochał wszystkich ludzi.",
+      "Oddaję Ci siebie całkowicie, Panie, abyś wzrastał we mnie, tak by to Ty żył, działał i modlił się we mnie. Amen."
+    ]
+  },
+  {
+    "key": "pl.pleasing-to-god",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O życie miłe Bogu",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "wisdom",
+      "holiness",
+      "traditional"
+    ],
+    "segments": [
+      "Daj mi, miłosierny Boże, gorąco pragnąć, starannie badać, prawdziwie poznawać i doskonale wypełniać to, co Tobie się podoba, na chwałę i cześć Twojego świętego imienia.",
+      "Kieruj moim życiem, mój Boże, i daj mi poznać, czego ode mnie chcesz, i wypełnić to tak, jak potrzeba i jak służy mojej duszy.",
+      "Daj mi, Panie, mój Boże, wierność w pomyślności i w przeciwnościach, aby pierwsza mnie nie wynosiła, a druga nie przygnębiała.",
+      "Niech nic mnie nie cieszy poza tym, co prowadzi do Ciebie, i nic nie smuci poza tym, co od Ciebie oddala.",
+      "Niech nie zabiegam o niczyje uznanie i nie lękam się niczyjej niechęci — poza Twoją.",
+      "Daj mi, Panie Boże, serce czujne, którego żadne przemyślne rozważania nie odciągną od Ciebie.",
+      "Serce szlachetne, którego żadne niegodne przywiązanie nie oderwie od Ciebie.",
+      "Serce prawe, którego żaden zły zamiar nie odwróci od Ciebie.",
+      "Daj mi serce niezłomne, którego żadne utrapienie nie złamie, i serce wolne, którym nie zawładnie żadna gwałtowna namiętność.",
+      "I wreszcie daj mi, Panie, mój Boże, umysł, który Cię pozna, gorliwość, która Cię szuka, i mądrość, która Cię znajdzie.",
+      "Daj mi życie, które Ci się podoba, i wytrwałość, by Ci ufać i czekać na Ciebie w nadziei, że na końcu Cię obejmę. Amen."
+    ]
+  },
+  {
+    "key": "pl.good-humour",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O dobry humor",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "thanksgiving",
+      "peace",
+      "traditional"
+    ],
+    "segments": [
+      "Panie, daj mi dobre trawienie, a także coś do strawienia.",
+      "Daj mi zdrowe ciało i tyle dobrego humoru, ile trzeba, by je zachować.",
+      "Daj mi prostą duszę, która umie cenić wszystko, co dobre, nie przeraża się łatwo widokiem zła, lecz znajduje sposób, by postawić wszystko z powrotem na swoim miejscu.",
+      "Daj mi duszę, która nie zna nudy, narzekań, westchnień i lamentów ani nadmiaru stresu z powodu tej przeszkody, którą jest moje ja.",
+      "Panie, daj mi dobre poczucie humoru.",
+      "Daj mi łaskę rozumienia żartu, odkrywania w życiu odrobiny radości i dzielenia się nią z innymi."
+    ]
+  },
+  {
+    "key": "pl.benedictus",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Benedictus: Pieśń Zachariasza",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "traditional",
+      "scripture",
+      "morning"
+    ],
+    "note": "Pieśń Zachariasza po narodzeniu jego syna Jana (Łk 1,68-79), odmawiana rano, z „Chwała Ojcu”.",
+    "segments": [
+      "Błogosławiony Pan, Bóg Izraela, bo nawiedził swój lud i go odkupił.",
+      "Wzbudził nam róg zbawienia w domu Dawida, swego sługi, jak zapowiedział ustami swoich świętych, swoich proroków od dawnych wieków.",
+      "By dać nam ocalenie od naszych wrogów i z ręki wszystkich, którzy nas nienawidzą, okazać miłosierdzie naszym ojcom i wspomnieć na swoje święte przymierze, na przysięgę złożoną Abrahamowi, naszemu ojcu.",
+      "By dać nam, wyzwolonym z ręki wrogów, służyć Mu bez lęku w świętości i sprawiedliwości po wszystkie dni naszego życia.",
+      "A ty, dziecię, zwać się będziesz prorokiem Najwyższego, bo pójdziesz przed Panem przygotować Jego drogi.",
+      "By dać Jego ludowi poznanie zbawienia przez odpuszczenie grzechów.",
+      "Przez serdeczne miłosierdzie naszego Boga nawiedzi nas Jutrzenka z wysoka.",
+      "By zajaśnieć tym, którzy siedzą w ciemności i w cieniu śmierci, i skierować nasze stopy na drogę pokoju.",
+      "Chwała Ojcu i Synowi, i Duchowi Świętemu, jak była na początku, teraz i zawsze, i na wieki wieków. Amen."
+    ]
+  },
+  {
+    "key": "pl.healing-in-illness",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O uzdrowienie w chorobie",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "healing",
+      "strength"
+    ],
+    "note": "Ps 107,20. Modlitwa za siebie; za kogoś innego — „Za chorą bliską osobę”. Módl się obok pomocy lekarskiej, nigdy zamiast niej.",
+    "segments": [
+      "Panie miłosierdzia i Ojcze wszelkiej pociechy, to do Ciebie zwracam się po pomoc w chwilach słabości i w czasie potrzeby.",
+      "Proszę Cię, bądź ze mną w tej chorobie.",
+      "Twoje Słowo mówi, że posyłasz swoje Słowo i uzdrawiasz.",
+      "Ześlij mi więc, proszę, swoje uzdrawiające Słowo.",
+      "W imię Jezusa wypędź z mojego ciała wszelką niemoc i chorobę.",
+      "Panie, proszę Cię, przemień tę słabość w siłę, cierpienie we współczucie, smutek w radość, a ból w pociechę dla innych.",
+      "Pozwól mi ufać Twojej dobroci i mieć nadzieję w Twojej wierności, nawet pośród tego cierpienia.",
+      "Napełnij mnie cierpliwością i radością w Twojej obecności, gdy czekam na Twój uzdrawiający dotyk.",
+      "Przywróć mi, proszę, pełne zdrowie, dobry Ojcze.",
+      "Usuń z mojego serca wszelki lęk i zwątpienie mocą Twojego Ducha Świętego, i niech moje życie, Panie, przynosi Ci chwałę.",
+      "Gdy mnie uzdrawiasz i odnawiasz, Panie, niech Cię błogosławię i wysławiam.",
+      "O to wszystko modlę się w imię Jezusa Chrystusa. Amen."
+    ]
+  },
+  {
+    "key": "pl.sick-loved-one",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Za chorą bliską osobę",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "healing",
+      "home"
+    ],
+    "note": "Za chorą osobę, którą kochasz: tam, gdzie modlitwa mówi „ta bliska mi osoba”, wymień w sercu jej imię. Modlitwa o uzdrowienie, o której mówi, to Jk 5,14-16. Módl się obok pomocy lekarskiej, nigdy zamiast niej.",
+    "segments": [
+      "Panie, Ty znasz tę bliską mi osobę o wiele lepiej niż ja.",
+      "Znasz jej chorobę i ciężar, który dźwiga, i znasz też jej serce.",
+      "Panie, proszę Cię, bądź teraz z nią, gdy działasz w jej życiu.",
+      "Panie, niech Twoja wola dzieje się w życiu tej bliskiej mi osoby.",
+      "Jeśli jest grzech, który trzeba wyznać i który ma zostać przebaczony, pomóż jej dostrzec tę potrzebę i go wyznać.",
+      "Panie, modlę się za nią tak, jak uczy mnie Twoje Słowo — o uzdrowienie.",
+      "Wierzę, że słyszysz tę gorącą modlitwę mojego serca i że ma ona moc dzięki Twojej obietnicy.",
+      "Wierzę, Panie, że możesz ją uzdrowić, ale ufam też planowi, jaki masz dla jej życia.",
+      "Panie, nie zawsze rozumiem Twoje drogi.",
+      "Nie wiem, dlaczego ta bliska mi osoba musi cierpieć, ale ufam Ci.",
+      "Proszę, spójrz na nią z miłosierdziem i łaską.",
+      "Karm jej ducha i duszę w tym czasie cierpienia i pocieszaj ją swoją obecnością.",
+      "Daj jej poznać, że jesteś przy niej w tej trudności.",
+      "Daj jej siłę.",
+      "I niech przez tę trudność zostaniesz uwielbiony w jej życiu, a także w moim."
+    ]
+  },
+  {
+    "key": "pl.st-francis",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa świętego Franciszka",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "peace",
+      "traditional"
+    ],
+    "segments": [
+      "Panie, uczyń mnie narzędziem Twojego pokoju.",
+      "Tam, gdzie jest nienawiść, pozwól mi siać miłość; gdzie krzywda — przebaczenie; gdzie zwątpienie — wiarę.",
+      "Gdzie rozpacz — nadzieję; gdzie ciemność — światło; a gdzie smutek — radość.",
+      "O Boski Mistrzu, daj mi nie tyle szukać pocieszenia, co pocieszać; nie tyle zrozumienia, co rozumieć; nie tyle miłości, co kochać.",
+      "Bo dając, otrzymujemy; przebaczając, dostępujemy przebaczenia; a umierając, rodzimy się do życia wiecznego. Amen."
+    ]
+  },
+  {
+    "key": "pl.st-chrysostom",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa świętego Jana Chryzostoma",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "church",
+      "traditional"
+    ],
+    "note": "Dawna modlitwa do wspólnego odmawiania, oparta na Mt 18,19-20.",
+    "segments": [
+      "Boże wszechmogący, dałeś nam łaskę, abyśmy w tej chwili jednomyślnie zanosili do Ciebie wspólne prośby.",
+      "I obiecujesz, że gdy dwóch albo trzech zgromadzi się w Twoje imię, spełnisz ich prośby.",
+      "Spełnij teraz, Panie, pragnienia i prośby swoich sług, tak jak będzie dla nich najlepiej.",
+      "Daj nam na tym świecie poznanie Twojej prawdy, a w świecie przyszłym życie wieczne. Amen."
+    ]
+  },
+  {
+    "key": "pl.serenity",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa o pogodę ducha",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "peace",
+      "traditional",
+      "addiction"
+    ],
+    "segments": [
+      "Boże, użycz mi pogody ducha, by przyjąć to, czego nie mogę zmienić, odwagi, by zmieniać to, co mogę, i mądrości, by odróżnić jedno od drugiego.",
+      "Żyć jednym dniem naraz, cieszyć się jedną chwilą naraz, przyjmować trudności jako drogę do pokoju.",
+      "Przyjmować, tak jak On, ten grzeszny świat takim, jaki jest, a nie takim, jakim chcę go widzieć.",
+      "Ufać, że On wszystko naprawi, jeśli poddam się Jego woli.",
+      {
+        "m": "Abym był rozsądnie szczęśliwy w tym życiu i w pełni szczęśliwy z Nim na zawsze w przyszłym. Amen.",
+        "f": "Abym była rozsądnie szczęśliwa w tym życiu i w pełni szczęśliwa z Nim na zawsze w przyszłym. Amen.",
+        "n": "By moje szczęście w tym życiu było rozsądne, a z Nim w przyszłym — pełne i wieczne. Amen."
+      }
+    ]
+  },
+  {
+    "key": "pl.genuine-friends",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O szczerych przyjaciół",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "grief",
+      "favor"
+    ],
+    "segments": [
+      "Panie, Ty znasz moje serce i wiesz, jak bardzo cenię prawdziwą więź z ludźmi.",
+      "Proszę, przyprowadź do mojego życia przyjaciół szczerych, życzliwych i godnych zaufania.",
+      "Otwieraj mi drzwi do ludzi, którzy mają te same wartości, by wzajemnie dodawać sobie otuchy, razem się śmiać i trwać przy sobie w trudnych czasach.",
+      "Pomóż mi uleczyć dawne zranienia, zachować otwarte serce i stać się dla kogoś prawdziwym oparciem.",
+      "Daj mi cierpliwość i pokój, gdy zdaję się na Twój czas. Amen."
+    ]
+  },
+  {
+    "key": "pl.real-love",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O prawdziwą miłość",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "spouse"
+    ],
+    "segments": [
+      "Kochający Boże, prowadź moje kroki i otwórz moje serce na miłość szczerą, cierpliwą i prawdziwą.",
+      "Pomóż mi porzucić lęk, dawne zranienia i pośpiech, by rozpoznać osobę, która wniesie pokój, wzajemny szacunek i życzliwość.",
+      "Uczyń mnie kimś, kto kocha szczerze i z łaską, i przyprowadź do mojego życia właściwą osobę we właściwym czasie. Amen."
+    ]
+  },
+  {
+    "key": "pl.true-friendships",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O prawdziwe przyjaźnie w samotności",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "grief",
+      "forgiveness"
+    ],
+    "segments": [
+      "Kochający Boże, Ty znasz ból pragnienia prawdziwej bliskości i ciężar dawnych rozczarowań czy samotności.",
+      "Ulecz dawne zranienia w moim sercu i daj mi mądrość, by rozpoznawać ludzi życzliwych, godnych zaufania i szczerych.",
+      "Otwórz mi oczy na okazje do spotkania ludzi, którzy mają te same wartości, i daj mi odwagę, by wychodzić do nich otwarcie i szczerze.",
+      "Pomóż mi też stać się dla innych tym, kogo pragnę spotkać — kimś, kto dobrze słucha, łatwo przebacza i trwa przy innych w trudnych czasach.",
+      "Zanim wyrosną właściwe przyjaźnie, przypominaj mi, że Ty o mnie nie zapominasz, i pomóż mi ufać Twojemu czasowi. Amen."
+    ]
+  },
+  {
+    "key": "pl.soulmate",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "O miłość i bratnią duszę",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "spouse"
+    ],
+    "segments": [
+      "Kochający Boże, Ty znasz najgłębsze nadzieje mojego serca.",
+      "Pomóż mi wzrastać w cierpliwości, życzliwości i zdrowej miłości do siebie, gdy przygotowuję się do wartościowego związku.",
+      "Ulecz dawne zranienia i lęki, które nie pozwalają mi się otworzyć, i daj mi jasne spojrzenie, by rozpoznać prawdziwą troskę i wspólne wartości.",
+      "Poprowadź mnie do właściwej osoby w Twoim czasie i pomóż nam zbudować związek oparty na wzajemnym szacunku, pokoju i radości. Amen."
+    ]
   }
 ]
