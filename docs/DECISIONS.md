@@ -1292,3 +1292,32 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - **Without sound** (setting off, audio unavailable — a suspended AudioContext that does not resume within 300 ms
       counts — or clip not loaded) the overlay shows for five seconds, with the old goal chime when sounds are on;
       under `prefers-reduced-motion` the rays stand still.
+
+## Fifteen prayers from the owner (owner request, 2026-12-11)
+
+160. **Fifteen prayers the owner sent join the library in English and Polish** (`*.joy-peace`, `*.gods-power`,
+    `*.morning-offering`, `*.pleasing-to-god`, `*.good-humour`, `*.benedictus`, `*.healing-in-illness`,
+    `*.sick-loved-one`, `*.st-francis`, `*.st-chrysostom`, `*.serenity`, `*.genuine-friends`, `*.real-love`,
+    `*.true-friendships`, `*.soulmate`; 108 sentences in each language). Traditional prayers (Saint Francis, Saint John
+    Chrysostom, the Benedictus, the Serenity Prayer, for a life pleasing to God, for good humour) sit beside
+    contemporary ones for joy, power, healing, friends and love. Like #141, #155 and #157, each stands alone: no series
+    prefix, no tag, one to three needs. Friendship prayers go to *Grief & loneliness*; love prayers go to *Finding a
+    spouse*. Contemporary texts come from the owner, as in #126; no author is named (#134). The draft the owner approved
+    is `docs/superpowers/specs/2026-12-11-library-fifteen-prayers-design.md`.
+    - **Edited only for speaking and checking.** Verse references go to the note (#132). Long runs are split at their
+      semicolons (3–40 words). A lone *Amen* joins the sentence before it. Quotation marks inside sentences are
+      dropped. Each prayer keeps the source's capitalisation of *you* for God. Titles follow the library's style:
+      *A Morning Prayer* already exists, so the morning self-offering is *A Morning Offering* / *Poranne oddanie się
+      Bogu*.
+    - **The healing prayer is said for oneself** (owner's choice). The source prayed for "your servant … his body", and
+      Teleo has no gender for a third person. The prayer for a sick friend stays an intercession, phrased neutrally:
+      *my loved one … they* / *ta bliska mi osoba … jej*. Its note asks the reader to say the name in their heart. Both
+      notes say to pray alongside medical help.
+    - **The prayer of Saint John Chrysostom is modernised** (*hast*, *dost*, *thee* → *have*, *do*, *you*; owner's
+      choice). The archaic forms are harder to say and to recognise.
+    - **The Benedictus says its Glory Be as one sentence.** Said as two, its sentences would match the core *Glory Be*
+      and fail the duplicate check (#130).
+    - **Polish is our own plain modern rendering**, including the Benedictus and the Serenity Prayer. No copyrighted
+      modern translation is quoted (#157). Sentences avoid showing the speaker's gender, using infinitives, *kimś, kto*
+      and *bliska mi osoba*. The one exception is the end of the Serenity Prayer, which has m/f/n forms (#26).
+      `SEED_VERSION` 20.

@@ -13929,5 +13929,331 @@
       "I thank you, God, that you have done for me far more than my prayers and thoughts can reach.",
       "Glory to the Father, and to the Son, and to the Holy Spirit, in the name of Jesus Christ. Amen."
     ]
+  },
+  {
+    "key": "en.joy-peace",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For Joy and Inner Peace",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "peace",
+      "anxiety",
+      "sadness"
+    ],
+    "note": "Verses in it: Psalm 143:4; Luke 21:19; Proverbs 4:23; Psalm 34:17-18.",
+    "segments": [
+      "Lord, help me to live in Your joy and peace.",
+      "Give me strength and understanding to resist anxiety, anger, envy, depression, bitterness, hopelessness, loneliness, fear and guilt.",
+      "Rescue me when my spirit is overwhelmed within me; my heart within me is distressed.",
+      "I refuse to let my life be brought down by negative emotions such as these.",
+      "When I am tempted to give in to them, show me Your Truth.",
+      "You have said in Your Word that by our patience we can possess our souls.",
+      "Give me patience so I can do that.",
+      "Help me to keep my heart with all diligence, for I know that out of it spring the issues of life.",
+      "The righteous cry out, and the Lord hears, and delivers them out of all their troubles.",
+      "The Lord is near to those who have a broken heart, and saves such as have a contrite spirit."
+    ]
+  },
+  {
+    "key": "en.gods-power",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For God's Power in My Life",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "breakthrough",
+      "faith"
+    ],
+    "segments": [
+      "Father, I need your power in my life.",
+      "I face impossible circumstances and am desperate for a miracle.",
+      "Would you show me your power in my life today?",
+      "God, for those who have a small view of you, help them to find comfort in the knowledge of how mighty and enormous you actually are.",
+      "Thank you for sending your Son.",
+      "It is in the all-powerful name of Jesus that I pray, amen."
+    ]
+  },
+  {
+    "key": "en.morning-offering",
+    "lang": "en",
+    "type": "prayer",
+    "title": "A Morning Offering",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "morning",
+      "closeness"
+    ],
+    "segments": [
+      "Dear Lord, I give You my hands to do Your work.",
+      "I give You my feet to go Your way.",
+      "I give You my eyes to see as You see.",
+      "I give You my tongue to speak Your words.",
+      "I give You my mind that You may think in me.",
+      "I give You my spirit that You may pray in me.",
+      "Above all, I give You my heart that You may love in me — love the Father and love all humankind.",
+      "I give You my whole self, Lord, that You may grow in me, so that it is You who lives, works and prays in me. Amen."
+    ]
+  },
+  {
+    "key": "en.pleasing-to-god",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For a Life Pleasing to God",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "wisdom",
+      "holiness",
+      "traditional"
+    ],
+    "segments": [
+      "Grant, O merciful God, that I may ardently desire, carefully examine, truly know and perfectly fulfil those things that are pleasing to You, and to the praise and glory of Your holy name.",
+      "Direct my life, O my God, and grant that I may know what You would have me do, and fulfil it as is necessary and profitable to my soul.",
+      "Grant me, O Lord my God, that I may not be found wanting in prosperity or in adversity, and that I may not be lifted up by the one nor cast down by the other.",
+      "May I find joy in nothing but what leads to You, and sorrow in nothing but what leads away from You.",
+      "May I seek to please no one, nor fear to displease anyone, save only You.",
+      "Grant me, O Lord God, a vigilant heart that no subtle speculation may ever lead me from You.",
+      "A noble heart that no unworthy affection may draw me from You.",
+      "An upright heart that no evil purpose may turn me from You.",
+      "Give me a steadfast heart that no tribulation may shatter, and a free heart that no violent affection may claim as its own.",
+      "And finally, grant me, O Lord my God, a mind to know You, diligence to seek You, wisdom to find You.",
+      "Give me a way of life pleasing to You, and perseverance to trust and await You in confidence that I shall embrace You at the last. Amen."
+    ]
+  },
+  {
+    "key": "en.good-humour",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For Good Humour",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "thanksgiving",
+      "peace",
+      "traditional"
+    ],
+    "segments": [
+      "Grant me, O Lord, good digestion, and also something to digest.",
+      "Grant me a healthy body, and the necessary good humour to maintain it.",
+      "Grant me a simple soul that knows to treasure all that is good, that doesn't frighten easily at the sight of evil, but rather finds the means to put things back in their place.",
+      "Give me a soul that knows not boredom, grumbles, sighs and laments, nor excess of stress because of that obstructing thing called I.",
+      "Grant me, O Lord, a good sense of humour.",
+      "Allow me the grace to be able to take a joke, to discover in life a bit of joy, and to be able to share it with others."
+    ]
+  },
+  {
+    "key": "en.benedictus",
+    "lang": "en",
+    "type": "prayer",
+    "title": "The Benedictus: the Song of Zechariah",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "traditional",
+      "scripture",
+      "morning"
+    ],
+    "note": "The song of Zechariah at the birth of his son John (Luke 1:68-79), prayed in the morning, with the Glory Be.",
+    "segments": [
+      "Blessed be the Lord God of Israel, for he has visited his people and redeemed them.",
+      "He has raised up for us a horn of salvation in the house of David his servant, as he spoke through the mouth of his holy ones, his prophets from ages past.",
+      "To grant salvation from our foes and from the hand of all who hate us, showing mercy to our fathers, remembering his holy covenant, the oath he swore to Abraham our father.",
+      "To grant that, freed from the hand of our foes, we may serve him without fear in holiness and righteousness all the days of our life.",
+      "And you, little child, will be called the Prophet of the Most High, for you will go before the Lord to make ready his ways.",
+      "To grant knowledge of salvation to his people by the forgiveness of their sins.",
+      "Through the tender mercy of our God, the Dawn from on high will visit us.",
+      "To shine on those who sit in darkness and those in the shadow of death, to guide our feet into the way of peace.",
+      "Glory be to the Father and to the Son and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen."
+    ]
+  },
+  {
+    "key": "en.healing-in-illness",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For Healing in Illness",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "healing",
+      "strength"
+    ],
+    "note": "Psalm 107:20. A prayer for yourself; to pray for someone else, see “For a Loved One Who Is Ill”. Pray alongside medical help, never instead of it.",
+    "segments": [
+      "Dear Lord of mercy and Father of comfort, you are the One I turn to for help in moments of weakness and times of need.",
+      "I ask you to be with me in this illness.",
+      "Your Word says that you send out your Word and heal.",
+      "So then, please send your healing Word to me.",
+      "In the name of Jesus, drive out all infirmity and sickness from my body.",
+      "Dear Lord, I ask you to turn this weakness into strength, suffering into compassion, sorrow into joy, and pain into comfort for others.",
+      "May I trust in your goodness and hope in your faithfulness, even in the middle of this suffering.",
+      "Let me be filled with patience and joy in your presence as I wait for your healing touch.",
+      "Please restore me to full health, dear Father.",
+      "Remove all fear and doubt from my heart by the power of your Holy Spirit, and may you, Lord, be glorified through my life.",
+      "As you heal and renew me, Lord, may I bless and praise you.",
+      "All of this I pray in the name of Jesus Christ. Amen."
+    ]
+  },
+  {
+    "key": "en.sick-loved-one",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For a Loved One Who Is Ill",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "healing",
+      "home"
+    ],
+    "note": "For someone you love who is ill: where the prayer says “my loved one”, say their name in your heart. The prayer for healing it speaks of is James 5:14-16. Pray alongside medical help, never instead of it.",
+    "segments": [
+      "Dear Lord, you know my loved one so much better than I do.",
+      "You know their sickness and the burden they carry, and you also know their heart.",
+      "Lord, I ask you to be with my loved one now as you work in their life.",
+      "Lord, let your will be done in my loved one's life.",
+      "If there is a sin that needs to be confessed and forgiven, please help them to see their need and confess.",
+      "Lord, I pray for my loved one just as your Word tells me to pray, for healing.",
+      "I believe you hear this earnest prayer from my heart and that it is powerful because of your promise.",
+      "I have faith in you, Lord, to heal my loved one, but I also trust in the plan you have for their life.",
+      "Lord, I don't always understand your ways.",
+      "I don't know why my loved one has to suffer, but I trust you.",
+      "I ask that you look with mercy and grace toward my loved one.",
+      "Nourish their spirit and soul in this time of suffering and comfort them with your presence.",
+      "Let my loved one know you are there with them through this difficulty.",
+      "Give them strength.",
+      "And may you, through this difficulty, be glorified in their life and also in mine."
+    ]
+  },
+  {
+    "key": "en.st-francis",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Prayer of Saint Francis",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "peace",
+      "traditional"
+    ],
+    "segments": [
+      "Lord, make me an instrument of your peace.",
+      "Where there is hatred, let me sow love; where there is injury, pardon; where there is doubt, faith.",
+      "Where there is despair, hope; where there is darkness, light; and where there is sadness, joy.",
+      "O Divine Master, grant that I may not so much seek to be consoled as to console; to be understood as to understand; to be loved as to love.",
+      "For it is in giving that we receive; it is in pardoning that we are pardoned; and it is in dying that we are born to eternal life. Amen."
+    ]
+  },
+  {
+    "key": "en.st-chrysostom",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Prayer of Saint John Chrysostom",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "church",
+      "traditional"
+    ],
+    "note": "An old prayer for praying together, standing on Matthew 18:19-20.",
+    "segments": [
+      "Almighty God, you have given us grace at this time with one accord to make our common supplications to you.",
+      "And you promise that when two or three are gathered together in your Name, you will grant their requests.",
+      "Fulfil now, O Lord, the desires and petitions of your servants, as may be best for them.",
+      "Grant us in this world knowledge of your truth, and in the world to come life everlasting. Amen."
+    ]
+  },
+  {
+    "key": "en.serenity",
+    "lang": "en",
+    "type": "prayer",
+    "title": "The Serenity Prayer",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "peace",
+      "traditional",
+      "addiction"
+    ],
+    "segments": [
+      "God, grant me the serenity to accept the things I cannot change, the courage to change the things I can, and the wisdom to know the difference.",
+      "Living one day at a time, enjoying one moment at a time, accepting hardships as the pathway to peace.",
+      "Taking, as He did, this sinful world as it is, not as I would have it.",
+      "Trusting that He will make all things right if I surrender to His will.",
+      "That I may be reasonably happy in this life and supremely happy with Him forever in the next. Amen."
+    ]
+  },
+  {
+    "key": "en.genuine-friends",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For Genuine Friends",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "grief",
+      "favor"
+    ],
+    "segments": [
+      "Lord, you know my heart and how much I value real connection.",
+      "Please bring genuine, kind and trustworthy friends into my life.",
+      "Open doors for me to meet people who share my values, where we can encourage one another, laugh together and show up through hard seasons.",
+      "Help me heal from any past hurts, stay open-hearted, and become a good friend myself.",
+      "Give me patience and peace as I trust your timing. Amen."
+    ]
+  },
+  {
+    "key": "en.real-love",
+    "lang": "en",
+    "type": "prayer",
+    "title": "To Find Real Love",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "spouse"
+    ],
+    "segments": [
+      "Loving God, guide my steps and open my heart to a love that is genuine, patient and true.",
+      "Help me let go of fear, old hurts and rushing, so I can recognize a partner who brings peace, mutual respect and kindness.",
+      "Shape me into someone who loves with honesty and grace, and bring the right person into my life at the right time. Amen."
+    ]
+  },
+  {
+    "key": "en.true-friendships",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For True Friendships When I Feel Alone",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "grief",
+      "forgiveness"
+    ],
+    "segments": [
+      "Loving God, you know the ache of wanting real connection and the weight of past disappointments or loneliness.",
+      "Heal any old hurts in my heart, and give me the wisdom to recognize people who are kind, trustworthy and genuine.",
+      "Open my eyes to opportunities to meet people who share my values, and give me the courage to show up openly and honestly.",
+      "Help me also become the kind of friend I hope to find — someone who listens well, forgives easily and stays steady through hard seasons.",
+      "Until the right friendships grow, remind me that I am not forgotten, and help me trust your timing. Amen."
+    ]
+  },
+  {
+    "key": "en.soulmate",
+    "lang": "en",
+    "type": "prayer",
+    "title": "For True Love and a Soulmate",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "spouse"
+    ],
+    "segments": [
+      "Loving God, you know the deepest hopes of my heart.",
+      "Help me grow in patience, kindness and self-love as I prepare for a meaningful partnership.",
+      "Heal any old hurts or fears that keep me from opening up, and give me clear eyes to recognize genuine care and shared values.",
+      "Guide me to the right person in your own timing, and help us build a relationship rooted in mutual respect, peace and joy. Amen."
+    ]
   }
 ]
