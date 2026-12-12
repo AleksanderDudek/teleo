@@ -1353,6 +1353,8 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - **Library (recognition over recall).** Focusing an empty search box offers up to five recent searches per
       language as chips, with *Clear*. Remembered on Enter or when a result is opened (`src/domain/text/recentSearches.ts`
       rules, `src/lib/recentSearches.ts` store). Kept in `localStorage` on this device only — never in a backup, as a
-      search can say what someone prays about — and removed by *Delete all data*.
+      search can say what someone prays about — and removed by *Delete all data*. The row hides 250 ms after the box is
+      left: hidden at once, the filter chips under it jumped up between the press and the release of a tap and the tap
+      missed. Equal points share a place on the leaderboard too, as on Today's friends card.
     - Not changed on purpose: the support and share ribbons, the support window and the share banner (#128, #151,
       #153), the session player (already one 80 px microphone and nothing else loud), onboarding, the tab order.
