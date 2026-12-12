@@ -21,6 +21,8 @@ interface SearchFieldProps {
   recent?: { items: readonly string[]; label: string; clearLabel: string; onClear: () => void }
 }
 
+const HIDE_DELAY_MS = 250
+
 /** 48px pill search input with a leading magnifier. */
 export function SearchField({ value, onChange, label, placeholder, debounceMs = 0, onCommit, recent }: SearchFieldProps) {
   const [draft, setDraft] = useState(value)
@@ -29,6 +31,16 @@ export function SearchField({ value, onChange, label, placeholder, debounceMs = 
   const input = useRef<HTMLInputElement>(null)
   /** A chip is being pressed: a blur it causes (Safari does not focus a tapped button) must not hide it mid-tap. */
   const pressing = useRef(false)
+  /**
+   * Leaving the box hides the recent searches a moment later, not at once: hidden at once, everything under them would
+   * jump up between the press and the release of a tap on a filter chip, and the tap would miss.
+   */
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(hideTimer.current), [])
+  const hideSoon = () => {
+    clearTimeout(hideTimer.current)
+    hideTimer.current = setTimeout(() => setFocused(false), HIDE_DELAY_MS)
+  }
   /** The last value handed on, or taken from outside. */
   const [handedOn, setHandedOn] = useState(value)
   /** The last `value` seen: a new one that is not our own coming back is a change from outside, and replaces the draft. */
@@ -70,7 +82,7 @@ export function SearchField({ value, onChange, label, placeholder, debounceMs = 
   const release = () => {
     if (!pressing.current) return
     pressing.current = false
-    if (!wrapper.current?.contains(document.activeElement)) setFocused(false)
+    if (!wrapper.current?.contains(document.activeElement)) hideSoon()
   }
   const chipPress = {
     onPointerDown: () => {
@@ -90,10 +102,13 @@ export function SearchField({ value, onChange, label, placeholder, debounceMs = 
   return (
     <div
       ref={wrapper}
-      onFocus={() => setFocused(true)}
+      onFocus={() => {
+        clearTimeout(hideTimer.current)
+        setFocused(true)
+      }}
       onBlur={(event) => {
         if (pressing.current) return
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hideSoon()
       }}
     >
       <label className="relative block">

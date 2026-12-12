@@ -70,6 +70,20 @@ describe('SearchField recent searches (DECISIONS #161)', () => {
     expect(screen.queryByRole('group', { name: 'Recent' })).toBeNull()
   })
 
+  it('hides them a moment after the box is left, so a tap below lands before anything moves', () => {
+    vi.useFakeTimers()
+    try {
+      const { input } = setup()
+      fireEvent.focus(input)
+      fireEvent.blur(input, { relatedTarget: null })
+      expect(screen.getByRole('group', { name: 'Recent' })).toBeTruthy()
+      act(() => vi.advanceTimersByTime(300))
+      expect(screen.queryByRole('group', { name: 'Recent' })).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('searches a recent one at once and counts it as meant', () => {
     const { input, onChange, onCommit } = setup()
     fireEvent.focus(input)
