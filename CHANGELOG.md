@@ -6,6 +6,11 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Two new prayers**, in English and Polish. *The Sinner's Prayer* (*Modlitwa grzesznika*), for someone receiving
+  Jesus for the first time, under *Repentance & holiness* and *New beginnings*. *Communion to Cleanse My Home and Land*
+  (*Komunia na oczyszczenie domu i ziemi*), said at home over bread and a cup in remembrance of Jesus, for the
+  household, the home and the land, under *Home & family* and *Protection*; its note says when to take the bread and
+  the cup.
 - **Pick up where you left off.** Today brings back a prayer in parts you started — *part 3 of 21 next* — one tap
   from its next part.
 - **With friends this week.** Once a friend has sent you their card, Today shows the week's top three, you among
