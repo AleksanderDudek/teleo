@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 import { Avatar } from '@/components/brand/Avatar'
 import { Icon } from '@/components/icons/Icon'
 import { systemShare } from '@/components/share/shareSheet'
@@ -8,7 +9,7 @@ import { Button, IconButton } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Segmented } from '@/components/ui/Segmented'
 import { db } from '@/db/schema'
-import { friendsBoard } from '@/domain/leaderboard/friends'
+import { friendsBoard, withPlaces } from '@/domain/leaderboard/friends'
 import { personalBoard, type Period } from '@/domain/leaderboard/periods'
 import { dayKeyFor, dayKeyToLocalDate } from '@/domain/time/dayKey'
 import { cn } from '@/lib/cn'
@@ -33,11 +34,19 @@ export function Leaderboard() {
     const [daily, friends] = await Promise.all([db.dailyStats.toArray(), db.friends.toArray()])
     return { daily, friends, today: dayKeyFor(Date.now(), app.dayStartHour) }
   }, [app.dayStartHour])
+  const [params] = useSearchParams()
+  const jumpHere = params.get('section') === 'leaderboard'
+  const loaded = data !== undefined
+  // Opened from the friends card on Today (`?section=leaderboard`): the page starts here once the board is drawn.
+  useEffect(() => {
+    if (jumpHere && loaded) document.getElementById('leaderboard')?.scrollIntoView({ block: 'start' })
+  }, [jumpHere, loaded])
   if (!data) return null
 
   const board = personalBoard(data.daily, period, data.today)
   const myName = app.displayName.trim() || t(`characters.${app.character}`)
-  const rows = friendsBoard({ name: myName, character: app.character, points: board.current }, data.friends, period, board.currentKey)
+  // Equal points share a place, as on Today's friends card (DECISIONS #161).
+  const rows = withPlaces(friendsBoard({ name: myName, character: app.character, points: board.current }, data.friends, period, board.currentKey))
   const number = new Intl.NumberFormat(i18n.language)
   const pts = (points: number) => t('leaderboard.points', { points: number.format(Math.round(points)) })
   const periodLabel = (key: string) => {
@@ -54,7 +63,7 @@ export function Leaderboard() {
   }
 
   return (
-    <section aria-labelledby="leaderboard-heading" className="mt-8">
+    <section id="leaderboard" aria-labelledby="leaderboard-heading" className="mt-8">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 id="leaderboard-heading" className="text-2xl font-semibold">
           {t('leaderboard.title')}
@@ -89,12 +98,12 @@ export function Leaderboard() {
         <div aria-hidden className="gilt-rule my-4" />
         <h3 className="text-lg font-semibold">{t('leaderboard.friendsHeading')}</h3>
         <ol className="mt-2 space-y-1.5">
-          {rows.map((row, index) => (
+          {rows.map((row) => (
             <li
               key={row.id}
               className={cn('flex items-center gap-3 rounded-2xl px-2 py-1.5', row.me && 'bg-gold-soft/60 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--gold)_45%,transparent)]')}
             >
-              <span className="w-5 text-right text-sm font-bold text-gold-ink tabular">{index + 1}</span>
+              <span className="w-5 text-right text-sm font-bold text-gold-ink tabular">{row.place}</span>
               <Avatar id={row.character} size={36} decorative />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-ink">

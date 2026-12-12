@@ -12,6 +12,7 @@ import { formatShare } from '@/components/share/shareText'
 import { SupportBanner } from '@/components/support/SupportBanner'
 import { SupportStrip } from '@/components/support/SupportStrip'
 import { ArchFrame } from '@/components/ui/ArchFrame'
+import { cn } from '@/lib/cn'
 import { Icon } from '@/components/icons/Icon'
 import { InstallOffer } from '@/components/install/InstallSheet'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -98,6 +99,7 @@ export default function SessionSummary() {
   const reviewsOff = !app.saveTranscripts && !bible && run.plan.some((entry) => entry.fullText)
   const summary = summarizeRun(run.plan, run.entries)
   const todayStats = daily.find((d) => d.dayKey === today)
+  const goalLeft = Math.max(0, app.dailyGoal - (todayStats?.segmentsAccepted ?? 0))
   const streak = computeStreak(dayMarksFrom(daily), today).current
   const clean = summary.skipped === 0 && summary.accepted > 0
   // Opened from the history later: the level banner and the tasks' standing are about now, not that run.
@@ -150,6 +152,12 @@ export default function SessionSummary() {
             </span>
           </ProgressRing>
         </div>
+        {/* What is left says where to go next; reached, it closes the day on a high note (DECISIONS #161). */}
+        {sameDay && (
+          <p className={cn('mt-3 text-sm font-semibold', goalLeft === 0 ? 'text-ok' : 'text-ink-soft')}>
+            {goalLeft === 0 ? t('summary.goalReached') : t('summary.goalLeft', { count: goalLeft })}
+          </p>
+        )}
       </ArchFrame>
 
       <dl className="mt-6 grid grid-cols-2 gap-3">
@@ -177,6 +185,28 @@ export default function SessionSummary() {
         </ul>
       )}
 
+      {/* The peak of the session — what it unlocked — right after its numbers, before the details (DECISIONS #161). */}
+      {achievements.length > 0 && (
+        <section aria-labelledby="new-achievements-title" className="mt-8 text-left">
+          <h2 id="new-achievements-title" className="mb-3 text-2xl font-semibold">
+            {t('summary.newAchievements')}
+          </h2>
+          <ul className="space-y-2">
+            {achievements.map((a, i) => (
+              <li key={a.key} className="card flex items-center gap-3 p-3 animate-rise" style={{ animationDelay: `${Math.min(i, 5) * 80}ms` }}>
+                <AchievementBadge tier={a.tier} className="size-11" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-serif text-lg font-semibold">{achievementName(t, a.ruleId)}</p>
+                  <p className="text-sm text-ink-soft">{achievementDescription(t, a.ruleId, a.textId ? titles.get(a.textId) : undefined)}</p>
+                  <p className="mt-0.5 font-serif text-sm text-ink italic">{achievementQuip(t, a.ruleId)}</p>
+                </div>
+                <span className="tabular text-sm font-semibold text-gold-ink">+{a.xp}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {(recitations.length > 0 || reviewsOff) && (
         <section aria-labelledby="review-title" className="mt-8 text-left">
           <h2 id="review-title" className="text-2xl font-semibold">
@@ -199,9 +229,9 @@ export default function SessionSummary() {
         </section>
       )}
 
-      {/* The result is worth passing on while it is fresh: right under the numbers. */}
+      {/* The result is worth passing on while it is fresh: after the numbers, the peak and how it went. */}
       {summary.accepted > 0 && (
-        <section className="card mt-4 p-4 text-left">
+        <section className="card mt-6 p-4 text-left">
           <p className="mb-3 text-sm text-ink-soft">{t('share.sessionInvite')}</p>
           <ShareSessionButton
             variant="gold"
@@ -224,25 +254,6 @@ export default function SessionSummary() {
               <PrayerShareButton textId={shareable} label={t('sharePrayer.summaryButton')} size="md" block />
             </div>
           )}
-        </section>
-      )}
-
-      {achievements.length > 0 && (
-        <section className="mt-8 text-left">
-          <h2 className="mb-3 text-2xl font-semibold">{t('summary.newAchievements')}</h2>
-          <ul className="space-y-2">
-            {achievements.map((a, i) => (
-              <li key={a.key} className="card flex items-center gap-3 p-3 animate-rise" style={{ animationDelay: `${Math.min(i, 5) * 80}ms` }}>
-                <AchievementBadge tier={a.tier} className="size-11" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-serif text-lg font-semibold">{achievementName(t, a.ruleId)}</p>
-                  <p className="text-sm text-ink-soft">{achievementDescription(t, a.ruleId, a.textId ? titles.get(a.textId) : undefined)}</p>
-                  <p className="mt-0.5 font-serif text-sm text-ink italic">{achievementQuip(t, a.ruleId)}</p>
-                </div>
-                <span className="tabular text-sm font-semibold text-gold-ink">+{a.xp}</span>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 

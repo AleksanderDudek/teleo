@@ -19,17 +19,52 @@ import { applyContentPreferences, applyGrammaticalForm, applyLanguage } from '@/
 import { DAILY_GOAL, DAY_START_HOURS, updateAppSettings } from '@/services/settings'
 import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
+import { chipClass } from '@/components/ui/chipClasses'
 import { RemindersSettings } from './RemindersSettings'
 import { WhisperSettings } from './WhisperSettings'
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6">
-      <h2 id={`${id}-title`} className="mb-3 text-2xl font-semibold">
+      <h2 id={`${id}-title`} tabIndex={-1} className="mb-3 text-2xl font-semibold focus:outline-none">
         {title}
       </h2>
       <Card className="space-y-5">{children}</Card>
     </section>
+  )
+}
+
+/** The sections a person comes here for, as a map under the title (DECISIONS #161): recognised, not remembered. */
+const MAP = [
+  ['practice', 'settings.sectionPractice'],
+  ['reminders', 'settings.sectionReminders'],
+  ['appearance', 'settings.sectionAppearance'],
+  ['speech', 'settings.sectionSpeech'],
+  ['content', 'settings.sectionContent'],
+  ['character', 'settings.sectionCharacter'],
+  ['backup', 'settings.sectionBackup'],
+  ['privacy', 'settings.sectionPrivacy'],
+] as const
+
+function SectionMap() {
+  const { t } = useTranslation()
+  return (
+    <nav aria-label={t('settings.mapLabel')} className="chip-row -mt-2">
+      {MAP.map(([id, title]) => (
+        <button
+          key={id}
+          type="button"
+          className={chipClass(false)}
+          onClick={() => {
+            const section = document.getElementById(id)
+            section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+          }}
+        >
+          {t(title)}
+        </button>
+      ))}
+    </nav>
   )
 }
 
@@ -84,15 +119,18 @@ export default function Settings() {
   const set = (patch: Partial<AppSettings>) => void updateAppSettings(patch)
   const date = (ms: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(ms)
 
+  const section = params.get('section')
+  // Read once: the fold must not snap shut under a finger when the engine changes while it is open.
+  const [engineOpen] = useState(() => app.engine === 'whisper' || section === 'engine')
   useEffect(() => {
-    const section = params.get('section')
     if (section) document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [params])
+  }, [section])
 
   return (
     <>
       <PageHeader rubric={t('settings.rubric')} title={t('settings.title')} />
       <div className="space-y-10">
+        <SectionMap />
         <div className="card flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
           <IconHalo icon="question" size={44} iconSize={22} />
           <p className="min-w-[12rem] flex-1 text-sm text-ink-soft">{t('tour.replayBody')}</p>
@@ -177,20 +215,7 @@ export default function Settings() {
         </Section>
 
         <Section id="speech" title={t('settings.sectionSpeech')}>
-          <div>
-            <Segmented<AppSettings['engine']>
-              label={t('settings.engine')}
-              value={app.engine}
-              options={[
-                { value: 'auto', label: t('settings.engineAuto') },
-                { value: 'webspeech', label: t('settings.engineWeb') },
-                { value: 'whisper', label: t('settings.engineWhisper') },
-              ]}
-              onChange={(engine) => set({ engine })}
-            />
-            <p className="mt-1.5 text-sm text-ink-soft">{t('settings.engineHint')}</p>
-          </div>
-          <WhisperSettings />
+          {/* Everyday choices first; the engine and offline Whisper fold away until needed (DECISIONS #161). */}
           <div>
             <Segmented<Checking>
               label={t('settings.checking')}
@@ -215,6 +240,33 @@ export default function Settings() {
           <ButtonLink to="/settings/mic-test" variant="secondary" icon="mic-halo">
             {t('settings.micTest')}
           </ButtonLink>
+          <details id="engine" className="group scroll-mt-6 rounded-2xl border border-line" open={engineOpen || undefined}>
+            <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{t('settings.engineFold')}</span>
+                <span className="block text-sm text-ink-soft">
+                  {t(app.engine === 'whisper' ? 'settings.engineWhisper' : app.engine === 'webspeech' ? 'settings.engineWeb' : 'settings.engineAuto')}
+                </span>
+              </span>
+              <Icon name="caret-down" size={20} className="text-ink-soft transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="space-y-5 px-4 pb-4">
+              <div>
+                <Segmented<AppSettings['engine']>
+                  label={t('settings.engine')}
+                  value={app.engine}
+                  options={[
+                    { value: 'auto', label: t('settings.engineAuto') },
+                    { value: 'webspeech', label: t('settings.engineWeb') },
+                    { value: 'whisper', label: t('settings.engineWhisper') },
+                  ]}
+                  onChange={(engine) => set({ engine })}
+                />
+                <p className="mt-1.5 text-sm text-ink-soft">{t('settings.engineHint')}</p>
+              </div>
+              <WhisperSettings />
+            </div>
+          </details>
         </Section>
 
         <Section id="content" title={t('settings.sectionContent')}>

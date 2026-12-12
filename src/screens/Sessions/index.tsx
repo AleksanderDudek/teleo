@@ -36,7 +36,8 @@ function itemsSummary(entry: TemplateEntry, t: TFunction): string {
     .join(' · ')
 }
 
-function TemplateCard({ entry, onDelete }: { entry: TemplateEntry; onDelete: (template: SessionTemplate) => void }) {
+/** `lit`: this card's Start is the screen's one primary button (DECISIONS #161); the others are secondary. */
+function TemplateCard({ entry, lit, onDelete }: { entry: TemplateEntry; lit: boolean; onDelete: (template: SessionTemplate) => void }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { template } = entry
@@ -74,7 +75,7 @@ function TemplateCard({ entry, onDelete }: { entry: TemplateEntry; onDelete: (te
           </p>
           <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{itemsSummary(entry, t)}</p>
         </div>
-        <Button onClick={() => void start()} disabled={busy || entry.segmentCount === 0} icon="play">
+        <Button variant={lit ? 'primary' : 'secondary'} onClick={() => void start()} disabled={busy || entry.segmentCount === 0} icon="play">
           {t('sessions.start')}
         </Button>
       </div>
@@ -174,7 +175,7 @@ export default function Sessions() {
         title={t('sessions.title')}
         subtitle={t('sessions.what')}
         actions={
-          <ButtonLink to="/sessions/new" size="sm" icon="plus">
+          <ButtonLink to="/sessions/new" size="sm" variant="secondary" icon="plus">
             {t('sessions.add')}
           </ButtonLink>
         }
@@ -240,7 +241,8 @@ export default function Sessions() {
               className="animate-rise"
               style={{ animationDelay: `${Math.min(index, 6) * 50}ms` }}
             >
-              <TemplateCard entry={entry} onDelete={setToDelete} />
+              {/* An unfinished run is the next step when there is one; otherwise the first session (pinned come first). */}
+              <TemplateCard entry={entry} lit={!resumable && index === 0} onDelete={setToDelete} />
             </li>
           ))}
         </ul>

@@ -6,6 +6,7 @@ import {
   ACHIEVEMENT_RULES,
   achievementKey,
   buildTextMetrics,
+  closestAchievements,
   nextTextMilestone,
   type AchievementCategory,
   type GlobalMetric,
@@ -28,9 +29,25 @@ export function AchievementGallery({ global, unlocked, textStats, texts, segment
   const textRules = ACHIEVEMENT_RULES.filter((r) => r.scope === 'text')
   const practised = textStats.filter((s) => s.repetitions > 0 && texts.has(s.textId))
   const unlockedGlobal = globalRules.filter((r) => unlocked.has(r.id)).length
+  // The goals in sight first (DECISIONS #161); the full lists wait folded, a category at a time.
+  const closest = closestAchievements(ACHIEVEMENT_RULES, global, unlocked)
 
   return (
     <div className="space-y-6">
+      {closest.length > 0 && (
+        <section aria-labelledby="ach-closest">
+          <h3 id="ach-closest" className="text-xl font-semibold">
+            {t('progress.closestHeading')}
+          </h3>
+          <p className="mb-3 text-sm text-ink-soft">{t('progress.closestHint')}</p>
+          <ul className="space-y-2">
+            {closest.map(({ rule, current }) => (
+              <AchievementRow key={rule.id} rule={rule} current={current} />
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section aria-labelledby="ach-general">
         <div className="mb-3 flex items-baseline justify-between">
           <h3 id="ach-general" className="text-xl font-semibold">
@@ -44,7 +61,7 @@ export function AchievementGallery({ global, unlocked, textStats, texts, segment
             if (rules.length === 0) return null
             const done = rules.filter((r) => unlocked.has(r.id)).length
             return (
-              <details key={category} className="group rounded-2xl border border-line bg-surface/60" open={category === 'streak'}>
+              <details key={category} className="group rounded-2xl border border-line bg-surface/60">
                 <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 font-semibold">
                   <span>{t(`progress.categories.${category}`)}</span>
                   <span className="tabular text-sm font-medium text-ink-soft">

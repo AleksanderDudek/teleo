@@ -49,3 +49,63 @@ describe('SearchField (DECISIONS #145)', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 })
+
+describe('SearchField recent searches (DECISIONS #161)', () => {
+  afterEach(cleanup)
+
+  const setup = (items: string[] = ['fear', 'debt']) => {
+    const onChange = vi.fn<(value: string) => void>()
+    const onCommit = vi.fn<(value: string) => void>()
+    const onClear = vi.fn<() => void>()
+    render(<SearchField value="" onChange={onChange} onCommit={onCommit} label="Search" recent={{ items, label: 'Recent', clearLabel: 'Clear', onClear }} />)
+    return { onChange, onCommit, onClear, input: screen.getByRole('searchbox', { name: 'Search' }) }
+  }
+
+  it('offers recent searches only while the empty box has the focus', () => {
+    const { input } = setup()
+    expect(screen.queryByRole('group', { name: 'Recent' })).toBeNull()
+    fireEvent.focus(input)
+    expect(screen.getByRole('group', { name: 'Recent' })).toBeTruthy()
+    fireEvent.change(input, { target: { value: 'f' } })
+    expect(screen.queryByRole('group', { name: 'Recent' })).toBeNull()
+  })
+
+  it('searches a recent one at once and counts it as meant', () => {
+    const { input, onChange, onCommit } = setup()
+    fireEvent.focus(input)
+    fireEvent.click(screen.getByRole('button', { name: 'debt' }))
+    expect(onChange).toHaveBeenLastCalledWith('debt')
+    expect(onCommit).toHaveBeenLastCalledWith('debt')
+    expect(input).toHaveProperty('value', 'debt')
+  })
+
+  it('commits on Enter, not for an empty box, and clears on request', () => {
+    const { input, onCommit, onClear } = setup()
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(onCommit).not.toHaveBeenCalled()
+    fireEvent.change(input, { target: { value: 'sleep' } })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(onCommit).toHaveBeenCalledWith('sleep')
+    fireEvent.change(input, { target: { value: '' } })
+    fireEvent.focus(input)
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(onClear).toHaveBeenCalled()
+  })
+
+  it('keeps the chips through a blur the tap itself causes (Safari does not focus a tapped button)', () => {
+    const { input, onChange } = setup()
+    fireEvent.focus(input)
+    const chip = screen.getByRole('button', { name: 'fear' })
+    fireEvent.pointerDown(chip)
+    fireEvent.blur(input, { relatedTarget: null })
+    fireEvent.click(chip)
+    expect(onChange).toHaveBeenLastCalledWith('fear')
+    expect(document.activeElement).toBe(input)
+  })
+
+  it('shows nothing without recent searches', () => {
+    const { input } = setup([])
+    fireEvent.focus(input)
+    expect(screen.queryByRole('group', { name: 'Recent' })).toBeNull()
+  })
+})

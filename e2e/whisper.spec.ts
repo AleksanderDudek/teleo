@@ -9,7 +9,8 @@ test('settings offer the offline Whisper download, with its size, without contac
   // Playwright's headless shell has no speech service and crashes on SpeechRecognition.available().
   await installFakeSpeech(page)
   await finishOnboarding(page)
-  await page.goto('./#/settings?section=speech')
+  // The engine is folded under Speech (DECISIONS #161); a link to it opens it.
+  await page.goto('./#/settings?section=engine')
 
   const speech = page.locator('#speech')
   await expect(speech.getByText(/^Base · 107 MB$/)).toBeVisible()

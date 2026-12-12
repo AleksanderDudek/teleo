@@ -13,7 +13,10 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { ProgressRing } from '@/components/ui/Progress'
+import { ProgressBar, ProgressRing } from '@/components/ui/Progress'
+import { boardTop, friendsBoard } from '@/domain/leaderboard/friends'
+import { weekKey } from '@/domain/leaderboard/periods'
+import { partTopic } from '@/domain/text/sets'
 import { dayKeyToLocalDate } from '@/domain/time/dayKey'
 import { shouldOfferTour } from '@/domain/tour/tour'
 import { useTodayTasks } from '@/hooks/useTasks'
@@ -23,6 +26,7 @@ import { resumeRun, SessionError, startRun } from '@/services/sessions'
 import { updateGameState, updateMeta } from '@/services/settings'
 import { useSettingsStore } from '@/stores/settings'
 import { toast } from '@/stores/ui'
+import { cn } from '@/lib/cn'
 import { BibleCard } from '@/screens/Bible/BibleCard'
 import { useBibleShare } from '@/screens/Bible/useBible'
 
@@ -58,6 +62,23 @@ export default function Today() {
   // Start follows what the person set up: an unfinished run, then a task still due today, then their session
   // (DECISIONS #128) — a task made a minute ago must not lose to the pinned morning set.
   const startTask = data.start.kind === 'resume' ? undefined : tasks?.find((view) => view.text && view.progress.remainingToday > 0)
+  // Start already offers this session: listing it again under Pinned would be a second way to the same thing (#161).
+  const startsTemplate = !startTask && data.start.kind === 'template' ? data.start.template?.id : undefined
+  const pinned = data.pinned.filter(({ template }) => template.id !== startsTemplate)
+  // Real signals only (no server, DECISIONS #161): friends whose cards came through links, and you, this week.
+  const friendRows =
+    data.friends.length > 0
+      ? boardTop(
+          friendsBoard(
+            { name: app.displayName.trim() || t(`characters.${app.character}`), character: app.character, points: data.weekPoints },
+            data.friends,
+            'week',
+            weekKey(data.today),
+          ),
+          3,
+        )
+      : []
+  const next = data.continueSet?.next
 
   const begin = async () => {
     setStarting(true)
@@ -197,10 +218,36 @@ export default function Today() {
           <ul className="space-y-3">
             {tasks.map((view) => (
               <li key={view.task.id}>
-                <TaskCard view={view} quiet={view.task.id === startTask?.task.id} />
+                {/* Start is the one lit button here (DECISIONS #161): the tasks' own Say stays secondary. */}
+                <TaskCard view={view} quiet />
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {/* A prayer in parts left half-way asks to be carried on (DECISIONS #161, Zeigarnik). */}
+      {data.continueSet && next?.set && (
+        <section className="mt-8" aria-labelledby="today-continue">
+          <h2 id="today-continue" className="mb-3 text-2xl font-semibold">
+            {t('today.continueHeading')}
+          </h2>
+          <Link to={`/library/${encodeURIComponent(next.id)}`} className="card card-lift flex items-center gap-4 p-4">
+            <IconHalo icon="stack" tone="lapis" size={44} iconSize={22} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-serif text-lg font-semibold">{data.continueSet.title}</span>
+              <span className="block truncate text-sm text-ink-soft">
+                {t('today.continueNext', { part: next.set.part, parts: next.set.parts, topic: partTopic(next.title, next.set) })}
+              </span>
+              <ProgressBar
+                className="mt-2 h-1.5"
+                value={data.continueSet.said}
+                max={data.continueSet.parts}
+                label={t('today.continueSaid', { said: data.continueSet.said, parts: data.continueSet.parts })}
+              />
+            </span>
+            <Icon name="caret-right" size={20} className="shrink-0 text-ink-faint" />
+          </Link>
         </section>
       )}
 
@@ -226,6 +273,36 @@ export default function Today() {
         />
       )}
 
+      {friendRows.length > 0 && (
+        <section aria-labelledby="today-friends" className="card mt-6 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="today-friends" className="font-serif text-xl font-semibold">
+              {t('today.friendsHeading')}
+            </h2>
+            <Link
+              to="/progress?section=leaderboard"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {t('leaderboard.title')}
+              <Icon name="caret-right" size={14} />
+            </Link>
+          </div>
+          <ol className="mt-2 space-y-2">
+            {friendRows.map((row) => (
+              <li key={row.id} className={cn('flex items-center gap-3 rounded-2xl px-2 py-1.5', row.me && 'bg-gold-soft/50')}>
+                <span className="tabular w-5 text-right text-sm font-bold text-gold-ink">{row.place}</span>
+                <Avatar id={row.character} size={32} decorative />
+                <span className="min-w-0 flex-1 truncate font-semibold">
+                  {row.name}
+                  {row.me && <span className="ml-1.5 text-xs font-medium text-ink-soft">{t('leaderboard.you')}</span>}
+                </span>
+                <span className="tabular text-sm font-semibold text-ink-soft">{t('leaderboard.points', { points: Math.round(row.points) })}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {(bibleShare !== undefined || app.contentFocus === 'prayers' || app.contentFocus === 'both') && (
         <BibleCard className="mt-6" />
       )}
@@ -245,11 +322,11 @@ export default function Today() {
         </Card>
       )}
 
-      {data.pinned.length > 0 && (
+      {pinned.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 text-2xl font-semibold">{t('today.pinned')}</h2>
           <ul className="space-y-3">
-            {data.pinned.map(({ template, segmentCount }) => (
+            {pinned.map(({ template, segmentCount }) => (
               <li key={template.id}>
                 <button
                   type="button"
