@@ -6,6 +6,15 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Pick up where you left off.** Today brings back a prayer in parts you started — *part 3 of 21 next* — one tap
+  from its next part.
+- **With friends this week.** Once a friend has sent you their card, Today shows the week's top three, you among
+  them, and opens the leaderboard.
+- **Almost there.** Progress starts the achievements with the three you are closest to, with how far you have come.
+- **Recent searches.** Tap the library's empty search box to find your last five searches again. They stay on this
+  device only and go with *Delete all data*.
+- **A map of Settings.** Chips under the title jump to each section; the speech engine and offline Whisper wait
+  folded under *Recognition engine* until you need them.
 - **Fifteen new prayers in the library**, in English and Polish: the Prayer of Saint Francis, the Serenity Prayer, the
   Benedictus, a prayer of Saint John Chrysostom, a morning offering, prayers for joy and inner peace, for healing and
   for a loved one who is ill, for good humour, for genuine friends and for real love.
@@ -75,6 +84,15 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Changed
 
+- **One clear next step on every screen.** Only one button is lit where you are: *Say it now* on a prayer's page,
+  *Resume* or the first *Start* among sessions, the first task still due. The rest stay one quiet tap away.
+- **A prayer's page reads top to bottom.** *Say it now* spans the width, with *From memory*, *Daily task*, *Share*
+  and *More* as four equal tiles under it; your progress with the prayer now comes before other prayers for the same
+  need.
+- **The summary celebrates first.** New achievements come right after your numbers, and the goal ring says how many
+  sentences are left for today.
+- **Today does not offer the same session twice**: the session *Start* runs is no longer listed again under
+  *Pinned sessions*.
 - **A sentence said again is heard again on Android.** In a prayer that repeats a sentence, the repeats no longer
   start to show and vanish in live mode until you switch the microphone off and on. A sentence that opens with the
   words of the one before no longer pushes that one out either.

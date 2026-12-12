@@ -33,6 +33,7 @@ import { TEXT_TYPES } from '@/domain/types'
 import { achievementName, textSearchIndex } from '@/i18n/dynamic'
 import { useSavedSentences } from '@/hooks/useFavorites'
 import { useLibrary, type LibraryEntry } from '@/hooks/useLibrary'
+import { addRecentSearch, clearRecentSearches, useRecentSearches } from '@/lib/recentSearches'
 import { useAppSettings } from '@/stores/settings'
 
 /**
@@ -60,6 +61,7 @@ export default function Library() {
   const location = useLocation()
   const entries = useLibrary(app.uiLang)
   const savedCount = useSavedSentences(app.uiLang)?.length ?? 0
+  const recent = useRecentSearches(app.uiLang)
   // Texts used by a visible session belong to "Start here" (the morning affirmations, Psalm 91…).
   const inSessions = useLiveQuery(async () => {
     const templates = await db.sessionTemplates.toArray()
@@ -226,7 +228,8 @@ export default function Library() {
         rubric={t('library.rubric')}
         title={t('library.title')}
         actions={
-          <ButtonLink to="/library/new" size="sm" icon="plus">
+          // Secondary: finding a prayer is this screen's work, and the one lit button is the one that matters (#161).
+          <ButtonLink to="/library/new" size="sm" variant="secondary" icon="plus">
             {t('library.add')}
           </ButtonLink>
         }
@@ -244,6 +247,8 @@ export default function Library() {
           debounceMs={250}
           label={t('common.search')}
           placeholder={t('library.searchPlaceholder')}
+          onCommit={(query) => addRecentSearch(app.uiLang, query)}
+          recent={{ items: recent, label: t('library.recentSearches'), clearLabel: t('library.clearRecent'), onClear: () => clearRecentSearches(app.uiLang) }}
         />
         <div className="chip-row" role="group" aria-label={t('library.filterBar')}>
           <Chip pressed={sheetFilters > 0} onClick={() => setFiltersOpen(true)} aria-haspopup="dialog">
@@ -322,7 +327,14 @@ export default function Library() {
         )}
       </section>
 
-      <section ref={results} className="mt-6">
+      {/* Opening a result is what makes a search worth remembering (DECISIONS #161). */}
+      <section
+        ref={results}
+        className="mt-6"
+        onClickCapture={(event) => {
+          if (filter.query.trim() && (event.target as Element).closest('a')) addRecentSearch(app.uiLang, filter.query)
+        }}
+      >
         <p role="status" className="sr-only">
           {loaded && t('library.results', { count: filtered.length })}
         </p>

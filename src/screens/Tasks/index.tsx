@@ -17,6 +17,8 @@ export default function Tasks() {
   if (!views) return null
   const current = views.filter((v) => !v.task.archived && !v.progress.over)
   const past = views.filter((v) => v.task.archived || v.progress.over)
+  // One lit button (DECISIONS #161): the first task still due today; the others' Say stays secondary.
+  const litId = current.find((v) => v.text && v.progress.remainingToday > 0)?.task.id
 
   const actions = (view: TaskView) => (
     <>
@@ -42,7 +44,7 @@ export default function Tasks() {
         title={t('tasks.title')}
         subtitle={t('tasks.lead')}
         actions={
-          <ButtonLink to="/tasks/new" size="sm" icon="plus">
+          <ButtonLink to="/tasks/new" size="sm" variant="secondary" icon="plus">
             {t('tasks.add')}
           </ButtonLink>
         }
@@ -65,7 +67,7 @@ export default function Tasks() {
             <ul className="space-y-4">
               {current.map((view, index) => (
                 <li key={view.task.id} className="animate-rise" style={{ animationDelay: `${Math.min(index, 6) * 50}ms` }}>
-                  <TaskCard view={view} actions={actions(view)} />
+                  <TaskCard view={view} actions={actions(view)} quiet={view.task.id !== litId} />
                 </li>
               ))}
             </ul>

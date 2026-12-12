@@ -53,7 +53,8 @@ export function SetStrip({ text, backTo }: { text: TextItem; backTo: string }) {
           <span />
         )}
         {next && (
-          <ButtonLink to={linkTo(next)} state={state} replace iconEnd="caret-right">
+          // Secondary, like the way back: *Say it now* above is the page's one lit button (DECISIONS #161).
+          <ButtonLink to={linkTo(next)} state={state} replace variant="secondary" iconEnd="caret-right">
             {t('sets.nextPart')}
           </ButtonLink>
         )}

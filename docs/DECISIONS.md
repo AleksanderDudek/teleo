@@ -1321,3 +1321,40 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       modern translation is quoted (#157). Sentences avoid showing the speaker's gender, using infinitives, *kimś, kto*
       and *bliska mi osoba*. The one exception is the end of the Serenity Prayer, which has m/f/n forms (#26).
       `SEED_VERSION` 20.
+
+## UX laws pass (owner request, 2026-12-12)
+
+161. **The app walked against a list of UX laws** (proximity, similarity, Von Restorff, cognitive load, Hick, Miller,
+    recognition over recall, Jakob, Fitts, serial position, Zeigarnik and peak-end, social proof), at 390 px on a fresh
+    install and after a first session, "free hand, keep every feature". The draft is
+    `docs/superpowers/specs/2026-12-12-ux-laws-design.md`. What changed:
+    - **One lit button per screen.** Lapis-filled buttons mark the one next step: Sessions lights the *Resume* card or
+      else the first card's *Start* (the others are secondary); Tasks lights the first task still due; on Today the
+      tasks' *Say* is secondary under the hero *Start*; *New text / New session / New task* in the headers are
+      secondary; a text page's *Next part* is secondary under *Say it now*.
+    - **Text page.** *Say it now* spans the width (Fitts); *From memory*, *Daily task* (shorter tile label:
+      *Codzienne zadanie*), *Share* and *More* are equal tiles in one row (`ActionTile`, icon over label) instead of
+      five buttons of three styles over three ragged rows. Order: the text, its review, *your progress* and *history*,
+      then needs, tags and the built-in note, and *More for this need* last (the way on comes at the end).
+    - **Summary (peak-end).** New achievements come right after the numbers (and the tasks advanced), before the
+      review and the share card. Under the goal ring: *N more sentences to today's goal* / *Today's goal reached*.
+    - **Today (Hick, Zeigarnik, social proof).** *Pinned sessions* leaves out the session *Start* already starts (on a
+      fresh install the heading goes). *Pick up where you left off*: the prayer in parts said most recently (within 30
+      days) whose next part is still ahead (`setToContinue` in `src/domain/text/sets.ts`). *With friends this week*: the
+      week's top three of the friends' board, you always among them (`boardTop`), only when a friend's card came
+      through a link — the only real usage signal Teleo has (no server, no invented numbers); it opens the board
+      (`/progress?section=leaderboard`).
+    - **Progress (goal gradient, Miller).** *Almost there*: the three locked achievements with the largest share done
+      (`closestAchievements`); every category starts folded.
+    - **Settings (Miller, recognition, progressive disclosure).** A chip map of the sections under the title. In
+      *Speech* the everyday choices come first; the engine and offline Whisper fold into *Recognition engine* (its
+      summary names the engine), open when Whisper is chosen or for `?section=engine` — the "no speech engine" help
+      link goes there now.
+    - **Library (recognition over recall).** Focusing an empty search box offers up to five recent searches per
+      language as chips, with *Clear*. Remembered on Enter or when a result is opened (`src/domain/text/recentSearches.ts`
+      rules, `src/lib/recentSearches.ts` store). Kept in `localStorage` on this device only — never in a backup, as a
+      search can say what someone prays about — and removed by *Delete all data*. The row hides 250 ms after the box is
+      left: hidden at once, the filter chips under it jumped up between the press and the release of a tap and the tap
+      missed. Equal points share a place on the leaderboard too, as on Today's friends card.
+    - Not changed on purpose: the support and share ribbons, the support window and the share banner (#128, #151,
+      #153), the session player (already one 80 px microphone and nothing else loud), onboarding, the tab order.

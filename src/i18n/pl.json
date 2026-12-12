@@ -97,7 +97,11 @@
     "startHint_one": "{{name}} · {{count}} zdanie",
     "startHint_few": "{{name}} · {{count}} zdania",
     "startHint_many": "{{name}} · {{count}} zdań",
-    "startHint_other": "{{name}} · {{count}} zdania"
+    "startHint_other": "{{name}} · {{count}} zdania",
+    "continueHeading": "Wróć tam, gdzie przerwano",
+    "continueNext": "Teraz część {{part}} z {{parts}}: {{topic}}",
+    "continueSaid": "Powiedziane części: {{said}} z {{parts}}",
+    "friendsHeading": "Z przyjaciółmi w tym tygodniu"
   },
   "library": {
     "rubric": "Modlitwy · afirmacje · teksty",
@@ -136,7 +140,9 @@
     "multiPart": "W częściach",
     "filterBar": "Zawężanie listy",
     "said": "Wypowiedziane",
-    "unsaid": "Niewypowiedziane"
+    "unsaid": "Niewypowiedziane",
+    "recentSearches": "Ostatnio",
+    "clearRecent": "Wyczyść"
   },
   "editor": {
     "titleNew": "Nowy tekst",
@@ -220,7 +226,8 @@
     "progressSummary_many": "{{count}} powtórzeń · ostatnio: {{last}}",
     "progressSummary_other": "{{count}} powtórzenia · ostatnio: {{last}}",
     "historyLink": "Historia tego tekstu",
-    "historyHint": "Każda sesja, w której go wypowiadasz, dzień po dniu"
+    "historyHint": "Każda sesja, w której go wypowiadasz, dzień po dniu",
+    "taskTile": "Codzienne zadanie"
   },
   "sessions": {
     "rubric": "Sesje",
@@ -350,7 +357,12 @@
     "task": "Dziś {{done}}/{{of}} · dzień {{day}} z {{days}}",
     "taskLink": "Zadania",
     "nextPart": "Następna część",
-    "partDone": "Część {{part}} z {{parts}} · {{set}}"
+    "partDone": "Część {{part}} z {{parts}} · {{set}}",
+    "goalReached": "Dzisiejszy cel osiągnięty",
+    "goalLeft_one": "Jeszcze {{count}} zdanie do dzisiejszego celu",
+    "goalLeft_few": "Jeszcze {{count}} zdania do dzisiejszego celu",
+    "goalLeft_many": "Jeszcze {{count}} zdań do dzisiejszego celu",
+    "goalLeft_other": "Jeszcze {{count}} zdania do dzisiejszego celu"
   },
   "progress": {
     "rubric": "Postępy",
@@ -407,7 +419,9 @@
     "emptyTexts": "Wypowiedz tekst w całości, aby pojawił się tutaj.",
     "emptyTitle": "Twój ogród zaczyna się od pierwszego zdania",
     "emptyBody": "Wypowiedz kilka zdań, a pojawią się tu Twoje dni, serie i osiągnięcia.",
-    "emptyAction": "Przejdź do startu"
+    "emptyAction": "Przejdź do startu",
+    "closestHeading": "Już blisko",
+    "closestHint": "Osiągnięcia najbliższe odblokowania."
   },
   "settings": {
     "rubric": "Ustawienia",
@@ -521,7 +535,9 @@
     "soundsHint": "Delikatny złoty dzwonek po każdym wypowiedzianym zdaniu; pełniejszy po ukończeniu tekstu lub celu.",
     "displayName": "Imię na udostępnianych kartach",
     "displayNameHint": "Znajomi zobaczą je na swojej tablicy. Puste = imię Twojej postaci.",
-    "sectionInstall": "Teleo jako aplikacja"
+    "sectionInstall": "Teleo jako aplikacja",
+    "mapLabel": "Sekcje na tej stronie",
+    "engineFold": "Silnik rozpoznawania"
   },
   "micTest": {
     "rubric": "Test mikrofonu",

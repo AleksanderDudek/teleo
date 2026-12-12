@@ -85,7 +85,11 @@
     "taskHint_one": "{{name}} · once more today",
     "taskHint_other": "{{name}} · {{count}} more times today",
     "startHint_one": "{{name}} · {{count}} sentence",
-    "startHint_other": "{{name}} · {{count}} sentences"
+    "startHint_other": "{{name}} · {{count}} sentences",
+    "continueHeading": "Pick up where you left off",
+    "continueNext": "Part {{part}} of {{parts}} next: {{topic}}",
+    "continueSaid": "{{said}} of {{parts}} parts said",
+    "friendsHeading": "With friends this week"
   },
   "library": {
     "rubric": "Prayers · affirmations · texts",
@@ -120,7 +124,9 @@
     "multiPart": "In parts",
     "filterBar": "Narrow the list",
     "said": "Said",
-    "unsaid": "Not said yet"
+    "unsaid": "Not said yet",
+    "recentSearches": "Recent",
+    "clearRecent": "Clear"
   },
   "editor": {
     "titleNew": "New text",
@@ -202,7 +208,8 @@
     "progressSummary_one": "{{count}} repetition · last: {{last}}",
     "progressSummary_other": "{{count}} repetitions · last: {{last}}",
     "historyLink": "History of this text",
-    "historyHint": "Every session in which you said it, day by day"
+    "historyHint": "Every session in which you said it, day by day",
+    "taskTile": "Daily task"
   },
   "sessions": {
     "rubric": "Sessions",
@@ -326,7 +333,10 @@
     "task": "Today {{done}}/{{of}} · day {{day}} of {{days}}",
     "taskLink": "Tasks",
     "nextPart": "Next part",
-    "partDone": "Part {{part}} of {{parts}} · {{set}}"
+    "partDone": "Part {{part}} of {{parts}} · {{set}}",
+    "goalReached": "Today’s goal reached",
+    "goalLeft_one": "{{count}} more sentence to today’s goal",
+    "goalLeft_other": "{{count}} more sentences to today’s goal"
   },
   "progress": {
     "rubric": "Progress",
@@ -383,7 +393,9 @@
     "emptyTexts": "Say a text in full to see it here.",
     "emptyTitle": "Your garden starts with your first sentence",
     "emptyBody": "Say a few sentences and your days, streaks and achievements will appear here.",
-    "emptyAction": "Go to Start"
+    "emptyAction": "Go to Start",
+    "closestHeading": "Almost there",
+    "closestHint": "The achievements nearest to unlocking."
   },
   "settings": {
     "rubric": "Settings",
@@ -497,7 +509,9 @@
     "soundsHint": "A soft gold chime for every sentence said; a fuller one for a finished text or goal.",
     "displayName": "Name on shared cards",
     "displayNameHint": "Friends see it on their leaderboard. Empty = your character's name.",
-    "sectionInstall": "Teleo as an app"
+    "sectionInstall": "Teleo as an app",
+    "mapLabel": "Sections on this page",
+    "engineFold": "Recognition engine"
   },
   "micTest": {
     "rubric": "Microphone test",

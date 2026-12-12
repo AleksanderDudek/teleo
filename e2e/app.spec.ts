@@ -94,7 +94,9 @@ test.describe('browser without Web Speech', () => {
     await page.getByRole('button', { name: 'Rozpocznij', exact: true }).click()
     await expect(page.getByText(/Ta przeglądarka nie rozpoznaje mowy/)).toBeVisible()
     await page.getByRole('link', { name: /Ustawienia|Whisper/ }).first().click()
-    await expect(page).toHaveURL(/#\/settings\?section=speech/)
+    await expect(page).toHaveURL(/#\/settings\?section=engine/)
+    // The engine fold opens for the link (DECISIONS #161): the offline engine is in sight.
+    await expect(page.locator('#engine')).toHaveAttribute('open', '')
   })
 })
 

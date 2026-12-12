@@ -14,6 +14,7 @@ import {
   type BackupSummary,
 } from '@/domain/backup'
 import { dayKeyFor } from '@/domain/time/dayKey'
+import { clearAllRecentSearches } from '@/lib/recentSearches'
 import { updateMeta } from './settings'
 
 const tables = () => ALL_TABLES.map((name) => db.table(name))
@@ -146,12 +147,16 @@ export async function switchToRestorePoint(now = Date.now()): Promise<ImportResu
   }
 }
 
-/** Removes every table's content and the restore point (the app re-creates defaults on the next start). */
+/**
+ * Removes every table's content and the restore point (the app re-creates defaults on the next start), and the recent
+ * library searches kept beside the database (DECISIONS #161).
+ */
 export async function wipeAllData(): Promise<void> {
   await db.transaction('rw', [...tables(), db.restorePoints], async () => {
     for (const table of tables()) await table.clear()
     await db.restorePoints.clear()
   })
+  clearAllRecentSearches()
 }
 
 /** Asks the browser not to evict our storage (spec §10; important on Safari/iOS). */

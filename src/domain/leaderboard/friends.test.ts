@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decodeFriendCard, encodeFriendCard, friendsBoard, type FriendCard } from './friends'
+import { boardTop, withPlaces, decodeFriendCard, encodeFriendCard, friendsBoard, type BoardRow, type FriendCard } from './friends'
 
 const card: FriendCard = {
   v: 1,
@@ -45,5 +45,34 @@ describe('friendsBoard', () => {
       ['Anna', 900, true, false],
       ['Jan', 0, false, true],
     ])
+  })
+})
+
+describe('boardTop (DECISIONS #161)', () => {
+  const row = (id: string, points: number, me = false): BoardRow => ({ id, name: id, character: 'anna', points, me, stale: false })
+  const rows = [row('a', 90), row('b', 80), row('c', 70), row('me', 10, true), row('d', 5)]
+
+  it('keeps the first rows with their places', () => {
+    expect(boardTop(rows.slice(0, 3), 3).map((r) => [r.place, r.id])).toEqual([
+      [1, 'a'],
+      [2, 'b'],
+      [3, 'c'],
+    ])
+  })
+
+  it('always shows you: below the top, you take the last row with your own place', () => {
+    expect(boardTop(rows, 3).map((r) => [r.place, r.id])).toEqual([
+      [1, 'a'],
+      [2, 'b'],
+      [4, 'me'],
+    ])
+  })
+
+  it('places the whole board the same way (the leaderboard and Today agree)', () => {
+    expect(withPlaces([row('a', 50), row('me', 50, true), row('b', 0), row('c', 0)]).map((r) => r.place)).toEqual([1, 1, 3, 3])
+  })
+
+  it('shares a place on equal points', () => {
+    expect(boardTop([row('a', 50), row('me', 50, true), row('b', 20)], 3).map((r) => r.place)).toEqual([1, 1, 3])
   })
 })

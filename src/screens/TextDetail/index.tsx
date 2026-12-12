@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { ActionTile, ActionTileLink, ActionTiles } from '@/components/ui/ActionTile'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { chipClass } from '@/components/ui/chipClasses'
@@ -140,31 +141,26 @@ export default function TextDetail() {
         }
       />
 
-      <div className="flex flex-wrap items-center gap-2">
-        <Button data-tour="say" size="lg" onClick={() => void sayNow()} disabled={starting || segments.length === 0} icon="mic-halo">
+      {/* One loud action, full width; the others alike in one row under it (DECISIONS #161). */}
+      <div className="space-y-2">
+        <Button data-tour="say" size="lg" block onClick={() => void sayNow()} disabled={starting || segments.length === 0} icon="mic-halo">
           {t('textDetail.sayNow')}
         </Button>
-        <Button
-          data-tour="memory"
-          variant="secondary"
-          onClick={() => setChoosingMemory(true)}
-          disabled={starting || segments.length === 0}
-          icon="brain"
-        >
-          {t('memory.button')}
-        </Button>
-        <ButtonLink data-tour="task" to={`/tasks/new?text=${encodedId}`} variant="secondary" icon="list-checks">
-          {t('textDetail.setTask')}
-        </ButtonLink>
-        {isShareable(text) && (
-          <Button variant="secondary" icon="share-network" onClick={() => setSharing(true)} aria-haspopup="dialog">
-            {t('sharePrayer.button')}
-          </Button>
-        )}
-        {/* Copy/edit, hide and delete are kept apart from the practice buttons (DECISIONS #128). */}
-        <Button variant="ghost" icon="dots-three" onClick={() => setMoreOpen(true)} aria-haspopup="dialog">
-          {t('common.more')}
-        </Button>
+        <ActionTiles count={isShareable(text) ? 4 : 3}>
+          <ActionTile
+            data-tour="memory"
+            icon="brain"
+            label={t('memory.button')}
+            onClick={() => setChoosingMemory(true)}
+            disabled={starting || segments.length === 0}
+          />
+          <ActionTileLink data-tour="task" to={`/tasks/new?text=${encodedId}`} icon="list-checks" label={t('textDetail.taskTile')} />
+          {isShareable(text) && (
+            <ActionTile icon="share-network" label={t('sharePrayer.button')} onClick={() => setSharing(true)} aria-haspopup="dialog" />
+          )}
+          {/* Copy/edit, hide and delete are kept apart from the practice buttons (DECISIONS #128). */}
+          <ActionTile icon="dots-three" label={t('common.more')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" />
+        </ActionTiles>
       </div>
 
       <SetStrip text={text} backTo={backTo} />
@@ -223,28 +219,9 @@ export default function TextDetail() {
 
       <Recitations text={text} />
 
-      {needs.length > 0 && (
-        <section aria-labelledby="needs-heading" className="mt-6">
-          <h2 id="needs-heading" className="mb-2 text-xs font-semibold tracking-wide text-ink-soft uppercase">
-            {t('textDetail.needsHeading')}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {needs.map((need) => (
-              <li key={need}>
-                <Link to={`/library?need=${need}`} className={chipClass(false)}>
-                  {t(`needs.items.${need}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {text.tags.length > 0 && <p className="mt-3 text-sm text-ink-soft">{t('textDetail.tags', { tags: text.tags.join(' · ') })}</p>}
-      {text.source === 'builtin' && <p className="mt-3 text-sm text-ink-soft">{t('textDetail.builtinNote')}</p>}
-
-      <RelatedTexts text={text} backTo={backTo} />
-
-      <details className="group mt-8 rounded-3xl border border-line bg-surface">
+      {/* About this text first — its progress and history — then what it is prayed for, and the way on to others last
+          (DECISIONS #161: proximity; the end of the page is the next step). */}
+      <details className="group mt-6 rounded-3xl border border-line bg-surface">
         <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
           <span className="min-w-0 flex-1">
             <span className="block font-serif text-xl font-semibold">{t('textDetail.progressHeading')}</span>
@@ -275,6 +252,27 @@ export default function TextDetail() {
         </span>
         <Icon name="caret-right" size={20} className="shrink-0 text-ink-faint" />
       </Link>
+
+      {needs.length > 0 && (
+        <section aria-labelledby="needs-heading" className="mt-8">
+          <h2 id="needs-heading" className="mb-2 text-xs font-semibold tracking-wide text-ink-soft uppercase">
+            {t('textDetail.needsHeading')}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {needs.map((need) => (
+              <li key={need}>
+                <Link to={`/library?need=${need}`} className={chipClass(false)}>
+                  {t(`needs.items.${need}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {text.tags.length > 0 && <p className="mt-3 text-sm text-ink-soft">{t('textDetail.tags', { tags: text.tags.join(' · ') })}</p>}
+      {text.source === 'builtin' && <p className="mt-3 text-sm text-ink-soft">{t('textDetail.builtinNote')}</p>}
+
+      <RelatedTexts text={text} backTo={backTo} />
 
       <Dialog open={moreOpen} onClose={() => setMoreOpen(false)} title={text.title}>
         <div className="mt-4 flex flex-col gap-2">

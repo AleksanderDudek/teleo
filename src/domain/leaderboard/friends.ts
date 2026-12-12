@@ -106,3 +106,20 @@ export function friendsBoard(
   ]
   return rows.sort((a, b) => b.points - a.points || Number(b.me) - Number(a.me))
 }
+
+/** A board's rows with their places: one more than the rows with more points, so equal points share a place. */
+export function withPlaces(rows: readonly BoardRow[]): Array<BoardRow & { place: number }> {
+  return rows.map((row) => ({ ...row, place: 1 + rows.filter((other) => other.points > row.points).length }))
+}
+
+/**
+ * The first `limit` rows of a board with their places (equal points share one), you always among them: when you are
+ * further down, your row takes the last place shown (DECISIONS #161 — the friends card on Today).
+ */
+export function boardTop(rows: readonly BoardRow[], limit: number): Array<BoardRow & { place: number }> {
+  const placed = withPlaces(rows)
+  const top = placed.slice(0, limit)
+  if (top.some((row) => row.me)) return top
+  const me = placed.find((row) => row.me)
+  return me ? [...top.slice(0, Math.max(0, limit - 1)), me] : top
+}

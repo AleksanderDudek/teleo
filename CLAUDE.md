@@ -120,6 +120,12 @@ npm run typecheck    # tsc -b
   and condensing title; pass `backTo` on sub-screens). Nothing of this in the session player.
 - Mobile first (DECISIONS #128): 44 px touch targets (small buttons/chips/switches extend their hit area with `::before`),
   "sentence" not "segment" in copy, no screen wider than the phone (e2e guard).
+- UX laws pass (DECISIONS #161): **one lit (primary) button per screen** — other actions `secondary`/`ghost`, header
+  *New …* buttons secondary; a text page's secondary actions are `ActionTile`s (`src/components/ui/ActionTile.tsx`).
+  Today: *Pinned* skips the session *Start* runs, *Pick up where you left off* (`setToContinue`), friends card
+  (`boardTop`, real cards only). Progress *Almost there* (`closestAchievements`). Settings section map + engine fold
+  (`?section=engine`). Library recent searches: `src/lib/recentSearches.ts` (`localStorage`, never backed up, cleared by
+  `wipeAllData`).
 - e2e tests stub speech with `e2e/fakeSpeech.ts`; `finishOnboarding` also waits for the library and declines the tour (the headless shell crashes on the real
   `SpeechRecognition.available()`); UI strings must exist in both `pl.json` and `en.json`.
 - Commit per stage/feature with Conventional Commits (`feat(stage-N): …`, `fix: …`).
