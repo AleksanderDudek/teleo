@@ -1358,3 +1358,28 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       missed. Equal points share a place on the leaderboard too, as on Today's friends card.
     - Not changed on purpose: the support and share ribbons, the support window and the share banner (#128, #151,
       #153), the session player (already one 80 px microphone and nothing else loud), onboarding, the tab order.
+
+## The sinner's prayer and a communion for home and land (owner request, 2026-12-12)
+
+162. **Two prayers the owner asked for join the library in English and Polish**, written by us from Scripture:
+    *The Sinner's Prayer* / *Modlitwa grzesznika* (`*.sinners-prayer`, 18 sentences) and *Communion to Cleanse My
+    Home and Land* / *Komunia na oczyszczenie domu i ziemi* (`*.communion-home-land`, 33 sentences). Like #141, #155
+    and #160, each stands alone: no series prefix, no tag.
+    - **The sinner's prayer is for a first turning to Jesus**, short and plain: sin and sorrow, faith in his death and
+      resurrection, forgiveness, opening the heart, the confession of Romans 10:9-10, the Spirit, thanks, a new
+      creation, a first step in prayer and the Word. It is not *A Prayer of Salvation* (`*.life-salvation`, a longer
+      recommitment from a teaching). Needs *Repentance & holiness* (first — *Nawrócenie* is its Polish label),
+      *New beginnings*, *Faith & identity*. Its note says that faith saves, not the exact words, and what to do next
+      (tell someone, read John, find a community).
+    - **The communion is a remembrance at home for the cleansing of a household, a home and its land**: remembrance
+      and self-examination (1 Corinthians 11), the bread, the cup, the household under the blood (Joshua 24:15,
+      Exodus 12), then the home and the land (2 Chronicles 7:14), and thanks. It is not *When I Take Communion*
+      (`*.life-spirit-communion`, for one's own body and life). Needs *Home & family*, *Protection*, *Closeness to God*.
+      Its note says when to take the bread and the cup and that one can walk through the rooms from *I dedicate this
+      home to you* on — never as sentences to say (#132).
+    - **A Catholic reader is not left out**: the note adds that where the Eucharist is celebrated only at Mass, the
+      prayer is said as a spiritual communion, without bread and cup, or after Communion in church. The owner can drop
+      this line.
+    - **Polish shows the speaker's gender only twice** (*grzesznikiem/grzesznicą*, *zgrzeszyłem/zgrzeszyłam*, with
+      neutral *n* forms, #26); the communion has none. Verses go to the notes, Polish psalm numbering in Polish
+      (Ps 34,8 for Psalm 34:7). `SEED_VERSION` 21.

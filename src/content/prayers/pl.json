@@ -15579,5 +15579,96 @@
       "Ulecz dawne zranienia i lęki, które nie pozwalają mi się otworzyć, i daj mi jasne spojrzenie, by rozpoznać prawdziwą troskę i wspólne wartości.",
       "Poprowadź mnie do właściwej osoby w Twoim czasie i pomóż nam zbudować związek oparty na wzajemnym szacunku, pokoju i radości. Amen."
     ]
+  },
+  {
+    "key": "pl.sinners-prayer",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa grzesznika",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "holiness",
+      "newStart",
+      "faith"
+    ],
+    "note": "Dla kogoś, kto po raz pierwszy w życiu zwraca się do Jezusa albo dziś wybiera Go całym sercem. Mów powoli i z wiarą: zbawia wiara w Jezusa, nie dokładne słowa.\n\nPotem powiedz o tym komuś, komu ufasz, zacznij czytać Ewangelię według świętego Jana i poszukaj wspólnoty, w której możesz wzrastać w wierze.\n\nWersety, na których stoi, po kolei: Rz 3,23; Dz 3,19; 1 Kor 15,3-4; Ef 1,7; 1 J 1,9; Ap 3,20; Rz 10,9-10; J 3,16; J 1,12; 2 Kor 5,17.",
+    "segments": [
+      "Panie Jezu, dziś po raz pierwszy przychodzę do Ciebie z całym moim życiem, takim, jakie jest.",
+      {
+        "m": "Wiem, że jestem grzesznikiem i że sam nie mogę się zbawić.",
+        "f": "Wiem, że jestem grzesznicą i że sama nie mogę się zbawić.",
+        "n": "Wiem, że w moim życiu jest grzech i że o własnych siłach nie mogę się zbawić."
+      },
+      {
+        "m": "Zgrzeszyłem przeciwko Tobie myślami, słowami i uczynkami.",
+        "f": "Zgrzeszyłam przeciwko Tobie myślami, słowami i uczynkami.",
+        "n": "Moje myśli, słowa i uczynki były grzechem przeciwko Tobie."
+      },
+      "Szczerze tego żałuję i odwracam się od moich grzechów i od dawnego życia.",
+      "Wierzę, że jesteś Synem Bożym.",
+      "Wierzę, że umarłeś na krzyżu za moje grzechy i zmartwychwstałeś.",
+      "Twoja krew została przelana za mnie, na odpuszczenie moich grzechów.",
+      "Proszę, przebacz mi wszystkie moje grzechy i obmyj mnie do czysta.",
+      "Panie Jezu, otwieram przed Tobą drzwi mojego serca.",
+      "Wejdź do mojego życia i bądź moim Panem i Zbawicielem.",
+      "Wyznaję ustami, że Ty jesteś Panem, i wierzę w sercu, że Bóg wskrzesił Cię z martwych.",
+      "Od dziś oddaję Ci całe moje życie.",
+      "Duchu Święty, zamieszkaj we mnie i ucz mnie poznawać Jezusa i iść za Nim.",
+      "Ojcze, dziękuję Ci, że tak umiłowałeś świat, że dałeś za mnie swojego jedynego Syna.",
+      "Dziękuję Ci, że mam przebaczenie, że jestem Twoim dzieckiem i że mam życie wieczne.",
+      "To, co stare, przeminęło, a nastało nowe: w Chrystusie jestem nowym stworzeniem.",
+      "Pomóż mi czytać Twoje słowo, modlić się każdego dnia i iść z Tobą przez całe życie.",
+      "W imię Jezusa, amen."
+    ]
+  },
+  {
+    "key": "pl.communion-home-land",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Komunia na oczyszczenie domu i ziemi",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "home",
+      "protection",
+      "closeness"
+    ],
+    "note": "Domowa pamiątka Jezusa przy chlebie i kielichu wina lub soku z winogron, na oczyszczenie domowników, domu i ziemi, na której stoi. Zbierz domowników, jeśli chcą się przyłączyć. Chleb weź przy zdaniu „biorę ten chleb na Twoją pamiątkę”, a kielich przy zdaniu „biorę ten kielich na Twoją pamiątkę”. Od zdania „Poświęcam Ci ten dom” możesz modlić się, chodząc po pokojach.\n\nJeśli twój Kościół sprawuje Eucharystię tylko podczas Mszy, odmów tę modlitwę jako komunię duchową, bez chleba i kielicha, albo po przyjęciu Komunii w kościele.\n\nWersety, na których stoi, po kolei: Łk 22,19-20; 1 Kor 11,23-28; 1 P 2,24; 1 Kor 10,17; Mt 26,28; 1 J 1,7; Hbr 12,24; Ef 1,7; Joz 24,15; Wj 12,13.23; Ps 34,8; 2 Krn 7,14; Jk 4,7.",
+    "segments": [
+      "Panie Jezu, przychodzę dziś do Ciebie z tym chlebem i tym kielichem, aby Cię wspominać, tak jak nam poleciłeś.",
+      "W noc, w którą zostałeś wydany, wziąłeś chleb, odmówiłeś dziękczynienie, połamałeś go i powiedziałeś: To czyńcie na moją pamiątkę.",
+      "Wspominam Twój krzyż, Twoją śmierć i zmartwychwstanie, głoszę Twoją śmierć, aż przyjdziesz.",
+      "Zbadaj moje serce, Panie, i pokaż mi wszystko, co stoi między nami.",
+      "Wyznaję Ci moje grzechy i odwracam się od nich.",
+      "Przebaczam każdemu, kto mnie skrzywdził, tak jak Ty mi przebaczyłeś.",
+      "Obmyj mnie swoją krwią i daj mi czyste serce przy Twoim stole.",
+      "Panie Jezu, biorę ten chleb na Twoją pamiątkę.",
+      "Twoje ciało zostało wydane za mnie, a w Twoich ranach jest moje uzdrowienie.",
+      "Przyjmuję Twoje życie do mojego ducha, mojej duszy i mojego ciała.",
+      "Niech Twoje ciało, wydane za nas, przyniesie jedność i pokój wszystkim w tym domu.",
+      "Panie Jezu, biorę ten kielich na Twoją pamiątkę.",
+      "Ten kielich to nowe przymierze w Twojej krwi, wylanej na odpuszczenie grzechów.",
+      "Twoja krew oczyszcza mnie z wszelkiego grzechu i przemawia mocniej niż krew Abla.",
+      "Przez Twoją krew mam odkupienie i należę do Ciebie.",
+      "Ja i mój dom służyć będziemy Panu.",
+      "Panie Jezu, oddaję każdego z moich domowników pod osłonę Twojej krwi.",
+      "Oczyść moich domowników z każdego grzechu, każdego przekleństwa i każdego zniewolenia.",
+      "Przyciągnij każdego z nich do siebie i daj im poznać Twoją miłość.",
+      "Gdzie jest Twoja krew, tam niszczyciel nie wejdzie: ten dom jest okryty Twoją krwią.",
+      "Niech Twoi aniołowie rozbiją obóz wokół tego domu i wokół wszystkich, którzy w nim mieszkają.",
+      "Ulecz każdą ranę w naszej rodzinie i niech zamieszkają między nami miłość, przebaczenie i pokój.",
+      "Poświęcam Ci ten dom, Panie Jezu: każdy pokój, każdą ścianę, każde drzwi i każde okno.",
+      "Mocą krwi Jezusa oczyszczam ten dom z wszelkiej nieczystości i z każdego dzieła ciemności.",
+      "Wszystko, co zostało tu zrobione wbrew Twojej woli, oddaję pod Twój krzyż.",
+      "Niech każde przekleństwo, każde złe słowo i każde złe przymierze nad tym miejscem zostanie złamane.",
+      "Panie, oczyść tę ziemię i ten teren oraz wszystko, co wydarzyło się tu przed nami.",
+      "Ulecz tę ziemię, jak obiecałeś tym, którzy się upokorzą, będą się modlić i szukać Twojego oblicza.",
+      "W imię Jezusa nakazuję każdemu duchowi, który nie jest od Boga, opuścić teraz ten dom i tę ziemię.",
+      "Duchu Święty, napełnij ten dom swoją obecnością, swoim światłem i swoim pokojem.",
+      "Niech to miejsce będzie miejscem modlitwy, błogosławieństwa i odpoczynku dla każdego, kto tu wejdzie.",
+      "Dziękuję Ci, Panie Jezu, za Twoje ciało i Twoją krew, za Twoją miłość i Twoje zwycięstwo.",
+      "W Twoim świętym imieniu, Panie Jezu, amen."
+    ]
   }
 ]
