@@ -84,3 +84,42 @@ export function partTopic(title: string, set: Pick<TextSet, 'title'>): string {
   const topic = title.startsWith(prefix) ? title.slice(prefix.length).trim() || title : title
   return topic.charAt(0).toLocaleUpperCase() + topic.slice(1)
 }
+
+/** A prayer in parts left half-way, and the part that carries it on. */
+export interface SetToContinue<T> {
+  key: string
+  title: string
+  next: T
+  /** Parts said at least once. */
+  said: number
+  parts: number
+}
+
+/**
+ * The prayer in parts to carry on (DECISIONS #161): of the sets with a part said (at or after `since`, when given),
+ * the one said most recently whose next part is still ahead — a part after the one said last, or a part never said.
+ * A set said through to its last part, every part said, is finished and passed over. `null` when there is none.
+ */
+export function setToContinue<T extends WithSet>(
+  texts: readonly T[],
+  lastSaid: (text: T) => number | undefined,
+  since = -Infinity,
+): SetToContinue<T> | null {
+  const keys = new Set(texts.flatMap((text) => (text.set ? [text.set.key] : [])))
+  let best: (SetToContinue<T> & { at: number }) | null = null
+  for (const key of keys) {
+    const parts = partsOfSet(texts, key)
+    const times = parts.map(lastSaid)
+    const said = times.filter((at) => at !== undefined).length
+    const at = Math.max(...times.map((time) => time ?? -Infinity))
+    if (said === 0 || at < since || (best && at <= best.at)) continue
+    const latest = times.indexOf(at)
+    if (latest === parts.length - 1 && said === parts.length) continue
+    const next = continuePart(parts, lastSaid)
+    const set = parts[0]?.set
+    if (next && set) best = { key, title: set.title, next, said, parts: parts.length, at }
+  }
+  if (!best) return null
+  const { at: _at, ...result } = best
+  return result
+}

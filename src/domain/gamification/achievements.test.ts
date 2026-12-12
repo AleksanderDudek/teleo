@@ -9,6 +9,7 @@ import {
   type AchievementUnlock,
   evaluateAchievements,
   isAchievementRule,
+  closestAchievements,
   nextTextMilestone,
   parseAchievementRules,
   ruleProgress,
@@ -435,5 +436,43 @@ describe('nextTextMilestone', () => {
   it('only considers repetition rules', () => {
     const others = ACHIEVEMENT_RULES.filter((r) => r.metric !== 'textRepetitions')
     expect(next(88, others)).toBeNull()
+  })
+})
+
+describe('closestAchievements', () => {
+  const rule = (id: string, metric: GlobalMetric, threshold: number, hidden?: boolean): AchievementRule => ({
+    id,
+    scope: 'global',
+    metric,
+    threshold,
+    tier: 'bronze',
+    category: 'streak',
+    ...(hidden ? { hidden } : {}),
+  })
+  const metrics = (values: Partial<Record<GlobalMetric, number>>) =>
+    Object.fromEntries(GLOBAL_METRICS.map((m) => [m, values[m] ?? 0])) as Record<GlobalMetric, number>
+
+  it('takes the locked rules with the largest share done, most first', () => {
+    const rules = [rule('a', 'bestStreak', 10), rule('b', 'bestStreak', 4), rule('c', 'bestStreak', 100), rule('d', 'bestStreak', 2)]
+    const result = closestAchievements(rules, metrics({ bestStreak: 3 }), new Set(['d']), 2)
+    expect(result.map((r) => r.rule.id)).toEqual(['b', 'a'])
+    expect(result[0]).toMatchObject({ current: 3, threshold: 4, ratio: 0.75 })
+  })
+
+  it('leaves out rules not started, already reached, hidden or text-scoped', () => {
+    const rules: AchievementRule[] = [
+      rule('none', 'totalSegments', 10),
+      rule('reached', 'bestStreak', 3),
+      rule('secret', 'bestStreak', 5, true),
+      { id: 'txt', scope: 'text', metric: 'textRepetitions', threshold: 5, tier: 'bronze', category: 'text' },
+      rule('ok', 'bestStreak', 7),
+    ]
+    expect(closestAchievements(rules, metrics({ bestStreak: 3 }), new Set()).map((r) => r.rule.id)).toEqual(['ok'])
+  })
+
+  it('breaks ties by the smaller threshold, then by rule order', () => {
+    const rules = [rule('x', 'bestStreak', 20), rule('y', 'totalSegments', 10), rule('z', 'sessionsCompleted', 10)]
+    const result = closestAchievements(rules, metrics({ bestStreak: 10, totalSegments: 5, sessionsCompleted: 5 }), new Set())
+    expect(result.map((r) => r.rule.id)).toEqual(['y', 'z', 'x'])
   })
 })

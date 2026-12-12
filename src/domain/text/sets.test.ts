@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TextSet } from '@/domain/types'
-import { continuePart, groupBySet, partsOfSet, partTopic, setNeighbours } from './sets'
+import { continuePart, groupBySet, partsOfSet, partTopic, setNeighbours, setToContinue } from './sets'
 
 const part = (id: string, key: string, n: number, of: number, title = 'Against Witchcraft'): { id: string; set: TextSet } => ({
   id,
@@ -67,5 +67,33 @@ describe('partTopic', () => {
     expect(partTopic('Against Witchcraft: The Cauldron', { title: 'Against Witchcraft' })).toBe('The Cauldron')
     expect(partTopic('Something else', { title: 'Against Witchcraft' })).toBe('Something else')
     expect(partTopic('Przeciw czarom: zniszczenie kotła', { title: 'Przeciw czarom' })).toBe('Zniszczenie kotła')
+  })
+})
+
+describe('setToContinue (DECISIONS #161)', () => {
+  const texts = [part('a1', 'a', 1, 3, 'Armour'), part('a2', 'a', 2, 3, 'Armour'), part('a3', 'a', 3, 3, 'Armour'), part('b1', 'b', 1, 2, 'Bonds'), part('b2', 'b', 2, 2, 'Bonds'), plain('x')]
+
+  it('offers the part after the last one said, in the set said most recently', () => {
+    const said: Record<string, number> = { a1: 100, b1: 50 }
+    const result = setToContinue(texts, (text) => said[text.id])
+    expect(result).toMatchObject({ key: 'a', title: 'Armour', said: 1, parts: 3 })
+    expect(result?.next.id).toBe('a2')
+  })
+
+  it('passes over a set said to its last part with nothing left unsaid', () => {
+    const said: Record<string, number> = { a1: 10, a2: 20, a3: 300, b1: 50 }
+    expect(setToContinue(texts, (text) => said[text.id])?.next.id).toBe('b2')
+  })
+
+  it('offers a part skipped earlier when the last part was said', () => {
+    const said: Record<string, number> = { a1: 10, a3: 300 }
+    expect(setToContinue(texts, (text) => said[text.id])?.next.id).toBe('a2')
+  })
+
+  it('needs a part said, and one said since `since`', () => {
+    expect(setToContinue(texts, () => undefined)).toBeNull()
+    const said: Record<string, number> = { a1: 100 }
+    expect(setToContinue(texts, (text) => said[text.id], 101)).toBeNull()
+    expect(setToContinue(texts, (text) => said[text.id], 100)?.next.id).toBe('a2')
   })
 })

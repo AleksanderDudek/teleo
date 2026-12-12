@@ -164,3 +164,26 @@ export function nextTextMilestone(
   }
   return next ? { rule: next, remaining: next.threshold - repetitions } : null
 }
+
+/**
+ * The locked global achievements nearest to unlocking (DECISIONS #161): started (more than 0) but not reached, not
+ * hidden; the largest share done first, then the smaller threshold, then rule order. A goal in sight pulls harder than
+ * a list of every lock.
+ */
+export function closestAchievements(
+  rules: readonly AchievementRule[],
+  global: Record<GlobalMetric, number>,
+  unlocked: Pick<ReadonlySet<string>, 'has'>,
+  limit = 3,
+): Array<RuleProgress & { rule: GlobalAchievementRule }> {
+  const started: Array<RuleProgress & { rule: GlobalAchievementRule; order: number }> = []
+  rules.forEach((rule, order) => {
+    if (rule.scope !== 'global' || rule.hidden || unlocked.has(achievementKey(rule.id))) return
+    const progress = ruleProgress(rule, global[rule.metric] ?? 0)
+    if (progress.current > 0 && progress.ratio < 1) started.push({ ...progress, rule, order })
+  })
+  return started
+    .sort((a, b) => b.ratio - a.ratio || a.threshold - b.threshold || a.order - b.order)
+    .slice(0, limit)
+    .map(({ order: _order, ...rest }) => rest)
+}
