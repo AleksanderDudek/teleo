@@ -28,6 +28,7 @@ import { useSettingsStore } from '@/stores/settings'
 import { toast } from '@/stores/ui'
 import { cn } from '@/lib/cn'
 import { BibleCard } from '@/screens/Bible/BibleCard'
+import { CourseCard } from '@/screens/Course/CourseCard'
 import { useBibleShare } from '@/screens/Bible/useBible'
 
 const BACKUP_EVERY_MS = 30 * 86_400_000
@@ -250,6 +251,9 @@ export default function Today() {
           </Link>
         </section>
       )}
+
+      {/* The course: its next lesson, read and then prayed (DECISIONS #163). */}
+      <CourseCard className="mt-8" />
 
       {/* Points and levels appear once there is something to count: day 0 shows only what to do (DECISIONS #128). */}
       {data.hasActivity && (

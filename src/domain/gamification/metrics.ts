@@ -33,6 +33,8 @@ export const GLOBAL_METRICS = [
   'dailySessionsMax',
   'totalRepetitions',
   'frozenDays',
+  'courseLessons',
+  'courseWhole',
 ] as const
 export type GlobalMetric = (typeof GLOBAL_METRICS)[number]
 
@@ -80,6 +82,12 @@ export interface BibleMetricsLike {
   books: number
   oldTestament: number
   newTestament: number
+  whole: number
+}
+
+/** Course progress (see `courseMetrics` in `@/domain/course/progress`, DECISIONS #163); `whole` is a 0/1 flag. */
+export interface CourseMetricsLike {
+  lessons: number
   whole: number
 }
 
@@ -136,10 +144,11 @@ export function buildGlobalMetrics(input: {
   level: number
   today: DayKey
   bible?: BibleMetricsLike
+  course?: CourseMetricsLike
   /** Sum of every text's full repetitions (`reps.total.*`). */
   totalRepetitions?: number
 }): Record<GlobalMetric, number> {
-  const { daily, game, ownTexts, level, today, bible, totalRepetitions } = input
+  const { daily, game, ownTexts, level, today, bible, course, totalRepetitions } = input
   const marks = dayMarksFrom(daily)
   const count = (test: (day: DailyStatsLike) => boolean) => daily.filter(test).length
   const sum = (value: (day: DailyStatsLike) => number) =>
@@ -174,6 +183,8 @@ export function buildGlobalMetrics(input: {
     dailySessionsMax: daily.reduce((max, day) => Math.max(max, day.sessionsCompleted), 0),
     totalRepetitions: totalRepetitions ?? 0,
     frozenDays: count((day) => day.frozen),
+    courseLessons: course?.lessons ?? 0,
+    courseWhole: course?.whole ?? 0,
   }
 }
 

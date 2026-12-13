@@ -3,6 +3,7 @@ import type {
   AchievementRow,
   Attempt,
   BibleReadingRow,
+  CourseLessonRow,
   FriendRow,
   DailyStats,
   FavoriteRow,
@@ -40,7 +41,7 @@ export const BACKUP_TABLES = [
 export type BackupTable = (typeof BACKUP_TABLES)[number]
 
 /** Tables added after the first backup format: optional on import (read as empty when missing). */
-export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences'] as const
+export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons'] as const
 export type OptionalBackupTable = (typeof OPTIONAL_BACKUP_TABLES)[number]
 
 export interface BackupData {
@@ -62,6 +63,7 @@ export interface BackupData {
   recitations?: RecitationRow[]
   favorites?: FavoriteRow[]
   savedSentences?: SavedSentenceRow[]
+  courseLessons?: CourseLessonRow[]
 }
 
 export interface BackupFile {
@@ -236,7 +238,7 @@ const texts: Checker = objectFields([
   ['lang', enumOf('pl', 'en')],
   // 'dialogue': language dialogues left Teleo (DECISIONS #117), but backups made while they existed must still
   // restore; their rows are dropped before anything is written (`withoutRetiredRows`, #118).
-  ['source', enumOf('builtin', 'user', 'bible', 'dialogue')],
+  ['source', enumOf('builtin', 'user', 'bible', 'course', 'dialogue')],
   ['archived', boolean_],
   ['splitMode', enumOf('sentence', 'line')],
   ['createdAt', finiteNumber],
@@ -267,6 +269,17 @@ const texts: Checker = objectFields([
         ['book', string_],
         ['index', nonNegativeInt],
         ['ofBook', nonNegativeInt],
+      ]),
+    ),
+  ],
+  // v1.11 (DECISIONS #163).
+  [
+    'course',
+    optional(
+      objectFields([
+        ['lesson', string_],
+        ['number', positiveInt],
+        ['of', positiveInt],
       ]),
     ),
   ],
@@ -487,6 +500,15 @@ const savedSentences: Checker = objectFields([
   ['createdAt', finiteNumber],
 ])
 
+const courseLessons: Checker = objectFields([
+  ['id', string_],
+  ['lang', enumOf('pl', 'en')],
+  ['lessonId', string_],
+  ['completedAt', finiteNumber],
+  ['dayKey', dayKey],
+  ['skipped', nonNegativeInt],
+])
+
 const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   bibleReadings,
   friends,
@@ -495,6 +517,7 @@ const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   recitations,
   favorites,
   savedSentences,
+  courseLessons,
 }
 
 const ROW_CHECKERS: Record<BackupTable, Checker> = {

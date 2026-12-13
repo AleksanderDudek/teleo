@@ -6,6 +6,7 @@ import type {
   AchievementRow,
   Attempt,
   BibleReadingRow,
+  CourseLessonRow,
   FriendRow,
   DailyStats,
   FavoriteRow,
@@ -24,10 +25,10 @@ import type {
 } from './types'
 
 export { DB_NAME } from './name'
-export const SCHEMA_VERSION = 9
+export const SCHEMA_VERSION = 10
 
 /** Tables added after version 6, whose upgrade walks every table there was then. */
-const LATER_THAN_V6: ReadonlySet<string> = new Set(['recitations', 'favorites', 'savedSentences'])
+const LATER_THAN_V6: ReadonlySet<string> = new Set(['recitations', 'favorites', 'savedSentences', 'courseLessons'])
 
 /**
  * IndexedDB schema (spec §10). Boolean fields (`archived`, `pinned`, `accepted`)
@@ -52,6 +53,7 @@ export class TeleoDB extends Dexie {
   declare recitations: EntityTable<RecitationRow, 'id'>
   declare favorites: EntityTable<FavoriteRow, 'textId'>
   declare savedSentences: EntityTable<SavedSentenceRow, 'id'>
+  declare courseLessons: EntityTable<CourseLessonRow, 'id'>
 
   constructor(name = DB_NAME) {
     super(name)
@@ -148,6 +150,10 @@ export class TeleoDB extends Dexie {
       favorites: 'textId, createdAt',
       savedSentences: 'id, textId, lang, createdAt',
     })
+    // v1.11: the course's finished lessons (DECISIONS #163; new table only).
+    this.version(10).stores({
+      courseLessons: 'id, lang, dayKey',
+    })
   }
 }
 
@@ -172,4 +178,5 @@ export const ALL_TABLES = [
   'recitations',
   'favorites',
   'savedSentences',
+  'courseLessons',
 ] as const

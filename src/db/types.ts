@@ -28,8 +28,11 @@ export interface TextItem {
   type: TextType
   lang: Lang
   body: string
-  /** `bible`: a Bible-challenge reading, materialised when started; hidden from the library and pickers. */
-  source: 'builtin' | 'user' | 'bible'
+  /**
+   * `bible`: a Bible-challenge reading, materialised when started; hidden from the library and pickers.
+   * `course`: the prayer of a course lesson (DECISIONS #163), materialised the same way.
+   */
+  source: 'builtin' | 'user' | 'bible' | 'course'
   tags: string[]
   /**
    * What it is prayed for: need ids of `src/domain/text/needs.ts`, main need first (DECISIONS #125). Not indexed;
@@ -52,6 +55,8 @@ export interface TextItem {
   bible?: { translation: BibleTranslation; book: string; index: number; ofBook: number }
   /** A part of a prayer split for its size (DECISIONS #144). Builtin texts only; an own copy does not keep it. */
   set?: TextSet
+  /** The course lesson whose prayer this is (DECISIONS #163): its id, its place and how many lessons there are. */
+  course?: { lesson: string; number: number; of: number }
 }
 
 export interface Segment {
@@ -192,6 +197,18 @@ export interface BibleReadingRow {
   index: number
   /** Readings in the whole book (lets book completion be counted without the book file). */
   ofBook: number
+  completedAt: number
+  dayKey: DayKey
+  /** Sentences skipped after three failed tries. */
+  skipped: number
+}
+
+/** A course lesson whose prayer was gone through to the end, every sentence said or skipped (DECISIONS #163). */
+export interface CourseLessonRow {
+  /** `<lang>.<lessonId>`: the course is walked once in each language. */
+  id: string
+  lang: Lang
+  lessonId: string
   completedAt: number
   dayKey: DayKey
   /** Sentences skipped after three failed tries. */

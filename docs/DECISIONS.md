@@ -1383,3 +1383,47 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - **Polish shows the speaker's gender only twice** (*grzesznikiem/grzesznicą*, *zgrzeszyłem/zgrzeszyłam*, with
       neutral *n* forms, #26); the communion has none. Verses go to the notes, Polish psalm numbering in Polish
       (Ps 34,8 for Psalm 34:7). `SEED_VERSION` 21.
+
+## The course *Biblical Truths of God* (owner request, 2026-12-13)
+
+163. **A course of 85 lessons, drawn from the owner's guide *Biblijne Prawdy Boże*, each a short reading and then a
+    prayer said aloud in Teleo.** The owner asked for micro-readings in order, each followed by a prayer task, starting
+    with the sinner's prayer and then building the habit and the skill of praying, at 2–3 minutes of reading and 2–3
+    minutes of prayer.
+    - **Nine parts.** *Start* (the new birth with the sinner's prayer, then the way ahead), *School of prayer* (ten
+      lessons of our own: the Father, praying always, kinds of prayer, a five-step rhythm, praise, requests,
+      intercession, listening, praying the Word, a habit), then the guide in its order: *A prepared heart*,
+      *The exchange at the cross*, *Foundations*, *Prayer, deeper*, *The many colours of love*, *True identity*,
+      *Grace*, which ends with *What next*. The prayer school comes second because the owner wanted the competence of
+      prayer built early: every later prayer uses its rhythm.
+    - **Every prayer has the same five steps** — enter with thanks, the truth of the lesson, the heart's answer, others,
+      a close — and ends *W imię Jezusa, amen.* / *In the name of Jesus, amen.* Lesson 1 says the library's sinner's
+      prayer word for word (#162; a content test holds them equal).
+    - **Readings are adapted, not copied**: shortened to 2–3 minutes with every caution kept (healing and medicine,
+      curse and cost, the limits of authority); no chapter or part numbers of the guide; no authors or teachers
+      named (#134); the reader addressed without a gender in Polish (no *-łeś/-łaś*), prayer sentences in `{m,f,n}`
+      only where the speaker's gender shows (#26). Verses in Polish follow the Polish Bibles (Rz 8,1), English the
+      World English Bible wording (with "the LORD" for the divine name). The exchanges at the cross get a *He took /
+      You receive* box; "check it in Scripture" stays as a box. Lesson titles that would name the reader with a
+      masculine noun are plural or verbal (*Święci w Chrystusie*, *Królewskie kapłaństwo*, *Służyć i królować*). The
+      last lesson, *What next*, lists eight needs, each with links to the lessons to go back to (a `need` block).
+    - **Content as lazy chunks** `src/content/course/{pl,en}.json` (`loadCourse`), the same lesson ids and order in both
+      languages, never loaded at start-up. Types and pure rules in `src/domain/course/` (`progress.ts` — next lesson,
+      summary, minutes; `markup.ts` — `**bold**`/`*italic*` only).
+    - **A lesson's prayer is a hidden text** (`source: 'course'`, id `course:<lang>.<lessonId>`,
+      `TextItem.course = { lesson, number, of }`), written on first start in the speaker's grammatical form and
+      brought up to date later with `replaceSegments` — like the Bible readings (#99), so the player, the matcher,
+      XP, streaks, the goal and the prayer review (#148) all apply unchanged, and the library, search and tasks never
+      list it (`isListedText`). Per-text achievements are skipped for it, as for Bible readings.
+    - **Progress in a new table `courseLessons`** (Dexie v10, `id = <lang>.<lessonId>`), written in `finishRun` once
+      every sentence of the prayer is said or skipped and at least one was said — the first time only. In backups
+      (optional for old files), cleared with the progress tables.
+    - **Soft order.** Every lesson is open; the course suggests the next one — the first not done after the lesson
+      finished last (like the parts of a set, #144). Screens: `/course` (progress ring, the next lesson as the one lit
+      button, *how it works* until three lessons are done, the parts as folds) and `/course/:lessonId` (reading, then
+      the prayer task with *Pray* as the lit button, the prayer's words folded, *For today*, previous/next).
+      Reached from the library (beside the Bible) and from Today (a quiet card for those who pray or have begun,
+      gone once the course is done); the summary of a lesson's prayer leads to the next lesson's reading, not
+      straight into its prayer — reading first is the point. The history links a lesson prayer to its lesson.
+    - **Five achievements**, category *Course*: 1, 7, 21 and 50 lessons and the whole course (lessons counted once
+      across both languages; `COURSE_LESSONS` is held to the content by a test).

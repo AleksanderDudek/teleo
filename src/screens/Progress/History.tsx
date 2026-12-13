@@ -48,7 +48,7 @@ function Row({ row, data }: { row: HistoryRow; data: HistoryData }) {
             </span>
           )
           return (
-            <Link key={textId} to={text.bible ? '/bible' : `/library/${encodeURIComponent(textId)}`} className="rounded-full bg-sunk px-2.5 py-1 font-medium text-ink hover:bg-gold-soft">
+            <Link key={textId} to={text.to} className="rounded-full bg-sunk px-2.5 py-1 font-medium text-ink hover:bg-gold-soft">
               {text.title}
             </Link>
           )

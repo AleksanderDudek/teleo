@@ -336,7 +336,11 @@
     "partDone": "Part {{part}} of {{parts}} · {{set}}",
     "goalReached": "Today’s goal reached",
     "goalLeft_one": "{{count}} more sentence to today’s goal",
-    "goalLeft_other": "{{count}} more sentences to today’s goal"
+    "goalLeft_other": "{{count}} more sentences to today’s goal",
+    "lessonDone": "Lesson {{number}} of {{total}} done",
+    "nextLesson": "Next lesson",
+    "backToLesson": "Back to the lesson",
+    "courseDone": "Course complete"
   },
   "progress": {
     "rubric": "Progress",
@@ -383,7 +387,8 @@
       "level": "Levels",
       "text": "Texts",
       "golden": "Golden quarter-hour",
-      "bible": "Bible"
+      "bible": "Bible",
+      "course": "Course"
     },
     "textsHeading": "Texts",
     "colText": "Text",
@@ -1106,6 +1111,35 @@
         "quip": "Every book aloud, from 'In the beginning' to the final 'Amen'."
       }
     },
+    "course": {
+      "lessons": {
+        "1": {
+          "name": "A New Beginning",
+          "desc": "Your first lesson of the course completed",
+          "quip": "Your first lesson. Nicodemus came by night; here any hour will do."
+        },
+        "7": {
+          "name": "Seven Steps",
+          "desc": "7 lessons of the course completed",
+          "quip": "Seven lessons. In Scripture seven is the number of fullness, and this is only the start."
+        },
+        "21": {
+          "name": "Good Roots",
+          "desc": "21 lessons of the course completed",
+          "quip": "Twenty-one lessons. A tree planted by streams of water, and the roots have found it."
+        },
+        "50": {
+          "name": "Pentecost",
+          "desc": "50 lessons of the course completed",
+          "quip": "Fifty lessons. Fifty days after Passover the Spirit came. Coincidence? Call it rhythm."
+        }
+      },
+      "whole": {
+        "name": "Truth in the Heart",
+        "desc": "The whole course Biblical Truths of God completed",
+        "quip": "Every lesson done. Now for the best part: living it every day."
+      }
+    },
     "days": {
       "10": {
         "name": "Ten Good Days",
@@ -1513,6 +1547,53 @@
       "JUD": "Jude",
       "REV": "Revelation"
     }
+  },
+  "course": {
+    "rubric": "Course",
+    "title": "Biblical Truths of God",
+    "lead": "A few minutes of reading, then a few minutes of prayer aloud — lesson by lesson, from the new birth to a life of grace.",
+    "loadError": "The course could not be loaded. Connect to the internet once; after that it works offline.",
+    "progress": "{{done}} of {{total}} lessons",
+    "ofLessons": "of {{total}} lessons",
+    "lessonOf": "Lesson {{number}} of {{total}}",
+    "lessonInModule": "Lesson {{number}} of {{total}} · {{module}}",
+    "minutes": "Reading about {{read}} min · prayer about {{pray}} min",
+    "begin": "Begin the first lesson",
+    "continue": "Next lesson",
+    "allDone": "The whole course is behind you. Glory to God!",
+    "howHeading": "How it works",
+    "stepRead": "Read",
+    "stepReadBody": "A short passage of God’s truth — two or three minutes.",
+    "stepPray": "Pray aloud",
+    "stepPrayBody": "A prayer to the Father in the name of Jesus — sentence by sentence, checked by Teleo.",
+    "stepToday": "Take it into your day",
+    "stepTodayBody": "One small thing for today, so the truth takes root in your life.",
+    "modulesHeading": "Parts of the course",
+    "moduleNumber": "Part {{number}}",
+    "moduleProgress": "{{done}} of {{total}} lessons in this part",
+    "moduleDone": "Part complete",
+    "nextMark": "Next",
+    "lessonDone": "Done",
+    "notFound": "No such lesson",
+    "backToCourse": "Back to the course",
+    "startError": "The prayer could not be started. Please try again.",
+    "readHeading": "1 · Read",
+    "prayHeading": "2 · Pray aloud",
+    "pray": "Pray",
+    "prayAgain": "Pray again",
+    "doneOn": "Done on {{date}}",
+    "prayerWords": "The words of the prayer",
+    "todayHeading": "For today",
+    "lessonsNav": "Lessons",
+    "previous": "Previous",
+    "next": "Next",
+    "swapTook": "He took",
+    "swapGave": "You receive",
+    "check": "Check it in Scripture:",
+    "prayerName": "Lesson {{number}} · {{title}}",
+    "todayHeadingStart": "A course in God’s truths",
+    "todayHeadingContinue": "Your course",
+    "libraryTitle": "Course"
   },
   "data": {
     "rubric": "Settings",
