@@ -73,6 +73,8 @@ describe('metric names', () => {
       'dailySessionsMax',
       'totalRepetitions',
       'frozenDays',
+      'courseLessons',
+      'courseWhole',
     ])
     expectTypeOf<GlobalMetric>().toEqualTypeOf<
       | 'bestStreak'
@@ -103,6 +105,8 @@ describe('metric names', () => {
       | 'dailySessionsMax'
       | 'totalRepetitions'
       | 'frozenDays'
+      | 'courseLessons'
+      | 'courseWhole'
     >()
   })
 
@@ -195,6 +199,8 @@ describe('buildGlobalMetrics', () => {
       dailySessionsMax: 2,
       totalRepetitions: 0,
       frozenDays: 1,
+      courseLessons: 0,
+      courseWhole: 0,
     })
   })
 
@@ -275,6 +281,12 @@ describe('buildGlobalMetrics', () => {
     const bible = { readings: 120, books: 3, oldTestament: 0, newTestament: 1, whole: 0 }
     const metrics = buildGlobalMetrics({ daily: [], game: NO_COUNTERS, ownTexts: 0, level: 1, today: '2026-09-23', bible })
     expect(metrics).toMatchObject({ bibleReadings: 120, bibleBooks: 3, bibleOldTestament: 0, bibleNewTestament: 1, bibleWhole: 0 })
+  })
+
+  it('passes the course progress through', () => {
+    const course = { lessons: 12, whole: 0 }
+    const metrics = buildGlobalMetrics({ daily: [], game: NO_COUNTERS, ownTexts: 0, level: 1, today: '2026-12-13', course })
+    expect(metrics).toMatchObject({ courseLessons: 12, courseWhole: 0 })
   })
 
   it('derives the streak metrics from active and frozen days', () => {

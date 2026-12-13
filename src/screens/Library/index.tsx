@@ -288,7 +288,7 @@ export default function Library() {
       </div>
 
       <section ref={needsSection} data-tour="needs" aria-labelledby={areas.length > 0 ? 'needs-heading' : undefined} className="mt-4 space-y-2">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
           {areas.length > 0 ? (
             <h2 id="needs-heading" className="font-serif text-xl font-semibold">
               {t('library.needsHeading')}
@@ -296,10 +296,17 @@ export default function Library() {
           ) : (
             <span />
           )}
-          <Link to="/bible" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
-            <IconHalo icon="gospel" size={32} iconSize={16} />
-            {t('bible.libraryTitle')}
-          </Link>
+          <div className="flex shrink-0 items-center gap-3">
+            {/* The course (DECISIONS #163) and the Bible challenge: the two ways through, beside the prayers. */}
+            <Link to="/course" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
+              <IconHalo icon="book-open-text" size={32} iconSize={16} />
+              {t('course.libraryTitle')}
+            </Link>
+            <Link to="/bible" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
+              <IconHalo icon="gospel" size={32} iconSize={16} />
+              {t('bible.libraryTitle')}
+            </Link>
+          </div>
         </div>
         {areas.length > 0 && (
           <div className="chip-row" role="group" aria-label={t('library.filterArea')}>

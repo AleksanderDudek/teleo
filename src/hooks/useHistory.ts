@@ -1,13 +1,20 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/db/schema'
-import type { SessionRun } from '@/db/types'
+import type { SessionRun, TextItem } from '@/db/types'
 import { historyTotals, runHistoryRow, saidText, wasTried, type HistoryRow, type HistoryTotals } from '@/domain/session/history'
 import { dayKeyFor } from '@/domain/time/dayKey'
 
 export interface HistoryText {
   title: string
-  /** Bible readings are hidden texts: the history links them to the Bible, not the library. */
-  bible: boolean
+  /** Where the history links it: Bible readings and lesson prayers are hidden texts, not in the library. */
+  to: string
+}
+
+/** A said text's place: its library page, the Bible challenge or its course lesson (DECISIONS #163). */
+export function historyTextLink(text: Pick<TextItem, 'id' | 'source' | 'course'>): string {
+  if (text.source === 'bible') return '/bible'
+  if (text.course) return `/course/${text.course.lesson}`
+  return `/library/${encodeURIComponent(text.id)}`
 }
 
 export interface HistoryData {
@@ -45,7 +52,7 @@ export function useHistory(limit: number, dayStartHour: number, textId?: string)
     const tasksById = new Map((await db.tasks.bulkGet(taskIds)).flatMap((task) => (task ? [[task.id, task] as const] : [])))
     for (const task of tasksById.values()) textIds.add(task.textId)
     const texts = new Map<string, HistoryText>()
-    for (const text of await db.texts.bulkGet([...textIds])) if (text) texts.set(text.id, { title: text.title, bible: text.source === 'bible' })
+    for (const text of await db.texts.bulkGet([...textIds])) if (text) texts.set(text.id, { title: text.title, to: historyTextLink(text) })
     const tasks = new Map([...tasksById].map(([id, task]) => [id, texts.get(task.textId)?.title ?? '']))
     return { rows, count, totals: historyTotals(totalsOf, today), texts, tasks }
   }, [limit, dayStartHour, textId])

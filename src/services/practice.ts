@@ -82,6 +82,8 @@ export interface FinishOutcome extends ProgressOutcome {
   clean: boolean
   /** Set when the run finished a Bible reading (`first`: counted now, not read before). */
   bibleReading?: { readingId: string; first: boolean }
+  /** Set when the run finished a course lesson's prayer (`first`: counted now, not finished before). */
+  courseLesson?: { lessonId: string; first: boolean }
 }
 
 export type PracticeErrorCode = 'runNotFound' | 'notRunning' | 'outOfOrder' | 'segmentMissing'
@@ -326,8 +328,10 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
     if (result.goalReached) result.goalDays = await db.dailyStats.filter((d) => d.goalReached).count()
     await db.textStats.put(textStats)
 
-    // Bible readings are not texts one repeats: no per-text achievements for them (they would flood the gallery).
-    const unlocked = await unlockAchievements({ game, dayKey, now, textIds: text.source === 'bible' || isRetiredText(text) ? [] : [text.id] })
+    // Bible readings and lesson prayers are not texts one repeats: no per-text achievements for them (they would flood
+    // the gallery).
+    const perText = text.source !== 'bible' && text.source !== 'course' && !isRetiredText(text)
+    const unlocked = await unlockAchievements({ game, dayKey, now, textIds: perText ? [text.id] : [] })
     const achievementXp = unlocked.reduce((sum, u) => sum + u.xp, 0)
     run.xpEarned += achievementXp
     if (unlocked.length > 0) run.unlocked = [...(run.unlocked ?? []), ...unlocked.map((u) => u.key)]
@@ -429,6 +433,15 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       }
       bibleReading = { readingId, first }
     }
+    // A course lesson counts the same way: its prayer gone through once, every sentence said or skipped (DECISIONS #163).
+    let courseLesson: FinishOutcome['courseLesson']
+    if (text?.course && accepted > 0 && run.entries.every((e) => e.status !== 'pending')) {
+      const lessonId = text.course.lesson
+      const id = `${text.lang}.${lessonId}`
+      const first = !(await db.courseLessons.get(id))
+      if (first) await db.courseLessons.add({ id, lang: text.lang, lessonId, completedAt: now, dayKey, skipped })
+      courseLesson = { lessonId, first }
+    }
 
     if (clean && !alreadyCompleted) {
       await db.xpLedger.add({ timestamp: now, dayKey, reason: 'sessionComplete', amount: XP_RULES.sessionComplete, refId: run.id })
@@ -440,7 +453,7 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       if (run.plan.length >= 150) game.fullSessions += 1
       await db.dailyStats.put(daily)
       unlocked = await unlockAchievements({ game, dayKey, now, textIds: [] })
-    } else if (bibleReading?.first) {
+    } else if (bibleReading?.first || courseLesson?.first) {
       unlocked = await unlockAchievements({ game, dayKey, now, textIds: [] })
     }
     const achievementXp = unlocked.reduce((sum, u) => sum + u.xp, 0)
@@ -453,6 +466,7 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       run,
       clean,
       bibleReading,
+      courseLesson,
       xpGained: gained + achievementXp,
       unlocked,
       levelUp: levelAfter > levelBefore ? { from: levelBefore, to: levelAfter } : undefined,

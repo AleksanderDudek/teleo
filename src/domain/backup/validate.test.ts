@@ -142,6 +142,7 @@ function realisticData(): BackupData {
     recitations: [RECITATION],
     favorites: [{ textId: 't1', createdAt: 1000 }],
     savedSentences: [SAVED],
+    courseLessons: [{ id: 'en.new-birth', lang: 'en', lessonId: 'new-birth', completedAt: 1000, dayKey: '2026-12-13', skipped: 0 }],
   }
 }
 
@@ -204,6 +205,7 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(result.ok && result.backup.data.recitations).toEqual([])
     expect(result.ok && result.backup.data.favorites).toEqual([])
     expect(result.ok && result.backup.data.savedSentences).toEqual([])
+    expect(result.ok && result.backup.data.courseLessons).toEqual([])
   })
 
   it('accepts favourites and saved sentences and rejects malformed ones with a precise path (DECISIONS #154)', () => {
@@ -299,6 +301,19 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(validateBackup(backupWith({ ...data, texts: [{ ...text, set }] })).ok).toBe(true)
     const bad = validateBackup(backupWith({ ...data, texts: [{ ...text, set: { ...set, part: 0 } }] }))
     expect(bad).toEqual({ ok: false, code: 'invalidShape', path: 'data.texts[0].set.part' })
+  })
+
+  it('accepts a lesson prayer and finished lessons, and rejects a lesson numbered from zero (DECISIONS #163)', () => {
+    const data = realisticData()
+    const text = data.texts[0]!
+    const course = { lesson: 'new-birth', number: 1, of: 85 }
+    const lesson = { id: 'pl.new-birth', lang: 'pl', lessonId: 'new-birth', completedAt: 1000, dayKey: '2026-12-13', skipped: 0 }
+    const good = validateBackup(backupWith({ ...data, texts: [{ ...text, id: 'course:pl.new-birth', source: 'course', course }], courseLessons: [lesson] } as BackupData))
+    expect(good.ok).toBe(true)
+    const badText = validateBackup(backupWith({ ...data, texts: [{ ...text, course: { ...course, number: 0 } }] }))
+    expect(badText).toEqual({ ok: false, code: 'invalidShape', path: 'data.texts[0].course.number' })
+    const badLesson = validateBackup(backupWith({ ...emptyData(), courseLessons: [{ ...lesson, lang: 'de' }] } as unknown as BackupData))
+    expect(badLesson).toEqual({ ok: false, code: 'invalidShape', path: 'data.courseLessons[0].lang' })
   })
 
   it('accepts valid Bible readings and friends', () => {

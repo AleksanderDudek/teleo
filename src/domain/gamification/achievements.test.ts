@@ -108,6 +108,15 @@ const ADDED_GLOBAL_RULES: SpecRow<GlobalMetric>[] = [
   ['bible.whole', 'bibleWhole', 1, 'diamond', 'bible'],
 ]
 
+/** Owner request 2026-12-13: the course Biblical Truths of God (DECISIONS #163). */
+const COURSE_RULES: SpecRow<GlobalMetric>[] = [
+  ['course.lessons.1', 'courseLessons', 1, 'bronze', 'course'],
+  ['course.lessons.7', 'courseLessons', 7, 'bronze', 'course'],
+  ['course.lessons.21', 'courseLessons', 21, 'silver', 'course'],
+  ['course.lessons.50', 'courseLessons', 50, 'gold', 'course'],
+  ['course.whole', 'courseWhole', 1, 'platinum', 'course'],
+]
+
 /** Owner request 2026-12-10: frequency, repetitions and regularity (DECISIONS #158). */
 const FREQUENCY_TEXT_RULES: SpecRow<TextMetric>[] = [
   ['text.reps.3', 'textRepetitions', 3, 'bronze', 'text'],
@@ -194,8 +203,9 @@ describe('ACHIEVEMENT_RULES', () => {
       ...ADDED_GLOBAL_RULES.map(specRule('global')),
       ...FREQUENCY_TEXT_RULES.map(specRule('text')),
       ...FREQUENCY_GLOBAL_RULES.map(specRule('global')),
+      ...COURSE_RULES.map(specRule('global')),
     ]
-    expect(ACHIEVEMENT_RULES).toHaveLength(102)
+    expect(ACHIEVEMENT_RULES).toHaveLength(107)
     expect([...ACHIEVEMENT_RULES].sort(byId)).toEqual(expected.sort(byId))
   })
 
@@ -245,6 +255,7 @@ describe('ACHIEVEMENT_RULES', () => {
       'level',
       'golden',
       'bible',
+      'course',
     ])
   })
 })

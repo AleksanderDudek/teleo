@@ -362,7 +362,11 @@
     "goalLeft_one": "Jeszcze {{count}} zdanie do dzisiejszego celu",
     "goalLeft_few": "Jeszcze {{count}} zdania do dzisiejszego celu",
     "goalLeft_many": "Jeszcze {{count}} zdań do dzisiejszego celu",
-    "goalLeft_other": "Jeszcze {{count}} zdania do dzisiejszego celu"
+    "goalLeft_other": "Jeszcze {{count}} zdania do dzisiejszego celu",
+    "lessonDone": "Lekcja {{number}} z {{total}} ukończona",
+    "nextLesson": "Następna lekcja",
+    "backToLesson": "Wróć do lekcji",
+    "courseDone": "Kurs ukończony"
   },
   "progress": {
     "rubric": "Postępy",
@@ -409,7 +413,8 @@
       "level": "Poziomy",
       "text": "Teksty",
       "golden": "Złoty kwadrans",
-      "bible": "Biblia"
+      "bible": "Biblia",
+      "course": "Kurs"
     },
     "textsHeading": "Teksty",
     "colText": "Tekst",
@@ -1142,6 +1147,35 @@
         "quip": "Każda księga na głos, od »Na początku« po ostatnie »Amen«."
       }
     },
+    "course": {
+      "lessons": {
+        "1": {
+          "name": "Nowy początek",
+          "desc": "Pierwsza lekcja kursu ukończona",
+          "quip": "Pierwsza lekcja. Nikodem przyszedł nocą — tu można o każdej porze."
+        },
+        "7": {
+          "name": "Siedem kroków",
+          "desc": "7 lekcji kursu ukończonych",
+          "quip": "Siedem lekcji. W Piśmie siódemka to liczba pełni — a to dopiero początek."
+        },
+        "21": {
+          "name": "Dobre korzenie",
+          "desc": "21 lekcji kursu ukończonych",
+          "quip": "Dwadzieścia jeden lekcji. Drzewo zasadzone nad strumieniem — korzenie już sięgają wody."
+        },
+        "50": {
+          "name": "Pięćdziesiątnica",
+          "desc": "50 lekcji kursu ukończonych",
+          "quip": "Pięćdziesiąt lekcji. Pięćdziesiąt dni po Passze przyszedł Duch. Przypadek? Raczej rytm."
+        }
+      },
+      "whole": {
+        "name": "Prawda w sercu",
+        "desc": "Cały kurs Biblijne Prawdy Boże ukończony",
+        "quip": "Wszystkie lekcje za Tobą. Teraz najlepsza część: żyć tym na co dzień."
+      }
+    },
     "days": {
       "10": {
         "name": "Dziesięć dobrych dni",
@@ -1565,6 +1599,53 @@
       "JUD": "List Judy",
       "REV": "Apokalipsa"
     }
+  },
+  "course": {
+    "rubric": "Kurs",
+    "title": "Biblijne Prawdy Boże",
+    "lead": "Kilka minut czytania, potem kilka minut modlitwy na głos – lekcja po lekcji, od nowego narodzenia do życia w łasce.",
+    "loadError": "Nie udało się wczytać kursu. Połącz się raz z internetem; potem działa bez sieci.",
+    "progress": "{{done}} z {{total}} lekcji",
+    "ofLessons": "z {{total}} lekcji",
+    "lessonOf": "Lekcja {{number}} z {{total}}",
+    "lessonInModule": "Lekcja {{number}} z {{total}} · {{module}}",
+    "minutes": "Czytanie ok. {{read}} min · modlitwa ok. {{pray}} min",
+    "begin": "Zacznij pierwszą lekcję",
+    "continue": "Następna lekcja",
+    "allDone": "Cały kurs za Tobą. Chwała Bogu!",
+    "howHeading": "Jak to działa",
+    "stepRead": "Przeczytaj",
+    "stepReadBody": "Krótki fragment Bożej prawdy – dwie, trzy minuty.",
+    "stepPray": "Pomódl się na głos",
+    "stepPrayBody": "Modlitwa do Ojca w imię Jezusa – zdanie po zdaniu, sprawdzane przez Teleo.",
+    "stepToday": "Zabierz w dzień",
+    "stepTodayBody": "Jedna mała rzecz na dziś, by prawda zamieszkała w życiu.",
+    "modulesHeading": "Części kursu",
+    "moduleNumber": "Część {{number}}",
+    "moduleProgress": "{{done}} z {{total}} lekcji w tej części",
+    "moduleDone": "Część ukończona",
+    "nextMark": "Następna",
+    "lessonDone": "Ukończona",
+    "notFound": "Nie ma takiej lekcji",
+    "backToCourse": "Wróć do kursu",
+    "startError": "Nie udało się rozpocząć modlitwy. Spróbuj jeszcze raz.",
+    "readHeading": "1 · Przeczytaj",
+    "prayHeading": "2 · Pomódl się na głos",
+    "pray": "Módl się",
+    "prayAgain": "Módl się jeszcze raz",
+    "doneOn": "Ukończona {{date}}",
+    "prayerWords": "Słowa modlitwy",
+    "todayHeading": "Na dziś",
+    "lessonsNav": "Lekcje",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "swapTook": "On wziął",
+    "swapGave": "Ty otrzymujesz",
+    "check": "Sprawdź w Piśmie:",
+    "prayerName": "Lekcja {{number}} · {{title}}",
+    "todayHeadingStart": "Kurs Bożych prawd",
+    "todayHeadingContinue": "Twój kurs",
+    "libraryTitle": "Kurs"
   },
   "data": {
     "rubric": "Ustawienia",

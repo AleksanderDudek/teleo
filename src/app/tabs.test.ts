@@ -10,9 +10,11 @@ describe('tabOf', () => {
     expect(tabOf('/settings/mic-test')).toBe('settings')
   })
 
-  it('puts the Bible under the library', () => {
+  it('puts the Bible and the course under the library', () => {
     expect(tabOf('/bible')).toBe('library')
     expect(tabOf('/bible/pbg/GEN')).toBe('library')
+    expect(tabOf('/course')).toBe('library')
+    expect(tabOf('/course/new-birth')).toBe('library')
   })
 
   it('keeps the session history under progress', () => {

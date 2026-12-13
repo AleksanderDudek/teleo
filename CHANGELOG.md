@@ -6,6 +6,12 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **A course: *Biblical Truths of God*** (*Biblijne Prawdy Boże*). 85 short lessons in nine parts, from the new
+  birth to a life of grace: read for two or three minutes, then pray for two or three — aloud, sentence by sentence,
+  checked like any prayer. It starts with the sinner's prayer and a school of prayer, then walks through a prepared
+  heart, the exchange at the cross, the foundations, deeper prayer, love, who you are in Christ and grace. Each
+  lesson ends with one small thing to do today. Open it from the library or from Today; five new achievements mark
+  the way.
 - **Two new prayers**, in English and Polish. *The Sinner's Prayer* (*Modlitwa grzesznika*), for someone receiving
   Jesus for the first time, under *Repentance & holiness* and *New beginnings*. *Communion to Cleanse My Home and Land*
   (*Komunia na oczyszczenie domu i ziemi*), said at home over bread and a cup in remembrance of Jesus, for the
