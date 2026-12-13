@@ -34,6 +34,10 @@ test('a starred prayer is listed among the favourites, and starred sentences mak
   // The favourites: a chip in the library, the starred prayer under it, and the way to the saved sentences.
   await page.getByRole('link', { name: 'Back' }).click()
   await page.getByRole('searchbox', { name: 'Search' }).fill('')
+  // The cleared search reaches the address first: a chip pressed in the same instant would keep the old query.
+  await expect(page).toHaveURL(/#\/library$/)
+  // The emptied, focused box offers the recent searches above the chips: the layout settles before a chip is pressed.
+  await expect(page.getByRole('group', { name: 'Recent', exact: true })).toBeVisible()
   const chip = page.getByRole('group', { name: 'Narrow the list' }).getByRole('button', { name: /^Favourites/ })
   await expect(chip).toContainText('1')
   await chip.click()
