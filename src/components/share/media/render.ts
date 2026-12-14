@@ -1,4 +1,4 @@
-import type { MediaFormat } from '@/domain/share/media'
+import { filmFrames, type MediaFormat } from '@/domain/share/media'
 import { canvasOf, fontsReady, toPng } from './paint'
 
 /*
@@ -33,8 +33,20 @@ const KINDS: readonly VideoKind[] = [
 const BITRATE = 3_000_000
 const FPS = 30
 
-/** The film this browser can make at this size, or `null` (no WebCodecs, or no encoder). */
-export async function videoKind(format: MediaFormat): Promise<VideoKind | null> {
+const kinds = new Map<string, Promise<VideoKind | null>>()
+
+/** The film this browser can make at this size, or `null` (no WebCodecs, or no encoder); asked once per size. */
+export function videoKind(format: MediaFormat): Promise<VideoKind | null> {
+  const size = `${format.width}x${format.height}`
+  let kind = kinds.get(size)
+  if (!kind) {
+    kind = findKind(format)
+    kinds.set(size, kind)
+  }
+  return kind
+}
+
+async function findKind(format: MediaFormat): Promise<VideoKind | null> {
   if (typeof VideoEncoder === 'undefined') return null
   try {
     const { canEncodeVideo } = await import('mediabunny')
@@ -43,23 +55,30 @@ export async function videoKind(format: MediaFormat): Promise<VideoKind | null> 
     }
   } catch {
     // The chunk did not load (offline before it was cached) or the check failed: no film.
+    kinds.delete(`${format.width}x${format.height}`)
   }
   return null
 }
 
 const nextTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
-/** Paints `duration` seconds frame by frame and encodes them; `onProgress` gets 0…1. */
+/**
+ * Paints `duration` seconds and encodes them; `onProgress` gets 0…1. With `frameKey` (what the picture shows at a
+ * moment) a still picture becomes one long frame and is painted once (DECISIONS #166): a prayer's film is made several
+ * times faster. Without it, every frame at 30 fps.
+ */
 export async function renderVideo({
   format,
   duration,
   paint,
+  frameKey,
   onProgress,
   signal,
 }: {
   format: MediaFormat
   duration: number
   paint: Painter
+  frameKey?: (time: number) => string
   onProgress?: (share: number) => void
   signal?: AbortSignal
 }): Promise<{ blob: Blob; kind: VideoKind }> {
@@ -75,15 +94,18 @@ export async function renderVideo({
   const source = new CanvasSource(canvas, { codec: kind.codec, quality: new Quality({ bitrate: BITRATE, bitrateMode: 'variable' }), keyFrameInterval: 2 })
   output.addVideoTrack(source, { frameRate: FPS })
   await output.start()
-  const frames = Math.ceil(duration * FPS)
+  const frames = filmFrames(duration, FPS, frameKey ?? ((time) => String(Math.round(time * FPS))))
+  let painted: string | undefined
   try {
-    for (let frame = 0; frame < frames; frame++) {
+    for (const [index, frame] of frames.entries()) {
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
-      const time = frame / FPS
-      paint(ctx, time)
-      await source.add(time, 1 / FPS)
-      if (frame % 15 === 0) {
-        onProgress?.(frame / frames)
+      if (frame.key !== painted) {
+        paint(ctx, frame.time)
+        painted = frame.key
+      }
+      await source.add(frame.time, frame.duration)
+      if (index % 10 === 0) {
+        onProgress?.(frame.time / duration)
         await nextTask() // let the progress bar and taps through
       }
     }

@@ -101,7 +101,11 @@
     "continueHeading": "Wróć tam, gdzie przerwano",
     "continueNext": "Teraz część {{part}} z {{parts}}: {{topic}}",
     "continueSaid": "Powiedziane części: {{said}} z {{parts}}",
-    "friendsHeading": "Z przyjaciółmi w tym tygodniu"
+    "friendsHeading": "Z przyjaciółmi w tym tygodniu",
+    "streakGoal_one": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dzień",
+    "streakGoal_few": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dni",
+    "streakGoal_many": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dni",
+    "streakGoal_other": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dnia"
   },
   "library": {
     "rubric": "Modlitwy · afirmacje · teksty",
@@ -366,7 +370,12 @@
     "lessonDone": "Lekcja {{number}} z {{total}} ukończona",
     "nextLesson": "Następna lekcja",
     "backToLesson": "Wróć do lekcji",
-    "courseDone": "Kurs ukończony"
+    "courseDone": "Kurs ukończony",
+    "moreMilestones_one": "Po drodze jeszcze {{count, number}} kamień milowy.",
+    "moreMilestones_few": "Po drodze jeszcze {{count, number}} kamienie milowe.",
+    "moreMilestones_many": "Po drodze jeszcze {{count, number}} kamieni milowych.",
+    "moreMilestones_other": "Po drodze jeszcze {{count, number}} kamienia milowego.",
+    "nextMilestone": "Następny kamień milowy: {{target, number}} zdań"
   },
   "progress": {
     "rubric": "Postępy",
@@ -426,7 +435,20 @@
     "emptyBody": "Wypowiedz kilka zdań, a pojawią się tu Twoje dni, serie i osiągnięcia.",
     "emptyAction": "Przejdź do startu",
     "closestHeading": "Już blisko",
-    "closestHint": "Osiągnięcia najbliższe odblokowania."
+    "closestHint": "Osiągnięcia najbliższe odblokowania.",
+    "milestonesHeading": "Kamienie milowe",
+    "milestonesSaid": "Zdania wypowiedziane łącznie: {{count, number}}",
+    "milestonesReached": "Zdobyte: {{count, number}} z {{total, number}}",
+    "milestoneLeft_one": "jeszcze {{count, number}} zdanie",
+    "milestoneLeft_few": "jeszcze {{count, number}} zdania",
+    "milestoneLeft_many": "jeszcze {{count, number}} zdań",
+    "milestoneLeft_other": "jeszcze {{count, number}} zdania",
+    "milestonesDone": "Wszystkie kamienie milowe zdobyte. Milion zdań!",
+    "milestoneLatest": "Ostatnio: {{name}}",
+    "shelfHeading": "Półka z księgami",
+    "shelfCount": "Przeczytane księgi: {{count}} z {{total}}",
+    "shelfBook": "{{book}}: {{percent}}%",
+    "percent": "{{value}}%"
   },
   "settings": {
     "rubric": "Ustawienia",
@@ -834,6 +856,41 @@
         "name": "Na tysiąc pokoleń",
         "desc": "1000 dni z rzędu",
         "quip": "Tysiąc dni bez przerwy. Ktoś tu traktuje słowo »wierność« dosłownie."
+      },
+      "3": {
+        "name": "Trzeciego dnia",
+        "desc": "3 dni z rzędu",
+        "quip": "Trzeci dzień w Piśmie to dzień przełomu. Ten też się liczy."
+      },
+      "4": {
+        "name": "Łazarzu, wyjdź!",
+        "desc": "4 dni z rzędu",
+        "quip": "Cztery dni — tyle Łazarz czekał na swoje »wyjdź«. Ta seria żyje i ma się dobrze."
+      },
+      "6": {
+        "name": "Sześć stągwi",
+        "desc": "6 dni z rzędu",
+        "quip": "W Kanie stało sześć stągwi wody. Sześć dni z rzędu — a najlepsze wino na koniec."
+      },
+      "11": {
+        "name": "Jedenaście gwiazd",
+        "desc": "11 dni z rzędu",
+        "quip": "Józefowi śniło się jedenaście gwiazd. Jedenaście dni z rzędu świeci nie gorzej."
+      },
+      "21": {
+        "name": "Trzy tygodnie Daniela",
+        "desc": "21 dni z rzędu",
+        "quip": "Daniel modlił się trzy tygodnie, nim przyszła odpowiedź. Twoja już w drodze."
+      },
+      "90": {
+        "name": "Kwartał wierności",
+        "desc": "90 dni z rzędu",
+        "quip": "Dziewięćdziesiąt dni. Pora roku minęła, modlitwa została."
+      },
+      "180": {
+        "name": "Pół roku łaski",
+        "desc": "180 dni z rzędu",
+        "quip": "Sto osiemdziesiąt dni z rzędu. Pół roku i ani jednego dnia bez rozmowy z Ojcem."
       }
     },
     "weekly": {
@@ -1117,6 +1174,36 @@
           "name": "Słowo trwa na wieki",
           "desc": "1000 czytań Biblii na głos",
           "quip": "Tysiąc czytań. Trawa usycha, kwiat więdnie, a czytanie trwa."
+        },
+        "3": {
+          "name": "Dobre ziarno",
+          "desc": "3 czytania Biblii na głos",
+          "quip": "Trzy czytania. Siewca wyszedł siać, a gleba wygląda obiecująco."
+        },
+        "14": {
+          "name": "Dwa tygodnie ze Słowem",
+          "desc": "14 czytań Biblii na głos",
+          "quip": "Czternaście czytań. Słowo zaczyna mieszkać w Tobie obficie."
+        },
+        "50": {
+          "name": "Jubileusz",
+          "desc": "50 czytań Biblii na głos",
+          "quip": "Pięćdziesiąt czytań. W Izraelu pięćdziesiąty rok był jubileuszem — można świętować!"
+        },
+        "200": {
+          "name": "Chleb powszedni",
+          "desc": "200 czytań Biblii na głos",
+          "quip": "Dwieście czytań. Słowo jak chleb — codziennie świeże."
+        },
+        "500": {
+          "name": "Pięciuset świadków",
+          "desc": "500 czytań Biblii na głos",
+          "quip": "Pięćset czytań. Zmartwychwstały ukazał się kiedyś ponad pięciuset naraz."
+        },
+        "2000": {
+          "name": "Miecz obosieczny",
+          "desc": "2000 czytań Biblii na głos",
+          "quip": "Dwa tysiące czytań. Słowo jest żywe i skuteczne — i to słychać."
         }
       },
       "books": {
@@ -1145,6 +1232,48 @@
         "name": "Całe Pismo Święte",
         "desc": "Każda księga Biblii przeczytana na głos",
         "quip": "Każda księga na głos, od »Na początku« po ostatnie »Amen«."
+      },
+      "group": {
+        "law": {
+          "name": "Cała Tora",
+          "desc": "Wszystkie pięć ksiąg Prawa przeczytane na głos",
+          "quip": "Pięć ksiąg Mojżesza, łącznie z Kapłańską. Szacunek dla wytrwałości."
+        },
+        "history": {
+          "name": "Kronika w całości",
+          "desc": "Wszystkie księgi historyczne, od Jozuego do Estery, przeczytane na głos",
+          "quip": "Od Jerycha po dwór perski. Królów było wielu, czytanie jedno."
+        },
+        "wisdom": {
+          "name": "Początek mądrości",
+          "desc": "Wszystkie księgi mądrościowe, od Hioba po Pieśń nad Pieśniami, przeczytane na głos",
+          "quip": "Hiob, Psalmy, Przysłowia, Kohelet i Pieśń. Mądrość woła na ulicach — i tutaj też."
+        },
+        "majorProphets": {
+          "name": "Wielcy prorocy",
+          "desc": "Izajasz, Jeremiasz, Lamentacje, Ezechiel i Daniel przeczytani na głos",
+          "quip": "Izajasz, Jeremiasz, Ezechiel, Daniel. Wielcy prorocy — i całkiem wielka wytrwałość."
+        },
+        "minorProphets": {
+          "name": "Dwunastu proroków",
+          "desc": "Wszystkie księgi dwunastu proroków mniejszych przeczytane na głos",
+          "quip": "Mniejsi tylko objętością. Od Ozeasza po Malachiasza — dwunastu na głos."
+        },
+        "gospels": {
+          "name": "Cztery Ewangelie",
+          "desc": "Ewangelie według Mateusza, Marka, Łukasza i Jana przeczytane na głos",
+          "quip": "Czterech świadków, jedna Dobra Nowina. Teraz niesie ją i Twój głos."
+        },
+        "paul": {
+          "name": "Listy Pawła",
+          "desc": "Wszystkie trzynaście listów Pawła przeczytane na głos",
+          "quip": "Trzynaście listów i żaden nie zginął na poczcie."
+        },
+        "general": {
+          "name": "Listy powszechne",
+          "desc": "List do Hebrajczyków i wszystkie listy powszechne przeczytane na głos",
+          "quip": "Hebrajczycy, Jakub, Piotr, Jan i Juda. Poczta apostolska doręczona w całości."
+        }
       }
     },
     "course": {
@@ -1168,12 +1297,79 @@
           "name": "Pięćdziesiątnica",
           "desc": "50 lekcji kursu ukończonych",
           "quip": "Pięćdziesiąt lekcji. Pięćdziesiąt dni po Passze przyszedł Duch. Przypadek? Raczej rytm."
+        },
+        "3": {
+          "name": "Sznur potrójny",
+          "desc": "3 lekcje kursu ukończone",
+          "quip": "Trzy lekcje. Sznur potrójny niełatwo się zerwie."
+        },
+        "14": {
+          "name": "Rośnie po cichu",
+          "desc": "14 lekcji kursu ukończonych",
+          "quip": "Czternaście lekcji. Ziarno rośnie, choć siewca nie wie jak."
+        },
+        "30": {
+          "name": "Plon trzydziestokrotny",
+          "desc": "30 lekcji kursu ukończonych",
+          "quip": "Trzydzieści lekcji. Dobra gleba daje plon trzydziestokrotny — i to dopiero pierwsza miara."
+        },
+        "70": {
+          "name": "Siedemdziesięciu posłanych",
+          "desc": "70 lekcji kursu ukończonych",
+          "quip": "Siedemdziesiąt lekcji. Jezus posłał kiedyś siedemdziesięciu — tak się przygotowali."
         }
       },
       "whole": {
         "name": "Prawda w sercu",
         "desc": "Cały kurs Biblijne Prawdy Boże ukończony",
         "quip": "Wszystkie lekcje za Tobą. Teraz najlepsza część: żyć tym na co dzień."
+      },
+      "part": {
+        "start": {
+          "name": "Nowe narodzenie",
+          "desc": "Część kursu »Początek« ukończona",
+          "quip": "Początek za Tobą. Wszystko nowe — a to dopiero pierwsze strony."
+        },
+        "school": {
+          "name": "Naucz nas się modlić",
+          "desc": "Część kursu »Szkoła modlitwy« ukończona",
+          "quip": "Uczniowie prosili: »Naucz nas się modlić«. Dziesięć lekcji później modlitwa ma swój rytm."
+        },
+        "heart": {
+          "name": "Gleba gotowa",
+          "desc": "Część kursu »Przygotowanie serca« ukończona",
+          "quip": "Serce jak dobra gleba: zaorane i gotowe na ziarno."
+        },
+        "exchange": {
+          "name": "Wielka zamiana",
+          "desc": "Część kursu »Boska zamiana na krzyżu« ukończona",
+          "quip": "On wziął to, co nasze, i dał to, co Jego. Najlepsza wymiana w dziejach."
+        },
+        "foundations": {
+          "name": "Dom na skale",
+          "desc": "Część kursu »Fundamenty wiary« ukończona",
+          "quip": "Fundamenty położone. Niech pada deszcz i wieją wiatry — dom stoi."
+        },
+        "prayer": {
+          "name": "Na głębię",
+          "desc": "Część kursu »Modlitwa — głębiej« ukończona",
+          "quip": "»Wypłyń na głębię« — i sieci wróciły pełne."
+        },
+        "love": {
+          "name": "Miłość we wszystkich kolorach",
+          "desc": "Część kursu »Wachlarz Bożej miłości« ukończona",
+          "quip": "Miłość cierpliwa, łaskawa i — jak się okazuje — wielobarwna."
+        },
+        "identity": {
+          "name": "Nowe imię",
+          "desc": "Część kursu »Prawdziwa tożsamość« ukończona",
+          "quip": "Dziecko Boże, święte i umiłowane. Teraz to już wiadomo na pewno."
+        },
+        "grace": {
+          "name": "Łaska za łaską",
+          "desc": "Część kursu »Niezasłużona łaska Pańska« ukończona",
+          "quip": "Z Jego pełni otrzymujemy łaskę za łaską. Ostatnia część — a łaski nie ubywa."
+        }
       }
     },
     "days": {
@@ -1286,6 +1482,86 @@
         "name": "I słońce się zatrzymało",
         "desc": "Zamrożenie serii uratowało dzień",
         "quip": "Seria przetrwała dzień przerwy. Jozue wie, jak to jest."
+      }
+    },
+    "milestone": {
+      "name": "Kamień milowy: {{count, number}}",
+      "desc_one": "{{count, number}} zdanie łącznie",
+      "desc_few": "{{count, number}} zdania łącznie",
+      "desc_many": "{{count, number}} zdań łącznie",
+      "desc_other": "{{count, number}} zdania łącznie",
+      "quips": {
+        "1": "Kolejny kamień milowy. Jakub postawił kamień w Betel — Ty stawiasz zdania.",
+        "2": "Pięćdziesiąt zdań bliżej. Bliżej czego? Tego, Który słucha.",
+        "3": "Samuel postawił kamień i nazwał go Eben-Ezer: »Dotąd pomagał nam Pan«. Dotąd — i dalej.",
+        "4": "Kropla drąży skałę. Zdanie po zdaniu też.",
+        "5": "Wytrwałość w modlitwie: zaliczona. Znowu.",
+        "6": "Każde zdanie to cegiełka. Dom modlitwy rośnie.",
+        "7": "Gdyby te zdania były krokami, droga do Emaus byłaby już za Tobą.",
+        "8": "Wdowa z przypowieści też nie odpuszczała. I dopięła swego.",
+        "9": "Kolejny próg. Liczba rośnie, a serce razem z nią.",
+        "10": "Mówią, że słowa są tanie. Te są bezcenne.",
+        "11": "Niebo nie liczy zdań. My liczymy — i licznik właśnie mignął.",
+        "12": "Ziarnko do ziarnka, a zbierze się cały spichlerz.",
+        "13": "»Proście, a będzie wam dane«. Proszenie idzie znakomicie.",
+        "14": "Tyle zdań na głos, a głos wciąż daje radę. Cud mniejszy, ale cud.",
+        "15": "Rzymianie stawiali kamienie milowe co tysiąc kroków. Tutaj stoją gęściej.",
+        "16": "Nie wielomówność, tylko wierność. A wierność widać w liczbach.",
+        "17": "Jeszcze jeden kamyk do procy Dawida. Goliaci, strzeżcie się.",
+        "18": "Modlitwa nieustanna? Coraz bliżej.",
+        "19": "Zdanie za zdaniem, jak krople rosy na runie Gedeona.",
+        "20": "Następny kamień milowy już czeka. Ten był piękny."
+      }
+    },
+    "bibleBook": {
+      "desc": "Cała księga przeczytana na głos",
+      "quips": {
+        "law": {
+          "1": "Księga Prawa przeczytana. Mojżesz byłby dumny — zwłaszcza z rodowodów.",
+          "2": "Izraelowi zajęło to czterdzieści lat na pustyni. Tu poszło szybciej.",
+          "3": "Prawo przeczytane na głos, jak niegdyś w bramach Jerozolimy."
+        },
+        "history": {
+          "1": "Królowie przychodzą i odchodzą. Księga zostaje — przeczytana.",
+          "2": "Bitwy, mury, sędziowie i prorocy. Lepsze niż niejeden serial.",
+          "3": "Kolejna kronika zamknięta. Pan prowadził swój lud — i Ciebie przez tę księgę."
+        },
+        "wisdom": {
+          "1": "Mądrość woła — i ktoś wreszcie słucha.",
+          "2": "Księga mądrości za Tobą. A bojaźń Pańska to dopiero początek.",
+          "3": "Przeczytane na głos jak pieśń. Bo wiele tu pieśni."
+        },
+        "majorProphets": {
+          "1": "Prorok mówił na głos. Ty też.",
+          "2": "Wielka księga, wielka wytrwałość. Zwój zwinięty.",
+          "3": "»Oto ja, poślij mnie«. Posłanie przyjęte, księga przeczytana."
+        },
+        "minorProphets": {
+          "1": "Mała księga, wielkie słowo.",
+          "2": "Prorok mniejszy tylko z nazwy. Przesłanie pełnowymiarowe.",
+          "3": "Jeden z Dwunastu odhaczony. Nawet Jonasz by się ucieszył — w końcu."
+        },
+        "gospels": {
+          "1": "Dobra Nowina, cała i na głos. Lepszej wiadomości nie ma.",
+          "2": "Ewangelia przeczytana. Teraz ona czyta Ciebie.",
+          "3": "Od żłóbka po pusty grób. Najważniejsza historia świata."
+        },
+        "acts": {
+          "1": "Dzieje Apostolskie przeczytane. Ciąg dalszy pisze się dziś."
+        },
+        "paul": {
+          "1": "List od Pawła doręczony. Pozdrowienia dla wszystkich świętych.",
+          "2": "Paweł pisał z więzienia, a czyta się go na wolności. Dobry podział.",
+          "3": "Kolejny list przeczytany. Łaska wam i pokój!"
+        },
+        "general": {
+          "1": "List przeczytany. Wiara bez uczynków jest martwa — a ta wiara czyta.",
+          "2": "Krótki list, ale ani słowa za dużo.",
+          "3": "Przeczytane do ostatniego pozdrowienia."
+        },
+        "prophecy": {
+          "1": "Ostatnia księga przeczytana. »Przyjdź, Panie Jezu!« — i ostatnie Amen."
+        }
       }
     }
   },
@@ -1598,6 +1874,18 @@
       "3JN": "3 List Jana",
       "JUD": "List Judy",
       "REV": "Apokalipsa"
+    },
+    "sections": {
+      "law": "Prawo",
+      "history": "Księgi historyczne",
+      "wisdom": "Księgi mądrościowe",
+      "majorProphets": "Prorocy więksi",
+      "minorProphets": "Prorocy mniejsi",
+      "gospels": "Ewangelie",
+      "acts": "Dzieje Apostolskie",
+      "paul": "Listy Pawła",
+      "general": "Listy powszechne",
+      "prophecy": "Objawienie"
     }
   },
   "course": {
@@ -2063,7 +2351,7 @@
   },
   "media": {
     "heading": "Na media społecznościowe",
-    "hint": "Obrazy i filmy w rozmiarach, jakich chcą Instagram, Facebook, TikTok, YouTube i X – tworzone na tym urządzeniu.",
+    "hint": "Obrazy i filmy w rozmiarach, jakich chcą Instagram, Facebook, TikTok, YouTube i X – przygotowują się same, na tym urządzeniu.",
     "images": "Obrazy",
     "videos": "Filmy",
     "formats": {
@@ -2086,10 +2374,8 @@
     },
     "share": "Udostępnij",
     "download": "Pobierz",
-    "make": "Utwórz film",
     "making": "Tworzę film… {{percent}}%",
     "ready": "Film gotowy · {{seconds}} s",
-    "cancel": "Przerwij",
     "unsupported": "Ta przeglądarka nie potrafi tworzyć filmów – spróbuj w Chrome albo Safari.",
     "failed": "Nie udało się utworzyć pliku. Spróbuj jeszcze raz.",
     "downloaded": "Zapisano: {{name}}",
@@ -2099,7 +2385,9 @@
       "more": "Cała modlitwa czeka w Teleo",
       "invite": "Pomódl się na głos z Teleo",
       "closing": "Módl się na głos. Teleo słucha."
-    }
+    },
+    "queued": "Za chwilę…",
+    "retry": "Spróbuj ponownie"
   },
   "shareApp": {
     "rubric": "Poleć znajomym",

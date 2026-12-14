@@ -8,7 +8,7 @@ import { IconHalo } from '@/components/ui/IconHalo'
 import { promoTimeline } from '@/domain/share/media'
 import { cn } from '@/lib/cn'
 import { MediaKit } from './MediaKit'
-import { paintPromoFrame, paintPromoImage, type PromoArt } from './media/drawPromo'
+import { paintPromoFrame, paintPromoImage, promoFrameKey, type PromoArt } from './media/drawPromo'
 import { fontsReady, loadSvg, standaloneSvg } from './media/paint'
 import { systemShare } from './shareSheet'
 
@@ -69,6 +69,8 @@ export function ShareKitDialog({ open, onClose }: { open: boolean; onClose: () =
       {open && (
         <div className="mt-6 border-t border-line pt-4">
           <MediaKit
+            key={post}
+            cacheKey={`app:${post}`}
             fileBase="teleo"
             caption={post}
             title="Teleo"
@@ -80,6 +82,7 @@ export function ShareKitDialog({ open, onClose }: { open: boolean; onClose: () =
               return {
                 duration: timeline.duration,
                 paint: (ctx, time) => paintPromoFrame(ctx, format, content, timeline, time),
+                frameKey: (time) => promoFrameKey(timeline, content.points.length, time),
               }
             }}
           />

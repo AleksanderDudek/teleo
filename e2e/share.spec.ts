@@ -100,22 +100,28 @@ test('a prayer’s picture is made in the size each network asks for', async ({ 
   }
 })
 
-test('a prayer’s film is made for Reels, TikTok and Stories', async ({ page, browserName }) => {
+test('a prayer’s film is ready for Reels, TikTok and Stories without asking', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'WebCodecs H.264 encoding is checked in Chromium')
   await finishOnboarding(page)
   const { glory } = await prayers(page)
   await page.goto(`./#/library/builtin:${glory}`)
   await openShare(page)
+  // Made by itself once the sheet opens, after the pictures (DECISIONS #166).
   const row = page.locator('[data-media="video-story"]')
-  await row.getByRole('button', { name: /Utwórz film|Make the film/ }).click()
   await expect(row.getByText(/Film gotowy|Film ready/)).toBeVisible({ timeout: 45_000 })
   const downloading = page.waitForEvent('download')
-  await row.getByRole('button', { name: /^(Pobierz|Download)$/ }).click()
+  await row.getByRole('button', { name: /^(Pobierz|Download)/ }).click()
   const file = await downloading
   expect(file.suggestedFilename()).toMatch(/^teleo-[a-z-]+-story\.(mp4|webm)$/)
   const path = test.info().outputPath(file.suggestedFilename())
   await file.saveAs(path)
   expect((await readFile(path)).byteLength).toBeGreaterThan(20_000)
+
+  // Opened again, the sheet has the film at once.
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await openShare(page)
+  await expect(page.locator('[data-media="video-story"]').getByText(/Film gotowy|Film ready/)).toBeVisible({ timeout: 2_000 })
 })
 
 test('under the support window, Teleo can be sent to friends with a ready description and pictures', async ({ page }) => {

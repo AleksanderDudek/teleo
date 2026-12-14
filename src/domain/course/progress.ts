@@ -2,6 +2,7 @@ import type { CourseMetricsLike } from '@/domain/gamification'
 import { WORDS_PER_MINUTE } from '@/domain/reading/pace'
 import { countWords } from '@/domain/text/countWords'
 import type { GrammaticalForm, Lang } from '@/domain/types'
+import { COURSE_PARTS, type CoursePartId } from './parts'
 import type { CourseBlock, CourseContent, CourseLesson, CourseModule } from './types'
 
 /*
@@ -130,8 +131,17 @@ export function prayerMinutes(lesson: CourseLesson, lang: Lang): number {
  */
 export const COURSE_LESSONS = 85
 
-/** The course achievements' metrics: lessons finished in any language (the ids are shared), and the whole course. */
+/**
+ * The course achievements' metrics: lessons finished in any language (the ids are shared), the whole course, and the
+ * lessons done in each part that has any (DECISIONS #165).
+ */
 export function courseMetrics(rows: ReadonlyArray<Pick<LessonDone, 'lessonId'>>): CourseMetricsLike {
-  const lessons = new Set(rows.map((row) => row.lessonId)).size
-  return { lessons, whole: lessons >= COURSE_LESSONS ? 1 : 0 }
+  const done = new Set(rows.map((row) => row.lessonId))
+  const lessons = done.size
+  const parts: Partial<Record<CoursePartId, number>> = {}
+  for (const part of COURSE_PARTS) {
+    const count = part.lessons.filter((lesson) => done.has(lesson)).length
+    if (count > 0) parts[part.id] = count
+  }
+  return { lessons, whole: lessons >= COURSE_LESSONS ? 1 : 0, parts }
 }

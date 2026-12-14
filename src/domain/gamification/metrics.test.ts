@@ -2,6 +2,7 @@ import { describe, expect, expectTypeOf, it } from 'vitest'
 import type { DayKey } from '@/domain/types'
 import { dayKeyFor } from '@/domain/time/dayKey'
 import {
+  BASE_GLOBAL_METRICS,
   buildGlobalMetrics,
   buildTextMetrics,
   type DailyStatsLike,
@@ -44,7 +45,7 @@ const NO_COUNTERS = { perfectSessions: 0, fullSessions: 0, comebacks: 0 }
 
 describe('metric names', () => {
   it('lists the global metrics of the rule engine', () => {
-    expect(GLOBAL_METRICS).toEqual([
+    expect(BASE_GLOBAL_METRICS).toEqual([
       'bestStreak',
       'weeklyRhythmBest',
       'goalDays',
@@ -76,7 +77,7 @@ describe('metric names', () => {
       'courseLessons',
       'courseWhole',
     ])
-    expectTypeOf<GlobalMetric>().toEqualTypeOf<
+    expectTypeOf<(typeof BASE_GLOBAL_METRICS)[number]>().toEqualTypeOf<
       | 'bestStreak'
       | 'weeklyRhythmBest'
       | 'goalDays'
@@ -108,6 +109,16 @@ describe('metric names', () => {
       | 'courseLessons'
       | 'courseWhole'
     >()
+  })
+
+  it('adds a metric per book, per division of the canon and per part of the course (DECISIONS #165)', () => {
+    expect(GLOBAL_METRICS).toHaveLength(BASE_GLOBAL_METRICS.length + 66 + 8 + 9)
+    expect(new Set(GLOBAL_METRICS).size).toBe(GLOBAL_METRICS.length)
+    expect(GLOBAL_METRICS).toEqual(expect.arrayContaining(['bibleBook.GEN', 'bibleBook.REV', 'bibleGroup.gospels', 'coursePart.grace']))
+    expectTypeOf<'bibleBook.1JN'>().toExtend<GlobalMetric>()
+    expect(isGlobalMetric('bibleBook.GEN')).toBe(true)
+    expect(isGlobalMetric('bibleBook.XYZ')).toBe(false)
+    expect(isGlobalMetric('bibleGroup.acts')).toBe(false)
   })
 
   it('lists the per-text metrics', () => {
@@ -170,7 +181,7 @@ describe('buildGlobalMetrics', () => {
     ]
     const game = { perfectSessions: 2, fullSessions: 1, comebacks: 3 }
     const metrics = buildGlobalMetrics({ daily, game, ownTexts: 4, level: 7, today: '2026-09-23' })
-    expect(metrics).toEqual({
+    expect(metrics).toMatchObject({
       bestStreak: 3, // 20, 21, 22 (frozen), 23
       weeklyRhythmBest: 0,
       goalDays: 2,
@@ -307,6 +318,25 @@ describe('buildGlobalMetrics', () => {
     })
     expect(metrics.bestStreak).toBe(6)
     expect(metrics.weeklyRhythmBest).toBe(1)
+  })
+
+  it('reads each book, division of the canon and part of the course (DECISIONS #165)', () => {
+    const metrics = buildGlobalMetrics({
+      daily: [],
+      game: NO_COUNTERS,
+      ownTexts: 0,
+      level: 1,
+      today: '2026-09-25',
+      bible: { readings: 0, books: 0, oldTestament: 0, newTestament: 0, whole: 0, bookPercent: { MAT: 100, MRK: 100, LUK: 40, PSA: 100 } },
+      course: { lessons: 3, whole: 0, parts: { start: 2, school: 1 } },
+    })
+    expect(metrics['bibleBook.LUK']).toBe(40)
+    expect(metrics['bibleBook.GEN']).toBe(0)
+    expect(metrics['bibleGroup.gospels']).toBe(2)
+    expect(metrics['bibleGroup.wisdom']).toBe(1)
+    expect(metrics['bibleGroup.law']).toBe(0)
+    expect(metrics['coursePart.start']).toBe(2)
+    expect(metrics['coursePart.grace']).toBe(0)
   })
 
   it('is all zeros for a new user', () => {

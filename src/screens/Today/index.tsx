@@ -14,6 +14,7 @@ import { Card } from '@/components/ui/Card'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar, ProgressRing } from '@/components/ui/Progress'
+import { ACHIEVEMENT_RULES, nextStreakGoal } from '@/domain/gamification'
 import { boardTop, friendsBoard } from '@/domain/leaderboard/friends'
 import { weekKey } from '@/domain/leaderboard/periods'
 import { partTopic } from '@/domain/text/sets'
@@ -54,6 +55,7 @@ export default function Today() {
   if (!data) return null
   const done = data.todayStats?.segmentsAccepted ?? 0
   const left = Math.max(0, app.dailyGoal - done)
+  const streakGoal = nextStreakGoal(data.streak.current, ACHIEVEMENT_RULES)
   const date = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' }).format(dayKeyToLocalDate(data.today))
   const lastBackup = meta.lastBackupAt ?? meta.installedAt
   const showBackup =
@@ -166,6 +168,10 @@ export default function Today() {
               </div>
             </div>
             {data.streak.atRisk && <p className="mt-3 text-sm text-near">{t('today.atRisk')}</p>}
+            {/* The next streak goal — 2, 3, 4… days in a row — keeps a goal in sight (DECISIONS #165). */}
+            {streakGoal && data.streak.current > 0 && (
+              <p className="mt-3 text-sm font-medium text-ink-soft">{t('today.streakGoal', { days: streakGoal.days, count: streakGoal.left })}</p>
+            )}
             {game.freezesAvailable > 0 && (
               <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-frost">
                 <Icon name="shield-cross" size={16} tone="plain" /> {t('today.freezes', { count: game.freezesAvailable })}

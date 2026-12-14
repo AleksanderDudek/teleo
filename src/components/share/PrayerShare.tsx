@@ -7,7 +7,7 @@ import type { ButtonSize, ButtonVariant } from '@/components/ui/buttonClasses'
 import { buttonClasses } from '@/components/ui/buttonClasses'
 import { Dialog } from '@/components/ui/Dialog'
 import type { Segment, TextItem } from '@/db/types'
-import { prayerTimeline } from '@/domain/share/media'
+import { prayerFrameKey, prayerTimeline } from '@/domain/share/media'
 import { useText } from '@/hooks/useText'
 import { cn } from '@/lib/cn'
 import { MediaKit } from './MediaKit'
@@ -73,6 +73,8 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
     closing: t('media.art.closing'),
     url: APP_URL,
   }
+  // The pictures show the art: the same art finds them made already (DECISIONS #166).
+  const mediaKey = `prayer:${JSON.stringify(art)}`
 
   return (
     <div>
@@ -127,6 +129,8 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
         </h3>
         <p className="mt-1 mb-3 text-sm text-ink-soft">{t('media.hint')}</p>
         <MediaKit
+          key={mediaKey}
+          cacheKey={mediaKey}
           fileBase={`teleo-${fileSlug(text.title)}`}
           caption={`${invite}\n${address}`}
           title={text.title}
@@ -135,7 +139,11 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
           film={(format) => {
             const timeline = prayerTimeline(sentences)
             const cache = new Map()
-            return { duration: timeline.duration, paint: (ctx, time) => paintPrayerFrame(ctx, format, art, timeline, time, cache) }
+            return {
+              duration: timeline.duration,
+              paint: (ctx, time) => paintPrayerFrame(ctx, format, art, timeline, time, cache),
+              frameKey: (time) => prayerFrameKey(timeline, time),
+            }
           }}
         />
       </section>

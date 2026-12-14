@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { COURSE_PARTS } from '@/domain/course/parts'
 import { COURSE_LESSONS, lessonPrayer, prayerMinutes, readingMinutes } from '@/domain/course/progress'
 import { parseReference, passageKeys, referencesIn, unquotedParts, type ScripturePassage } from '@/domain/course/scripture'
 import type { CourseBlock, CourseContent, CourseLesson } from '@/domain/course/types'
@@ -43,6 +44,15 @@ describe('the course Biblical Truths of God (DECISIONS #163)', () => {
     expect(pl.modules.map((m) => m.id)).toEqual(MODULES)
     expect(en.modules.map((m) => m.id)).toEqual(MODULES)
     expect(new Set(pl.lessons.map((l) => l.id)).size).toBe(COURSE_LESSONS)
+  })
+
+  it('keeps the parts the achievements count by equal to the content (DECISIONS #165)', () => {
+    for (const course of [COURSES.pl, COURSES.en]) {
+      expect(COURSE_PARTS.map((part) => part.id)).toEqual(course.modules.map((m) => m.id))
+      expect(COURSE_PARTS.map((part) => [part.id, [...part.lessons]])).toEqual(
+        course.modules.map((m) => [m.id, course.lessons.filter((l) => l.module === m.id).map((l) => l.id)]),
+      )
+    }
   })
 
   it('walks the parts in order and starts with the new birth and the sinner’s prayer', () => {

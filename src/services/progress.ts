@@ -82,16 +82,18 @@ export async function unlockAchievements(input: {
     if (fresh.length === 0) break
 
     const day = (await db.dailyStats.get(dayKey)) ?? emptyDailyStats(dayKey)
+    const rows: AchievementRow[] = []
     for (const unlock of fresh) {
       const xp = TIER_XP[unlock.tier]
-      const row: AchievementRow = { key: unlock.key, ruleId: unlock.ruleId, textId: unlock.textId, tier: unlock.tier, xp, unlockedAt: now }
-      await db.achievements.add(row)
-      await db.xpLedger.add({ timestamp: now, dayKey, reason: 'achievement', amount: xp, refId: unlock.key })
+      rows.push({ key: unlock.key, ruleId: unlock.ruleId, textId: unlock.textId, tier: unlock.tier, xp, unlockedAt: now })
       unlockedKeys.add(unlock.key)
       game.totalXp += xp
       day.xp += xp
       all.push({ ...unlock, xp })
     }
+    // In bulk: a veteran's first evaluation after new rules can unlock hundreds of sentence milestones (DECISIONS #165).
+    await db.achievements.bulkAdd(rows)
+    await db.xpLedger.bulkAdd(rows.map((row) => ({ timestamp: now, dayKey, reason: 'achievement' as const, amount: row.xp, refId: row.key })))
     await db.dailyStats.put(day)
   }
   await db.settings.put({ key: 'game', value: game })

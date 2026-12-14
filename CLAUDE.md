@@ -98,6 +98,8 @@ npm run typecheck    # tsc -b
   Share sheet `src/components/share/PrayerShare.tsx` (text page, summary); `ShareAppBanner` under the support window.
   Pictures and films: pure layout/timing in `src/domain/share/media.ts`, canvas painters in
   `src/components/share/media/` (9:16 safe areas), MP4 via WebCodecs + Mediabunny (lazy import only), WebM fallback.
+  `MediaKit` makes pictures and films on open, no button (DECISIONS #166): films are variable-frame-rate
+  (`filmFrames` + a painter's frame key), kits cached for the open app in `src/components/share/media/cache.ts`.
   `public/og.jpg` (link preview, not precached) is drawn by `npm run og` (`scripts/render-og.mts`, dev page
   `scripts/social/render.html` + `src/dev/socialRender.tsx`); `npm run og -- --preview <dir>` draws every format.
 - Daily tasks: rules in `src/domain/tasks` (pure), `src/services/tasks.ts` (`createTask`, `taskViews`,
@@ -105,7 +107,11 @@ npm run typecheck    # tsc -b
   Today's "Today's tasks" section, `startRun({ kind: 'task' })`. Session history: `src/domain/session/history.ts`
   (row derived from a run), `src/hooks/useHistory.ts`, `src/screens/Progress/History.tsx`.
 - Achievements (DECISIONS #158–#159): rules in `src/domain/gamification/rules.json` (ids never change), copy
-  `achievements.<id>.{name,desc,quip}` (no gendered forms in PL names/quips — test). Daily-goal fanfare: pure plan in
+  `achievements.<id>.{name,desc,quip}` (no gendered forms in PL names/quips — test). Generated rules (DECISIONS #165):
+  sentence milestones `sentences.<n>` (track = every `totalSegments` rule) and Bible books `bible.book.<CODE>` are built in
+  `achievements.ts` with pattern copy in `src/i18n/dynamic.ts`; keyed metrics `bibleBook.*`, `bibleGroup.*`, `coursePart.*`
+  (course part lesson ids in `src/domain/course/parts.ts`); gallery `MilestoneCard` + `BibleShelf`; `collapseMilestones`
+  folds a run of rungs in the player and summary. Daily-goal fanfare: pure plan in
   `src/domain/feedback/fanfare.ts`, playback in `src/lib/sound.ts`, overlay `src/screens/SessionPlayer/GoalFanfare.tsx`;
   sounds in `public/sounds/` are built by `npm run sounds` (`scripts/build-sounds.mjs`, public-domain Commons sources).
 - Reminders (DECISIONS #122): `src/domain/reminders/` (`times` — 1–3 fixed hours, `nudge` — what a notification

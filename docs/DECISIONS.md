@@ -1462,3 +1462,57 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       The course test then holds: every verse block word for word, every quotation in the reading that is followed by
       its reference word for word, the same passages in the same order in both languages, and only verses that exist.
       The file is used by tests only, never bundled.
+
+## More goals: streaks, sentence milestones, every book of the Bible, every part of the course (owner request, 2026-12-14)
+
+165. **Achievements now reward every step of a habit: streak goals of 2, 3, 4, 5, 6, 7, 11, 14 and 21 days, then one,
+    two and three months; a sentence milestone after about every session; each book of the Bible; each part of the
+    course.** The owner asked for streak goals from two days to three months, for milestones of sentences said
+    (10, 25, 50, then every 50 to 100 000, every 1 000 to 500 000, every 10 000 to a million) and for achievements
+    for reading on through the Bible and working through the course. Rule ids never change (#158); only new ones.
+    - **Streaks** gain 3, 4, 6, 11, 21, 90 and 180 days (2, 5, 7, 14, 30, 40, 60, 100, 365 and 1000 were there). Today
+      shows the next one under the streak — *Next goal: 7 days in a row, 2 more days* — the smallest goal above the
+      current streak, whether or not its achievement is already held: a goal in sight pulls (#161).
+    - **Sentence milestones are generated, not written**: 2 452 rungs as the owner listed them, one rule each
+      (`sentences.<n>`, family `milestone`), with the named `total.*` rules (100, 500, 1 000, 5 000, 10 000, 50 000)
+      standing as their own rungs. Round numbers weigh more (every 500 silver, 1 000 gold, 10 000 platinum,
+      100 000 diamond, else bronze — about 1¼ XP per sentence on top). Copy follows a pattern — *Milestone: 1 250*,
+      *1 250 sentences in total* — and twenty quips take turns, so neighbouring rungs never repeat. Thousands of rows
+      would bury the gallery, so the milestones are one card at its top (next rung, the step to it, the last reached,
+      *Reached: 26 of 2 452*), are left out of *Almost there* (a rung is always almost there) and of the gallery's
+      count, and the summary shows the next one after a session.
+    - **A veteran's first sentence after the update unlocks every rung already passed** (with its XP: what they would
+      have earned all along). The player names the highest only and counts the rest; the summary folds the run into
+      its highest rung and a line *And 397 more milestones on the way* (`collapseMilestones`). Unlocks are written in
+      bulk.
+    - **Every book of the Bible is an achievement** (`bible.book.<CODE>`, family `bibleBook`, generated): read to the
+      end in either translation, measured in percent (`bookPercent` of `bibleMetrics`), its tier by its size (up to
+      5 chapters bronze, 20 silver, 50 gold, more platinum — Psalms, Isaiah, Jeremiah). Named by the book, its quips
+      by its division of the canon. The gallery shows them as a bookshelf — every book a chip, filled as far as read,
+      gilded once finished, grouped by division — instead of 66 rows. Each division of more than one book has its own
+      achievement (`bible.group.*`: the Law, the history books, wisdom, the major and the minor prophets, the Gospels,
+      Paul's letters, the general letters), and the readings gain 3, 14, 50, 200, 500 and 2 000.
+    - **Every part of the course is an achievement** (`course.part.<part>`, nine), counted by lesson ids kept in
+      `src/domain/course/parts.ts` (import-free, held equal to the content by `course.test.ts`, so the lazy chunk
+      never loads for it); lessons gain 3, 14, 30 and 70.
+    - **Metrics are keyed** (`bibleBook.<CODE>`, `bibleGroup.<group>`, `coursePart.<part>`), part of `GlobalMetric`;
+      the progress screen now measures the Bible, the course and full repetitions too — before, their bars stood at 0
+      in the gallery while the unlocks counted them. Chapters per book and the divisions live in
+      `src/domain/bible/books.ts`, checked against both shipped translations.
+166. **Share materials are ready the moment the sheet opens: nothing to press before sharing** (2026-12-14). Opening
+    the share sheet (a prayer's, or the app's *Materials to share*) draws every picture at once and then makes both
+    films by itself, story first — there is no *Make the film* button any more. Measured on a test phone profile with
+    the Lord's Prayer: pictures in about 0.3 s, the 9:16 film ready in about 1.9 s, the 4:5 in about 2.8 s.
+    - **A film is drawn only where it changes** (`filmFrames` in `src/domain/share/media.ts`): the painter gives a
+      frame key (`prayerFrameKey`, `promoFrameKey`), a new frame is cut where the key changes, and a still is held at
+      most half a second (Mediabunny `CanvasSource.add(time, duration)`, variable frame rate). Fades and the reading
+      light still get every frame; the long still stretches between them are painted and encoded once per half
+      second, so players see the same film made in a fraction of the time.
+    - **What is made stays made**: a module-level cache (`src/components/share/media/cache.ts`) keeps the pictures and
+      films of the last three kits for the open app (keyed by the prayer's art or the app post), so reopening the
+      sheet shows them ready at once; object URLs are revoked when a kit falls out. The codec check is cached per
+      size. Nothing is written to disk or the database.
+    - **The sheet is one row of tiles per kind** (pictures, films), scrolled sideways, each tile a preview with
+      *Share* and an icon-only *Download*; a film tile shows its poster dimmed with a progress bar while it is made,
+      *Up next…* while waiting, *Try again* if it failed. Leaving the sheet stops the work in progress; WebM stays the
+      fallback where MP4 encoding is missing.

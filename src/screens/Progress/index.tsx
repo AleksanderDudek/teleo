@@ -29,7 +29,16 @@ export default function Progress() {
   const info = levelInfo(game.totalXp)
   const streak = computeStreak(dayMarksFrom(data.daily), data.today)
   const metrics = successMetrics(data.daily, data.today)
-  const global = buildGlobalMetrics({ daily: data.daily, game, ownTexts: data.ownTexts, level: info.level, today: data.today })
+  const global = buildGlobalMetrics({
+    daily: data.daily,
+    game,
+    ownTexts: data.ownTexts,
+    level: info.level,
+    today: data.today,
+    bible: data.bible,
+    course: data.course,
+    totalRepetitions: data.totalRepetitions,
+  })
   const percent = (value: number | null) => (value === null ? t('progress.noValue') : `${Math.round(value * 100)}%`)
   const number = (value: number) => new Intl.NumberFormat(i18n.language).format(value)
   // Day 0: the garden and one invitation; charts of nothing come once there is something to chart (DECISIONS #128).

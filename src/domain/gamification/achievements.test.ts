@@ -10,9 +10,15 @@ import {
   evaluateAchievements,
   isAchievementRule,
   closestAchievements,
+  achievementRule,
+  collapseMilestones,
+  milestoneTier,
+  milestoneTrack,
+  nextStreakGoal,
   nextTextMilestone,
   parseAchievementRules,
   ruleProgress,
+  SENTENCE_MILESTONES,
 } from './achievements'
 import {
   GLOBAL_METRICS,
@@ -161,6 +167,44 @@ const FREQUENCY_GLOBAL_RULES: SpecRow<GlobalMetric>[] = [
   ['freeze.1', 'frozenDays', 1, 'bronze', 'other'],
 ]
 
+/** More goals of regularity, Scripture and the course (DECISIONS #165). */
+const MORE_GOALS_RULES: SpecRow<GlobalMetric>[] = [
+  ['streak.3', 'bestStreak', 3, 'bronze', 'streak'],
+  ['streak.4', 'bestStreak', 4, 'bronze', 'streak'],
+  ['streak.6', 'bestStreak', 6, 'bronze', 'streak'],
+  ['streak.11', 'bestStreak', 11, 'silver', 'streak'],
+  ['streak.21', 'bestStreak', 21, 'silver', 'streak'],
+  ['streak.90', 'bestStreak', 90, 'gold', 'streak'],
+  ['streak.180', 'bestStreak', 180, 'platinum', 'streak'],
+  ['bible.readings.3', 'bibleReadings', 3, 'bronze', 'bible'],
+  ['bible.readings.14', 'bibleReadings', 14, 'bronze', 'bible'],
+  ['bible.readings.50', 'bibleReadings', 50, 'silver', 'bible'],
+  ['bible.readings.200', 'bibleReadings', 200, 'silver', 'bible'],
+  ['bible.readings.500', 'bibleReadings', 500, 'gold', 'bible'],
+  ['bible.readings.2000', 'bibleReadings', 2000, 'platinum', 'bible'],
+  ['bible.group.law', 'bibleGroup.law', 5, 'platinum', 'bible'],
+  ['bible.group.history', 'bibleGroup.history', 12, 'platinum', 'bible'],
+  ['bible.group.wisdom', 'bibleGroup.wisdom', 5, 'platinum', 'bible'],
+  ['bible.group.majorProphets', 'bibleGroup.majorProphets', 5, 'platinum', 'bible'],
+  ['bible.group.minorProphets', 'bibleGroup.minorProphets', 12, 'gold', 'bible'],
+  ['bible.group.gospels', 'bibleGroup.gospels', 4, 'gold', 'bible'],
+  ['bible.group.paul', 'bibleGroup.paul', 13, 'gold', 'bible'],
+  ['bible.group.general', 'bibleGroup.general', 8, 'gold', 'bible'],
+  ['course.lessons.3', 'courseLessons', 3, 'bronze', 'course'],
+  ['course.lessons.14', 'courseLessons', 14, 'bronze', 'course'],
+  ['course.lessons.30', 'courseLessons', 30, 'silver', 'course'],
+  ['course.lessons.70', 'courseLessons', 70, 'gold', 'course'],
+  ['course.part.start', 'coursePart.start', 2, 'bronze', 'course'],
+  ['course.part.school', 'coursePart.school', 10, 'silver', 'course'],
+  ['course.part.heart', 'coursePart.heart', 9, 'silver', 'course'],
+  ['course.part.exchange', 'coursePart.exchange', 11, 'silver', 'course'],
+  ['course.part.foundations', 'coursePart.foundations', 13, 'silver', 'course'],
+  ['course.part.prayer', 'coursePart.prayer', 5, 'silver', 'course'],
+  ['course.part.love', 'coursePart.love', 13, 'silver', 'course'],
+  ['course.part.identity', 'coursePart.identity', 13, 'silver', 'course'],
+  ['course.part.grace', 'coursePart.grace', 9, 'gold', 'course'],
+]
+
 const SPEC_HIDDEN = ['comeback', 'freeze.1', 'text.day.25', 'time.evening.7', 'time.morning.7']
 
 function specRule(scope: 'global' | 'text') {
@@ -204,9 +248,13 @@ describe('ACHIEVEMENT_RULES', () => {
       ...FREQUENCY_TEXT_RULES.map(specRule('text')),
       ...FREQUENCY_GLOBAL_RULES.map(specRule('global')),
       ...COURSE_RULES.map(specRule('global')),
+      ...MORE_GOALS_RULES.map(specRule('global')),
     ]
-    expect(ACHIEVEMENT_RULES).toHaveLength(107)
-    expect([...ACHIEVEMENT_RULES].sort(byId)).toEqual(expected.sort(byId))
+    const handcrafted = ACHIEVEMENT_RULES.filter((r) => r.family === undefined)
+    expect(handcrafted).toHaveLength(141)
+    expect([...handcrafted].sort(byId)).toEqual(expected.sort(byId))
+    // Generated: a sentence milestone for every rung without a rule of its own, and one per book of the Bible.
+    expect(ACHIEVEMENT_RULES).toHaveLength(141 + SENTENCE_MILESTONES.length - 6 + 66)
   })
 
   it('lists each family of achievements in rising thresholds, as the gallery shows them', () => {
@@ -332,13 +380,11 @@ describe('evaluateAchievements', () => {
     })
 
   it('unlocks a global rule once its metric reaches the threshold', () => {
-    expect(evaluateStreak(4)).toStrictEqual([
+    expect(evaluateStreak(3)).toStrictEqual([
       { key: 'streak.2', ruleId: 'streak.2', tier: 'bronze' },
+      { key: 'streak.3', ruleId: 'streak.3', tier: 'bronze' },
     ])
-    expect(evaluateStreak(5)).toStrictEqual([
-      { key: 'streak.2', ruleId: 'streak.2', tier: 'bronze' },
-      { key: 'streak.5', ruleId: 'streak.5', tier: 'bronze' },
-    ])
+    expect(evaluateStreak(5).map((unlock) => unlock.key)).toEqual(['streak.2', 'streak.3', 'streak.4', 'streak.5'])
   })
 
   it('unlocks nothing for a fresh user', () => {
@@ -360,7 +406,13 @@ describe('evaluateAchievements', () => {
     }
     const first = evaluateAchievements(input)
     expect(first.map((u) => u.key).sort()).toEqual([
+      'sentences.10',
+      'sentences.25',
+      'sentences.50',
+      'streak.3',
+      'streak.4',
       'streak.5',
+      'streak.6',
       'streak.7',
       'text.reps.1:t1',
       'text.reps.3:t1',
@@ -472,7 +524,7 @@ describe('closestAchievements', () => {
 
   it('leaves out rules not started, already reached, hidden or text-scoped', () => {
     const rules: AchievementRule[] = [
-      rule('none', 'totalSegments', 10),
+      rule('none', 'goalDays', 10),
       rule('reached', 'bestStreak', 3),
       rule('secret', 'bestStreak', 5, true),
       { id: 'txt', scope: 'text', metric: 'textRepetitions', threshold: 5, tier: 'bronze', category: 'text' },
@@ -482,8 +534,105 @@ describe('closestAchievements', () => {
   })
 
   it('breaks ties by the smaller threshold, then by rule order', () => {
-    const rules = [rule('x', 'bestStreak', 20), rule('y', 'totalSegments', 10), rule('z', 'sessionsCompleted', 10)]
-    const result = closestAchievements(rules, metrics({ bestStreak: 10, totalSegments: 5, sessionsCompleted: 5 }), new Set())
+    const rules = [rule('x', 'bestStreak', 20), rule('y', 'goalDays', 10), rule('z', 'sessionsCompleted', 10)]
+    const result = closestAchievements(rules, metrics({ bestStreak: 10, goalDays: 5, sessionsCompleted: 5 }), new Set())
     expect(result.map((r) => r.rule.id)).toEqual(['y', 'z', 'x'])
+  })
+
+  it('leaves the sentence milestones to their own card (DECISIONS #165)', () => {
+    const rules = [rule('m', 'totalSegments', 50), rule('ok', 'bestStreak', 7)]
+    expect(closestAchievements(rules, metrics({ totalSegments: 49, bestStreak: 3 }), new Set()).map((r) => r.rule.id)).toEqual(['ok'])
+  })
+
+  it('shows a book half read (DECISIONS #165)', () => {
+    const result = closestAchievements(ACHIEVEMENT_RULES, metrics({ 'bibleBook.GEN': 40 }), new Set())
+    expect(result.map((r) => r.rule.id)).toEqual(['bible.book.GEN'])
+    expect(result[0]).toMatchObject({ current: 40, threshold: 100, ratio: 0.4 })
+  })
+})
+
+describe('sentence milestones (DECISIONS #165)', () => {
+  it('climbs 10, 25, 50, then every 50 to 100 000, every 1 000 to 500 000 and every 10 000 to a million', () => {
+    expect(SENTENCE_MILESTONES.slice(0, 6)).toEqual([10, 25, 50, 100, 150, 200])
+    const at = (n: number) => SENTENCE_MILESTONES.indexOf(n)
+    expect(SENTENCE_MILESTONES[at(99_950) + 1]).toBe(100_000)
+    expect(SENTENCE_MILESTONES[at(100_000) + 1]).toBe(101_000)
+    expect(SENTENCE_MILESTONES[at(499_000) + 1]).toBe(500_000)
+    expect(SENTENCE_MILESTONES[at(500_000) + 1]).toBe(510_000)
+    expect(SENTENCE_MILESTONES.at(-1)).toBe(1_000_000)
+    expect(SENTENCE_MILESTONES).toHaveLength(3 + 1999 + 400 + 50)
+    expect(SENTENCE_MILESTONES.every((n, i) => i === 0 || n > SENTENCE_MILESTONES[i - 1]!)).toBe(true)
+  })
+
+  it('makes round numbers worth more', () => {
+    expect([150, 2_500, 3_000, 20_000, 300_000, 1_000_000].map(milestoneTier)).toEqual(['bronze', 'silver', 'gold', 'platinum', 'diamond', 'diamond'])
+  })
+
+  it('has exactly one rule per rung, keeping the named ones', () => {
+    const track = ACHIEVEMENT_RULES.filter((r) => r.scope === 'global' && r.metric === 'totalSegments')
+    expect(track.map((r) => r.threshold)).toEqual(SENTENCE_MILESTONES)
+    expect(achievementRule('total.1000')).toMatchObject({ threshold: 1000, tier: 'gold' })
+    expect(achievementRule('total.1000')?.family).toBeUndefined()
+    expect(achievementRule('sentences.1250')).toEqual({
+      id: 'sentences.1250',
+      scope: 'global',
+      metric: 'totalSegments',
+      threshold: 1250,
+      tier: 'bronze',
+      category: 'volume',
+      family: 'milestone',
+    })
+    expect(achievementRule('sentences.1000')).toBeUndefined()
+  })
+
+  it('tracks the rungs passed and the step to the next', () => {
+    expect(milestoneTrack(ACHIEVEMENT_RULES, 0)).toMatchObject({ reached: 0, from: 0, ratio: 0, next: { threshold: 10 } })
+    const mid = milestoneTrack(ACHIEVEMENT_RULES, 1234)
+    expect(mid).toMatchObject({ rungs: SENTENCE_MILESTONES.length, reached: 26, from: 1200, next: { id: 'sentences.1250' }, last: { id: 'sentences.1200' } })
+    expect(mid.ratio).toBeCloseTo(34 / 50)
+    expect(milestoneTrack(ACHIEVEMENT_RULES, 1000).last?.id).toBe('total.1000')
+    const done = milestoneTrack(ACHIEVEMENT_RULES, 2_000_000)
+    expect(done).toMatchObject({ reached: SENTENCE_MILESTONES.length, ratio: 1 })
+    expect(done.next).toBeUndefined()
+  })
+
+  it('folds a run of milestones into the highest, keeping everything else in order', () => {
+    const unlocks = [{ ruleId: 'sentences.150' }, { ruleId: 'streak.3' }, { ruleId: 'total.100' }, { ruleId: 'sentences.200' }, { ruleId: 'bible.book.OBA' }]
+    expect(collapseMilestones(unlocks)).toEqual({
+      items: [{ ruleId: 'sentences.200' }, { ruleId: 'streak.3' }, { ruleId: 'bible.book.OBA' }],
+      folded: 2,
+    })
+    expect(collapseMilestones([{ ruleId: 'streak.3' }])).toEqual({ items: [{ ruleId: 'streak.3' }], folded: 0 })
+  })
+})
+
+describe('Bible book achievements (DECISIONS #165)', () => {
+  it('has one per book, read to the end, sized by the book', () => {
+    const books = ACHIEVEMENT_RULES.filter((r) => r.family === 'bibleBook')
+    expect(books).toHaveLength(66)
+    expect(achievementRule('bible.book.GEN')).toEqual({
+      id: 'bible.book.GEN',
+      scope: 'global',
+      metric: 'bibleBook.GEN',
+      threshold: 100,
+      tier: 'gold',
+      category: 'bible',
+      family: 'bibleBook',
+      unit: 'percent',
+    })
+    expect(['OBA', 'MRK', 'JHN', 'PSA'].map((book) => achievementRule(`bible.book.${book}`)?.tier)).toEqual(['bronze', 'silver', 'gold', 'platinum'])
+  })
+})
+
+describe('nextStreakGoal (DECISIONS #165)', () => {
+  it('names the next day count of a streak goal and the days left', () => {
+    expect(nextStreakGoal(0, ACHIEVEMENT_RULES)).toEqual({ days: 2, left: 2 })
+    expect(nextStreakGoal(5, ACHIEVEMENT_RULES)).toEqual({ days: 6, left: 1 })
+    expect(nextStreakGoal(7, ACHIEVEMENT_RULES)).toEqual({ days: 11, left: 4 })
+    expect(nextStreakGoal(95, ACHIEVEMENT_RULES)).toEqual({ days: 100, left: 5 })
+  })
+
+  it('is null past the last goal', () => {
+    expect(nextStreakGoal(1000, ACHIEVEMENT_RULES)).toBeNull()
   })
 })

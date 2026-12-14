@@ -7,11 +7,14 @@ import {
   achievementKey,
   buildTextMetrics,
   closestAchievements,
+  MILESTONE_METRIC,
   nextTextMilestone,
   type AchievementCategory,
   type GlobalMetric,
 } from '@/domain/gamification'
 import { achievementName } from '@/i18n/dynamic'
+import { BibleShelf } from './BibleShelf'
+import { MilestoneCard } from './MilestoneCard'
 
 const CATEGORY_ORDER: AchievementCategory[] = ['streak', 'golden', 'bible', 'course', 'consistency', 'daily', 'volume', 'sessions', 'time', 'other', 'level']
 
@@ -25,7 +28,8 @@ interface GalleryProps {
 
 export function AchievementGallery({ global, unlocked, textStats, texts, segmentCounts }: GalleryProps) {
   const { t } = useTranslation()
-  const globalRules = ACHIEVEMENT_RULES.filter((r) => r.scope === 'global')
+  // The sentence milestones are counted and shown by their own card (DECISIONS #165).
+  const globalRules = ACHIEVEMENT_RULES.filter((r) => r.scope === 'global' && r.metric !== MILESTONE_METRIC)
   const textRules = ACHIEVEMENT_RULES.filter((r) => r.scope === 'text')
   const practised = textStats.filter((s) => s.repetitions > 0 && texts.has(s.textId))
   const unlockedGlobal = globalRules.filter((r) => unlocked.has(r.id)).length
@@ -34,6 +38,8 @@ export function AchievementGallery({ global, unlocked, textStats, texts, segment
 
   return (
     <div className="space-y-6">
+      <MilestoneCard sentences={global.totalSegments} unlocked={unlocked} />
+
       {closest.length > 0 && (
         <section aria-labelledby="ach-closest">
           <h3 id="ach-closest" className="text-xl font-semibold">
@@ -68,10 +74,18 @@ export function AchievementGallery({ global, unlocked, textStats, texts, segment
                     {done}/{rules.length}
                   </span>
                 </summary>
+                {category === 'bible' && (
+                  <div className="px-2 pb-2">
+                    <BibleShelf global={global} />
+                  </div>
+                )}
                 <ul className="space-y-2 px-2 pb-2">
-                  {rules.map((rule) => (
-                    <AchievementRow key={rule.id} rule={rule} row={unlocked.get(rule.id)} current={global[rule.metric as GlobalMetric] ?? 0} />
-                  ))}
+                  {/* The books of the Bible are on the shelf above. */}
+                  {rules
+                    .filter((rule) => rule.family !== 'bibleBook')
+                    .map((rule) => (
+                      <AchievementRow key={rule.id} rule={rule} row={unlocked.get(rule.id)} current={global[rule.metric as GlobalMetric] ?? 0} />
+                    ))}
                 </ul>
               </details>
             )

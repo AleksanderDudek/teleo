@@ -30,4 +30,9 @@ describe('celebrationLines', () => {
       'celebrate.more {"n":2}',
     ])
   })
+
+  it('names only the highest of a run of sentence milestones and counts the others (DECISIONS #165)', () => {
+    const lines = celebrationLines(outcome(['sentences.10', 'sentences.25', 'streak.3', 'sentences.50']), t)
+    expect(lines).toEqual(['celebrate.unlocked: achievements.milestone.name {"count":50}', 'celebrate.unlocked: achievements.streak.3.name', 'celebrate.more {"n":2}'])
+  })
 })
