@@ -1,10 +1,12 @@
+import { BIBLE_BOOKS, BIBLE_GROUPS, BIBLE_SECTIONS, type BibleGroupId, type BookCode } from '@/domain/bible/books'
+import { COURSE_PART_IDS, type CoursePartId } from '@/domain/course/parts'
 import type { DayKey, Lang } from '@/domain/types'
 import type { DayMarks } from './streaks'
 import { computeStreak, weeklyRhythmBest } from './streaks'
 import { isoWeekday } from '@/domain/time/dayKey'
 
-/** Values measured by global achievement rules (spec §9.6). */
-export const GLOBAL_METRICS = [
+/** Values measured by global achievement rules (spec §9.6), apart from the keyed ones below. */
+export const BASE_GLOBAL_METRICS = [
   'bestStreak',
   'weeklyRhythmBest',
   'goalDays',
@@ -36,7 +38,27 @@ export const GLOBAL_METRICS = [
   'courseLessons',
   'courseWhole',
 ] as const
-export type GlobalMetric = (typeof GLOBAL_METRICS)[number]
+
+/** Share of one book read, in whole percent (DECISIONS #165). */
+export type BibleBookMetric = `bibleBook.${BookCode}`
+/** Books finished in one division of the canon. */
+export type BibleGroupMetric = `bibleGroup.${BibleGroupId}`
+/** Lessons done in one part of the course. */
+export type CoursePartMetric = `coursePart.${CoursePartId}`
+
+export type GlobalMetric = (typeof BASE_GLOBAL_METRICS)[number] | BibleBookMetric | BibleGroupMetric | CoursePartMetric
+
+export const bibleBookMetric = (book: BookCode): BibleBookMetric => `bibleBook.${book}`
+export const bibleGroupMetric = (group: BibleGroupId): BibleGroupMetric => `bibleGroup.${group}`
+export const coursePartMetric = (part: CoursePartId): CoursePartMetric => `coursePart.${part}`
+
+/** Every global metric: the base ones, then one per book, per division of the canon and per part of the course. */
+export const GLOBAL_METRICS: readonly GlobalMetric[] = [
+  ...BASE_GLOBAL_METRICS,
+  ...BIBLE_BOOKS.map(bibleBookMetric),
+  ...BIBLE_GROUPS.map(bibleGroupMetric),
+  ...COURSE_PART_IDS.map(coursePartMetric),
+]
 
 /** Values measured by per-text achievement rules (spec §9.5). */
 export const TEXT_METRICS = [
@@ -83,12 +105,16 @@ export interface BibleMetricsLike {
   oldTestament: number
   newTestament: number
   whole: number
+  /** Share of each started book read, in whole percent; 100 = finished (DECISIONS #165). */
+  bookPercent?: Readonly<Partial<Record<BookCode, number>>>
 }
 
 /** Course progress (see `courseMetrics` in `@/domain/course/progress`, DECISIONS #163); `whole` is a 0/1 flag. */
 export interface CourseMetricsLike {
   lessons: number
   whole: number
+  /** Lessons done in each part that has any (DECISIONS #165). */
+  parts?: Readonly<Partial<Record<CoursePartId, number>>>
 }
 
 /** A day on which the whole golden quarter-hour was read. */
@@ -150,6 +176,15 @@ export function buildGlobalMetrics(input: {
 }): Record<GlobalMetric, number> {
   const { daily, game, ownTexts, level, today, bible, course, totalRepetitions } = input
   const marks = dayMarksFrom(daily)
+  const bookPercent = (book: BookCode) => bible?.bookPercent?.[book] ?? 0
+  const keyed: Array<[GlobalMetric, number]> = [
+    ...BIBLE_BOOKS.map((book): [GlobalMetric, number] => [bibleBookMetric(book), bookPercent(book)]),
+    ...BIBLE_GROUPS.map((group): [GlobalMetric, number] => {
+      const books = BIBLE_SECTIONS.find((section) => section.id === group)!.books as readonly BookCode[]
+      return [bibleGroupMetric(group), books.filter((book) => bookPercent(book) >= 100).length]
+    }),
+    ...COURSE_PART_IDS.map((part): [GlobalMetric, number] => [coursePartMetric(part), course?.parts?.[part] ?? 0]),
+  ]
   const count = (test: (day: DailyStatsLike) => boolean) => daily.filter(test).length
   const sum = (value: (day: DailyStatsLike) => number) =>
     daily.reduce((total, day) => total + value(day), 0)
@@ -185,6 +220,7 @@ export function buildGlobalMetrics(input: {
     frozenDays: count((day) => day.frozen),
     courseLessons: course?.lessons ?? 0,
     courseWhole: course?.whole ?? 0,
+    ...(Object.fromEntries(keyed) as Record<BibleBookMetric | BibleGroupMetric | CoursePartMetric, number>),
   }
 }
 

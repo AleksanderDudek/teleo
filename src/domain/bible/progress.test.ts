@@ -7,7 +7,7 @@ const done = (book: string, index: number, ofBook: number, translation = 'kjv'):
 describe('bibleMetrics', () => {
   it('counts distinct readings and books read to the end in any translation', () => {
     const rows = [done('GEN', 0, 2), done('GEN', 1, 2), done('RUT', 0, 3), done('JUD', 0, 1, 'pbg'), done('JUD', 0, 1, 'pbg')]
-    expect(bibleMetrics(rows)).toEqual({ readings: 4, books: 2, oldTestament: 0, newTestament: 0, whole: 0 })
+    expect(bibleMetrics(rows)).toEqual({ readings: 4, books: 2, oldTestament: 0, newTestament: 0, whole: 0, bookPercent: { GEN: 100, RUT: 33, JUD: 100 } })
   })
 
   it('marks a testament and the whole Bible once every book is read', () => {
@@ -15,6 +15,22 @@ describe('bibleMetrics', () => {
     expect(bibleMetrics(nt)).toMatchObject({ books: 27, newTestament: 1, oldTestament: 0, whole: 0 })
     const all = BIBLE_BOOKS.map((book, i) => done(book, 0, 1, i % 2 ? 'kjv' : 'pbg'))
     expect(bibleMetrics(all)).toMatchObject({ books: 66, oldTestament: 1, newTestament: 1, whole: 1 })
+  })
+})
+
+describe('bibleMetrics: each book (DECISIONS #165)', () => {
+  it('gives the share read of each book in whole percent, rounded down so only a finished book is 100', () => {
+    const rows = [done('PSA', 0, 3), done('PSA', 1, 3), done('GEN', 0, 1000)]
+    expect(bibleMetrics(rows).bookPercent).toEqual({ PSA: 66, GEN: 0 })
+  })
+
+  it('takes the translation read furthest, without adding translations together', () => {
+    const rows = [done('MRK', 0, 4), done('MRK', 1, 4, 'pbg'), done('MRK', 2, 4, 'pbg'), done('MRK', 3, 4, 'pbg')]
+    expect(bibleMetrics(rows).bookPercent).toEqual({ MRK: 75 })
+  })
+
+  it('ignores codes outside the canon and a book of no readings', () => {
+    expect(bibleMetrics([done('XYZ', 0, 1), done('OBA', 0, 0)]).bookPercent).toEqual({})
   })
 })
 

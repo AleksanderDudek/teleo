@@ -11,6 +11,8 @@ export function AchievementRow({ rule, row, current, textTitle }: { rule: Achiev
   const { t, i18n } = useTranslation()
   const hidden = rule.hidden && !row
   const progress = ruleProgress(rule, current)
+  // A book of the Bible is measured in percent read (DECISIONS #165); everything else in counts.
+  const amount = rule.unit === 'percent' ? t('progress.percent', { value: progress.current }) : `${progress.current} / ${progress.threshold}`
   return (
     <li className={cn('flex items-start gap-3 rounded-2xl p-3', row ? 'bg-surface' : 'bg-sunk/60')}>
       <AchievementBadge tier={rule.tier} locked={!row} className="size-11 shrink-0" />
@@ -30,10 +32,8 @@ export function AchievementRow({ rule, row, current, textTitle }: { rule: Achiev
         ) : (
           !hidden && (
             <div className="mt-2 flex items-center gap-2">
-              <ProgressBar value={progress.current} max={progress.threshold} label={`${progress.current} / ${progress.threshold}`} className="h-1.5" />
-              <span className="tabular shrink-0 text-xs text-ink-soft">
-                {progress.current} / {progress.threshold}
-              </span>
+              <ProgressBar value={progress.current} max={progress.threshold} label={amount} className="h-1.5" />
+              <span className="tabular shrink-0 text-xs text-ink-soft">{amount}</span>
             </div>
           )
         )}

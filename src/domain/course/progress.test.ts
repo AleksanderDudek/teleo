@@ -109,12 +109,17 @@ describe('lesson sizes', () => {
 
 describe('courseMetrics', () => {
   it('counts each lesson once, whichever language it was prayed in', () => {
-    expect(courseMetrics([{ lessonId: 'a' }, { lessonId: 'b' }, { lessonId: 'a' }])).toEqual({ lessons: 2, whole: 0 })
+    expect(courseMetrics([{ lessonId: 'a' }, { lessonId: 'b' }, { lessonId: 'a' }])).toMatchObject({ lessons: 2, whole: 0 })
   })
 
   it('marks the whole course once every lesson is done', () => {
     const rows = Array.from({ length: COURSE_LESSONS }, (_, index) => ({ lessonId: `lesson-${index}` }))
-    expect(courseMetrics(rows)).toEqual({ lessons: COURSE_LESSONS, whole: 1 })
+    expect(courseMetrics(rows)).toMatchObject({ lessons: COURSE_LESSONS, whole: 1 })
     expect(courseMetrics(rows.slice(1)).whole).toBe(0)
+  })
+
+  it('counts the lessons done in each part, once across languages (DECISIONS #165)', () => {
+    const rows = [{ lessonId: 'new-birth' }, { lessonId: 'the-way' }, { lessonId: 'the-way' }, { lessonId: 'prayer-word' }, { lessonId: 'gone' }]
+    expect(courseMetrics(rows).parts).toEqual({ start: 2, school: 1 })
   })
 })

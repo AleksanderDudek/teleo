@@ -105,7 +105,11 @@ npm run typecheck    # tsc -b
   Today's "Today's tasks" section, `startRun({ kind: 'task' })`. Session history: `src/domain/session/history.ts`
   (row derived from a run), `src/hooks/useHistory.ts`, `src/screens/Progress/History.tsx`.
 - Achievements (DECISIONS #158–#159): rules in `src/domain/gamification/rules.json` (ids never change), copy
-  `achievements.<id>.{name,desc,quip}` (no gendered forms in PL names/quips — test). Daily-goal fanfare: pure plan in
+  `achievements.<id>.{name,desc,quip}` (no gendered forms in PL names/quips — test). Generated rules (DECISIONS #165):
+  sentence milestones `sentences.<n>` (track = every `totalSegments` rule) and Bible books `bible.book.<CODE>` are built in
+  `achievements.ts` with pattern copy in `src/i18n/dynamic.ts`; keyed metrics `bibleBook.*`, `bibleGroup.*`, `coursePart.*`
+  (course part lesson ids in `src/domain/course/parts.ts`); gallery `MilestoneCard` + `BibleShelf`; `collapseMilestones`
+  folds a run of rungs in the player and summary. Daily-goal fanfare: pure plan in
   `src/domain/feedback/fanfare.ts`, playback in `src/lib/sound.ts`, overlay `src/screens/SessionPlayer/GoalFanfare.tsx`;
   sounds in `public/sounds/` are built by `npm run sounds` (`scripts/build-sounds.mjs`, public-domain Commons sources).
 - Reminders (DECISIONS #122): `src/domain/reminders/` (`times` — 1–3 fixed hours, `nudge` — what a notification

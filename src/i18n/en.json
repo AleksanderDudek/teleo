@@ -89,7 +89,9 @@
     "continueHeading": "Pick up where you left off",
     "continueNext": "Part {{part}} of {{parts}} next: {{topic}}",
     "continueSaid": "{{said}} of {{parts}} parts said",
-    "friendsHeading": "With friends this week"
+    "friendsHeading": "With friends this week",
+    "streakGoal_one": "Next goal: {{days}} days in a row, {{count}} more day",
+    "streakGoal_other": "Next goal: {{days}} days in a row, {{count}} more days"
   },
   "library": {
     "rubric": "Prayers · affirmations · texts",
@@ -340,7 +342,10 @@
     "lessonDone": "Lesson {{number}} of {{total}} done",
     "nextLesson": "Next lesson",
     "backToLesson": "Back to the lesson",
-    "courseDone": "Course complete"
+    "courseDone": "Course complete",
+    "moreMilestones_one": "And {{count, number}} more milestone on the way.",
+    "moreMilestones_other": "And {{count, number}} more milestones on the way.",
+    "nextMilestone": "Next milestone: {{target, number}} sentences"
   },
   "progress": {
     "rubric": "Progress",
@@ -400,7 +405,18 @@
     "emptyBody": "Say a few sentences and your days, streaks and achievements will appear here.",
     "emptyAction": "Go to Start",
     "closestHeading": "Almost there",
-    "closestHint": "The achievements nearest to unlocking."
+    "closestHint": "The achievements nearest to unlocking.",
+    "milestonesHeading": "Milestones",
+    "milestonesSaid": "Sentences said in all: {{count, number}}",
+    "milestonesReached": "Reached: {{count, number}} of {{total, number}}",
+    "milestoneLeft_one": "{{count, number}} more sentence",
+    "milestoneLeft_other": "{{count, number}} more sentences",
+    "milestonesDone": "Every milestone reached. A million sentences!",
+    "milestoneLatest": "Latest: {{name}}",
+    "shelfHeading": "The bookshelf",
+    "shelfCount": "Books read: {{count}} of {{total}}",
+    "shelfBook": "{{book}}: {{percent}}%",
+    "percent": "{{value}}%"
   },
   "settings": {
     "rubric": "Settings",
@@ -798,6 +814,41 @@
         "name": "To a Thousand Generations",
         "desc": "1,000 days in a row",
         "quip": "A thousand days without a break. Someone takes 'faithful' literally."
+      },
+      "3": {
+        "name": "On the Third Day",
+        "desc": "3 days in a row",
+        "quip": "In Scripture the third day is the day things turn. This one counts too."
+      },
+      "4": {
+        "name": "Lazarus, Come Out!",
+        "desc": "4 days in a row",
+        "quip": "Four days is how long Lazarus waited for his 'come out'. This streak is alive and well."
+      },
+      "6": {
+        "name": "Six Stone Jars",
+        "desc": "6 days in a row",
+        "quip": "Cana had six stone jars of water. Six days in a row, and the best wine is saved for last."
+      },
+      "11": {
+        "name": "Eleven Stars",
+        "desc": "11 days in a row",
+        "quip": "Joseph dreamt of eleven stars. Eleven days in a row shine just as bright."
+      },
+      "21": {
+        "name": "Daniel's Three Weeks",
+        "desc": "21 days in a row",
+        "quip": "Daniel prayed three weeks before the answer came. Twenty-one days: it is on its way."
+      },
+      "90": {
+        "name": "A Season of Faithfulness",
+        "desc": "90 days in a row",
+        "quip": "Ninety days. A whole season has passed, and the prayer stayed."
+      },
+      "180": {
+        "name": "Half a Year of Grace",
+        "desc": "180 days in a row",
+        "quip": "A hundred and eighty days in a row. Half a year, not one day without the Father."
       }
     },
     "weekly": {
@@ -1081,6 +1132,36 @@
           "name": "The Word Stands Forever",
           "desc": "1000 Bible readings said aloud",
           "quip": "A thousand readings. Grass withers, flowers fade, and the reading goes on."
+        },
+        "3": {
+          "name": "Good Seed",
+          "desc": "3 Bible readings said aloud",
+          "quip": "Three readings. The sower has gone out to sow, and the soil looks promising."
+        },
+        "14": {
+          "name": "Two Weeks in the Word",
+          "desc": "14 Bible readings said aloud",
+          "quip": "Fourteen readings. The word is starting to dwell in you richly."
+        },
+        "50": {
+          "name": "Jubilee",
+          "desc": "50 Bible readings said aloud",
+          "quip": "Fifty readings. In Israel the fiftieth year was the jubilee, so celebrate!"
+        },
+        "200": {
+          "name": "Daily Bread",
+          "desc": "200 Bible readings said aloud",
+          "quip": "Two hundred readings. The Word, like bread, fresh every day."
+        },
+        "500": {
+          "name": "Five Hundred Witnesses",
+          "desc": "500 Bible readings said aloud",
+          "quip": "Five hundred readings. The risen Lord once appeared to over five hundred at once."
+        },
+        "2000": {
+          "name": "Two-Edged Sword",
+          "desc": "2000 Bible readings said aloud",
+          "quip": "Two thousand readings. The Word is living and active, and it shows."
         }
       },
       "books": {
@@ -1109,6 +1190,48 @@
         "name": "The Whole Bible",
         "desc": "Every book of the Bible read aloud",
         "quip": "Every book aloud, from 'In the beginning' to the final 'Amen'."
+      },
+      "group": {
+        "law": {
+          "name": "The Whole Torah",
+          "desc": "All five books of the Law read aloud",
+          "quip": "Five books of Moses, Leviticus included. Respect for the perseverance."
+        },
+        "history": {
+          "name": "The Whole Chronicle",
+          "desc": "All the history books, Joshua to Esther, read aloud",
+          "quip": "From Jericho to the Persian court. Many kings, one reading."
+        },
+        "wisdom": {
+          "name": "The Beginning of Wisdom",
+          "desc": "All the wisdom books, Job to the Song of Songs, read aloud",
+          "quip": "Job, Psalms, Proverbs, Ecclesiastes, the Song. Wisdom calls out, and here too."
+        },
+        "majorProphets": {
+          "name": "The Major Prophets",
+          "desc": "Isaiah, Jeremiah, Lamentations, Ezekiel and Daniel read aloud",
+          "quip": "Isaiah, Jeremiah, Ezekiel, Daniel. Major prophets, and fairly major perseverance."
+        },
+        "minorProphets": {
+          "name": "The Twelve",
+          "desc": "All twelve minor prophets read aloud",
+          "quip": "Minor only in length. Hosea to Malachi, all twelve aloud."
+        },
+        "gospels": {
+          "name": "The Four Gospels",
+          "desc": "Matthew, Mark, Luke and John read aloud",
+          "quip": "Four witnesses, one good news. Now your voice carries it too."
+        },
+        "paul": {
+          "name": "The Letters of Paul",
+          "desc": "All thirteen letters of Paul read aloud",
+          "quip": "Thirteen letters, and not one lost in the post."
+        },
+        "general": {
+          "name": "The General Letters",
+          "desc": "Hebrews and all the general letters read aloud",
+          "quip": "Hebrews, James, Peter, John and Jude. The apostolic post, delivered in full."
+        }
       }
     },
     "course": {
@@ -1132,12 +1255,79 @@
           "name": "Pentecost",
           "desc": "50 lessons of the course completed",
           "quip": "Fifty lessons. Fifty days after Passover the Spirit came. Coincidence? Call it rhythm."
+        },
+        "3": {
+          "name": "A Threefold Cord",
+          "desc": "3 lessons of the course completed",
+          "quip": "Three lessons. A threefold cord is not quickly broken."
+        },
+        "14": {
+          "name": "Growing Quietly",
+          "desc": "14 lessons of the course completed",
+          "quip": "Fourteen lessons. The seed grows, though the sower does not know how."
+        },
+        "30": {
+          "name": "Thirtyfold",
+          "desc": "30 lessons of the course completed",
+          "quip": "Thirty lessons. Good soil yields thirtyfold, and that is only the first measure."
+        },
+        "70": {
+          "name": "The Seventy Sent Out",
+          "desc": "70 lessons of the course completed",
+          "quip": "Seventy lessons. Jesus once sent out seventy; this is how they got ready."
         }
       },
       "whole": {
         "name": "Truth in the Heart",
         "desc": "The whole course Biblical Truths of God completed",
         "quip": "Every lesson done. Now for the best part: living it every day."
+      },
+      "part": {
+        "start": {
+          "name": "Born Anew",
+          "desc": "The course part The Beginning completed",
+          "quip": "The beginning is behind you. All things new, and these are only the first pages."
+        },
+        "school": {
+          "name": "Teach Us to Pray",
+          "desc": "The course part School of Prayer completed",
+          "quip": "The disciples asked, 'Teach us to pray.' Ten lessons later, prayer has its rhythm."
+        },
+        "heart": {
+          "name": "Ground Made Ready",
+          "desc": "The course part A Prepared Heart completed",
+          "quip": "A heart like good soil: ploughed and ready for the seed."
+        },
+        "exchange": {
+          "name": "The Great Exchange",
+          "desc": "The course part The Divine Exchange at the Cross completed",
+          "quip": "He took what was ours and gave what was His. The best exchange in history."
+        },
+        "foundations": {
+          "name": "A House on the Rock",
+          "desc": "The course part Foundations of Faith completed",
+          "quip": "The foundations are laid. Let the rain fall and the winds blow; the house stands."
+        },
+        "prayer": {
+          "name": "Into the Deep",
+          "desc": "The course part Prayer, Deeper completed",
+          "quip": "'Put out into the deep water', and the nets came up full."
+        },
+        "love": {
+          "name": "Love in Every Colour",
+          "desc": "The course part The Many Colours of God's Love completed",
+          "quip": "Love is patient, kind and, as it turns out, many-coloured."
+        },
+        "identity": {
+          "name": "A New Name",
+          "desc": "The course part True Identity completed",
+          "quip": "A child of God, holy and beloved. Now you know it for sure."
+        },
+        "grace": {
+          "name": "Grace upon Grace",
+          "desc": "The course part The Lord's Undeserved Grace completed",
+          "quip": "From His fullness we receive grace upon grace. The last part, and grace never runs out."
+        }
       }
     },
     "days": {
@@ -1250,6 +1440,84 @@
         "name": "The Sun Stood Still",
         "desc": "A streak freeze saved a day",
         "quip": "Your streak survived a day off. Joshua knows the feeling."
+      }
+    },
+    "milestone": {
+      "name": "Milestone: {{count, number}}",
+      "desc_one": "{{count, number}} sentence in total",
+      "desc_other": "{{count, number}} sentences in total",
+      "quips": {
+        "1": "Another milestone. Jacob set up a stone at Bethel; you are setting up sentences.",
+        "2": "Fifty sentences closer. Closer to what? To the One who listens.",
+        "3": "Samuel set up a stone: 'Thus far the LORD has helped us.' Thus far, and on.",
+        "4": "Dripping water wears away stone. So does one sentence after another.",
+        "5": "Persistence in prayer: achieved. Again.",
+        "6": "Every sentence is a brick. The house of prayer keeps rising.",
+        "7": "If these sentences were steps, the road to Emmaus would be behind you.",
+        "8": "The widow in the parable didn't give up either. And she got her way.",
+        "9": "Another rung. The number grows, and the heart with it.",
+        "10": "They say words are cheap. These are priceless.",
+        "11": "Heaven keeps no sentence counter. We do, and it just ticked over.",
+        "12": "Grain by grain, and soon there's a whole barn.",
+        "13": "'Ask, and it will be given you.' The asking is going splendidly.",
+        "14": "So many sentences aloud, and the voice is still going. A small miracle, but a miracle.",
+        "15": "The Romans set a milestone every thousand paces. Here they stand closer together.",
+        "16": "Not many words, but faithful ones. And faithfulness shows in the numbers.",
+        "17": "One more pebble for David's sling. Giants, beware.",
+        "18": "Pray without ceasing? Getting closer.",
+        "19": "Sentence after sentence, like dew on Gideon's fleece.",
+        "20": "The next milestone is already waiting. This one was lovely."
+      }
+    },
+    "bibleBook": {
+      "desc": "The whole book read aloud",
+      "quips": {
+        "law": {
+          "1": "A book of the Law, done. Moses would be proud, especially of the genealogies.",
+          "2": "It took Israel forty years in the wilderness. This went faster.",
+          "3": "The Law read aloud, as once at the gates of Jerusalem."
+        },
+        "history": {
+          "1": "Kings come and go. The book remains, and now it is read.",
+          "2": "Battles, walls, judges and prophets. Better than many a box set.",
+          "3": "Another chronicle closed. The Lord led His people, and you through this book."
+        },
+        "wisdom": {
+          "1": "Wisdom calls out, and someone is finally listening.",
+          "2": "A wisdom book behind you. And the fear of the LORD is only the beginning.",
+          "3": "Read aloud like a song, because much of it is."
+        },
+        "majorProphets": {
+          "1": "The prophet spoke aloud. So did you.",
+          "2": "A big book and big perseverance. The scroll is rolled up.",
+          "3": "'Here I am, send me.' Mission accepted, book read."
+        },
+        "minorProphets": {
+          "1": "A small book with a big word.",
+          "2": "Minor only in name. The message is full size.",
+          "3": "One of the Twelve, done. Even Jonah would be glad, eventually."
+        },
+        "gospels": {
+          "1": "The good news, whole and aloud. There is no better news.",
+          "2": "A Gospel read. Now it reads you.",
+          "3": "From the manger to the empty tomb. The greatest story in the world."
+        },
+        "acts": {
+          "1": "Acts, read. The sequel is still being written."
+        },
+        "paul": {
+          "1": "A letter from Paul, delivered. Greetings to all the saints.",
+          "2": "Paul wrote from prison, and he is read in freedom. A fair division.",
+          "3": "Another letter read. Grace to you and peace!"
+        },
+        "general": {
+          "1": "A letter read. Faith without works is dead, and this faith reads.",
+          "2": "A short letter, and not a word too many.",
+          "3": "Read to the last greeting."
+        },
+        "prophecy": {
+          "1": "The last book, read. 'Come, Lord Jesus!' And the final Amen."
+        }
       }
     }
   },
@@ -1546,6 +1814,18 @@
       "3JN": "3 John",
       "JUD": "Jude",
       "REV": "Revelation"
+    },
+    "sections": {
+      "law": "The Law",
+      "history": "History",
+      "wisdom": "Wisdom",
+      "majorProphets": "Major prophets",
+      "minorProphets": "Minor prophets",
+      "gospels": "Gospels",
+      "acts": "Acts",
+      "paul": "Letters of Paul",
+      "general": "General letters",
+      "prophecy": "Prophecy"
     }
   },
   "course": {

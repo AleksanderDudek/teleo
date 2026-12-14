@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 import { AchievementBadge } from '@/components/AchievementBadge'
 import { Guardian } from '@/components/brand/Guardian'
+import { NextMilestone } from '@/components/progress/NextMilestone'
 import { StatTile } from '@/components/progress/StatTile'
 import { PrayerShareButton } from '@/components/share/PrayerShare'
 import { isShareable } from '@/components/share/shareHelpers'
@@ -20,7 +21,7 @@ import { buttonClasses } from '@/components/ui/buttonClasses'
 import { ProgressRing } from '@/components/ui/Progress'
 import { RecitationReview, ReviewNeedsTranscripts } from '@/components/review/RecitationReview'
 import { db } from '@/db/schema'
-import { computeStreak, dayMarksFrom, levelInfo } from '@/domain/gamification'
+import { collapseMilestones, computeStreak, dayMarksFrom, levelInfo } from '@/domain/gamification'
 import { summarizeRun } from '@/domain/session'
 import { dayKeyFor } from '@/domain/time/dayKey'
 import { achievementDescription, achievementName, achievementQuip, levelName } from '@/i18n/dynamic'
@@ -109,6 +110,9 @@ export default function SessionSummary() {
   const todayStats = daily.find((d) => d.dayKey === today)
   const goalLeft = Math.max(0, app.dailyGoal - (todayStats?.segmentsAccepted ?? 0))
   const streak = computeStreak(dayMarksFrom(daily), today).current
+  // A run of sentence milestones reads as the highest one (DECISIONS #165).
+  const unlockedNow = collapseMilestones(achievements)
+  const sentencesSaid = daily.reduce((sum, day) => sum + day.segmentsAccepted, 0)
   const clean = summary.skipped === 0 && summary.accepted > 0
   // Opened from the history later: the level banner and the tasks' standing are about now, not that run.
   const sameDay = run.dayKey === today
@@ -181,6 +185,7 @@ export default function SessionSummary() {
         <StatTile sunk label={t('summary.xp')} value={`+${run.xpEarned}`} />
         <StatTile sunk label={t('summary.streak')} value={String(streak)} />
       </dl>
+      {sameDay && <NextMilestone sentences={sentencesSaid} className="mt-3" />}
 
       {sameDay && tasks.length > 0 && (
         <ul className="mt-4 space-y-2 text-left">
@@ -206,7 +211,7 @@ export default function SessionSummary() {
             {t('summary.newAchievements')}
           </h2>
           <ul className="space-y-2">
-            {achievements.map((a, i) => (
+            {unlockedNow.items.map((a, i) => (
               <li key={a.key} className="card flex items-center gap-3 p-3 animate-rise" style={{ animationDelay: `${Math.min(i, 5) * 80}ms` }}>
                 <AchievementBadge tier={a.tier} className="size-11" />
                 <div className="min-w-0 flex-1">
@@ -218,6 +223,7 @@ export default function SessionSummary() {
               </li>
             ))}
           </ul>
+          {unlockedNow.folded > 0 && <p className="mt-2 text-sm text-ink-soft">{t('summary.moreMilestones', { count: unlockedNow.folded })}</p>}
         </section>
       )}
 

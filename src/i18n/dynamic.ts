@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import { fanfarePlan } from '@/domain/feedback/fanfare'
-import { toRoman } from '@/domain/gamification'
+import { achievementRule, bookOfRule, bookQuip, milestoneQuip, toRoman } from '@/domain/gamification'
 import type { AchievementRule } from '@/domain/gamification'
 import { indexForSearch, type SearchIndex } from '@/domain/text/librarySearch'
 import { areaOf, needsOf } from '@/domain/text/needs'
@@ -13,16 +13,38 @@ function tKey(t: TFunction, key: string, options?: Record<string, unknown>): str
   return (t as unknown as (k: string, o?: Record<string, unknown>) => string)(key, options)
 }
 
+/**
+ * A generated rule (DECISIONS #165) has copy built from a pattern: a sentence milestone names its count, a book of
+ * the Bible its name; the quips take turns from a small set. Every other rule has its own strings under its id.
+ */
+function generated(ruleId: string): { kind: 'milestone'; count: number } | { kind: 'bibleBook'; book: string; quip: string } | undefined {
+  const rule = achievementRule(ruleId)
+  if (rule?.family === 'milestone') return { kind: 'milestone', count: rule.threshold }
+  const book = rule?.family === 'bibleBook' ? bookOfRule(rule) : undefined
+  if (!book) return undefined
+  const { section, n } = bookQuip(book)
+  return { kind: 'bibleBook', book, quip: `${section}.${n}` }
+}
+
 export function achievementName(t: TFunction, ruleId: string): string {
+  const family = generated(ruleId)
+  if (family?.kind === 'milestone') return tKey(t, 'achievements.milestone.name', { count: family.count })
+  if (family?.kind === 'bibleBook') return tKey(t, `bible.books.${family.book}`)
   return tKey(t, `achievements.${ruleId}.name`)
 }
 
 export function achievementDescription(t: TFunction, ruleId: string, textTitle?: string): string {
+  const family = generated(ruleId)
+  if (family?.kind === 'milestone') return tKey(t, 'achievements.milestone.desc', { count: family.count })
+  if (family?.kind === 'bibleBook') return tKey(t, 'achievements.bibleBook.desc')
   return tKey(t, `achievements.${ruleId}.desc`, { title: textTitle ?? '' })
 }
 
 /** The line of humour shown once an achievement is unlocked (DECISIONS #158). */
 export function achievementQuip(t: TFunction, ruleId: string): string {
+  const family = generated(ruleId)
+  if (family?.kind === 'milestone') return tKey(t, `achievements.milestone.quips.${milestoneQuip(family.count)}`)
+  if (family?.kind === 'bibleBook') return tKey(t, `achievements.bibleBook.quips.${family.quip}`)
   return tKey(t, `achievements.${ruleId}.quip`)
 }
 

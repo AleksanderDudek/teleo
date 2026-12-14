@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import { XP_RULES } from '@/domain/gamification'
+import { collapseMilestones, XP_RULES } from '@/domain/gamification'
 import { achievementName, levelName } from '@/i18n/dynamic'
 import type { ProgressOutcome } from '@/services/practice'
 import type { TaskAdvance } from '@/services/tasks'
@@ -17,8 +17,11 @@ export function celebrationLines(outcome: ProgressOutcome & { taskProgress?: Tas
   if (outcome.goalReached) lines.push(t('celebrate.goalReached', { xp: XP_RULES.dailyGoal }))
   if (outcome.freezeEarned) lines.push(t('celebrate.freezeEarned'))
   for (const task of outcome.taskProgress ?? []) lines.push(t('celebrate.task', { done: task.done, of: task.of }))
-  for (const unlock of outcome.unlocked.slice(0, MAX_UNLOCK_LINES)) lines.push(`${t('celebrate.unlocked')}: ${achievementName(t, unlock.ruleId)}`)
-  if (outcome.unlocked.length > MAX_UNLOCK_LINES) lines.push(t('celebrate.more', { n: outcome.unlocked.length - MAX_UNLOCK_LINES }))
+  // A run of sentence milestones (a veteran's first sentence after an update) names only the highest (DECISIONS #165).
+  const { items, folded } = collapseMilestones(outcome.unlocked)
+  for (const unlock of items.slice(0, MAX_UNLOCK_LINES)) lines.push(`${t('celebrate.unlocked')}: ${achievementName(t, unlock.ruleId)}`)
+  const more = Math.max(0, items.length - MAX_UNLOCK_LINES) + folded
+  if (more > 0) lines.push(t('celebrate.more', { n: more }))
   if (outcome.levelUp) lines.push(t('level.up', { name: levelName(t, outcome.levelUp.to) }))
   return lines
 }

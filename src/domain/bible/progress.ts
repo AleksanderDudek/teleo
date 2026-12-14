@@ -1,5 +1,5 @@
 import type { BibleMetricsLike } from '@/domain/gamification'
-import { BIBLE_BOOKS, OLD_TESTAMENT_BOOKS } from './books'
+import { BIBLE_BOOKS, isBookCode, OLD_TESTAMENT_BOOKS, type BookCode } from './books'
 
 /** The fields of a finished-reading row that progress needs. */
 export interface BibleReadingLike {
@@ -11,7 +11,9 @@ export interface BibleReadingLike {
 
 /**
  * Bible challenge metrics: distinct readings, and books read to the end — a book counts once, in whichever
- * translation it was finished; testaments and the whole Bible follow from the books.
+ * translation it was finished; testaments and the whole Bible follow from the books. `bookPercent` is each started
+ * book's share read in the translation read furthest, in whole percent rounded down, so 100 means finished
+ * (DECISIONS #165).
  */
 export function bibleMetrics(rows: readonly BibleReadingLike[]): BibleMetricsLike {
   const readings = new Set(rows.map((row) => row.readingId))
@@ -23,7 +25,14 @@ export function bibleMetrics(rows: readonly BibleReadingLike[]): BibleMetricsLik
     perBook.set(key, entry)
   }
   const books = new Set<string>()
-  for (const [key, { read, of }] of perBook) if (read.size >= of) books.add(key.slice(key.indexOf('.') + 1))
+  const bookPercent: Partial<Record<BookCode, number>> = {}
+  for (const [key, { read, of }] of perBook) {
+    const book = key.slice(key.indexOf('.') + 1)
+    if (read.size >= of) books.add(book)
+    if (!isBookCode(book) || of <= 0) continue
+    const percent = Math.min(100, Math.floor((100 * read.size) / of))
+    bookPercent[book] = Math.max(bookPercent[book] ?? 0, percent)
+  }
   const all = (codes: readonly string[]) => (codes.every((code) => books.has(code)) ? 1 : 0)
   return {
     readings: readings.size,
@@ -31,6 +40,7 @@ export function bibleMetrics(rows: readonly BibleReadingLike[]): BibleMetricsLik
     oldTestament: all(BIBLE_BOOKS.slice(0, OLD_TESTAMENT_BOOKS)),
     newTestament: all(BIBLE_BOOKS.slice(OLD_TESTAMENT_BOOKS)),
     whole: all(BIBLE_BOOKS),
+    bookPercent,
   }
 }
 
