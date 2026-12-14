@@ -2351,7 +2351,7 @@
   },
   "media": {
     "heading": "Na media społecznościowe",
-    "hint": "Obrazy i filmy w rozmiarach, jakich chcą Instagram, Facebook, TikTok, YouTube i X – tworzone na tym urządzeniu.",
+    "hint": "Obrazy i filmy w rozmiarach, jakich chcą Instagram, Facebook, TikTok, YouTube i X – przygotowują się same, na tym urządzeniu.",
     "images": "Obrazy",
     "videos": "Filmy",
     "formats": {
@@ -2374,10 +2374,8 @@
     },
     "share": "Udostępnij",
     "download": "Pobierz",
-    "make": "Utwórz film",
     "making": "Tworzę film… {{percent}}%",
     "ready": "Film gotowy · {{seconds}} s",
-    "cancel": "Przerwij",
     "unsupported": "Ta przeglądarka nie potrafi tworzyć filmów – spróbuj w Chrome albo Safari.",
     "failed": "Nie udało się utworzyć pliku. Spróbuj jeszcze raz.",
     "downloaded": "Zapisano: {{name}}",
@@ -2387,7 +2385,9 @@
       "more": "Cała modlitwa czeka w Teleo",
       "invite": "Pomódl się na głos z Teleo",
       "closing": "Módl się na głos. Teleo słucha."
-    }
+    },
+    "queued": "Za chwilę…",
+    "retry": "Spróbuj ponownie"
   },
   "shareApp": {
     "rubric": "Poleć znajomym",

@@ -2265,7 +2265,7 @@
   },
   "media": {
     "heading": "For social media",
-    "hint": "Pictures and films in the sizes Instagram, Facebook, TikTok, YouTube and X ask for — made on this device.",
+    "hint": "Pictures and films in the sizes Instagram, Facebook, TikTok, YouTube and X ask for — they get ready by themselves, on this device.",
     "images": "Pictures",
     "videos": "Films",
     "formats": {
@@ -2288,10 +2288,8 @@
     },
     "share": "Share",
     "download": "Download",
-    "make": "Make the film",
     "making": "Making the film… {{percent}}%",
     "ready": "Film ready · {{seconds}} s",
-    "cancel": "Stop",
     "unsupported": "This browser cannot make films — try Chrome or Safari.",
     "failed": "The file could not be made. Please try again.",
     "downloaded": "Saved: {{name}}",
@@ -2301,7 +2299,9 @@
       "more": "The whole prayer is waiting in Teleo",
       "invite": "Pray it aloud with Teleo",
       "closing": "Pray aloud. Teleo listens."
-    }
+    },
+    "queued": "Up next…",
+    "retry": "Try again"
   },
   "shareApp": {
     "rubric": "Tell your friends",

@@ -141,6 +141,30 @@ function paintWidePromo(ctx: Ctx, format: MediaFormat, art: PromoArt, u: number)
 }
 
 /** The app's film at one moment. */
+/** The Guardian rises for this long; each point follows the last after `POINT_EVERY` and fades in over `POINT_FADE`. */
+const RISE = 1.2
+const POINT_EVERY = 1.1
+const POINT_FADE = 0.4
+
+const pointsShown = (local: number, points: number) => Math.min(points, Math.floor(local / POINT_EVERY) + 1)
+
+/**
+ * What the app's film shows at `time` (DECISIONS #166), mirroring `paintPromoFrame`: the rising Guardian and the
+ * breathing microphone move all the time; the points and the close are still between their fades.
+ */
+export function promoFrameKey(timeline: Timeline, points: number, time: number): string {
+  const scene = sceneAt(timeline, time)
+  if (!scene) return 'none'
+  const local = time - scene.start
+  const at = `${timeline.scenes.indexOf(scene)}:${Math.round(sceneOpacity(scene, time, { fadeIn: scene.start > 0 }) * 1000)}`
+  if (scene.kind === 'demo' || (scene.kind === 'intro' && local < RISE)) return `${at}:${time}`
+  if (scene.kind === 'points') {
+    const shown = pointsShown(local, points)
+    return `${at}:${shown}:${Math.round(Math.min(1, (local - (shown - 1) * POINT_EVERY) / POINT_FADE) * 1000)}`
+  }
+  return at
+}
+
 export function paintPromoFrame(ctx: Ctx, format: MediaFormat, art: PromoArt, timeline: Timeline, time: number) {
   const u = unit(format)
   const cx = format.width / 2
@@ -176,7 +200,7 @@ export function paintPromoFrame(ctx: Ctx, format: MediaFormat, art: PromoArt, ti
   ctx.globalAlpha = opacity
   if (scene.kind === 'intro') {
     // The Guardian rises into place while the title appears.
-    const rise = (1 - Math.min(1, local / 1.2)) * 40 * u
+    const rise = (1 - Math.min(1, local / RISE)) * 40 * u
     const figureHeight = (tall ? 560 : 400) * u
     paintGuardian(ctx, art, cx, 120 * u + safeTop + rise, figureHeight)
     let y = 120 * u + safeTop + figureHeight + 40 * u
@@ -217,8 +241,8 @@ export function paintPromoFrame(ctx: Ctx, format: MediaFormat, art: PromoArt, ti
     const room = footTop - safeTop
     const y = paintLines(ctx, art.headline, cx, safeTop + Math.max(80 * u, (room - blockHeight) / 2 - 20 * u), width, 88 * u)
     giltRule(ctx, cx, y + 40 * u, 220 * u, 2 * u)
-    const shown = Math.min(art.points.length, Math.floor(local / 1.1) + 1)
-    const fade = Math.min(1, (local - (shown - 1) * 1.1) / 0.4)
+    const shown = pointsShown(local, art.points.length)
+    const fade = Math.min(1, (local - (shown - 1) * POINT_EVERY) / POINT_FADE)
     paintPoints(ctx, art.points, cx, y + 60 * u, width, 46 * u, shown, fade)
   }
   ctx.globalAlpha = 1

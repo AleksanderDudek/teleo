@@ -1499,3 +1499,20 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       the progress screen now measures the Bible, the course and full repetitions too — before, their bars stood at 0
       in the gallery while the unlocks counted them. Chapters per book and the divisions live in
       `src/domain/bible/books.ts`, checked against both shipped translations.
+166. **Share materials are ready the moment the sheet opens: nothing to press before sharing** (2026-12-14). Opening
+    the share sheet (a prayer's, or the app's *Materials to share*) draws every picture at once and then makes both
+    films by itself, story first — there is no *Make the film* button any more. Measured on a test phone profile with
+    the Lord's Prayer: pictures in about 0.3 s, the 9:16 film ready in about 1.9 s, the 4:5 in about 2.8 s.
+    - **A film is drawn only where it changes** (`filmFrames` in `src/domain/share/media.ts`): the painter gives a
+      frame key (`prayerFrameKey`, `promoFrameKey`), a new frame is cut where the key changes, and a still is held at
+      most half a second (Mediabunny `CanvasSource.add(time, duration)`, variable frame rate). Fades and the reading
+      light still get every frame; the long still stretches between them are painted and encoded once per half
+      second, so players see the same film made in a fraction of the time.
+    - **What is made stays made**: a module-level cache (`src/components/share/media/cache.ts`) keeps the pictures and
+      films of the last three kits for the open app (keyed by the prayer's art or the app post), so reopening the
+      sheet shows them ready at once; object URLs are revoked when a kit falls out. The codec check is cached per
+      size. Nothing is written to disk or the database.
+    - **The sheet is one row of tiles per kind** (pictures, films), scrolled sideways, each tile a preview with
+      *Share* and an icon-only *Download*; a film tile shows its poster dimmed with a progress bar while it is made,
+      *Up next…* while waiting, *Try again* if it failed. Leaving the sheet stops the work in progress; WebM stays the
+      fallback where MP4 encoding is missing.

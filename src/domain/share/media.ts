@@ -183,3 +183,41 @@ export function sceneOpacity(scene: Scene, time: number, { fadeIn = true }: { fa
   if (local < 0 || local > scene.duration) return 0
   return clamp(Math.min(fadeIn ? local / FADE : 1, (scene.duration - local) / FADE), 0, 1)
 }
+
+export interface FilmFrame {
+  time: number
+  duration: number
+  /** What the frame shows: a frame whose key equals the previous one's need not be painted again. */
+  key: string
+}
+
+/**
+ * The frames to encode (DECISIONS #166): a film of prayer is mostly still — a sentence waits between two words
+ * lighting up — so a frame lasts while `key(time)` stays the same, up to `maxHold` seconds (key frames keep coming and
+ * the film seeks well). Times are whole frames at `fps`, from 0 to `duration`.
+ */
+export function filmFrames(duration: number, fps: number, key: (time: number) => string, maxHold = 0.5): FilmFrame[] {
+  const total = Math.max(1, Math.ceil(duration * fps))
+  const holdFrames = Math.max(1, Math.round(maxHold * fps))
+  const frames: FilmFrame[] = []
+  let start = 0
+  let startKey = key(0)
+  for (let frame = 1; frame <= total; frame++) {
+    const nextKey = frame < total ? key(frame / fps) : ''
+    if (frame === total || nextKey !== startKey || frame - start >= holdFrames) {
+      frames.push({ time: start / fps, duration: (frame - start) / fps, key: startKey })
+      start = frame
+      startKey = nextKey
+    }
+  }
+  return frames
+}
+
+/** What a prayer's film shows at `time` (see `paintPrayerFrame`): its scene, the scene's opacity and the words lit. */
+export function prayerFrameKey(timeline: Timeline, time: number): string {
+  const scene = sceneAt(timeline, time)
+  if (!scene) return 'none'
+  const opacity = Math.round(sceneOpacity(scene, time, { fadeIn: scene.start > 0 }) * 1000)
+  const lit = scene.kind === 'sentence' ? litWords(scene, time) : 0
+  return `${timeline.scenes.indexOf(scene)}:${opacity}:${lit}`
+}

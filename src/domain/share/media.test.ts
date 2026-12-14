@@ -10,6 +10,8 @@ import {
   sceneOpacity,
   VIDEO_FORMATS,
   wrapLines,
+  filmFrames,
+  prayerFrameKey,
 } from './media'
 
 /** A monospaced stand-in for canvas text: every character is `size / 2` wide. */
@@ -135,5 +137,55 @@ describe('promoTimeline (DECISIONS #151)', () => {
     expect(timeline.duration).toBeLessThanOrEqual(20)
     const demo = timeline.scenes[1]!
     expect(litWords(demo, demo.start + demo.duration - 0.5)).toBe(9)
+  })
+})
+
+describe('filmFrames: a still picture is one long frame (DECISIONS #166)', () => {
+  it('cuts a frame wherever the picture changes', () => {
+    // 1 s at 10 fps; the picture changes at 0.3 s and at 0.4 s.
+    const key = (time: number) => (time < 0.3 ? 'a' : time < 0.4 ? 'b' : 'c')
+    expect(filmFrames(1, 10, key, 2)).toEqual([
+      { time: 0, duration: 0.3, key: 'a' },
+      { time: 0.3, duration: 0.1, key: 'b' },
+      { time: 0.4, duration: 0.6, key: 'c' },
+    ])
+  })
+
+  it('holds a still no longer than maxHold, so the film keeps key frames and seeks well', () => {
+    const frames = filmFrames(2, 10, () => 'still', 0.5)
+    expect(frames.map((frame) => frame.time)).toEqual([0, 0.5, 1, 1.5])
+    expect(frames.every((frame) => frame.duration === 0.5 && frame.key === 'still')).toBe(true)
+  })
+
+  it('makes every frame of a picture always in motion, and covers the whole film', () => {
+    const frames = filmFrames(1, 30, (time) => String(time), 0.5)
+    expect(frames).toHaveLength(30)
+    const end = frames.at(-1)!
+    expect(end.time + end.duration).toBeCloseTo(1)
+  })
+})
+
+describe('prayerFrameKey (DECISIONS #166)', () => {
+  const timeline = prayerTimeline(['One two three four five six seven eight', 'Amen'])
+  const sentence = timeline.scenes[1]!
+
+  it('stays the same while nothing moves: between two words lighting up', () => {
+    const lit = (time: number) => litWords(sentence, time)
+    const t0 = sentence.start + 1
+    let t1 = t0
+    while (lit(t1 + 1 / 30) === lit(t0)) t1 += 1 / 30
+    expect(prayerFrameKey(timeline, t0)).toBe(prayerFrameKey(timeline, t1))
+    expect(prayerFrameKey(timeline, t1 + 1 / 30)).not.toBe(prayerFrameKey(timeline, t0))
+  })
+
+  it('changes through a fade and from one scene to the next', () => {
+    const fading = sentence.start + 0.1
+    expect(prayerFrameKey(timeline, fading)).not.toBe(prayerFrameKey(timeline, fading + 1 / 30))
+    expect(prayerFrameKey(timeline, 1)).not.toBe(prayerFrameKey(timeline, sentence.start + 1))
+  })
+
+  it('saves most frames of a prayer film', () => {
+    const frames = filmFrames(timeline.duration, 30, (time) => prayerFrameKey(timeline, time), 0.5)
+    expect(frames.length).toBeLessThan(Math.ceil(timeline.duration * 30) / 2)
   })
 })
