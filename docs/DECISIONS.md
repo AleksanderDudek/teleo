@@ -1427,3 +1427,38 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       straight into its prayer — reading first is the point. The history links a lesson prayer to its lesson.
     - **Five achievements**, category *Course*: 1, 7, 21 and 50 lessons and the whole course (lessons counted once
       across both languages; `COURSE_LESSONS` is held to the content by a test).
+
+## Scripture in the course, checked word for word (owner request, 2026-12-14)
+
+164. **Every Bible quotation and reference in the course is checked against one translation per language.**
+    The owner asked for the verses to be verified ("very, very important"). The guide the course was drawn from
+    quoted from several Polish translations without naming them, some from memory, and some English verses had been
+    supplied from memory too; a check against full texts found 145 of 241 Polish and 30 of 241 English verse blocks
+    not matching any one translation word for word, and a few references in Catholic Polish numbering.
+    - **One translation per language.** Polish: *Uwspółcześniona Biblia Gdańska* (UBG, 2017, © Fundacja Wrota
+      Nadziei, free for non-commercial use) — modern Polish, the Received Text the course's tradition reads, and a full
+      text that can be checked. English: the *World English Bible* (2020 stable text, public domain, "the LORD"). Both
+      number verses alike (KJV numbering), so a Polish and an English reference always mean the same verse (Dn 6,10,
+      not 6,11; Ps 22,3, not 22,4). The overview names both translations.
+    - **Quotations are verbatim.** A verse block may start or stop mid-verse and may leave words out only where it
+      shows "…"; case, punctuation and quotation marks do not count. Where the translation does not carry the point a
+      lesson made from another one, the lesson changed, not the verse: *and so we are* (1 J 3,1, not in the Received
+      Text) became 1 J 3,1-2 (*teraz jesteśmy dziećmi Bożymi*); *todah* is shown in Ps 50,14, where UBG says
+      *dziękczynienie*; "Love" is quoted from 1 Cor 13:4 rather than added to 13:5-6. Prayers stay paraphrase — they
+      are the speaker's words, not quotations.
+    - **Claims about Scripture were checked too**, lesson by lesson, against the same texts: who said or did what
+      and in which order (Peter fled before denying, Acts 10:45 amazed the believers from the circumcision, Acts 12:15
+      said "you are crazy" first), Greek words (*philos* in John 15:15, *bios*/*zoe*, *sōphronein* in Rom 12:3),
+      absolute statements that Scripture contradicts ("every preaching in Acts was confirmed by signs", "not once is
+      God's will about a city or a career", "no greater grace" beside Jas 4:6), and references that missed their
+      verse (Luke 16:2, 2 Kings 5:10, Acts 2:14-40). Acts 8:37 is not in the WEB, so other verses carry that point.
+      Two teachings stay as the author's interpretation and are left to the owner: spirit sanctified once and soul
+      in a process (Heb 10:10; 1 Thess 5:23), and Rom 14:23 applied to acting from guilt.
+    - **Held by tests.** `src/domain/course/scripture.ts` (import-free, tested) reads references in both styles
+      ("Rz 8,35.38-39", "Romans 8:35, 38-39", continued after "; ") and compares a quotation with its source.
+      `npm run course:scripture` (`scripts/build-course-scripture.mts`) writes `src/content/course/scripture.json`,
+      the text of every verse the course quotes or cites (UBG from scrollmapper, WEB from eBible.org, cached in
+      `node_modules/.cache/teleo-bible`); it fails on a verse that does not exist (or that the WEB leaves empty).
+      The course test then holds: every verse block word for word, every quotation in the reading that is followed by
+      its reference word for word, the same passages in the same order in both languages, and only verses that exist.
+      The file is used by tests only, never bundled.

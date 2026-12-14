@@ -1645,7 +1645,8 @@
     "prayerName": "Lekcja {{number}} · {{title}}",
     "todayHeadingStart": "Kurs Bożych prawd",
     "todayHeadingContinue": "Twój kurs",
-    "libraryTitle": "Kurs"
+    "libraryTitle": "Kurs",
+    "scriptureSource": "Cytaty z Pisma Świętego: Uwspółcześniona Biblia Gdańska (UBG), © 2017 Fundacja Wrota Nadziei."
   },
   "data": {
     "rubric": "Ustawienia",

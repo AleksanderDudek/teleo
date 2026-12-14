@@ -152,6 +152,8 @@ export default function Course() {
           </div>
         </section>
       )}
+
+      <p className="mt-10 text-xs text-ink-soft">{t('course.scriptureSource')}</p>
     </>
   )
 }

@@ -18,6 +18,7 @@
     "icons": "node scripts/generate-icons.mjs",
     "icons:phosphor": "node scripts/generate-phosphor-icons.mjs",
     "bible": "node scripts/build-bible.mts",
+    "course:scripture": "node scripts/build-course-scripture.mts",
     "og": "node scripts/render-og.mts",
     "sounds": "node scripts/build-sounds.mjs"
   },
