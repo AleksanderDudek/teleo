@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { COURSE_LESSONS, lessonPrayer, prayerMinutes, readingMinutes } from '@/domain/course/progress'
+import { parseReference, passageKeys, referencesIn, unquotedParts, type ScripturePassage } from '@/domain/course/scripture'
 import type { CourseBlock, CourseContent, CourseLesson } from '@/domain/course/types'
 import { countWords } from '@/domain/text/countWords'
 import { loadCourse } from './course'
+import scripture from './course/scripture.json'
 import { builtinSegments, loadBuiltinTexts } from './index'
 
 const FORMS = ['m', 'f', 'n'] as const
@@ -12,6 +14,9 @@ const MODULES = ['start', 'school', 'heart', 'exchange', 'foundations', 'prayer'
 
 const everyLesson = (test: (lesson: CourseLesson, lang: 'pl' | 'en') => string[]) =>
   (['pl', 'en'] as const).flatMap((lang) => COURSES[lang].lessons.flatMap((lesson) => test(lesson, lang).map((problem) => `${lang}.${lesson.id}: ${problem}`)))
+
+/** A reading without its verse blocks: those are Scripture („czemu mnie opuściłeś?”, “This book of the law…”), not the course's words. */
+const prose = (lesson: CourseLesson) => lesson.reading.filter((block) => typeof block !== 'object' || !('verse' in block))
 
 const IDS: ReadonlySet<string> = new Set(COURSES.pl.lessons.map((lesson) => lesson.id))
 
@@ -111,7 +116,7 @@ describe('the course Biblical Truths of God (DECISIONS #163)', () => {
   it('speaks to the reader without a gender in what everyone reads (Polish)', () => {
     const gendered = /\p{L}+(łeś|łaś|łbyś|łabyś)(?!\p{L})/u
     const problems = COURSES.pl.lessons.flatMap((lesson) =>
-      [lesson.title, lesson.task, lesson.today, JSON.stringify(lesson.reading)].filter((text) => gendered.test(text)).map((text) => `${lesson.id}: ${text.slice(0, 80)}`),
+      [lesson.title, lesson.task, lesson.today, JSON.stringify(prose(lesson))].filter((text) => gendered.test(text)).map((text) => `${lesson.id}: ${text.slice(0, 80)}`),
     )
     expect(problems).toEqual([])
   })
@@ -139,6 +144,70 @@ describe('the course Biblical Truths of God (DECISIONS #163)', () => {
 
   it('points to no chapter or part of the book the course was drawn from', () => {
     const book = /rozdzia\w*\s+\d+|rozdz\.\s*\d+|chapters?\s+\d+|tej książ\w*|ta książka|this book/i
-    expect(everyLesson((lesson) => (book.test(JSON.stringify(lesson.reading)) ? ['a book reference'] : []))).toEqual([])
+    expect(everyLesson((lesson) => (book.test(JSON.stringify(prose(lesson))) ? ['a book reference'] : []))).toEqual([])
+  })
+})
+
+/** The verses the course quotes and cites, from its translations (built by `npm run course:scripture`). */
+const SCRIPTURE: Record<'pl' | 'en', { source: string; verses: Record<string, string> }> = scripture
+const REBUILD = 'not in scripture.json — run `npm run course:scripture`'
+/** A quotation in the reading followed straight by its reference: „…” (Rz 8,15) / “…” (Romans 8:15). */
+const QUOTED = { pl: /„([^”]+)”[,.!?]?\s*\(([^)]+)\)/g, en: /“([^”]+)”[,.!?]?\s*\(([^)]+)\)/g }
+const show = (p: ScripturePassage) => `${p.book} ${p.chapter}:${p.verses.join(',')}`
+
+/** Every passage a lesson quotes or cites, in reading order. */
+function lessonPassages(lesson: CourseLesson, lang: 'pl' | 'en'): Array<ScripturePassage | string> {
+  const out: Array<ScripturePassage | string> = []
+  for (const block of lesson.reading) {
+    if (typeof block === 'object' && 'verse' in block) out.push(parseReference(block.ref, lang) ?? `unreadable reference "${block.ref}"`)
+    else out.push(...referencesIn(typeof block === 'string' ? block : JSON.stringify(block), lang))
+  }
+  out.push(...referencesIn(`${lesson.task}\n${lesson.today}`, lang))
+  return out
+}
+
+describe('Scripture in the course (DECISIONS #164)', () => {
+  it('quotes every verse word for word from UBG (Polish) and the World English Bible, marking cuts with “…”', () => {
+    const problems = everyLesson((lesson, lang) =>
+      lesson.reading.flatMap((block) => {
+        if (typeof block !== 'object' || !('verse' in block)) return []
+        const passage = parseReference(block.ref, lang)
+        if (!passage) return [`unreadable reference "${block.ref}"`]
+        const source = passageKeys(passage).map((key) => SCRIPTURE[lang].verses[key])
+        if (source.some((text) => !text)) return [`${block.ref}: ${REBUILD}`]
+        return unquotedParts(block.verse, source.join(' ')).map((part) => `${block.ref} does not say "${part}"`)
+      }),
+    )
+    expect(problems).toEqual([])
+  })
+
+  it('quotes Scripture word for word in the reading too, wherever a quotation is followed by its reference', () => {
+    const problems = everyLesson((lesson, lang) => {
+      const text = [...prose(lesson).map((block) => (typeof block === 'string' ? block : JSON.stringify(block))), lesson.task, lesson.today].join('\n')
+      return [...text.matchAll(QUOTED[lang])].flatMap(([, quote = '', ref = '']) => {
+        const keys = referencesIn(ref, lang).flatMap(passageKeys)
+        const source = keys.map((key) => SCRIPTURE[lang].verses[key] ?? '').join(' ')
+        return keys.length === 0 ? [] : unquotedParts(quote, source).map((part) => `(${ref}) does not say "${part}"`)
+      })
+    })
+    expect(problems).toEqual([])
+  })
+
+  it('cites the same passages in both languages, numbered as in UBG and the World English Bible', () => {
+    const problems = COURSES.pl.lessons.flatMap((lesson, index) => {
+      const pl = lessonPassages(lesson, 'pl').map((p) => (typeof p === 'string' ? p : show(p)))
+      const en = lessonPassages(COURSES.en.lessons[index]!, 'en').map((p) => (typeof p === 'string' ? p : show(p)))
+      return JSON.stringify(pl) === JSON.stringify(en) ? [] : [`${lesson.id}: pl ${pl.join(' ')} | en ${en.join(' ')}`]
+    })
+    expect(problems).toEqual([])
+  })
+
+  it('cites only verses that exist', () => {
+    const problems = everyLesson((lesson, lang) =>
+      lessonPassages(lesson, lang).flatMap((p) =>
+        typeof p === 'string' ? [p] : passageKeys(p).filter((key) => !SCRIPTURE[lang].verses[key]).map((key) => `${key} ${REBUILD}`),
+      ),
+    )
+    expect(problems).toEqual([])
   })
 })

@@ -1593,7 +1593,8 @@
     "prayerName": "Lesson {{number}} · {{title}}",
     "todayHeadingStart": "A course in God’s truths",
     "todayHeadingContinue": "Your course",
-    "libraryTitle": "Course"
+    "libraryTitle": "Course",
+    "scriptureSource": "Scripture quotations: World English Bible (WEB), public domain."
   },
   "data": {
     "rubric": "Settings",

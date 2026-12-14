@@ -12,6 +12,8 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
   heart, the exchange at the cross, the foundations, deeper prayer, love, who you are in Christ and grace. Each
   lesson ends with one small thing to do today. Open it from the library or from Today; five new achievements mark
   the way.
+  Every Bible verse in it is quoted word for word from one translation — the *Uwspółcześniona Biblia Gdańska* in
+  Polish, the *World English Bible* in English — and every reference points to the verse it names.
 - **Two new prayers**, in English and Polish. *The Sinner's Prayer* (*Modlitwa grzesznika*), for someone receiving
   Jesus for the first time, under *Repentance & holiness* and *New beginnings*. *Communion to Cleanse My Home and Land*
   (*Komunia na oczyszczenie domu i ziemi*), said at home over bread and a cup in remembrance of Jesus, for the

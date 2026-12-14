@@ -63,6 +63,8 @@ npm run typecheck    # tsc -b
   Pure rules in `src/domain/course/` (`progress.ts`, `markup.ts`); a lesson's prayer is a hidden text (`source: 'course'`,
   `course:<lang>.<lessonId>`, `src/services/course.ts`); finished lessons in `courseLessons` (written in `finishRun`).
   Screens `src/screens/Course/` (`/course`, `/course/:lessonId`, `CourseCard` on Today); summary leads to the next reading.
+  Scripture (DECISIONS #164): quotations verbatim from UBG (PL) / WEB (EN), KJV numbering in both; tests check them against
+  `src/content/course/scripture.json` — after changing a reference run `npm run course:scripture` (`src/domain/course/scripture.ts`).
 - Prayer library & needs (DECISIONS #125–#126): taxonomy in `src/domain/text/needs.ts` (labels `needs.*` in i18n), library
   filters in the URL (`src/domain/text/libraryFilter.ts`; *Said* / *Not said yet* = `isSaid`, DECISIONS #152); search +
   filter chips are a sticky bar over the app bar (`--sticky-extra` scroll padding, #153). The library prayers are lazy chunks `src/content/prayers/{en,pl}.json` (the Orthodox prayer book in `prayers/orthodox/{en,pl}.json`, DECISIONS #138)
