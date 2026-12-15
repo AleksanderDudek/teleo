@@ -15670,5 +15670,607 @@
       "Dziękuję Ci, Panie Jezu, za Twoje ciało i Twoją krew, za Twoją miłość i Twoje zwycięstwo.",
       "W Twoim świętym imieniu, Panie Jezu, amen."
     ]
+  },
+  {
+    "key": "pl.divination-confession",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: wyznanie na początek",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "holiness"
+    ],
+    "note": "Pierwsza z dziesięciu części. Razem prowadzą jedną drogą: wyznać, wyrzec się każdej praktyki po imieniu, przyjąć przebaczenie, ogłosić władzę Chrystusa, poprosić Ducha Świętego o napełnienie i podziękować. Módl się nimi na głos i powoli, za jednym razem albo przez kilka dni. Potem działaj: usuń przedmioty i aplikacje; katolicy przynoszą to także do spowiedzi.\n\nKatechizm Kościoła Katolickiego uczy, że należy odrzucić wszystkie formy wróżbiarstwa, i wymienia wśród nich horoskopy, astrologię i chiromancję (KKK 2116). Pismo zakazuje wróżenia i odczytywania znaków (Pwt 18,10-12) i mówi ludowi Bożemu, by nie lękał się znaków na niebie (Jr 10,2).\n\nZanim się wyrzekniesz, przebacz tym, którzy cię zwiedli albo skrzywdzili, i jeśli możesz, módl się z zaufanym chrześcijaninem obok siebie.\n\nPo czwartym zdaniu zatrzymaj się i pozwól, by Duch Święty przypomniał ci praktyki, daty, osoby i przedmioty; zapisz je. Wyznaj je własnymi słowami albo zrób kopię tej modlitwy i je dopisz.\n\nWerset na końcu to 1 J 1,9.\n\nŻadna z tych modlitw nie zwraca się do demonów. W Kościele katolickim egzorcyzmy odprawia tylko kapłan za wyraźnym pozwoleniem biskupa, a świeccy nie mogą używać modlitw egzorcyzmu zastrzeżonych kapłanom (kan. 1172; Kongregacja Nauki Wiary, 1985). Jeśli lęk albo ucisk trwa po modlitwie, porozmawiaj z kapłanem lub pastorem, zamiast nieść to samemu.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 1,
+      "parts": 10
+    },
+    "segments": [
+      "Ojcze niebieski, przychodzę do Ciebie w imię Jezusa Chrystusa, Twojego Syna, który przelał za mnie swoją krew.",
+      "Dziękuję Ci, że mnie kochasz i że nic w moim życiu nie jest przed Tobą ukryte.",
+      {
+        "m": "Duchu Święty, pokaż mi każdą drogę, na której szukałem prowadzenia, tożsamości, bezpieczeństwa lub mocy poza Bogiem, świadomie lub nieświadomie.",
+        "f": "Duchu Święty, pokaż mi każdą drogę, na której szukałam prowadzenia, tożsamości, bezpieczeństwa lub mocy poza Bogiem, świadomie lub nieświadomie.",
+        "n": "Duchu Święty, pokaż mi każde moje szukanie prowadzenia, tożsamości, bezpieczeństwa lub mocy poza Bogiem, świadome lub nieświadome."
+      },
+      "Przypomnij mi horoskopy, wróżby, liczby, przedmioty i osoby, których muszę się wyrzec.",
+      "Panie, wyznaję, że moje serce szukało w rzeczach stworzonych tego, co tylko Ty możesz dać.",
+      "Horoskopy, liczby albo wróżby miały u mnie prawo mówić mi, kim jestem i co mnie spotka.",
+      {
+        "m": "Próbowałem poznać przyszłość bez Ciebie i oddałem swoją ufność i swój lęk czemuś innemu niż Ty.",
+        "f": "Próbowałam poznać przyszłość bez Ciebie i oddałam swoją ufność i swój lęk czemuś innemu niż Ty.",
+        "n": "Moje próby poznania przyszłości odbywały się bez Ciebie, a moja ufność i mój lęk należały do czegoś innego niż Ty."
+      },
+      "To był grzech przeciw Twojemu pierwszemu przykazaniu i żałuję za niego.",
+      "Teraz odwracam się od niego całym sercem.",
+      "Dziękuję Ci, że gdy wyznaję moje grzechy, Ty jesteś wierny i sprawiedliwy, aby mi je odpuścić i oczyścić mnie z wszelkiej nieprawości.",
+      "Przyjmuję teraz Twoje przebaczenie przez krew Jezusa. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-astrology",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: astrologia i zodiak",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "faith"
+    ],
+    "note": "Na horoskopy, horoskopy urodzeniowe i każdą decyzję podjętą według gwiazd. Tam, gdzie modlitwa mówi o tych decyzjach, nazwij je własnymi słowami albo zrób kopię tej modlitwy i je dopisz.\n\nWersety, na których stoi: Rdz 1,14-16; Ps 147,4; Mt 2,9-11; Ps 31,16.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 2,
+      "parts": 10
+    },
+    "segments": [
+      {
+        "m": "W imię Jezusa Chrystusa wyrzekam się astrologii i każdego horoskopu, który czytałem, którym się kierowałem albo w który wierzyłem.",
+        "f": "W imię Jezusa Chrystusa wyrzekam się astrologii i każdego horoskopu, który czytałam, którym się kierowałam albo w który wierzyłam.",
+        "n": "W imię Jezusa Chrystusa wyrzekam się astrologii i każdego horoskopu, który miał u mnie posłuch albo wiarę."
+      },
+      "Wyrzekam się mojego znaku zodiaku jako etykiety tego, kim jestem.",
+      "Jestem umiłowanym dzieckiem Boga, a nie znakiem zodiaku.",
+      "Wyrzekam się horoskopów urodzeniowych, ascendentu i znaku księżycowego, tranzytów planet, lęku przed retrogradacją Merkurego, horoskopów partnerskich i aplikacji astrologicznych.",
+      "Wyrzekam się każdej decyzji podjętej według gwiazd, co do dat, związków, pracy i podróży.",
+      "Wyrzekam się każdej zgody, wypowiedzianej lub niewypowiedzianej, na to, że słońce, księżyc, planety albo gwiazdy kształtują mój charakter, moje związki albo moją przyszłość.",
+      "Odbieram im moją ufność i oddaję ją tylko Tobie.",
+      "Panie, Ty stworzyłeś słońce, księżyc i gwiazdy i umieściłeś je na niebie, aby wyznaczały pory roku, dni i lata.",
+      "Ty liczysz gwiazdy i każdą nazywasz po imieniu.",
+      "Są Twoimi stworzeniami, a nie moimi panami.",
+      "Gwiazda betlejemska nie rządziła Mędrcami; zaprowadziła ich, by uklękli przed Jezusem.",
+      "Niech wszystko, co widzę na niebie, prowadzi mnie do oddawania Ci czci.",
+      "Moje czasy są w Twoich rękach. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-numerology",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: numerologia i anielskie liczby",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "wisdom"
+    ],
+    "note": "Na liczbę drogi życia, numerologię imienia, „anielskie liczby” oraz liczby szczęśliwe i pechowe. „Anielskie liczby”, czyli powtarzające się liczby, takie jak 111, 444 czy 1111, odczytywane jako wiadomości z nieba, to numerologia i zabobon, a nie znaki od Boga.\n\nTam, gdzie modlitwa mówi o wyborach dokonanych według liczb, nazwij je własnymi słowami albo zrób kopię tej modlitwy i je dopisz.\n\nWersety, na których stoi: Mt 10,30; Ps 139,16.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 3,
+      "parts": 10
+    },
+    "segments": [
+      "W imię Jezusa Chrystusa wyrzekam się numerologii w każdej postaci.",
+      "Wyrzekam się liczby drogi życia, liczby przeznaczenia i liczby duszy, cykli roku osobistego i każdego odczytywania mojego imienia czy daty urodzenia.",
+      "Wyrzekam się anielskich liczb i powtarzających się liczb branych za znaki dla mojego życia.",
+      "Wyrzekam się szczęśliwych i pechowych liczb oraz każdego wyboru dokonanego według nich: dat, imion, adresów i zakupów.",
+      "Wyrzekam się przekonania, że liczby mają nade mną ukrytą moc albo odsłaniają moje przeznaczenie.",
+      "Liczby są darem, który nam dałeś, abyśmy liczyli i mierzyli Twój świat.",
+      "Nie są głosem, za którym mam iść.",
+      "Panie, Ty znasz liczbę włosów na mojej głowie.",
+      "Każdy dzień mojego życia był zapisany w Twojej księdze, zanim nastał pierwszy z nich.",
+      "Będę szukać Twojego prowadzenia w Twoim słowie, w modlitwie i w Twoim Kościele, a nie w układach liczb.",
+      {
+        "m": "Tam, gdzie zmieniłem imię, datę albo plan z powodu numerologii, pokaż mi, co naprawić. Amen.",
+        "f": "Tam, gdzie zmieniłam imię, datę albo plan z powodu numerologii, pokaż mi, co naprawić. Amen.",
+        "n": "Tam, gdzie z powodu numerologii zmieniły się u mnie imię, data albo plan, pokaż mi, co naprawić. Amen."
+      }
+    ]
+  },
+  {
+    "key": "pl.divination-fortune-telling",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: tarot i wróżby",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "protection"
+    ],
+    "note": "Na wszystko inne, co obiecywało odsłonić przyszłość albo dać ukrytą moc. Modlitwa wymienia najczęstsze praktyki; aby zostawić tylko te, które cię dotyczą, i dodać własne, zrób kopię tej modlitwy i zmień listę.\n\nWersety, na których stoi: Iz 46,10; Iz 8,19.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 4,
+      "parts": 10
+    },
+    "segments": [
+      "W imię Jezusa Chrystusa wyrzekam się każdej próby poznania przyszłości albo zdobycia mocy bez Ciebie.",
+      "Wyrzekam się tarota i kart wyroczni.",
+      "Wyrzekam się wróżenia z ręki, z fusów kawy i z liści herbaty.",
+      "Wyrzekam się jasnowidzów, wróżek, wróżbitów i mediów.",
+      "Wyrzekam się wahadełek, tabliczek ouija i duchowych przewodników.",
+      "Wyrzekam się kryształów, amuletów, talizmanów i zawieszek trzymanych na szczęście albo dla ochrony.",
+      "Wyrzekam się run, I Ching oraz astrologii chińskiej i wedyjskiej.",
+      "Wyrzekam się ludowych wróżb branych na serio, takich jak lanie wosku w andrzejki.",
+      "Wyrzekam się wszystkiego innego, co pokaże mi Duch Święty.",
+      "Wyrzekam się każdej wróżby postawionej dla mnie i każdego rytuału z moim udziałem.",
+      "Wyrzekam się każdego przedmiotu trzymanego na szczęście albo dla ochrony i usunę go z mojego życia.",
+      "Panie, tylko Ty od początku zapowiadasz koniec.",
+      "Gdy ludzie każą mi radzić się wróżbitów, czy nie mam szukać mojego Boga?",
+      "Wybieram Ciebie i tylko Ciebie chcę szukać. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-predictions",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: zerwanie z przepowiedniami",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "words",
+      "witchcraft",
+      "anxiety"
+    ],
+    "note": "Na każdą prognozę, wróżbę albo „przeznaczenie”, które wciąż kształtuje to, jak myślisz o swojej przyszłości. Nazwij przepowiednie i tych, którzy je wypowiedzieli, własnymi słowami albo zrób kopię tej modlitwy i je dopisz.\n\nWersety, na których stoi: Jr 29,11; Rz 8,28; 2 Kor 5,17.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 5,
+      "parts": 10
+    },
+    "segments": [
+      "Ojcze, w imię Jezusa odrzucam każdą przepowiednię, wróżbę i prognozę wypowiedzianą lub zapisaną nad moim życiem.",
+      "Odrzucam to, co mówili o mnie astrolodzy, numerolodzy i wróżbici, co mówiły aplikacje i moje własne słowa pełne lęku.",
+      "Odrzucam każde słowo, które zapowiadało mi porażkę, chorobę, pecha, samotność albo wczesną śmierć.",
+      "Odrzucam lęk i oczekiwania, które we mnie zasiały.",
+      "Przebaczam tym, którzy mi wróżyli albo mówili mi te rzeczy.",
+      "Oddaję ich Tobie i proszę Cię, abyś im błogosławił i przyciągnął ich do siebie.",
+      "Postanawiam wierzyć w to, co Ty mówisz o mnie.",
+      "Twoje zamiary wobec mnie to zamiary pokoju, a nie zła, aby dać mi przyszłość i nadzieję.",
+      "We wszystkim działasz dla dobra tych, którzy Cię miłują.",
+      "W Chrystusie jestem nowym stworzeniem; to, co dawne, minęło.",
+      "Moja przyszłość należy do Ciebie. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-christ-is-lord",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: Chrystus Panem gwiazd",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "faith",
+      "warfare",
+      "anxiety"
+    ],
+    "note": "Wypowiedz to na głos po wyrzeczeniu się i znowu za każdym razem, gdy wraca lęk o przyszłość.\n\nZdanie o narodzeniu Chrystusa pochodzi od świętego Ignacego Antiocheńskiego, który pisał o gwieździe betlejemskiej (List do Efezjan 19).\n\nWersety, na których stoi: Kol 1,16; Kol 2,15; Rz 8,38-39; Ps 31,16; Hbr 13,8.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 6,
+      "parts": 10
+    },
+    "segments": [
+      "Ogłaszam, że Jezus Chrystus jest Panem nieba i ziemi.",
+      "Wszystko zostało stworzone przez Niego i dla Niego, w niebie i na ziemi, rzeczy widzialne i niewidzialne.",
+      "Także każda gwiazda, każda planeta i każda liczba.",
+      "Ogłaszam, że na krzyżu Chrystus rozbroił zwierzchności i władze i odniósł nad nimi triumf.",
+      "Żaden znak, planeta, liczba ani wróżba nie ma władzy nad dzieckiem Bożym.",
+      "Ogłaszam, że ani wysokość, ani głębokość, ani nic innego w całym stworzeniu nie może mnie odłączyć od miłości Boga w Chrystusie Jezusie.",
+      "Ogłaszam, że moje czasy są w rękach Boga.",
+      "Moja przyszłość nie jest zapisana w gwiazdach ani ukryta w liczbach.",
+      "Trzyma ją mój Ojciec, który mnie zna i kocha.",
+      "Gdy narodził się Chrystus, zniszczona została wszelka magia i zniknęły wszelkie więzy nieprawości.",
+      "Jezus Chrystus jest ten sam wczoraj, dziś i na wieki. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-filling",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: napełnienie i ochrona",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "protection",
+      "warfare"
+    ],
+    "note": "Poproś Boga, by wypełnił miejsce, które właśnie zostało opróżnione: Jezus ostrzegał, że dom wymieciony, ale pusty, nie pozostaje pusty (Mt 12,43-45).\n\nMożesz zakończyć modlitwą do świętego Michała Archanioła, która jest w bibliotece.\n\nWersety, na których stoi: Ef 6,13-17; Jk 4,7.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 7,
+      "parts": 10
+    },
+    "segments": [
+      "Duchu Święty, przyjdź i wypełnij we mnie każde miejsce oddane dziś Bogu.",
+      "Napełnij mój umysł prawdą, moje serce pokojem, a moją przyszłość nadzieją.",
+      "Ojcze, przyodziewam całą Twoją zbroję.",
+      "Przepasuję się pasem prawdy, przywdziewam pancerz sprawiedliwości i obuwam nogi w gotowość głoszenia Ewangelii pokoju.",
+      "Biorę tarczę wiary, hełm zbawienia i miecz Ducha, którym jest Twoje słowo.",
+      "Poddaję się Tobie, Boże.",
+      "Przeciwstawiam się diabłu, a on ucieknie ode mnie.",
+      "Okryj mnie, moją rodzinę i mój dom swoją ochroną i swoją miłością. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-home",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: za rodzinę i dom",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "home",
+      "witchcraft"
+    ],
+    "note": "Módl się tak za krewnych lub domowników, którzy kierują się horoskopami, numerologią albo wróżbami, i nad miejscem, w którym mieszkasz. Nazwij ich własnymi słowami albo zrób kopię tej modlitwy i dopisz ich imiona.\n\nWerset na końcu to Joz 24,15.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 8,
+      "parts": 10
+    },
+    "segments": [
+      "Ojcze, polecam Ci moich bliskich, którzy kierują się horoskopami, liczbami albo wróżbami.",
+      "Nie osądzam ich; kocham ich, a Ty kochasz ich bardziej niż ja.",
+      "Otwórz ich oczy na Twoją miłość i odciągnij ich od horoskopów, liczb i wróżb ku Jezusowi.",
+      "Daj mi cierpliwość i łagodność, gdy rozmawiamy o wierze.",
+      "Niech moje życie, bardziej niż moje słowa, pokaże im pokój, jaki mam w Tobie.",
+      "Panie, poświęcam Ci ten dom.",
+      "Pokaż mi wszystko, co jest w nim związane z wróżbiarstwem albo okultyzmem, i daj mi odwagę, by to usunąć.",
+      "Niech Twój pokój spocznie na każdym pomieszczeniu i na każdym, kto tu mieszka lub przychodzi w gości.",
+      "Ja i mój dom będziemy służyć Panu. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-objects",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: usuwanie przedmiotów i aplikacji",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "home"
+    ],
+    "note": "W Efezie nowo nawróceni publicznie spalili swoje księgi magiczne, choć były warte pięćdziesiąt tysięcy srebrników (Dz 19,19). Módl się tak, gdy niszczysz horoskopy, karty, amulety i książki oraz usuwasz aplikacje i konta astrologiczne i numerologiczne.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 9,
+      "parts": 10
+    },
+    "segments": [
+      "Panie, przynoszę Ci te rzeczy: książki, karty, horoskopy, amulety, kryształy, aplikacje i konta.",
+      "Nie chcę ich już w moim życiu ani w moim domu.",
+      "Chętnie rezygnuję z tego, ile mnie kosztowały, bo Ty jesteś wart więcej.",
+      "Niszcząc je i usuwając, zamykam każde drzwi, które otworzyły się przez nie w moim życiu.",
+      "Oczyść to miejsce, mój telefon i mój umysł.",
+      "Strzeż odtąd tego, co oglądam, czytam i obserwuję.",
+      "Niech miejsce, które po nich zostanie, wypełni Twoje słowo i modlitwa. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-thanksgiving",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się wróżbiarstwa: dziękczynienie na koniec",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "thanksgiving",
+      "faith"
+    ],
+    "note": "Zakończ całość podziękowaniem, czy była odmawiana za jednym razem, czy przez kilka dni. Na kolejne poranki jest krótkie Codzienne wyznanie: moje czasy są w rękach Boga.\n\nWerset, do którego nawiązuje, to J 16,13.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Wyrzeczenie się wróżbiarstwa",
+      "part": 10,
+      "parts": 10
+    },
+    "segments": [
+      "Dziękuję Ci, Ojcze, że mam przebaczenie i wolność.",
+      "Dziękuję Ci, Jezu, że Twoja krew zapłaciła za każdy grzech wyznany dzisiaj.",
+      "Dziękuję Ci, Duchu Święty, że mieszkasz we mnie i wprowadzisz mnie we wszelką prawdę.",
+      "Dziękuję, że nie potrzebuję już horoskopów, liczb ani wróżb, by stawić czoło jutru, bo mam Ciebie.",
+      "Zachowaj mnie w wierności i blisko siebie, i niech moje życie świeci dla Ciebie.",
+      "Chwała Ojcu i Synowi, i Duchowi Świętemu, jak była na początku, teraz i zawsze, i na wieki wieków. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-daily",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Codzienne wyznanie: moje czasy są w rękach Boga",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "morning",
+      "witchcraft",
+      "faith"
+    ],
+    "note": "Mów to każdego ranka, w chwili, w której kiedyś sięgało się po horoskop albo liczbę. Podtrzymuje to, co zaczęło Wyrzeczenie się wróżbiarstwa.\n\nWersety: Ps 31,16; 2 Kor 5,7.",
+    "segments": [
+      "Jezu, Ty jesteś Panem tego dnia.",
+      "Moje czasy są w Twoich rękach.",
+      "Nie potrzebuję gwiazd, liczb ani wróżb, by znać swoją przyszłość, bo znam Ciebie.",
+      "Duchu Święty, prowadź dziś moje kroki i moje wybory.",
+      "Żyję wiarą, a nie tym, co widzę. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-release",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa o uwolnienie od okultyzmu",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "bloodline",
+      "forgiveness"
+    ],
+    "note": "Modlitwa o uwolnienie w krokach wspólnych dla wielu takich modlitw: wiara w Chrystusa, skrucha, przebaczenie, wyrzeczenie się, a potem przyjęcie wolności przez wiarę. Módl się nią osobno albo po Wyrzeczeniu się wróżbiarstwa.\n\nNazwij tych, którym przebaczasz, własnymi słowami albo zrób kopię tej modlitwy i ich dopisz. Jeśli lęk albo ucisk trwa po modlitwie, porozmawiaj z kapłanem lub pastorem.\n\nWersety, na których stoi: J 14,6; Ga 3,13-14.",
+    "segments": [
+      "Panie Jezu Chryste, wierzę, że jesteś Synem Bożym i jedyną drogą do Ojca.",
+      "Umarłeś na krzyżu za moje grzechy i powstałeś z martwych.",
+      "Na krzyżu wziąłeś na siebie przekleństwo, na które zasłużyły moje grzechy, aby zamiast niego przyszło na mnie Boże błogosławieństwo. Dziękuję Ci.",
+      "Odwracam się od wszystkich moich grzechów i oddaję Ci całe moje życie jako mojemu Panu.",
+      "Przebacz mi i obmyj mnie do czysta.",
+      "Jeśli moi rodzice albo przodkowie mieli udział w tych praktykach, polecam ich Twojemu miłosierdziu.",
+      "Niech nic z tego, co zrobili, nie trzyma w swej mocy ani mnie, ani mojej rodziny.",
+      "Ponieważ Ty mi przebaczyłeś, postanawiam przebaczyć każdemu, kto mnie zranił albo skrzywdził.",
+      "Porzucam wszelką urazę do nich.",
+      "W Twoje imię wyrzekam się wszelkiego kontaktu z okultyzmem: astrologii, horoskopów, numerologii, tarota, wróżb, zaklęć, czarów i każdej praktyki, która dawała moc komukolwiek poza Tobą.",
+      "Zniszczę każdy przedmiot z nimi związany.",
+      "A teraz, Panie, uwolnij mnie od każdego przekleństwa i od wszelkiej władzy, jaką te rzeczy miały nade mną.",
+      "Przyjmuję tę wolność przez wiarę, bo Ty ją obiecałeś.",
+      "Dziękuję Ci, Jezu. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-five-steps",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wolność w pięciu krokach",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "forgiveness",
+      "faith"
+    ],
+    "note": "Pięć kroków, jeden po drugim: skrucha i wiara, przebaczenie, wyrzeczenie się, władza Jezusa i błogosławieństwo Ojca. Módl się powoli i zatrzymaj się po każdym kroku.\n\nNazwij tych, którym przebaczasz, i to, co zrobili, własnymi słowami. Modlitwa wyrzeka się astrologii, numerologii, wróżb, lęku i kłamstwa, że o twoim życiu decyduje los; aby wyrzec się tylko tego, co cię dotyczy, albo dodać własne, zrób kopię tej modlitwy. Jeśli lęk albo ucisk trwa po modlitwie, porozmawiaj z kapłanem lub pastorem.\n\nWersety na końcu: Iz 43,1; So 3,17.",
+    "segments": [
+      "Jezu, odwracam się od szukania mojej przyszłości w gwiazdach i liczbach i zwracam się do Ciebie.",
+      "Wierzę, że mnie kochasz i że już wywalczyłeś moją wolność.",
+      "Przebaczam tym, którzy mnie skrzywdzili, to, co mi zrobili, i oddaję ich Tobie.",
+      "Przyjmuję też Twoje przebaczenie dla siebie i przestaję siebie potępiać.",
+      "W imię Jezusa wyrzekam się astrologii, numerologii, wróżb, lęku i kłamstwa, że o moim życiu decyduje los.",
+      "Nie chcę mieć z tym już nic wspólnego.",
+      "Opieram się na władzy Jezusa, który mnie wyzwolił.",
+      "Panie, oddal ode mnie każdy zły wpływ związany z tym, czego się teraz wyrzekam, i zamknij każde drzwi, którymi wchodził.",
+      "Ojcze, otwieram serce, aby Cię usłyszeć.",
+      {
+        "m": "Przyjmuję to, co mówisz nade mną: wezwałem cię po imieniu, jesteś mój.",
+        "f": "Przyjmuję to, co mówisz nade mną: wezwałem cię po imieniu, jesteś moja.",
+        "n": "Przyjmuję to, co mówisz nade mną: wezwałem cię po imieniu, należysz do mnie."
+      },
+      "Weselisz się nade mną z radością i śpiewem.",
+      "Jestem Twoim umiłowanym dzieckiem. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-baptism",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Wyrzeczenie się zła mocą chrztu",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "faith"
+    ],
+    "note": "Według przyrzeczeń chrzcielnych: wyrzec się zła, a potem wyznać wiarę.\n\nW tradycji katolickiej można dodać: „Matko Jezusa, módl się za mną i zachowaj mnie blisko swojego Syna. Amen.” Jeśli chcesz to mówić, zrób kopię tej modlitwy i dopisz to zdanie.\n\nWerset, na którym stoi: 1 Kor 6,19-20.",
+    "segments": [
+      "W imię Jezusa Chrystusa, mojego jedynego Pana i Zbawiciela, i mocą łaski mojego chrztu w imię Ojca i Syna, i Ducha Świętego:",
+      "Wyrzekam się szatana, wszystkich jego spraw i wszystkich jego pustych obietnic.",
+      "Wyrzekam się wszelkich praktyk okultystycznych, spirytystycznych i bałwochwalczych oraz wszelkiego odczytywania gwiazd, liczb i kart.",
+      "Wyrzekam się każdego paktu i każdej obietnicy, wypowiedzianych lub niewypowiedzianych, które oddawały mnie komukolwiek poza Bogiem.",
+      "Odwołuję każde słowo, czyn i zgodę, które obrażały Ciebie albo otwierały mnie na zło.",
+      "Należę do Chrystusa, który nabył mnie za wielką cenę.",
+      "Wierzę w Boga Ojca wszechmogącego, Stworzyciela nieba i ziemi.",
+      "Wierzę w Jezusa Chrystusa, Syna Jego jedynego, Pana naszego, który cierpiał, umarł i zmartwychwstał.",
+      "Wierzę w Ducha Świętego, święty Kościół, odpuszczenie grzechów, ciała zmartwychwstanie i żywot wieczny. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-superstition",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw zabobonom",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "wisdom",
+      "anxiety"
+    ],
+    "note": "Módl się tak za każdym razem, gdy uwagę przyciąga powtarzająca się liczba albo „znak”: oddaj tę chwilę Bogu, zamiast szukać jej znaczenia.\n\nWersety, do których nawiązuje: Ps 23,1-3.",
+    "segments": [
+      "Panie Jezu, strzeż mnie od zabobonów.",
+      "Gdy widzę powtarzające się liczby albo coś, co wygląda na znak, zachowaj spokój w moim sercu.",
+      "Pozwól mi oddać tę chwilę Tobie, zamiast szukać jej znaczenia.",
+      "Nie pozwolę, by liczby decydowały o moich związkach, mojej pracy, moich pieniądzach czy planach.",
+      "Prowadź mnie raczej przez Twoje słowo, przez modlitwę i sakramenty, przez dobrze ukształtowane sumienie i przez mądrych ludzi, których stawiasz na mojej drodze.",
+      "Za każde poleganie na tych rzeczach przepraszam i wracam do Ciebie.",
+      "Dziękuję Ci, że prowadzisz mnie jak pasterz, a nie jak zagadka, którą muszę rozwiązać. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-paranormal",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Przeciw ciekawości wobec okultyzmu",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "witchcraft",
+      "protection",
+      "grief"
+    ],
+    "note": "Na ciekawość, która prowadziła ku tarotowi, wróżkom, jasnowidzom, polowaniu na duchy albo kontaktom ze zmarłymi.\n\nWersety, na których stoi: Pwt 18,10-12.",
+    "segments": [
+      "Ojcze, Ty stworzyłeś świat widzialny i niewidzialny i panujesz nad jednym i drugim.",
+      "Przebacz mi chwile, gdy ciekawość prowadziła mnie do tarota, wróżek, jasnowidzów, polowania na duchy albo prób kontaktu ze zmarłymi.",
+      "Strzeż mojej ciekawości.",
+      "Pomóż mi zauważyć, kiedy filmy, gry, nagrania albo rozmowy ciągną mnie ku okultyzmowi, i daj mi wolność, by je wyłączyć.",
+      "Zabraniasz nam wywoływać zmarłych, a ci, którzy umarli, są w Twoich rękach.",
+      "Gdy tęsknię za kimś, kto umarł, pociesz mnie Ty sam.",
+      "Naucz mnie przynosić Tobie każde pytanie o przyszłość.",
+      {
+        "m": "Pozwól mi znaleźć w Jezusie wszystko, czego szukałem w tamtych miejscach. Amen.",
+        "f": "Pozwól mi znaleźć w Jezusie wszystko, czego szukałam w tamtych miejscach. Amen.",
+        "n": "Pozwól mi znaleźć w Jezusie wszystko, czego szukało moje serce w tamtych miejscach. Amen."
+      }
+    ]
+  },
+  {
+    "key": "pl.divination-clean-break",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Zerwanie z okultyzmem i nowy początek",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "newStart",
+      "witchcraft",
+      "holiness"
+    ],
+    "note": "Trzy kroki: wyrzec się, odciąć wszystko, co karmi okultyzm, a potem otworzyć się na Ducha Świętego. Nazwij to, od czego się odcinasz, własnymi słowami albo zrób kopię tej modlitwy i to dopisz.\n\nWerset na końcu to Ps 22,4.",
+    "segments": [
+      "Panie Jezu, wyrzekam się każdej praktyki okultystycznej z moim udziałem i wyznaję, że Ty jesteś Panem mojego życia.",
+      "Odcinam się od wszystkiego, co ciągle mnie do tego przyciągało: książek, filmów, aplikacji, kont i grup.",
+      "Daj mi odwagę, by przestać obserwować, usunąć i odejść.",
+      "Duchu Święty, wypełnij miejsce, które po nich zostaje.",
+      "Prowadź mnie do dobrych przyjaciół, dobrych książek i dobrej muzyki oraz do wspólnoty, która oddaje Ci chwałę.",
+      "Naucz mnie wielbić Cię każdego dnia, bo Ty zasiadasz na tronie pośród uwielbienia Twojego ludu. Amen."
+    ]
+  },
+  {
+    "key": "pl.divination-identity",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Kim jestem w Chrystusie, nie w gwiazdach",
+    "splitMode": "sentence",
+    "tags": [
+      "Wyrzeczenie się wróżbiarstwa"
+    ],
+    "needs": [
+      "faith",
+      "witchcraft"
+    ],
+    "note": "Po wyrzeczeniu się kłamstwa ogłoś to, co Bóg mówi, że jest prawdą; Jezus obiecał, że prawda nas wyzwoli (J 8,32).\n\nKażde zdanie opiera się na wersecie, po kolei: J 1,12; Ef 1,4; Kol 1,13-14; Rz 8,1; 2 Kor 5,17; Ef 2,10; Ps 139,16; 1 Kor 6,19; Rz 8,37; Mt 5,13-14; Rz 8,38-39; Mt 28,20; J 8,36.",
+    "segments": [
+      "Jestem dzieckiem Boga, a nie wytworem gwiazd.",
+      "Bóg wybrał mnie w Chrystusie przed założeniem świata; mojego losu nie wyznacza liczba.",
+      "Bóg wyrwał mnie spod władzy ciemności i przebaczył mi grzechy.",
+      "Nie ciąży na mnie żadne potępienie.",
+      "Jestem nowym stworzeniem; to, co dawne, przeminęło.",
+      "Jestem dziełem Boga, stworzonym do dobrych czynów, które dla mnie przygotował.",
+      "Wszystkie moje dni zostały zapisane w księdze Boga, a nie w horoskopie.",
+      "Jestem świątynią Ducha Świętego.",
+      "Przez Chrystusa, który mnie umiłował, odnoszę pełne zwycięstwo.",
+      "Jestem solą ziemi i światłem świata.",
+      "Nic w całym stworzeniu, ani wysokość, ani głębokość, nie może mnie odłączyć od miłości Boga.",
+      {
+        "m": "Nigdy nie jestem sam: Jezus jest ze mną zawsze.",
+        "f": "Nigdy nie jestem sama: Jezus jest ze mną zawsze.",
+        "n": "Nigdy nie jestem w samotności: Jezus jest ze mną zawsze."
+      },
+      {
+        "m": "Jestem wolny, bo Syn mnie wyzwolił.",
+        "f": "Jestem wolna, bo Syn mnie wyzwolił.",
+        "n": "Mam wolność, bo Syn mnie wyzwolił."
+      },
+      "W imię Jezusa. Amen."
+    ]
+  },
+  {
+    "key": "pl.saint-michael",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa do świętego Michała Archanioła",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "protection",
+      "warfare",
+      "traditional"
+    ],
+    "note": "Modlitwa Kościoła katolickiego z końca dziewiętnastego wieku, odmawiana o obronę przed złem, w tradycyjnym brzmieniu. Może zamknąć część Napełnienie i ochrona z Wyrzeczenia się wróżbiarstwa.",
+    "segments": [
+      "Święty Michale Archaniele, wspomagaj nas w walce,",
+      "a przeciw niegodziwości i zasadzkom złego ducha bądź naszą obroną.",
+      "Oby go Bóg pogromić raczył, pokornie o to prosimy.",
+      "A Ty, Wodzu niebieskich zastępów, szatana i inne duchy złe, które na zgubę dusz ludzkich po tym świecie krążą, mocą Bożą strąć do piekła. Amen."
+    ]
   }
 ]

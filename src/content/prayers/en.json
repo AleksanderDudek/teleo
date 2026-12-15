@@ -14338,5 +14338,575 @@
       "Thank you, Lord Jesus, for your body and your blood, for your love and your victory.",
       "In your holy name, Lord Jesus, amen."
     ]
+  },
+  {
+    "key": "en.divination-confession",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Opening Confession",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "holiness"
+    ],
+    "note": "The first of ten parts. Together they walk through one pattern: confess, renounce each practice by name, receive forgiveness, declare Christ’s authority, ask the Holy Spirit to fill you, and give thanks. Pray them aloud and slowly, in one sitting or over several days. Then act: remove the objects and apps; Catholics also bring this to confession.\n\n“All forms of divination are to be rejected,” teaches the Catechism of the Catholic Church, naming horoscopes, astrology and palm reading among them (CCC 2116). Scripture forbids divination and omen-reading (Deuteronomy 18:10-12) and tells God’s people not to fear signs in the sky (Jeremiah 10:2).\n\nBefore you renounce, forgive anyone who misled or hurt you, and pray with a trusted Christian beside you if you can.\n\nAfter the fourth sentence, pause and let the Holy Spirit bring practices, dates, people and objects to mind, and write them down. Confess them in your own words, or make a copy of this prayer and write them in.\n\nThe verse it ends on is 1 John 1:9.\n\nNone of these prayers addresses demons. In the Catholic Church only a priest with the bishop’s express permission performs exorcisms, and lay people may not use the exorcism prayers reserved to priests (canon 1172; Congregation for the Doctrine of the Faith, 1985). If fear or oppression continues after praying, talk to a priest or pastor rather than carry it alone.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 1,
+      "parts": 10
+    },
+    "segments": [
+      "Heavenly Father, I come to you in the name of Jesus Christ, your Son, who shed his blood for me.",
+      "Thank you that you love me and that nothing in my life is hidden from you.",
+      "Holy Spirit, show me every way I have looked for guidance, identity, security or power outside of God, knowingly or unknowingly.",
+      "Bring to my mind the horoscopes, readings, numbers, objects and people I need to renounce.",
+      "Lord, I confess that I looked to created things for what only you can give.",
+      "I let horoscopes, numbers or readings tell me who I am and what would happen to me.",
+      "I tried to know the future without you, and I gave my trust and my fear to something other than you.",
+      "This was a sin against your first commandment, and I am sorry.",
+      "I turn away from it now, with my whole heart.",
+      "Thank you that when I confess my sins, you are faithful and just to forgive me and cleanse me from all unrighteousness.",
+      "I receive your forgiveness now, through the blood of Jesus. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-astrology",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Astrology and the Zodiac",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "faith"
+    ],
+    "note": "For horoscopes, birth charts and every decision you made by the stars. Where the prayer speaks of those decisions, name them in your own words, or make a copy of this prayer and write them in.\n\nThe verses it stands on: Genesis 1:14-16; Psalm 147:4; Matthew 2:9-11; Psalm 31:15.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 2,
+      "parts": 10
+    },
+    "segments": [
+      "In the name of Jesus Christ, I renounce astrology and every horoscope I have read, followed or believed.",
+      "I renounce my zodiac sign as a label for who I am.",
+      "I am a beloved child of God, not a sign of the zodiac.",
+      "I renounce birth charts, rising and moon signs, planetary transits, the fear of Mercury retrograde, compatibility readings and astrology apps.",
+      "I renounce every decision I made by the stars, about dates, relationships, work and journeys.",
+      "I renounce every agreement, spoken or unspoken, that the sun, moon, planets or stars shape my character, my relationships or my future.",
+      "I take back the trust I gave them and give it to you alone.",
+      "Lord, you made the sun, moon and stars and set them in the sky to mark seasons, days and years.",
+      "You count the stars and call each one by name.",
+      "They are your creatures, not my masters.",
+      "The star of Bethlehem did not rule the Magi; it led them to kneel before Jesus.",
+      "Let everything I see in the sky lead me to worship you.",
+      "My times are in your hands. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-numerology",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Numerology and Angel Numbers",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "wisdom"
+    ],
+    "note": "For life path numbers, name numerology, “angel numbers” and lucky or unlucky numbers. Angel numbers, repeating numbers such as 111, 444 or 1111 read as messages from heaven, are numerology and superstition, not signs from God.\n\nWhere the prayer speaks of the choices you made by numbers, name them in your own words, or make a copy of this prayer and write them in.\n\nThe verses it stands on: Matthew 10:30; Psalm 139:16.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 3,
+      "parts": 10
+    },
+    "segments": [
+      "In the name of Jesus Christ, I renounce numerology in every form.",
+      "I renounce life path, destiny and soul numbers, personal year cycles and every reading of my name or my birth date.",
+      "I renounce angel numbers and repeating numbers taken as signs for my life.",
+      "I renounce lucky and unlucky numbers, and every choice I made by them: dates, names, addresses and purchases.",
+      "I renounce the belief that numbers carry hidden power over me or reveal my destiny.",
+      "Numbers are a gift you gave us for counting and measuring your world.",
+      "They are not voices for me to obey.",
+      "Lord, you know the number of hairs on my head.",
+      "Every day of my life was written in your book before one of them came to be.",
+      "I will seek your guidance in your Word, in prayer and in your Church, not in patterns of numbers.",
+      "Where I changed a name, a date or a plan because of numerology, show me what to put right. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-fortune-telling",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Tarot and Fortune-Telling",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "protection"
+    ],
+    "note": "For anything else that promised to reveal the future or give hidden power. The prayer names the common practices; to keep only those that apply and add your own, make a copy of this prayer and change the list.\n\nThe verses it stands on: Isaiah 46:10; Isaiah 8:19.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 4,
+      "parts": 10
+    },
+    "segments": [
+      "In the name of Jesus Christ, I renounce every way I have tried to know the future or gain power apart from you.",
+      "I renounce tarot and oracle cards.",
+      "I renounce palm reading, and reading coffee grounds and tea leaves.",
+      "I renounce psychics, clairvoyants, fortune-tellers and mediums.",
+      "I renounce pendulums, Ouija boards and spirit guides.",
+      "I renounce crystals, amulets, talismans and charms kept for luck or protection.",
+      "I renounce runes, the I Ching, and Chinese or Vedic astrology.",
+      "I renounce folk fortune-telling taken seriously, such as pouring wax on Saint Andrew's Eve.",
+      "I renounce everything else the Holy Spirit shows me.",
+      "I renounce every reading done for me and every ritual I took part in.",
+      "I renounce every object I kept for luck or protection, and I will remove it from my life.",
+      "Lord, you alone declare the end from the beginning.",
+      "When people tell me to consult the mediums, should I not seek my God?",
+      "I choose to seek you, and you alone. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-predictions",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Breaking Predictions",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "words",
+      "witchcraft",
+      "anxiety"
+    ],
+    "note": "For any forecast, reading or “destiny” that still shapes how you feel about your future. Name the predictions, and those who made them, in your own words, or make a copy of this prayer and write them in.\n\nThe verses it stands on: Jeremiah 29:11; Romans 8:28; 2 Corinthians 5:17.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 5,
+      "parts": 10
+    },
+    "segments": [
+      "Father, in the name of Jesus, I reject every prediction, reading and forecast spoken or written over my life.",
+      "I reject what astrologers, numerologists, fortune-tellers, apps and my own fearful words have said about me.",
+      "I reject every word that said I would fail, fall ill, be unlucky, be alone or die young.",
+      "I reject the fear and the expectations they planted in me.",
+      "I forgive those who read for me or told me these things.",
+      "I release them to you, and I ask you to bless them and draw them to yourself.",
+      "I choose to believe what you say about me.",
+      "Your plans for me are for peace and not for evil, to give me a future and a hope.",
+      "In all things you work for the good of those who love you.",
+      "In Christ I am a new creation; the old has passed away.",
+      "My future belongs to you. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-christ-is-lord",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Christ Is Lord over the Stars",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "faith",
+      "warfare",
+      "anxiety"
+    ],
+    "note": "Speak this out loud after renouncing, and again whenever fear about the future returns.\n\nThe line on Christ’s birth comes from Saint Ignatius of Antioch, writing about the star of Bethlehem (Letter to the Ephesians 19).\n\nThe verses it stands on: Colossians 1:16; Colossians 2:15; Romans 8:38-39; Psalm 31:15; Hebrews 13:8.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 6,
+      "parts": 10
+    },
+    "segments": [
+      "I declare that Jesus Christ is Lord of heaven and earth.",
+      "All things were created through him and for him, in heaven and on earth, visible and invisible.",
+      "That includes every star, every planet and every number.",
+      "I declare that on the cross Christ disarmed the rulers and authorities and triumphed over them.",
+      "No sign, planet, number or reading has authority over a child of God.",
+      "I declare that neither height nor depth, nor anything else in all creation, can separate me from the love of God in Christ Jesus.",
+      "I declare that my times are in God's hands.",
+      "My future is not written in the stars or hidden in numbers.",
+      "It is held by my Father, who knows me and loves me.",
+      "When Christ was born, every kind of magic was destroyed, and every bond of wickedness disappeared.",
+      "Jesus Christ is the same yesterday, today and forever. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-filling",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Filling and Protection",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "protection",
+      "warfare"
+    ],
+    "note": "Ask God to fill the space you have just emptied: Jesus warned that a house swept clean but left empty does not stay empty (Matthew 12:43-45).\n\nYou can end with the Prayer to Saint Michael the Archangel, which is in the library.\n\nThe verses it stands on: Ephesians 6:13-17; James 4:7.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 7,
+      "parts": 10
+    },
+    "segments": [
+      "Holy Spirit, come and fill every place in me that I have given back to God today.",
+      "Fill my mind with truth, my heart with peace and my future with hope.",
+      "Father, I put on your full armor.",
+      "I fasten the belt of truth, the breastplate of righteousness and the shoes of the gospel of peace.",
+      "I take up the shield of faith, the helmet of salvation and the sword of the Spirit, which is your Word.",
+      "I submit myself to you, God.",
+      "I resist the devil, and he will flee from me.",
+      "Cover me, my family and my home with your protection and your love. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-home",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: For My Family and Home",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "home",
+      "witchcraft"
+    ],
+    "note": "Pray this for relatives or housemates who follow horoscopes, numerology or fortune-tellers, and over the place where you live. Name them in your own words, or make a copy of this prayer and write their names in.\n\nThe verse it ends on is Joshua 24:15.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 8,
+      "parts": 10
+    },
+    "segments": [
+      "Father, I lift up to you the people close to me who follow horoscopes, numbers or fortune-tellers.",
+      "I do not judge them; I love them, and you love them more than I do.",
+      "Open their eyes to your love, and draw them away from horoscopes, numbers and readings toward Jesus.",
+      "Give me patience and gentleness when we talk about faith.",
+      "Let my life show them the peace I have found in you, more than my words do.",
+      "Lord, I dedicate this home to you.",
+      "Show me anything in it that is tied to divination or the occult, and give me the courage to remove it.",
+      "Let your peace rest on every room and on everyone who lives here or visits.",
+      "As for me and my household, we will serve the Lord. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-objects",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Removing Objects and Apps",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "home"
+    ],
+    "note": "In Ephesus, new believers burned their magic books in public, though they were worth fifty thousand pieces of silver (Acts 19:19). Pray this as you destroy charts, cards, charms and books, and delete astrology and numerology apps and accounts.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 9,
+      "parts": 10
+    },
+    "segments": [
+      "Lord, I bring you these things: books, cards, charts, charms, crystals, apps and accounts.",
+      "I no longer want them in my life or in my home.",
+      "I give up what they cost me gladly, because you are worth more.",
+      "As I destroy and delete them, I close every door they opened in my life.",
+      "Cleanse this place, my phone and my mind.",
+      "Guard what I watch, read and follow from now on.",
+      "Let the space they leave be filled with your Word and with prayer. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-thanksgiving",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Divination: Closing Thanksgiving",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "thanksgiving",
+      "faith"
+    ],
+    "note": "End the whole set with thanks, whether you prayed it in one sitting or over several days. For the mornings after, there is the short Daily Declaration: My Times Are in God’s Hands.\n\nThe verse it echoes is John 16:13.",
+    "set": {
+      "key": "divination-renouncing",
+      "title": "Renouncing Divination",
+      "part": 10,
+      "parts": 10
+    },
+    "segments": [
+      "Thank you, Father, that I am forgiven and free.",
+      "Thank you, Jesus, that your blood has paid for every sin I confessed today.",
+      "Thank you, Holy Spirit, that you live in me and will guide me into all truth.",
+      "Thank you that I no longer need horoscopes, numbers or readings to face tomorrow, because I have you.",
+      "Keep me faithful, keep me close to you, and let my life shine for you.",
+      "Glory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-daily",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Daily Declaration: My Times Are in God’s Hands",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "morning",
+      "witchcraft",
+      "faith"
+    ],
+    "note": "Say this each morning, in the moment you would once have checked a horoscope or a number. It keeps what the set Renouncing Divination began.\n\nThe verses: Psalm 31:15; 2 Corinthians 5:7.",
+    "segments": [
+      "Jesus, you are Lord of this day.",
+      "My times are in your hands.",
+      "I don't need the stars, numbers or readings to know my future, because I know you.",
+      "Holy Spirit, guide my steps and my choices today.",
+      "I walk by faith, not by sight. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-release",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Prayer of Release from the Occult",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "bloodline",
+      "forgiveness"
+    ],
+    "note": "A prayer of release in steps that many such prayers share: faith in Christ, repentance, forgiveness, renunciation, then receiving freedom by faith. Pray it on its own, or after the set Renouncing Divination.\n\nName those you forgive in your own words, or make a copy of this prayer and write them in. If fear or oppression continues after praying, talk to a priest or pastor.\n\nThe verses it stands on: John 14:6; Galatians 3:13-14.",
+    "segments": [
+      "Lord Jesus Christ, I believe that you are the Son of God and the only way to the Father.",
+      "You died on the cross for my sins and rose again from the dead.",
+      "On the cross you took the curse that my sins deserved, so that I could receive God's blessing instead. Thank you.",
+      "I turn away from all my sins, and I give my whole life to you as my Lord.",
+      "Forgive me, and wash me clean.",
+      "If my parents or ancestors took part in these practices, I bring them to your mercy.",
+      "Let nothing they did keep its hold on me or on my family.",
+      "Because you have forgiven me, I choose to forgive everyone who has hurt or wronged me.",
+      "I let go of every grudge against them.",
+      "In your name I renounce all contact with the occult: astrology, horoscopes, numerology, tarot, fortune-telling, spells, charms, and every practice that gave power to anyone but you.",
+      "I will destroy every object connected with them.",
+      "Now, Lord, set me free from every curse and every hold these things had on me.",
+      "I receive that freedom by faith, because you have promised it.",
+      "Thank you, Jesus. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-five-steps",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Freedom in Five Steps",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "forgiveness",
+      "faith"
+    ],
+    "note": "Five steps, one at a time: repentance and faith, forgiveness, renunciation, authority, and the Father’s blessing. Pray it slowly, and stop after each step.\n\nName those you forgive, and what they did, in your own words. The prayer renounces astrology, numerology, fortune-telling, fear and the lie that fate decides your life; to renounce only what applies, or to add your own, make a copy of this prayer. If fear or oppression continues after praying, talk to a priest or pastor.\n\nThe verses at the end: Isaiah 43:1; Zephaniah 3:17.",
+    "segments": [
+      "Jesus, I turn away from looking for my future in the stars and in numbers, and I turn to you.",
+      "I believe that you love me and that you have already won my freedom.",
+      "I forgive those who hurt me for what they did, and I release them to you.",
+      "I also receive your forgiveness for myself, and I stop condemning myself.",
+      "In the name of Jesus, I renounce astrology, numerology, fortune-telling, fear, and the lie that fate decides my life.",
+      "I want nothing more to do with it.",
+      "I take my stand in the authority of Jesus, who has set me free.",
+      "Lord, send away from me every evil influence tied to what I have just renounced, and close every door it used.",
+      "Father, I open my heart to hear you.",
+      "I receive what you say over me: I have called you by name; you are mine.",
+      "You rejoice over me with singing.",
+      "I am your beloved child. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-baptism",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Renouncing Evil by My Baptism",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "faith"
+    ],
+    "note": "Made by the promises of baptism: reject evil, then profess the faith.\n\nIn the Catholic tradition one can add: “Mother of Jesus, pray for me and keep me close to your Son. Amen.” To say it, make a copy of this prayer and add this sentence.\n\nThe verse it stands on: 1 Corinthians 6:19-20.",
+    "segments": [
+      "In the name of Jesus Christ, my only Lord and Savior, and by the grace of my baptism in the name of the Father, and of the Son, and of the Holy Spirit:",
+      "I reject Satan, all his works and all his empty promises.",
+      "I reject every occult, spiritist and idolatrous practice, and every reading of stars, numbers and cards.",
+      "I reject every pact or promise, spoken or unspoken, that gave me to anyone but God.",
+      "I take back every word, act and agreement by which I offended you or opened myself to evil.",
+      "I belong to Christ, who bought me at a price.",
+      "I believe in God the Father almighty, creator of heaven and earth.",
+      "I believe in Jesus Christ, his only Son, our Lord, who suffered, died and rose again.",
+      "I believe in the Holy Spirit, the holy Church, the forgiveness of sins, the resurrection of the body and life everlasting. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-superstition",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Against Superstition",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "wisdom",
+      "anxiety"
+    ],
+    "note": "Pray this whenever a repeating number or a “sign” catches your attention: hand the moment to God instead of searching for its meaning.\n\nThe verses it echoes: Psalm 23:1-3.",
+    "segments": [
+      "Lord Jesus, guard me from superstition.",
+      "When I see repeating numbers or anything that looks like a sign, keep my heart calm.",
+      "Let me hand the moment to you instead of searching for its meaning.",
+      "I will not let numbers decide my relationships, my work, my money or my plans.",
+      "Guide me instead through your Word, through prayer and the sacraments, through a well-formed conscience and through the wise people you put in my life.",
+      "Where I have relied on these things, I am sorry, and I turn back to you.",
+      "Thank you that you lead me like a shepherd, not like a riddle I have to solve. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-paranormal",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Against Curiosity about the Occult",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "witchcraft",
+      "protection",
+      "grief"
+    ],
+    "note": "For curiosity that led toward tarot, fortune-tellers, psychics, ghost-hunting or contacting the dead.\n\nThe verses it stands on: Deuteronomy 18:10-12.",
+    "segments": [
+      "Father, you made the seen and the unseen world, and you rule over both.",
+      "Forgive me for the times my curiosity led me toward tarot, fortune-tellers, psychics, ghost-hunting or trying to reach the dead.",
+      "Guard my curiosity.",
+      "Help me notice when films, games, videos or conversations draw me toward the occult, and give me the freedom to switch them off.",
+      "You forbid us to seek the dead through mediums, and those who have died are in your hands.",
+      "When I miss someone who has died, comfort me yourself.",
+      "Teach me to bring every question about the future to you.",
+      "Let me find in Jesus everything I was looking for in those places. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-clean-break",
+    "lang": "en",
+    "type": "prayer",
+    "title": "A Clean Break and a New Start",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "newStart",
+      "witchcraft",
+      "holiness"
+    ],
+    "note": "Three steps: renounce, cut off whatever feeds the occult, then open yourself to the Holy Spirit. Name what you cut off in your own words, or make a copy of this prayer and write it in.\n\nThe verse it ends on is Psalm 22:3.",
+    "segments": [
+      "Lord Jesus, I renounce every occult practice I have taken part in, and I confess that you are the Lord of my life.",
+      "I cut myself off from everything that kept leading me back: books, films, apps, accounts and groups.",
+      "Give me the courage to unfollow, delete and walk away.",
+      "Holy Spirit, fill the space they leave.",
+      "Lead me to good friends, good books and good music, and to a community that worships you.",
+      "Teach me to praise you every day, because you are enthroned on the praises of your people. Amen."
+    ]
+  },
+  {
+    "key": "en.divination-identity",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Who I Am in Christ, Not in the Stars",
+    "splitMode": "sentence",
+    "tags": [
+      "Renouncing divination"
+    ],
+    "needs": [
+      "faith",
+      "witchcraft"
+    ],
+    "note": "After renouncing a lie, declare what God says is true; Jesus promised that the truth will set you free (John 8:32).\n\nEvery line rests on a verse, in order: John 1:12; Ephesians 1:4; Colossians 1:13-14; Romans 8:1; 2 Corinthians 5:17; Ephesians 2:10; Psalm 139:16; 1 Corinthians 6:19; Romans 8:37; Matthew 5:13-14; Romans 8:38-39; Matthew 28:20; John 8:36.",
+    "segments": [
+      "I am a child of God, not a product of the stars.",
+      "I was chosen in Christ before the world began, not assigned a destiny by a number.",
+      "I am rescued from the power of darkness and forgiven.",
+      "I am free from condemnation.",
+      "I am a new creation; the old has gone.",
+      "I am God's handiwork, made for the good works he prepared for me.",
+      "All my days were written in God's book, not in a horoscope.",
+      "I am a temple of the Holy Spirit.",
+      "I am more than a conqueror through Christ, who loves me.",
+      "I am the salt of the earth and the light of the world.",
+      "Nothing in all creation, no height or depth, can separate me from God's love.",
+      "I am never alone: Jesus is with me always.",
+      "I am free, because the Son has set me free.",
+      "In the name of Jesus. Amen."
+    ]
+  },
+  {
+    "key": "en.saint-michael",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Prayer to Saint Michael the Archangel",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "protection",
+      "warfare",
+      "traditional"
+    ],
+    "note": "A prayer of the Catholic Church from the end of the nineteenth century, prayed for protection against evil, in its traditional wording. It can close the part Filling and Protection of the set Renouncing Divination.",
+    "segments": [
+      "Saint Michael the Archangel, defend us in battle.",
+      "Be our protection against the wickedness and snares of the devil.",
+      "May God rebuke him, we humbly pray.",
+      "And do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl about the world seeking the ruin of souls. Amen."
+    ]
   }
 ]

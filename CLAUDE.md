@@ -78,7 +78,7 @@ npm run typecheck    # tsc -b
   script): `src/domain/text/sets.ts` (pure), `SetCard` in the library (`?sets=1`), `SetStrip` on the text page, *Next part*
   on the summary. The search box debounces (`SearchField debounceMs`, #145).
   A builtin may carry a `note` (read before praying, never spoken — verses with references, cautions; DECISIONS #132);
-  sentences hold no digits and no `[fill-ins]` (content tests). Library series: `*.life-*`, `*.stronghold-*`, `*.orthodox-*`; no preacher or series is named in a key, title, tag, note or sentence
+  sentences hold no digits and no `[fill-ins]` (content tests). Library series: `*.life-*`, `*.stronghold-*`, `*.orthodox-*`, `*.divination-*` (a set of ten + standalone, DECISIONS #169); no preacher or series is named in a key, title, tag, note or sentence
   (content test; the old library keys are renamed on upgrade and restore by `src/domain/backup/renamed.ts`, DECISIONS #134).
   Start-up awaits only `seedCore`; the library is written in the background (`seedLibraryInBackground`, small transactions)
   and `<html data-library="ready">` marks the end — e2e tests wait for it via `libraryReady`/`finishOnboarding`.

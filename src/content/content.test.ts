@@ -114,6 +114,16 @@ describe('builtin content', () => {
     expect(points.filter((def) => builtinSegments(def, 'n').length > 60).map((def) => def.key)).toEqual([])
   })
 
+  it('tags the prayers for renouncing divination, notes them, and walks the path in a set of ten (DECISIONS #169)', () => {
+    const series = BUILTIN_TEXTS.filter((def) => def.key.includes('.divination-'))
+    expect(series).toHaveLength(36)
+    const tag = (lang: string) => (lang === 'en' ? 'Renouncing divination' : 'Wyrzeczenie się wróżbiarstwa')
+    expect(series.filter((def) => !def.tags.includes(tag(def.lang)) || !def.note).map((def) => def.key)).toEqual([])
+    expect(series.filter((def) => def.set?.key === 'divination-renouncing')).toHaveLength(20)
+    // Fill-ins and the Catholic additions live in the notes; the prayers name no website, ministry or teacher (#134).
+    expect(series.filter((def) => /catholic answers|derek prince|unbound|neil anderson|modlitwa7|szum z nieba/i.test(JSON.stringify(def))).map((def) => def.key)).toEqual([])
+  })
+
   it('numbers the parts of every set 1 to n under one name, the same in both languages (DECISIONS #144)', () => {
     const problems: string[] = []
     const sets = new Map<string, LibraryTextDef['set'][]>()
@@ -130,7 +140,7 @@ describe('builtin content', () => {
       if (parts.length < 2 || parts.some((set) => set?.parts !== parts.length || set.title !== parts[0]?.title)) problems.push(`${key}: count or name`)
     }
     expect(problems).toEqual([])
-    expect(sets.size).toBe(46)
+    expect(sets.size).toBe(48)
   })
 
   it('holds no duplicates: one title per language, and no two texts sharing half their sentences (DECISIONS #130)', () => {
