@@ -1560,3 +1560,37 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
     - e2e: every project runs in the `UTC` time zone (as CI does), so the locale alone decides in tests about something
       else; the country tests set their own zone (`Europe/Warsaw` with `en-US`, `Europe/London` with `pl-PL`,
       `Europe/Berlin` with `de-DE`). The leaderboard test reads today's date in the browser, not in Node.
+
+## Prayers for renouncing divination (owner request, 2026-12-15)
+
+169. **Prayers for renouncing astrology, numerology and divination join the library in both languages**
+    (`*.divination-*`, tagged *Renouncing divination* / *Wyrzeczenie się wróżbiarstwa*, and `*.saint-michael`). The owner
+    wrote eighteen prayers in English, with a guide to praying them, and asked to adjust them to the library's rules in both
+    languages: 19 texts per language, 180 sentences each, the Polish translated sentence for sentence.
+    - **The path is a set** (#144): the first ten prayers — confession, astrology, numerology, tarot and fortune-telling,
+      predictions, Christ's lordship, filling and protection, family and home, removing objects, thanksgiving — are the ten
+      parts of *Renouncing Divination* / *Wyrzeczenie się wróżbiarstwa*, so the library shows one card, the text page the
+      path, and the summary offers *Next part*. The daily declaration and the seven other prayers (release, five steps,
+      renouncing evil by one's baptism, superstition, curiosity about the occult, a clean break, who I am in Christ) stand
+      alone under the same tag: each is complete in itself.
+    - **The Prayer to Saint Michael the Archangel is a text of its own**, untagged, in its traditional wording (needs
+      *Protection*, *Spiritual warfare*, *Traditional prayers*): the guide put it after prayer 7, whose note now points to it,
+      and on its own it can be pinned and prayed daily.
+    - **The library's rules, applied**: fill-ins (*[names]*, *[your name]*, *[dates, relationships, jobs, journeys]*,
+      *[horoscopes / numbers / readings]*) become general words, and the note says to name them or write them into a copy
+      (#132); rubrics (*Pause here*), the guide, Scripture references, the Catechism (CCC 2116) and the caution on
+      exorcism (canon 1172; CDF 1985) with *talk to a priest or pastor* move to notes — the first part's note carries the
+      guide; numbers leave the spoken text (the angel numbers *111*, *444* are in the note); a bulleted list becomes one
+      sentence per item; the five-steps prayer's step labels are not spoken (its note lists them); *Thank you.* joins the
+      sentence before it (3-word minimum). The Glory Be that ends the thanksgiving is one sentence, so it does not repeat
+      the core text (#130). The Catholic addition to the baptismal renunciation (*Mother of Jesus, pray for me …*) goes to
+      the note, as in #142. Isaiah 8:19 is turned into the speaker's own question; the line of Saint Ignatius of Antioch is
+      said as a declaration, its source in the note (the library already names saints, #138). US spelling (*armor*,
+      *Savior*).
+    - **No source is named** (#134): the guide's list of websites, the ministries, teachers and courses its prayers follow,
+      and the popes it named stay out; notes describe the steps instead (*in steps that many such prayers share*). A claim
+      the guide sourced to a magazine (a bishops' letter) is left out, as it could not be checked.
+    - **Polish**: the library's glossary (*wyrzekam się*, *w imię Jezusa*, #137), Polish book abbreviations and Polish
+      Psalm numbering in notes (Ps 22,4; Ps 31,16), the traditional Polish Saint Michael prayer. Gender-neutral wording
+      where it reads naturally (*moje serce szukało*, *decyzji podjętej według gwiazd*), m/f/n forms in eight sentences (#26).
+    - A content test holds the series (tagged, a note on each, the set of ten) and names no source. `SEED_VERSION` 22.
