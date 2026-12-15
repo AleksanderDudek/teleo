@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import { bootstrap } from '@/app/bootstrap'
 import { createAppRouter } from '@/app/router'
+import { detectLanguage, deviceHints } from '@/domain/language/detect'
 import { captureInstallPrompt } from '@/lib/install'
 import './index.css'
 
@@ -10,7 +11,7 @@ const container = document.getElementById('root')!
 
 function renderFatal(error: unknown) {
   console.error('[teleo] bootstrap failed', error)
-  const lang = navigator.language.toLowerCase().startsWith('pl') ? 'pl' : 'en'
+  const { lang } = detectLanguage(deviceHints())
   const message =
     lang === 'pl'
       ? 'Teleo nie może otworzyć lokalnej bazy danych. Przyczyną może być tryb prywatny lub zablokowane dane witryn.'

@@ -2,16 +2,16 @@ import { db, SCHEMA_VERSION } from '@/db/schema'
 import { appSettingsFrom, DEFAULT_GAME, DEFAULT_SETTINGS } from '@/db/defaults'
 import type { AppSettings, GameState, MetaState, SettingsRow } from '@/db/types'
 import { afterDismissal } from '@/domain/install/offer'
+import { detectLanguage, deviceHints, type LanguageHints } from '@/domain/language/detect'
 import type { Lang } from '@/domain/types'
 import { useSettingsStore, type SettingsSnapshot } from '@/stores/settings'
 
 export { DAILY_GOAL, DAY_START_HOURS, DEFAULT_GAME, DEFAULT_SETTINGS } from '@/db/defaults'
 export type { SettingsSnapshot } from '@/stores/settings'
 
-/** Preferred UI language from the browser: Polish if the user prefers it, English otherwise. */
-export function detectUiLang(languages: readonly string[] = globalThis.navigator?.languages ?? []): Lang {
-  const first = languages.find((l) => /^(pl|en)\b/i.test(l))
-  return first?.toLowerCase().startsWith('pl') ? 'pl' : 'en'
+/** The first start's language: Polish in Poland or for a Polish browser, English otherwise (DECISIONS #168). */
+export function detectUiLang(hints: LanguageHints = deviceHints()): Lang {
+  return detectLanguage(hints).lang
 }
 
 function snapshotFrom(rows: readonly SettingsRow[]): SettingsSnapshot {
