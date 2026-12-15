@@ -14,6 +14,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}/teleo/`,
     trace: 'on-first-retry',
+    // The first start's language follows the country, read from the time zone (DECISIONS #168): every machine runs
+    // the tests in the same neutral zone (CI's), so the locale alone decides; tests of the country set their own.
+    timezoneId: 'UTC',
   },
   projects: [
     { name: 'mobile-pl', use: { ...devices['Pixel 7'], locale: 'pl-PL' } },

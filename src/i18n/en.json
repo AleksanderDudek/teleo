@@ -563,6 +563,7 @@
     "step": "Step {{current}} of {{total}}",
     "welcomeTitle": "Speak it. Complete it.",
     "welcomeBody": "I am your Guardian. I’ll listen as you say your prayers and affirmations aloud, check every sentence and keep count — privately, on this device.",
+    "otherLanguage": "Prefer English? Choose “English” above.",
     "focusTitle": "What would you like to practise?",
     "focusPrayers": "Prayers",
     "focusPrayersBody": "Our Father, Glory Be, Psalm 23, Psalm 91",

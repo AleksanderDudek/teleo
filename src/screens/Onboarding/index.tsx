@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/Button'
 import { Chip } from '@/components/ui/Chip'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { Segmented } from '@/components/ui/Segmented'
+import { browserLang, deviceHints } from '@/domain/language/detect'
 import { COVERAGE_LADDER, evaluate } from '@/domain/matcher'
 import { SPEECH_LANG, type ContentFocus, type GrammaticalForm, type Lang } from '@/domain/types'
 import { useSpeechEngine } from '@/hooks/useSpeechEngine'
@@ -105,6 +106,8 @@ export default function Onboarding() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const app = useAppSettings()
+  // The browser's own language, when the app speaks it: in Poland the app opens in Polish whatever it is (#168).
+  const [browser] = useState(() => browserLang(deviceHints().languages))
   const [step, setStep] = useState(0)
   const [focus, setFocus] = useState<ContentFocus>(app.contentFocus)
   const [form, setForm] = useState<GrammaticalForm>(app.grammaticalForm)
@@ -122,7 +125,7 @@ export default function Onboarding() {
   }
 
   const steps: ReactNode[] = [
-    // 1 · welcome (the language comes from the browser; Settings can change it)
+    // 1 · welcome (the language comes from the country or the browser, DECISIONS #168; Settings can change it)
     <Fragment key="welcome">
       <Lead
         figure={
@@ -146,6 +149,12 @@ export default function Onboarding() {
           onChange={(uiLang) => void updateAppSettings({ uiLang })}
         />
       </div>
+      {/* Opened in Polish in Poland on a phone set to English (DECISIONS #168): the way back, in the phone's language. */}
+      {browser && browser !== app.uiLang && (
+        <p lang={browser} className="mt-2 text-center text-sm text-ink-soft">
+          {t('onboarding.otherLanguage', { lng: browser })}
+        </p>
+      )}
     </Fragment>,
     // 2 · the figure that stands for the user
     <Fragment key="character">

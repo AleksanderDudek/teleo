@@ -34,6 +34,45 @@ test.describe('onboarding', () => {
   })
 })
 
+test.describe('the first start’s language follows the country (DECISIONS #168)', () => {
+  test.describe('in Poland, on a phone set to English', () => {
+    test.use({ locale: 'en-US', timezoneId: 'Europe/Warsaw' })
+
+    test('opens in Polish and offers English in English', async ({ page }) => {
+      await installFakeSpeech(page)
+      await page.goto('./')
+      await expect(page.getByRole('heading', { name: 'Wypowiedz. Wypełnij.' })).toBeVisible()
+      await expect(page.getByRole('radio', { name: 'Polski' })).toBeChecked()
+      const hint = page.getByText('Prefer English? Choose “English” above.')
+      await expect(hint).toBeVisible()
+      await page.getByText('English', { exact: true }).click()
+      await expect(page.getByRole('heading', { name: 'Speak it. Complete it.' })).toBeVisible()
+      await expect(hint).toHaveCount(0)
+    })
+  })
+
+  test.describe('abroad, with a Polish browser', () => {
+    test.use({ locale: 'pl-PL', timezoneId: 'Europe/London' })
+
+    test('stays Polish', async ({ page }) => {
+      await installFakeSpeech(page)
+      await page.goto('./')
+      await expect(page.getByRole('heading', { name: 'Wypowiedz. Wypełnij.' })).toBeVisible()
+      await expect(page.getByText(/^(Prefer English|Wolisz polski)/)).toHaveCount(0)
+    })
+  })
+
+  test.describe('elsewhere, in a language the app does not speak', () => {
+    test.use({ locale: 'de-DE', timezoneId: 'Europe/Berlin' })
+
+    test('opens in English', async ({ page }) => {
+      await installFakeSpeech(page)
+      await page.goto('./')
+      await expect(page.getByRole('heading', { name: 'Speak it. Complete it.' })).toBeVisible()
+    })
+  })
+})
+
 test.describe('data', () => {
   test.use({ locale: 'pl-PL', acceptDownloads: true })
 

@@ -1542,3 +1542,21 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       the quiet lines come back. `prefers-reduced-motion` stills the motion (global rule), the words stay.
     - e2e: `finishOnboarding` switches the pop-ups off through Settings (tests about something else should not wait them
       out); `finishOnboarding(page, { celebrations: true })` keeps them, as the session test of this entry does.
+168. **The first start's language follows the country: Polish in Poland, whatever language the phone is set to**
+    (2026-12-15). Before, only the browser's language decided — and many Polish phones run in English, so people in
+    Poland met an English app. The owner asked for the language by the user's country.
+    - **The country is read on the device, never asked of a server**: the time zone (`Europe/Warsaw` is Poland's only
+      zone), else the region of a preferred locale (`en-PL`). An IP lookup would send every visitor's address to a third
+      party, need the network on a first start that may be offline, and break the app's promise (no backend, no
+      analytics, nothing leaves the device). `src/domain/language/detect.ts` (pure, tested): `detectLanguage`,
+      `countryOf`, `browserLang`, `deviceHints`.
+    - **The rule**: a country whose language the app speaks decides first (only Poland: English is the fallback anyway,
+      and mapping the UK or the US to English would turn Polish phones abroad English); then the browser's first
+      language the app speaks (Poles abroad stay Polish); then English.
+    - **The way back is on the first screen**: the welcome step's *Polski | English* switch stays, and when the app opened
+      in another language than the phone's, a line in the phone's language says so — *Prefer English? Choose “English”
+      above.* It applies to the first start only: a chosen language is never changed again (Settings changes it).
+    - The fatal "cannot open the database" message uses the same detection.
+    - e2e: every project runs in the `UTC` time zone (as CI does), so the locale alone decides in tests about something
+      else; the country tests set their own zone (`Europe/Warsaw` with `en-US`, `Europe/London` with `pl-PL`,
+      `Europe/Berlin` with `de-DE`). The leaderboard test reads today's date in the browser, not in Node.
