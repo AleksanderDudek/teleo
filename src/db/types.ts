@@ -322,6 +322,8 @@ export interface AppSettings {
   character: CharacterId
   /** Chime for every accepted sentence. */
   sounds: boolean
+  /** A pop-up for every achievement and new level, with confetti (DECISIONS #167). */
+  celebrations: boolean
   /** How sentences are checked: gentle (60 %, the default) or strict (90/80/70 %) — DECISIONS #133. */
   checking: Checking
   /** Name on shared cards and friends' leaderboards; empty = the character's name. */

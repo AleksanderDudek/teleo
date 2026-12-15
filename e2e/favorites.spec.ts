@@ -32,7 +32,7 @@ test('a starred prayer is listed among the favourites, and starred sentences mak
   await expect(page.getByRole('button', { name: 'Favourite sentence 2' })).toHaveAttribute('aria-pressed', 'false')
 
   // The favourites: a chip in the library, the starred prayer under it, and the way to the saved sentences.
-  await page.getByRole('link', { name: 'Back' }).click()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
   await page.getByRole('searchbox', { name: 'Search' }).fill('')
   // The cleared search reaches the address first: a chip pressed in the same instant would keep the old query.
   await expect(page).toHaveURL(/#\/library$/)

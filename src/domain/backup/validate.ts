@@ -202,6 +202,8 @@ const appSettings: Checker = objectFields([
   // Added in v1.2; older backups omit it and get the default on import.
   ['character', optional(enumOf(...CHARACTER_IDS))],
   ['sounds', optional(boolean_)],
+  // v1.9 (DECISIONS #167); older backups get the pop-ups on.
+  ['celebrations', optional(boolean_)],
   ['displayName', optional(string_)],
   // v1.8 (DECISIONS #133); older backups get the gentle default.
   ['checking', optional(enumOf(...CHECKINGS))],

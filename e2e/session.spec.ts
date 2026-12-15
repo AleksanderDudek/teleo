@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { closeFanfare, declineTour, finishOnboarding, installFakeSpeech, libraryReady } from './fakeSpeech.ts'
+import { closeFanfare, declineTour, finishOnboarding, installFakeSpeech, libraryReady, switchOffCelebrations } from './fakeSpeech.ts'
 
 /** Builds and starts a session with a repeated prayer: Our Father, then Glory Be ten times — 4 + 2 × 10 sentences. */
 async function startPrayers(page: Page) {
@@ -112,6 +112,42 @@ test.describe('live mode', () => {
     await expect(page.getByText('24/24')).toBeVisible()
   })
 
+  test('every achievement pops up: the microphone waits, listens again by itself, and the end’s pop up over the summary (DECISIONS #167)', async ({ page }, testInfo) => {
+    test.setTimeout(240_000)
+    await installFakeSpeech(page, { live: true, wordDelayMs: 25 })
+    await finishOnboarding(page, { celebrations: true })
+    await startPrayers(page)
+    await page.getByRole('button', { name: 'Mów' }).click()
+    await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
+    const started = () => page.evaluate(() => (window as unknown as { __fakeSpeech: { started: number } }).__fakeSpeech.started)
+
+    // The Lord's Prayer said in full (sentence 4) is the first achievement of this install.
+    const popup = page.getByTestId('achievement-celebration')
+    await expect(popup.getByRole('heading', { name: 'Na początku było Słowo' })).toBeVisible({ timeout: 60_000 })
+    await expect(popup.getByText('Ojcze nasz – wypowiedziany w całości')).toBeVisible()
+    await expect(popup.getByText(/^\+\d+ XP$/)).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('achievement.png') })
+    const startsDuring = await started()
+    // It moves on by itself, and the live recognition starts again: no tap anywhere.
+    await expect(popup).toHaveCount(0, { timeout: 30_000 })
+    await expect.poll(started).toBeGreaterThan(startsDuring)
+
+    // The rest of the session: the goal's fanfare and more pop-ups, each passed on with its button.
+    const onwards = page.getByRole('button', { name: /^(Amen, dalej|Dalej|Chwała Bogu!)$/ })
+    while (!/summary$/.test(page.url())) {
+      if (await onwards.isVisible()) await onwards.click().catch(() => {})
+      await page.waitForTimeout(200)
+    }
+    // The first finished session pops up over the summary.
+    await expect(popup.getByRole('heading', { name: 'Pierwszy krok' })).toBeVisible({ timeout: 10_000 })
+    await page.screenshot({ path: testInfo.outputPath('achievement-summary.png') })
+    while (await popup.isVisible()) {
+      await popup.getByRole('button').last().click().catch(() => {})
+      await page.waitForTimeout(100)
+    }
+    await expect(page.getByText('24/24')).toBeVisible()
+  })
+
   test('strict: a slipped sentence repeated at once counts as one failed and one accepted attempt', async ({ page }) => {
     test.setTimeout(180_000)
     await installFakeSpeech(page, { live: true, wordDelayMs: 25 })
@@ -173,6 +209,7 @@ test.describe('English', () => {
     await page.getByRole('button', { name: 'Skip' }).click()
     await libraryReady(page)
     await declineTour(page)
+    await switchOffCelebrations(page)
     await expect(page.getByText('Morning affirmations · 10 sentences')).toBeVisible()
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     await expect(page.getByTestId('segment-text')).toHaveText('I am calm and focused.')

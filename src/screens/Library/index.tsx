@@ -74,8 +74,21 @@ export default function Library() {
   const filtersBar = useRef<HTMLDivElement>(null)
   const results = useRef<HTMLElement>(null)
   useStickyExtra(filtersBar)
+  /**
+   * The filter as last written. The address changes at once, the screen a moment later (the router renders in a
+   * transition): a chip pressed in between — right after the search box was emptied — must build on what was written,
+   * not on the screen's older filter, or the old search comes back. Cleared once the screen catches up.
+   */
+  const written = useRef<URLSearchParams | null>(null)
+  useEffect(() => {
+    written.current = null
+  }, [params])
   // Replacing the entry: typing in the search box must not fill the history.
-  const update = (patch: Partial<LibraryFilter>) => setParams(libraryFilterParams({ ...filter, ...patch }), { replace: true })
+  const update = (patch: Partial<LibraryFilter>) => {
+    const next = libraryFilterParams({ ...readLibraryFilter(written.current ?? params), ...patch })
+    written.current = next
+    setParams(next, { replace: true })
+  }
 
   // Titles, what a text is prayed for (in this language), tags and words, folded once per data change, not per keystroke.
   const searchIndexes = useMemo(

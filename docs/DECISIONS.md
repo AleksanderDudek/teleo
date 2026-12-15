@@ -1516,3 +1516,29 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       *Share* and an icon-only *Download*; a film tile shows its poster dimmed with a progress bar while it is made,
       *Up next…* while waiting, *Try again* if it failed. Leaving the sheet stops the work in progress; WebM stays the
       fallback where MP4 encoding is missing.
+167. **Every achievement pops up at the moment it is earned: a medal, confetti, bells, a buzz, the XP and the next goal**
+    (2026-12-15). The player used to name unlocks in a quiet line (toasts would have covered the prayer); the owner asked
+    for a pop-up for each achievement that people enjoy. Now:
+    - **What it shows**: the medal springs in with a gleam and twinkling stars, confetti bursts in the medal's metal and
+      the palette, rays turn behind it; a kicker that grows with the tier (*Yes! A new achievement* … *Diamond! A
+      legendary achievement*), the name, the tier, what it took (the description), the quip, the XP counting up, and the
+      **next goal of the same kind** with a bar (`nextOnTrack`: the same metric and scope, the next threshold, never a
+      hidden one) — *Lazarus, Come Out! 3 of 4*. The value is the metric's real value at unlock (`value` on
+      `UnlockedAchievement`), so a jump past a rung measures right. A new level has a pop-up of its own with the Guardian,
+      unless a `level.*` achievement for that level is already in the batch.
+    - **The bigger the medal, the bigger the moment** (`CELEBRATION_STYLE`): bronze 4.5 s and 20 pieces of confetti up to
+      diamond 7 s and 60; a synthesized run of bells up the scale (three notes for bronze, nine for diamond, a sparkle
+      from gold up, no audio files) and a vibration pattern by tier. Sounds follow the *Sounds* switch.
+    - **Order**: the daily goal's fanfare first (#159), then the pop-ups — at most three, the biggest ones, shown from the
+      smallest up so the last is the peak — then the level. A run of sentence milestones folds into its highest rung; what
+      is left out is named on the last pop-up (*And 4 more – all waiting in the gallery*).
+    - **It never fights the prayer**: in the player the microphone pauses for the pop-ups as it does for the fanfare and
+      listen-first, and starts again by itself; each pop-up moves on by itself (a bar at the bottom shows when), on a tap
+      anywhere or on its button; Escape skips the rest. Hands-free sessions go on without a touch.
+    - **Everywhere, not only in the player**: what the end of a session unlocks (sessions, a Bible reading, a course
+      lesson — the summary's own) pops up over the summary, and what a new own prayer unlocks (`create.*`) over the
+      screen it was saved on — through `src/stores/celebrations.ts` and `CelebrationHost` in `Root`.
+    - **Can be switched off**: Settings → *Achievement pop-ups* (`celebrations`, on by default, optional in backups); off,
+      the quiet lines come back. `prefers-reduced-motion` stills the motion (global rule), the words stay.
+    - e2e: `finishOnboarding` switches the pop-ups off through Settings (tests about something else should not wait them
+      out); `finishOnboarding(page, { celebrations: true })` keeps them, as the session test of this entry does.

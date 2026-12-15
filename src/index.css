@@ -26,6 +26,98 @@
   --animate-spark: spark 0.9s var(--ease-soft) both;
   --animate-float-up: float-up 1.3s var(--ease-soft) both;
   --animate-sheet: sheet 0.35s var(--ease-soft) both;
+  /* The achievement pop-up (DECISIONS #167): the medal springs in, a gleam crosses it, confetti bursts out. */
+  --animate-medal-pop: medal-pop 0.95s var(--ease-soft) both;
+  --animate-shine: shine 1.3s ease-in-out 0.7s both;
+  --animate-confetti: confetti 1.4s cubic-bezier(0.15, 0.75, 0.35, 1) both;
+  --animate-twinkle: twinkle 1.8s ease-in-out infinite;
+  --animate-glow: glow 2.4s ease-in-out infinite;
+  --animate-countdown: countdown 5s linear both;
+  --animate-pop-in: pop-in 0.5s var(--ease-soft) both;
+
+  @keyframes medal-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.15) rotate(-35deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.18) rotate(8deg);
+    }
+    75% {
+      transform: scale(0.94) rotate(-3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shine {
+    from {
+      transform: translateX(-130%) skewX(-18deg);
+    }
+    to {
+      transform: translateX(230%) skewX(-18deg);
+    }
+  }
+  /* A piece of confetti: out to --dx / --dy, then falling a little and fading. */
+  @keyframes confetti {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.3) rotate(0deg);
+    }
+    8% {
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+      transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), calc(var(--dy) + 70px)) scale(0.85) rotate(calc(var(--rot) * 1.5));
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.3) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.92);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.06);
+    }
+  }
+  @keyframes countdown {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   /* A bottom sheet sliding up from the edge. */
   @keyframes sheet {

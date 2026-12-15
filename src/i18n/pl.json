@@ -560,6 +560,8 @@
     "character": "Postać",
     "sounds": "Efekty dźwiękowe",
     "soundsHint": "Delikatny złoty dzwonek po każdym wypowiedzianym zdaniu; pełniejszy po ukończeniu tekstu lub celu.",
+    "celebrations": "Okna osiągnięć",
+    "celebrationsHint": "Medal, konfetti i dźwięk przy każdym nowym osiągnięciu i poziomie. W modlitwie mikrofon czeka, aż okno zniknie.",
     "displayName": "Imię na udostępnianych kartach",
     "displayNameHint": "Znajomi zobaczą je na swojej tablicy. Puste = imię Twojej postaci.",
     "sectionInstall": "Teleo jako aplikacja",
@@ -1607,6 +1609,28 @@
     "goalReached": "Cel dzienny osiągnięty! +{{xp}} XP",
     "task": "Zadanie: dziś {{done}}/{{of}}",
     "more": "…i jeszcze {{n}}"
+  },
+  "celebration": {
+    "kicker": {
+      "bronze": "Jest! Nowe osiągnięcie",
+      "silver": "Srebro! Nowe osiągnięcie",
+      "gold": "Złoto! Wielkie osiągnięcie",
+      "platinum": "Platyna! Niezwykłe osiągnięcie",
+      "diamond": "Diament! Legendarne osiągnięcie"
+    },
+    "levelKicker": "Nowy poziom!",
+    "level": "Poziom {{level}}",
+    "levelBody": "Rośniesz w modlitwie. Tak trzymaj!",
+    "xp": "+{{xp}} XP",
+    "nextGoal": "Następny cel",
+    "nextProgress": "{{value, number}} z {{threshold, number}}",
+    "more_one": "I jeszcze {{count, number}} osiągnięcie – wszystkie czekają w galerii.",
+    "more_few": "I jeszcze {{count, number}} osiągnięcia – wszystkie czekają w galerii.",
+    "more_many": "I jeszcze {{count, number}} osiągnięć – wszystkie czekają w galerii.",
+    "more_other": "I jeszcze {{count, number}} osiągnięcia – wszystkie czekają w galerii.",
+    "next": "Dalej",
+    "close": "Chwała Bogu!",
+    "step": "{{n}} z {{of}}"
   },
   "memory": {
     "button": "Z pamięci",

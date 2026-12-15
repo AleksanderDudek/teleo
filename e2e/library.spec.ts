@@ -17,7 +17,7 @@ test('the library finds a prayer by need, and the filter survives opening it and
   // The text names what it is prayed for.
   await page.getByRole('link', { name: /Against Nightmares and Night Attacks/ }).click()
   await expect(page.getByRole('heading', { name: 'Prayed for' })).toBeVisible()
-  await page.getByRole('link', { name: 'Back' }).click()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(page).toHaveURL(/#\/library\?area=health&need=sleep$/)
   await expect(page.getByRole('button', { name: /^Sleep & nightmares/ })).toHaveAttribute('aria-pressed', 'true')
 
@@ -59,7 +59,7 @@ test('search takes words in any order, puts the best match first, and a text pag
   await related.getByRole('link', { name: divorcing }).click()
   await expect(page.getByRole('heading', { level: 1, name: divorcing })).toBeVisible()
   // The way back still leads to the search the first text was found by.
-  await page.getByRole('link', { name: 'Back' }).click()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(page).toHaveURL(/#\/library\?q=spouse\+spirit$/)
 })
 
@@ -147,8 +147,12 @@ test('once a prayer is said, the library lists the said and the not yet said apa
   await expect(page.getByRole('link', { name: /Glory Be/ })).toHaveCount(0)
   await page.getByRole('searchbox', { name: 'Search' }).fill('lord prayer')
   await expect(page).toHaveURL(/said=no/)
+  // The debounced search settles before a result is opened (a list still changing would move the link away).
+  await expect(page).toHaveURL(/said=no.*q=|q=.*said=no/)
   await page.getByRole('link', { name: /The Lord’s Prayer/ }).first().click()
-  await page.getByRole('link', { name: 'Back' }).click()
+  await expect(page).toHaveURL(/#\/library\/builtin/)
+  // Exact: a library title such as “Taking Back My Wealth” holds the word too.
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(said.getByRole('button', { name: /^Not said yet/ })).toHaveAttribute('aria-pressed', 'true')
 
   await page.getByRole('button', { name: 'Clear filters' }).click()

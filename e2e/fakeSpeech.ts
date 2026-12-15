@@ -100,14 +100,46 @@ export async function installFakeSpeech(page: Page, options: { live?: boolean; w
   }, { live: options.live ?? false, wordDelayMs: options.wordDelayMs ?? 40 })
 }
 
-/** Completes the onboarding (skips everything). */
-export async function finishOnboarding(page: Page, options: { keepInstallOffer?: boolean } = {}) {
+/**
+ * Completes the onboarding (skips everything). The achievement pop-ups (DECISIONS #167) are switched off unless asked
+ * for: they pause the microphone and cover the screen, and tests about something else should not wait them out.
+ */
+export async function finishOnboarding(page: Page, options: { keepInstallOffer?: boolean; celebrations?: boolean } = {}) {
   await page.goto('./')
   await page.getByRole('button', { name: /Zaczynamy|Get started|Pomiń|Skip/ }).first().click()
   await page.waitForURL(/#\/$/)
   await libraryReady(page)
   await declineTour(page, options)
+  if (!options.celebrations) await switchOffCelebrations(page)
 }
+
+/** Settings → *Achievement pop-ups* off, stored before the test goes on; back on Today. */
+export async function switchOffCelebrations(page: Page) {
+  await page.goto('./#/settings')
+  const popups = page.getByRole('switch', { name: /^(Okna osiągnięć|Achievement pop-ups)$/ })
+  await popups.click()
+  await expect(popups).toHaveAttribute('aria-checked', 'false')
+  await expect.poll(() => storedApp(page, 'celebrations')).toBe(false)
+  await page.goto('./#/')
+  await page.waitForURL(/#\/$/)
+}
+
+/** One field of the stored `app` settings row. */
+export const storedApp = (page: Page, field: string) =>
+  page.evaluate(
+    (name) =>
+      new Promise<unknown>((resolve) => {
+        const open = indexedDB.open('teleo')
+        open.onsuccess = () => {
+          const get = open.result.transaction('settings').objectStore('settings').get('app')
+          get.onsuccess = () => {
+            resolve((get.result as { value?: Record<string, unknown> } | undefined)?.value?.[name])
+            open.result.close()
+          }
+        }
+      }),
+    field,
+  )
 
 /**
  * After the setup Today invites to the guided tour (DECISIONS #127); tests about something else decline it — and

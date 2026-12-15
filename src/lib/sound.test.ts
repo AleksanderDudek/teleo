@@ -1,11 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fanfarePlan } from '@/domain/feedback/fanfare'
-import { playFanfare, preloadFanfare } from './sound'
+import { playAchievement, playFanfare, playLevelUp, preloadFanfare } from './sound'
 
 describe('fanfare playback without audio', () => {
   it('never throws and plays nothing when there is no AudioContext', async () => {
     expect(() => preloadFanfare(fanfarePlan(1))).not.toThrow()
     await expect(playFanfare(fanfarePlan(1))).resolves.toBeNull()
+  })
+
+  it('rings no medal and no level either, quietly (DECISIONS #167)', () => {
+    expect(() => playAchievement('diamond')).not.toThrow()
+    expect(() => playLevelUp()).not.toThrow()
   })
 })
 
