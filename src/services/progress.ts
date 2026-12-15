@@ -2,6 +2,7 @@ import { db } from '@/db/schema'
 import type { AchievementRow, DailyStats, GameState } from '@/db/types'
 import {
   ACHIEVEMENT_RULES,
+  achievementRule,
   buildGlobalMetrics,
   buildTextMetrics,
   evaluateAchievements,
@@ -10,9 +11,11 @@ import {
   type TextMetric,
 } from '@/domain/gamification'
 import { bibleMetrics } from '@/domain/bible/progress'
+import { celebrationQueue } from '@/domain/feedback/celebration'
 import { courseMetrics } from '@/domain/course/progress'
 import { dayKeyFor } from '@/domain/time/dayKey'
 import type { DayKey } from '@/domain/types'
+import { celebrate } from '@/stores/celebrations'
 import { useSettingsStore } from '@/stores/settings'
 import { readSettings } from './settings'
 
@@ -25,6 +28,8 @@ export interface UnlockedAchievement {
   textId?: string
   tier: AchievementRow['tier']
   xp: number
+  /** The metric's value when it unlocked: the pop-up measures the way to the next goal from it (DECISIONS #167). */
+  value?: number
 }
 
 export function emptyDailyStats(dayKey: DayKey): DailyStats {
@@ -89,7 +94,10 @@ export async function unlockAchievements(input: {
       unlockedKeys.add(unlock.key)
       game.totalXp += xp
       day.xp += xp
-      all.push({ ...unlock, xp })
+      const rule = achievementRule(unlock.ruleId)
+      const metrics = unlock.textId === undefined ? undefined : texts.find((text) => text.textId === unlock.textId)?.metrics
+      const value = rule?.scope === 'global' ? global[rule.metric] : rule && metrics ? metrics[rule.metric] : undefined
+      all.push(value === undefined ? { ...unlock, xp } : { ...unlock, xp, value })
     }
     // In bulk: a veteran's first evaluation after new rules can unlock hundreds of sentence milestones (DECISIONS #165).
     await db.achievements.bulkAdd(rows)
@@ -102,13 +110,17 @@ export async function unlockAchievements(input: {
 
 /**
  * Re-checks global achievements outside a practice event (e.g. `create.*` after
- * adding a text). Opens its own transaction.
+ * adding a text). Opens its own transaction; what unlocked pops up (DECISIONS #167).
  */
 export async function evaluateGlobalAchievements(now = Date.now()): Promise<UnlockedAchievement[]> {
-  const unlocked = await db.transaction('rw', PROGRESS_TABLES, async () => {
+  const { unlocked, levelUp } = await db.transaction('rw', PROGRESS_TABLES, async () => {
     const { app, game } = await readSettings()
-    return unlockAchievements({ game, dayKey: dayKeyFor(now, app.dayStartHour), now, textIds: [] })
+    const before = levelInfo(game.totalXp).level
+    const fresh = await unlockAchievements({ game, dayKey: dayKeyFor(now, app.dayStartHour), now, textIds: [] })
+    const after = levelInfo(game.totalXp).level
+    return { unlocked: fresh, levelUp: after > before ? { to: after } : undefined }
   })
   useSettingsStore.setState({ game: (await readSettings()).game })
+  celebrate(celebrationQueue({ unlocked, levelUp }))
   return unlocked
 }

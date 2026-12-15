@@ -111,7 +111,10 @@ npm run typecheck    # tsc -b
   sentence milestones `sentences.<n>` (track = every `totalSegments` rule) and Bible books `bible.book.<CODE>` are built in
   `achievements.ts` with pattern copy in `src/i18n/dynamic.ts`; keyed metrics `bibleBook.*`, `bibleGroup.*`, `coursePart.*`
   (course part lesson ids in `src/domain/course/parts.ts`); gallery `MilestoneCard` + `BibleShelf`; `collapseMilestones`
-  folds a run of rungs in the player and summary. Daily-goal fanfare: pure plan in
+  folds a run of rungs in the player and summary. Achievement pop-ups (DECISIONS #167): pure queue/style/sound/confetti in
+  `src/domain/feedback/celebration.ts`, UI `src/components/celebration/AchievementCelebration.tsx` (the player renders it
+  after the fanfare, microphone paused), elsewhere `celebrate()` → `src/stores/celebrations.ts` → `CelebrationHost` in `Root`;
+  setting `celebrations`; e2e `finishOnboarding` switches them off unless `{ celebrations: true }`. Daily-goal fanfare: pure plan in
   `src/domain/feedback/fanfare.ts`, playback in `src/lib/sound.ts`, overlay `src/screens/SessionPlayer/GoalFanfare.tsx`;
   sounds in `public/sounds/` are built by `npm run sounds` (`scripts/build-sounds.mjs`, public-domain Commons sources).
 - Reminders (DECISIONS #122): `src/domain/reminders/` (`times` — 1–3 fixed hours, `nudge` — what a notification

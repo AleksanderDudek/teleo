@@ -1,5 +1,7 @@
-import { chimeNotes, type ChimeKind } from '@/domain/feedback/chime'
+import { achievementNotes, levelUpNotes } from '@/domain/feedback/celebration'
+import { chimeNotes, type ChimeKind, type ChimeNote } from '@/domain/feedback/chime'
 import { FANFARE_TIMING, fanfareNotes, type FanfarePlan } from '@/domain/feedback/fanfare'
+import type { Tier } from '@/domain/types'
 
 let context: AudioContext | null = null
 
@@ -18,17 +20,14 @@ export function unlockAudio(): void {
   if (ctx?.state === 'suspended') void ctx.resume().catch(() => {})
 }
 
-/**
- * Plays a synthesized gold chime (no audio files: nothing to download or cache). Silent when the page is
- * hidden or audio is unavailable; never throws.
- */
-export function playChime(kind: ChimeKind, step = 0): void {
+/** Rings synthesized bells; silent when the page is hidden or audio is unavailable; never throws. */
+function ring(notes: readonly ChimeNote[]): void {
   try {
     const ctx = audio()
     if (!ctx || document.visibilityState === 'hidden') return
     if (ctx.state === 'suspended') void ctx.resume().catch(() => {})
     const start = ctx.currentTime + 0.01
-    for (const n of chimeNotes(kind, step)) {
+    for (const n of notes) {
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
       osc.type = 'sine'
@@ -45,6 +44,21 @@ export function playChime(kind: ChimeKind, step = 0): void {
   } catch {
     // Audio is a nicety; a failing AudioContext must never interrupt a prayer.
   }
+}
+
+/** Plays a synthesized gold chime (no audio files: nothing to download or cache). */
+export function playChime(kind: ChimeKind, step = 0): void {
+  ring(chimeNotes(kind, step))
+}
+
+/** The medal's run and chord, bigger for a bigger tier (DECISIONS #167). */
+export function playAchievement(tier: Tier): void {
+  ring(achievementNotes(tier))
+}
+
+/** A new level. */
+export function playLevelUp(): void {
+  ring(levelUpNotes())
 }
 
 /** Decoded clips by URL; a failed load is forgotten, so the next fanfare tries again. */

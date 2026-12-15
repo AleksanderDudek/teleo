@@ -170,6 +170,12 @@ export default function Settings() {
           </div>
           <Switch checked={app.listenFirst} onChange={(listenFirst) => set({ listenFirst })} label={t('settings.listenFirst')} description={t('settings.listenFirstHint')} />
           <Switch checked={app.sounds} onChange={(sounds) => set({ sounds })} label={t('settings.sounds')} description={t('settings.soundsHint')} />
+          <Switch
+            checked={app.celebrations}
+            onChange={(celebrations) => set({ celebrations })}
+            label={t('settings.celebrations')}
+            description={t('settings.celebrationsHint')}
+          />
         </Section>
 
         <Section id="reminders" title={t('settings.sectionReminders')}>

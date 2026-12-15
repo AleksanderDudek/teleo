@@ -9,14 +9,20 @@ export const MAX_UNLOCK_LINES = 3
 
 /**
  * One quiet line per thing a practice event unlocked (goal, freeze, achievements,
- * level). Shown inside the player instead of toasts, which would cover the text
- * mid-prayer; the summary lists everything again at the end.
+ * level), shown inside the player; the summary lists everything again at the end.
+ * With the achievement pop-ups on (DECISIONS #167) achievements and the level pop up
+ * instead, and only the rest stays a line.
  */
-export function celebrationLines(outcome: ProgressOutcome & { taskProgress?: TaskAdvance[] }, t: TFunction): string[] {
+export function celebrationLines(
+  outcome: ProgressOutcome & { taskProgress?: TaskAdvance[] },
+  t: TFunction,
+  { popups = false }: { popups?: boolean } = {},
+): string[] {
   const lines: string[] = []
   if (outcome.goalReached) lines.push(t('celebrate.goalReached', { xp: XP_RULES.dailyGoal }))
   if (outcome.freezeEarned) lines.push(t('celebrate.freezeEarned'))
   for (const task of outcome.taskProgress ?? []) lines.push(t('celebrate.task', { done: task.done, of: task.of }))
+  if (popups) return lines
   // A run of sentence milestones (a veteran's first sentence after an update) names only the highest (DECISIONS #165).
   const { items, folded } = collapseMilestones(outcome.unlocked)
   for (const unlock of items.slice(0, MAX_UNLOCK_LINES)) lines.push(`${t('celebrate.unlocked')}: ${achievementName(t, unlock.ruleId)}`)

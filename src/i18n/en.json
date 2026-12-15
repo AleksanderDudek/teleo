@@ -528,6 +528,8 @@
     "character": "Character",
     "sounds": "Sound effects",
     "soundsHint": "A soft gold chime for every sentence said; a fuller one for a finished text or goal.",
+    "celebrations": "Achievement pop-ups",
+    "celebrationsHint": "A medal, confetti and a sound for every new achievement and level. During a prayer the microphone waits until it closes.",
     "displayName": "Name on shared cards",
     "displayNameHint": "Friends see it on their leaderboard. Empty = your character's name.",
     "sectionInstall": "Teleo as an app",
@@ -1563,6 +1565,26 @@
     "goalReached": "Daily goal reached! +{{xp}} XP",
     "task": "Task: {{done}}/{{of}} today",
     "more": "…and {{n}} more"
+  },
+  "celebration": {
+    "kicker": {
+      "bronze": "Yes! A new achievement",
+      "silver": "Silver! A new achievement",
+      "gold": "Gold! A great achievement",
+      "platinum": "Platinum! A rare achievement",
+      "diamond": "Diamond! A legendary achievement"
+    },
+    "levelKicker": "New level!",
+    "level": "Level {{level}}",
+    "levelBody": "You are growing in prayer. Keep going!",
+    "xp": "+{{xp}} XP",
+    "nextGoal": "Next goal",
+    "nextProgress": "{{value, number}} of {{threshold, number}}",
+    "more_one": "And {{count, number}} more – all waiting in the gallery.",
+    "more_other": "And {{count, number}} more – all waiting in the gallery.",
+    "next": "Next",
+    "close": "Praise God!",
+    "step": "{{n}} of {{of}}"
   },
   "memory": {
     "button": "From memory",
