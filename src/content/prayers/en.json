@@ -14908,5 +14908,39 @@
       "May God rebuke him, we humbly pray.",
       "And do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl about the world seeking the ruin of souls. Amen."
     ]
+  },
+  {
+    "key": "en.psalms-150-121",
+    "lang": "en",
+    "type": "prayer",
+    "title": "Psalms 150 and 121",
+    "splitMode": "line",
+    "tags": [
+      "scripture",
+      "KJV",
+      "psalm"
+    ],
+    "needs": [
+      "scripture",
+      "thanksgiving",
+      "protection"
+    ],
+    "note": "Two psalms prayed as one: first Psalm 150, praise with every instrument and every breath, then Psalm 121, trust in the Lord who keeps you and never sleeps. King James Version. The heading of Psalm 121, “A Song of degrees”, is not spoken.",
+    "segments": [
+      "Praise ye the LORD. Praise God in his sanctuary: praise him in the firmament of his power.",
+      "Praise him for his mighty acts: praise him according to his excellent greatness.",
+      "Praise him with the sound of the trumpet: praise him with the psaltery and harp.",
+      "Praise him with the timbrel and dance: praise him with stringed instruments and organs.",
+      "Praise him upon the loud cymbals: praise him upon the high sounding cymbals.",
+      "Let every thing that hath breath praise the LORD. Praise ye the LORD.",
+      "I will lift up mine eyes unto the hills, from whence cometh my help.",
+      "My help cometh from the LORD, which made heaven and earth.",
+      "He will not suffer thy foot to be moved: he that keepeth thee will not slumber.",
+      "Behold, he that keepeth Israel shall neither slumber nor sleep.",
+      "The LORD is thy keeper: the LORD is thy shade upon thy right hand.",
+      "The sun shall not smite thee by day, nor the moon by night.",
+      "The LORD shall preserve thee from all evil: he shall preserve thy soul.",
+      "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore."
+    ]
   }
 ]

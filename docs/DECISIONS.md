@@ -1594,3 +1594,10 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       Psalm numbering in notes (Ps 22,4; Ps 31,16), the traditional Polish Saint Michael prayer. Gender-neutral wording
       where it reads naturally (*moje serce szukało*, *decyzji podjętej według gwiazd*), m/f/n forms in eight sentences (#26).
     - A content test holds the series (tagged, a note on each, the set of ten) and names no source. `SEED_VERSION` 22.
+
+## Psalms 150 and 121 as one prayer (owner request, 2026-12-23)
+
+170. **`*.psalms-150-121`**: one library text per language, Psalm 150 then Psalm 121, fourteen lines (a verse each, line
+    mode like the other psalms). English: KJV, with *LORD* as in the core psalms; Polish: UBG, the translation the course
+    quotes (#164), verbatim. The heading of Psalm 121 (*A Song of degrees* / *Pieśń stopni*) is in the note, not spoken.
+    `SEED_VERSION` 23.
