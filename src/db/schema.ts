@@ -6,6 +6,7 @@ import type {
   AchievementRow,
   Attempt,
   BibleReadingRow,
+  CloudBackupRow,
   CourseLessonRow,
   FriendRow,
   DailyStats,
@@ -25,7 +26,7 @@ import type {
 } from './types'
 
 export { DB_NAME } from './name'
-export const SCHEMA_VERSION = 10
+export const SCHEMA_VERSION = 11
 
 /** Tables added after version 6, whose upgrade walks every table there was then. */
 const LATER_THAN_V6: ReadonlySet<string> = new Set(['recitations', 'favorites', 'savedSentences', 'courseLessons'])
@@ -48,6 +49,7 @@ export class TeleoDB extends Dexie {
   declare bibleReadings: EntityTable<BibleReadingRow, 'readingId'>
   declare friends: EntityTable<FriendRow, 'id'>
   declare restorePoints: EntityTable<RestorePointRow, 'key'>
+  declare cloudBackup: EntityTable<CloudBackupRow, 'key'>
   declare tasks: EntityTable<TaskRow, 'id'>
   declare taskLog: EntityTable<TaskLogRow, 'id'>
   declare recitations: EntityTable<RecitationRow, 'id'>
@@ -154,12 +156,16 @@ export class TeleoDB extends Dexie {
     this.version(10).stores({
       courseLessons: 'id, lang, dayKey',
     })
+    // v1.12: the switched-on cloud copy of this device (DECISIONS #172; new table only, never exported).
+    this.version(11).stores({
+      cloudBackup: 'key',
+    })
   }
 }
 
 export const db = new TeleoDB()
 
-/** Every table, in export/import order (`restorePoints` is local only: never exported). */
+/** Every table, in export/import order (`restorePoints` and `cloudBackup` are local only: never exported). */
 export const ALL_TABLES = [
   'texts',
   'segments',

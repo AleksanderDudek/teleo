@@ -11,7 +11,9 @@ import { cn } from '@/lib/cn'
 import { deviceSummary, readRestorePoint, requestPersistentStorage, storageStatus, switchToRestorePoint, wipeAllData, type StorageStatus } from '@/services/backup'
 import { useSettingsStore } from '@/stores/settings'
 import { toast } from '@/stores/ui'
+import { cloudAvailable } from '@/config/google'
 import { BackupCard } from './BackupCard'
+import { CloudCard } from './CloudCard'
 import { formatBytes } from './format'
 import { RestoreCard } from './RestoreCard'
 import { restartApp } from './restart'
@@ -108,6 +110,12 @@ export default function Data() {
         <Section id="backup" title={t('data.backupTitle')} icon="cloud-arrow-up" framed>
           <BackupCard lastBackupAt={meta.lastBackupAt} />
         </Section>
+
+        {cloudAvailable && (
+          <Section id="cloud" title={t('data.cloud.title')} icon="lock-simple">
+            <CloudCard device={device} />
+          </Section>
+        )}
 
         <Section id="restore" title={t('data.restoreTitle')} icon="upload-simple">
           <RestoreCard device={device} />

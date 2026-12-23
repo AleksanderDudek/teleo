@@ -74,7 +74,7 @@
       <section lang="pl">
         <p class="rubric">Polityka prywatności</p>
         <h1>Teleo – modlitwy i afirmacje</h1>
-        <p>Obowiązuje od 25 września 2026 r.</p>
+        <p>Obowiązuje od 23 grudnia 2026 r.</p>
 
         <h2>W skrócie</h2>
         <p>
@@ -86,7 +86,7 @@
         <h2>Dane szczególnej kategorii (RODO art. 9)</h2>
         <p>
           Informacje o praktykach religijnych należą do szczególnej kategorii danych osobowych. Ponieważ Teleo działa w modelu
-          „local-first”, dane te nie opuszczają Twojego urządzenia za pośrednictwem aplikacji i nie są przetwarzane przez jej twórcę.
+          „local-first”, dane te nie opuszczają Twojego urządzenia za pośrednictwem aplikacji – chyba że włączysz kopię na własnym Dysku Google (niżej), zawsze zaszyfrowaną – i nie są przetwarzane przez jej twórcę.
         </p>
 
         <h2>Rozpoznawanie mowy</h2>
@@ -112,9 +112,20 @@
         <p>
           W Ustawieniach → „Twoje dane” możesz utworzyć pełną kopię danych w pliku JSON, przywrócić ją oraz usunąć wszystkie dane
           z urządzenia. Plik kopii zawiera Twoje teksty i historię. Ty decydujesz, gdzie go zapiszesz (np. w Plikach, iCloud, na Dysku
-          Google lub w e-mailu) – Teleo niczego nie wysyła. Kopię możesz zabezpieczyć hasłem (szyfrowanie AES-256 w przeglądarce); bez
+          Google lub w e-mailu) – samego pliku Teleo nigdzie nie wysyła. Kopię możesz zabezpieczyć hasłem (szyfrowanie AES-256 w przeglądarce); bez
           hasła nie da się jej odczytać ani odzyskać. Przy przywracaniu dane sprzed przywrócenia zostają na urządzeniu (jako druga wersja,
           między którymi możesz się przełączyć), aż do usunięcia wszystkich danych. Usunięcie danych przeglądarki dla tej witryny również usuwa wszystkie dane Teleo.
+        </p>
+
+        <h2>Kopia na Dysku Google (opcjonalna)</h2>
+        <p>
+          Domyślnie wyłączona. Gdy ją włączysz, Teleo zapisuje kopie danych w ukrytym folderze aplikacji na <strong>Twoim</strong> Dysku
+          Google. Każda kopia jest przed wysłaniem szyfrowana na Twoim urządzeniu (AES-256) hasłem, które ustawiasz –
+          <strong>ani Google, ani twórca Teleo nie zna hasła i nie odczyta treści</strong>; bez hasła kopii nie da się odzyskać. Google widzi,
+          że korzystasz z Teleo, oraz czas i rozmiar kopii, i przetwarza dane logowania zgodnie z własną polityką prywatności. Teleo prosi
+          tylko o dostęp do własnego folderu, nie widzi innych plików, a adres e-mail konta zapamiętuje wyłącznie na tym urządzeniu.
+          Połączenie z Google następuje dopiero, gdy sięgniesz po tę funkcję. Kopię wyłączysz i usuniesz z Dysku w „Twoje dane”, a dostęp
+          cofniesz na stronie <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">połączeń konta Google</a>.
         </p>
 
         <h2>Udostępnianie i tablica znajomych</h2>
@@ -130,7 +141,7 @@
         <p>
           Teleo nie używa plików cookie ani narzędzi śledzących. Aplikacja jest plikami statycznymi hostowanymi w GitHub Pages;
           GitHub może rejestrować techniczne dane o żądaniach (np. adres IP) zgodnie z własną polityką. Poza rozpoznawaniem mowy i
-          pobraniem modelu Whisper na Twoje żądanie (patrz wyżej) aplikacja nie łączy się z innymi serwerami. Teksty Biblii są
+          pobraniem modelu Whisper na Twoje żądanie i kopią na Dysku Google, jeśli ją włączysz (patrz wyżej), aplikacja nie łączy się z innymi serwerami. Teksty Biblii są
           pobierane z tej samej witryny (GitHub Pages) dopiero przy pierwszym czytaniu danej księgi. Przycisk „Postaw kawę”
           otwiera w nowej karcie zewnętrzny serwis buycoffee.to (w angielskiej wersji aplikacji: buymeacoffee.com), który ma własną
           politykę prywatności.
@@ -148,7 +159,7 @@
       <section id="en" lang="en">
         <p class="rubric">Privacy policy</p>
         <h1>Teleo – prayers &amp; affirmations</h1>
-        <p>Effective 25 September 2026.</p>
+        <p>Effective 23 December 2026.</p>
 
         <h2>In short</h2>
         <p>
@@ -160,7 +171,7 @@
         <h2>Sensitive data</h2>
         <p>
           Information about religious practice is a special category of personal data under the EU GDPR (Art. 9). Because Teleo is
-          local-first, this data does not leave your device through the app and is not processed by its developer.
+          local-first, this data does not leave your device through the app — unless you turn on the backup to your own Google Drive (below), always encrypted — and is not processed by its developer.
         </p>
 
         <h2>Speech recognition</h2>
@@ -185,9 +196,20 @@
         <p>
           In Settings → “Your data” you can create a complete copy of your data as a JSON file, restore it, and delete all data from
           the device. The backup file contains your texts and history. You decide where it goes (e.g. Files, iCloud, Google Drive or
-          e-mail) — Teleo sends nothing anywhere. A backup can be sealed with a password (AES-256 encryption in the browser); without
+          e-mail) — Teleo does not send the file anywhere itself. A backup can be sealed with a password (AES-256 encryption in the browser); without
           the password it can neither be read nor recovered. When you restore a backup, the data it replaces stays on the device (as a second
           version you can switch back to) until you delete all data. Clearing the browser’s site data also deletes all Teleo data.
+        </p>
+
+        <h2>Google Drive backup (optional)</h2>
+        <p>
+          Off by default. When you turn it on, Teleo saves copies of your data in the app’s hidden folder on <strong>your own</strong> Google
+          Drive. Each copy is encrypted on your device (AES-256) with a password you set before it is sent —
+          <strong>neither Google nor the developer knows the password or can read the contents</strong>; without it a copy cannot be recovered.
+          Google sees that you use Teleo and the time and size of the copies, and handles the sign-in under its own privacy policy. Teleo
+          asks only for its own folder, cannot see your other files, and remembers the account’s e-mail address on this device only. Google
+          is contacted only once you turn to this feature. You can turn it off and delete the copies in “Your data”, and withdraw access on
+          your <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">Google Account’s connections</a> page.
         </p>
 
         <h2>Sharing and the friends’ leaderboard</h2>
@@ -201,8 +223,8 @@
         <h2>Cookies, tracking, network</h2>
         <p>
           Teleo uses no cookies and no trackers. The app is static files hosted on GitHub Pages; GitHub may log technical request data
-          (such as IP addresses) under its own policy. Apart from speech recognition and the Whisper model download you ask for (see
-          above) the app connects to no other servers. Bible texts are downloaded from the same site (GitHub Pages) the first time you
+          (such as IP addresses) under its own policy. Apart from speech recognition and the Whisper model download you ask for, and the
+          Google Drive backup if you turn it on (see above), the app connects to no other servers. Bible texts are downloaded from the same site (GitHub Pages) the first time you
           read a book. The “Buy a coffee” button opens the external buymeacoffee.com site (buycoffee.to in the Polish version of the app) in a new tab, under its own privacy policy.
         </p>
 

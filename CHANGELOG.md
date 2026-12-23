@@ -6,6 +6,12 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Backup to your own Google Drive** (optional, free, off by default). Copies are encrypted on the phone with your
+  password before they leave it. While you are signed in to Google they follow your sessions by themselves; otherwise
+  Today offers one tap. The newest copies and one from each earlier month are kept.
+- **“I have a backup” on the first screen**: a new phone, or a browser that lost its data, gets everything back from a
+  file or from Google Drive before any setup.
+- **Psalms 150 and 121 as one prayer**, in English (KJV) and Polish (UBG).
 - **A course: *Biblical Truths of God*** (*Biblijne Prawdy Boże*). 85 short lessons in nine parts, from the new
   birth to a life of grace: read for two or three minutes, then pray for two or three — aloud, sentence by sentence,
   checked like any prayer. It starts with the sinner's prayer and a school of prayer, then walks through a prepared
@@ -97,6 +103,8 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Changed
 
+- **Earlier backup reminders**: the first after three days, then weekly (was monthly), and a warning on Today when the
+  browser does not promise to keep the data.
 - **One clear next step on every screen.** Only one button is lit where you are: *Say it now* on a prayer's page,
   *Resume* or the first *Start* among sessions, the first task still due. The rest stay one quiet tap away.
 - **A prayer's page reads top to bottom.** *Say it now* spans the width, with *From memory*, *Daily task*, *Share*

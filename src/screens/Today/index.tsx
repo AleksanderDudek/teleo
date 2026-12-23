@@ -9,7 +9,7 @@ import { ShareDayButton } from '@/components/share/ShareDayButton'
 import { sharedMinutes } from '@/components/share/shareText'
 import { Icon } from '@/components/icons/Icon'
 import { InstallChip, InstallOffer } from '@/components/install/InstallSheet'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -24,15 +24,14 @@ import { useTodayTasks } from '@/hooks/useTasks'
 import { useToday } from '@/hooks/useToday'
 import { TaskCard } from '@/screens/Tasks/TaskCard'
 import { resumeRun, SessionError, startRun } from '@/services/sessions'
-import { updateGameState, updateMeta } from '@/services/settings'
+import { updateGameState } from '@/services/settings'
 import { useSettingsStore } from '@/stores/settings'
 import { toast } from '@/stores/ui'
 import { cn } from '@/lib/cn'
+import { BackupNotice } from './BackupNotice'
 import { BibleCard } from '@/screens/Bible/BibleCard'
 import { CourseCard } from '@/screens/Course/CourseCard'
 import { useBibleShare } from '@/screens/Bible/useBible'
-
-const BACKUP_EVERY_MS = 30 * 86_400_000
 
 function greetingKey(hour: number) {
   if (hour >= 4 && hour < 11) return 'today.greetingMorning' as const
@@ -57,9 +56,6 @@ export default function Today() {
   const left = Math.max(0, app.dailyGoal - done)
   const streakGoal = nextStreakGoal(data.streak.current, ACHIEVEMENT_RULES)
   const date = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' }).format(dayKeyToLocalDate(data.today))
-  const lastBackup = meta.lastBackupAt ?? meta.installedAt
-  const showBackup =
-    data.hasActivity && now - lastBackup > BACKUP_EVERY_MS && now - (meta.backupReminderSnoozedAt ?? 0) > BACKUP_EVERY_MS
   const tourPending = shouldOfferTour({ onboardingCompleted: app.onboardingCompleted, tourVersion: meta.tourVersion, pathname: '/' })
 
   // Start follows what the person set up: an unfinished run, then a task still due today, then their session
@@ -317,20 +313,7 @@ export default function Today() {
         <BibleCard className="mt-6" />
       )}
 
-      {showBackup && (
-        <Card className="mt-6 border-gold/50">
-          <p className="font-serif text-xl font-semibold">{t('today.backupTitle')}</p>
-          <p className="mt-1 text-sm text-ink-soft">{t('today.backupBody')}</p>
-          <div className="mt-3 flex gap-2">
-            <ButtonLink size="sm" to="/settings/data">
-              {t('today.backupAction')}
-            </ButtonLink>
-            <Button size="sm" variant="ghost" onClick={() => void updateMeta({ backupReminderSnoozedAt: Date.now() })}>
-              {t('today.later')}
-            </Button>
-          </div>
-        </Card>
-      )}
+      <BackupNotice now={now} hasActivity={data.hasActivity} />
 
       {pinned.length > 0 && (
         <section className="mt-8">

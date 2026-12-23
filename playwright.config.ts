@@ -30,5 +30,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}/teleo/`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    // Shows the Drive backup (DECISIONS #172); Google itself is faked in the tests.
+    env: { VITE_GOOGLE_CLIENT_ID: 'e2e.apps.googleusercontent.com' },
   },
 })

@@ -88,7 +88,7 @@ export const seedLibraryInBackground = () => seedLibrary(Date.now(), { delayMs: 
  */
 export async function seedLibrary(now = Date.now(), { delayMs = 0, pauseMs = 0 } = {}): Promise<void> {
   await pause(delayMs)
-  const { app } = await readSettings()
+  const { app, meta } = await readSettings()
   const own = (def: BuiltinTextDef) => (def.lang === app.uiLang ? 0 : 1)
   // Loaded before the transactions: awaiting a dynamic import inside one would let it commit early.
   const defs = (await loadLibraryTexts()).sort((a, b) => own(a) - own(b))
@@ -100,7 +100,11 @@ export async function seedLibrary(now = Date.now(), { delayMs = 0, pauseMs = 0 }
       await writeBuiltinTexts(defs.slice(start, start + LIBRARY_CHUNK), app, now)
     })
   }
-  await updateMeta({ seedVersion: SEED_VERSION })
+  // A backup restored meanwhile (possible from the first screen, DECISIONS #171) replaced the rows: its own content
+  // version stands, and the next start brings it up to date.
+  await db.transaction('rw', db.settings, async () => {
+    if ((await readSettings()).meta.installedAt === meta.installedAt) await updateMeta({ seedVersion: SEED_VERSION })
+  })
 }
 
 /** Writes builtin text rows and their segments. Must run inside a transaction covering {@link SEGMENT_EDIT_TABLES}. */

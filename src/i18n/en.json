@@ -69,9 +69,6 @@
     "dailyStart": "Start the session of the day",
     "freezeNotice_one": "Your streak is safe — we used a streak freeze for {{days}}.",
     "freezeNotice_other": "Your streak is safe — we used {{count}} streak freezes ({{days}}).",
-    "backupTitle": "Time for a backup",
-    "backupBody": "Everything lives only on this device. Export a copy every month so nothing gets lost.",
-    "backupAction": "Export backup",
     "later": "Later",
     "nothingToStart": "Add a text or a session to begin.",
     "yourCharacter": "Your character: {{name}}",
@@ -91,7 +88,22 @@
     "continueSaid": "{{said}} of {{parts}} parts said",
     "friendsHeading": "With friends this week",
     "streakGoal_one": "Next goal: {{days}} days in a row, {{count}} more day",
-    "streakGoal_other": "Next goal: {{days}} days in a row, {{count}} more days"
+    "streakGoal_other": "Next goal: {{days}} days in a row, {{count}} more days",
+    "backup": {
+      "action": "Make a backup",
+      "cloud": {
+        "title": "Save today’s progress",
+        "body": "The copy on Google Drive is older than your data. One tap brings it up to date."
+      },
+      "unprotected": {
+        "title": "The browser may delete your data",
+        "body": "This browser does not promise to keep it, and you have no fresh backup. Make one, and install Teleo on your Home Screen."
+      },
+      "due": {
+        "title": "Time for a backup",
+        "body": "Your prayers and history live only on this device. Make a backup once a week so nothing gets lost."
+      }
+    }
   },
   "library": {
     "rubric": "Prayers · affirmations · texts",
@@ -485,13 +497,13 @@
     "reminderTaskTitle": "Teleo: {{title}} · {{count}}×",
     "reminderTaskBody": "Daily task: say it {{count}} times a day until {{date}}.",
     "sectionBackup": "Backup",
-    "backupHint": "All data lives only on this device. A backup keeps it safe and lets you move it.",
+    "backupHint": "The data lives only on this device until you make a backup. A backup keeps it safe and lets you move it.",
     "lastBackup": "Last backup: {{date}}",
     "neverBackedUp": "No backup yet.",
     "dataLink": "Your data: backup, restore, delete",
     "openData": "Backup and restore",
     "sectionPrivacy": "Privacy & data",
-    "privacyHint": "No account, no server, no tracking. Your texts and history stay in this browser.",
+    "privacyHint": "No account, no server, no tracking. Your texts and history stay in this browser unless you turn on the encrypted backup to your own Google Drive.",
     "sectionAbout": "About",
     "about": "Teleo {{version}} — free and open, runs entirely in your browser.",
     "specLink": "How Teleo works",
@@ -589,7 +601,8 @@
     "characterGuide": "Choose the figure that stands for you. You can change it any time.",
     "focusGuide": "What would you like to practise? I’ll prepare your library.",
     "begin": "Begin",
-    "goalLater": "You can change it any time in Settings."
+    "goalLater": "You can change it any time in Settings.",
+    "haveBackup": "I have a backup — restore it"
   },
   "textTypes": {
     "affirmation": "Affirmation",
@@ -1902,7 +1915,7 @@
   "data": {
     "rubric": "Settings",
     "title": "Your data",
-    "lead": "Everything you do in Teleo is stored only in this browser on this device — no account, no server. A backup is a file you keep somewhere else and can restore on any device.",
+    "lead": "Everything you do in Teleo is stored in this browser on this device — no account, no Teleo server. A backup, in a file or on your own Google Drive, brings the data back on any device.",
     "deviceTitle": "On this device",
     "stats": {
       "sentences": "Sentences said",
@@ -1989,6 +2002,43 @@
       "invalidShape": "The backup is damaged and cannot be restored. Nothing was changed.",
       "wrongPassword": "Wrong password (or the file was changed).",
       "noRestorePoint": "There is no earlier data to bring back."
+    },
+    "cloud": {
+      "title": "Google Drive backup",
+      "hint": "A copy on your own Google Drive survives a new phone and a cleared browser. Teleo encrypts it on this device with your password — neither Google nor Teleo’s author can read it. It costs nothing and uses space on your Drive.",
+      "restoreHint": "Sign in to the Google account that holds the backup. You will also need the backup’s password.",
+      "open": "Turn on Drive backup",
+      "find": "Look on Google Drive",
+      "consent": "Google’s sign-in window will open. Teleo asks only for its own hidden folder — it cannot see your files.",
+      "signIn": "Sign in to Google",
+      "working": "One moment…",
+      "copies": "Copies on Drive",
+      "noCopies": "There is no Teleo backup on this account yet.",
+      "found": "This account already holds backups. On a new phone, or if your data disappeared, restore one of them first.",
+      "restore": "Restore",
+      "restoreOf": "Restore the backup of {{date}}",
+      "setPassword": "Set a password for the backup",
+      "enable": "Turn on and back up",
+      "enabled": "Google Drive backup is on",
+      "how": "While you are signed in, copies are saved by themselves after your sessions. When the Google sign-in ends, Today reminds you — one tap is enough.",
+      "backUpNow": "Back up now",
+      "show": "Show copies",
+      "disable": "Turn off",
+      "disableTitle": "Turn off the Drive backup?",
+      "disableBody": "The data on this device stays. You can keep the copies on Drive for later or delete them.",
+      "disableKeep": "Turn off, keep copies",
+      "disableDelete": "Turn off and delete copies",
+      "disabled": "Drive backup is off",
+      "disabledDeleted": "Backup is off and the copies are deleted from Drive",
+      "errors": {
+        "offline": "Google cannot be reached. Check the connection and try again.",
+        "popupBlocked": "The browser blocked the sign-in window. Allow pop-ups and try again.",
+        "cancelled": "Sign-in cancelled — nothing changed.",
+        "denied": "Without access to Teleo’s folder the backup cannot be saved.",
+        "signInNeeded": "The Google sign-in has ended. Tap again to sign in.",
+        "driveFull": "There is no space left on Google Drive.",
+        "failed": "Google Drive did not answer properly. Try again later."
+      }
     }
   },
   "tasks": {
@@ -2421,5 +2471,10 @@
       "9": "The microphone rests; the heart sings.",
       "10": "Today's goal: done. Tomorrow's is already waiting with coffee."
     }
+  },
+  "restore": {
+    "title": "Restore your data",
+    "lead": "Your prayers, history, streak and points come back from your backup. Then you can go straight on.",
+    "fileTitle": "From a file"
   }
 }

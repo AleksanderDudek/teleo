@@ -1,6 +1,6 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Character } from '@/components/brand/Character'
 import { CharacterPicker } from '@/components/brand/CharacterPicker'
 import { Guardian, type GuardianMood } from '@/components/brand/Guardian'
@@ -155,6 +155,12 @@ export default function Onboarding() {
           {t('onboarding.otherLanguage', { lng: browser })}
         </p>
       )}
+      {/* A new phone, or a browser that deleted the data: the way back comes before setting anything up (DECISIONS #171). */}
+      <p className="mt-3 text-center">
+        <Link to="/restore" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+          {t('onboarding.haveBackup')}
+        </Link>
+      </p>
     </Fragment>,
     // 2 · the figure that stands for the user
     <Fragment key="character">

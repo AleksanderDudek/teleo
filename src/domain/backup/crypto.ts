@@ -15,7 +15,8 @@ const SALT_BYTES = 16
 const IV_BYTES = 12
 
 export interface EncryptedPayload {
-  v: 1
+  /** 2 = the JSON was gzipped before it was sealed (cloud copies, DECISIONS #172); 1 = plain JSON (files). */
+  v: 1 | 2
   kdf: 'PBKDF2-SHA-256'
   cipher: 'AES-256-GCM'
   iterations: number
@@ -23,7 +24,7 @@ export interface EncryptedPayload {
   salt: string
   /** Base64 (the GCM nonce). */
   iv: string
-  /** Base64 ciphertext of the plain backup file's JSON, tag included. */
+  /** Base64 ciphertext of the backup file's JSON (gzipped in v 2), tag included. */
   data: string
 }
 
@@ -76,19 +77,50 @@ async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>, iterat
   return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, material, { name: 'AES-GCM', length: 256 }, false, [usage])
 }
 
-export async function encryptBackup(file: BackupFile, password: string, options: { iterations?: number } = {}): Promise<EncryptedBackup> {
+/** A key made from a password, kept so that later backups need no password typed again (DECISIONS #172). */
+export interface BackupKey {
+  /** Encrypts only and cannot be exported: whoever reads it from the device still cannot open a backup with it. */
+  key: CryptoKey
+  salt: Uint8Array<ArrayBuffer>
+  iterations: number
+}
+
+export async function createBackupKey(password: string, options: { iterations?: number } = {}): Promise<BackupKey> {
   const iterations = options.iterations ?? BACKUP_KDF_ITERATIONS
   const salt = crypto.getRandomValues(new Uint8Array(SALT_BYTES))
+  return { key: await deriveKey(password, salt, iterations, 'encrypt'), salt, iterations }
+}
+
+async function through(bytes: Uint8Array<ArrayBuffer>, transform: CompressionStream | DecompressionStream): Promise<Uint8Array<ArrayBuffer>> {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(transform)).arrayBuffer())
+}
+
+/** Seals a backup with a ready key; every call takes a fresh nonce. `gzip` is ignored where the browser cannot. */
+export async function sealBackup(file: BackupFile, { key, salt, iterations }: BackupKey, options: { gzip?: boolean } = {}): Promise<EncryptedBackup> {
+  const gzip = !!options.gzip && typeof CompressionStream === 'function'
+  const json = encoder.encode(JSON.stringify(file))
+  const plain = gzip ? await through(json, new CompressionStream('gzip')) : json
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES))
-  const key = await deriveKey(password, salt, iterations, 'encrypt')
-  const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: headerOf(file) }, key, encoder.encode(JSON.stringify(file)))
+  const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: headerOf(file) }, key, plain)
   return {
     app: BACKUP_APP,
     schemaVersion: file.schemaVersion,
     exportedAt: file.exportedAt,
     ...(file.appVersion ? { appVersion: file.appVersion } : {}),
-    encrypted: { v: 1, kdf: 'PBKDF2-SHA-256', cipher: 'AES-256-GCM', iterations, salt: toBase64(salt), iv: toBase64(iv), data: toBase64(new Uint8Array(ciphertext)) },
+    encrypted: {
+      v: gzip ? 2 : 1,
+      kdf: 'PBKDF2-SHA-256',
+      cipher: 'AES-256-GCM',
+      iterations,
+      salt: toBase64(salt),
+      iv: toBase64(iv),
+      data: toBase64(new Uint8Array(ciphertext)),
+    },
   }
+}
+
+export async function encryptBackup(file: BackupFile, password: string, options: { iterations?: number } = {}): Promise<EncryptedBackup> {
+  return sealBackup(file, await createBackupKey(password, options))
 }
 
 /** The plain backup's JSON; throws {@link BackupCryptoError} for a wrong password or a changed file. */
@@ -98,13 +130,18 @@ export async function decryptBackup(envelope: EncryptedBackup, password: string)
   const iv = fromBase64(envelope.encrypted.iv)
   const data = fromBase64(envelope.encrypted.data)
   if (!salt || !iv || !data) throw new BackupCryptoError('invalidEnvelope')
+  let plain: Uint8Array<ArrayBuffer>
   try {
     const key = await deriveKey(password, salt, iterations, 'decrypt')
-    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: headerOf(envelope) }, key, data)
-    return new TextDecoder().decode(plain)
+    plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: headerOf(envelope) }, key, data))
   } catch {
     // AES-GCM cannot tell a wrong password from a modified file: both fail authentication.
     throw new BackupCryptoError('wrongPassword')
+  }
+  try {
+    return new TextDecoder().decode(envelope.encrypted.v === 2 ? await through(plain, new DecompressionStream('gzip')) : plain)
+  } catch {
+    throw new BackupCryptoError('invalidEnvelope')
   }
 }
 
@@ -112,7 +149,7 @@ function validPayload(value: unknown): value is EncryptedPayload {
   if (typeof value !== 'object' || value === null) return false
   const p = value as Record<string, unknown>
   return (
-    p.v === 1 &&
+    (p.v === 1 || p.v === 2) &&
     p.kdf === 'PBKDF2-SHA-256' &&
     p.cipher === 'AES-256-GCM' &&
     Number.isInteger(p.iterations) &&

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BackupCryptoError, BACKUP_KDF_ITERATIONS, decryptBackup, encryptBackup, readBackupText } from './crypto'
+import { BackupCryptoError, BACKUP_KDF_ITERATIONS, createBackupKey, decryptBackup, encryptBackup, readBackupText, sealBackup } from './crypto'
 import { createBackupFile, type BackupData } from './validate'
 
 const data = (): BackupData => ({
@@ -80,5 +80,27 @@ describe('readBackupText', () => {
     const envelope = await encryptBackup(createBackupFile(data(), 5), 'pw', FAST)
     const broken = { ...envelope, encrypted: { ...envelope.encrypted, ...patch } }
     expect(readBackupText(JSON.stringify(broken))).toEqual({ kind: 'error', code: 'invalidShape', path: 'encrypted' })
+  })
+})
+
+describe('sealBackup with a kept key (DECISIONS #172)', () => {
+  it('compresses, opens with the password, and takes a fresh nonce every time', async () => {
+    const file = createBackupFile({ ...data(), xpLedger: Array.from({ length: 500 }, () => data().xpLedger[0]!) }, 5)
+    const key = await createBackupKey('hasło do chmury', FAST)
+    const a = await sealBackup(file, key, { gzip: true })
+    const b = await sealBackup(file, key, { gzip: true })
+    expect(a.encrypted.v).toBe(2)
+    expect(a.encrypted.iv).not.toBe(b.encrypted.iv)
+    expect(a.encrypted.data.length).toBeLessThan(JSON.stringify(file).length / 5)
+    const read = readBackupText(JSON.stringify(a))
+    if (read.kind !== 'encrypted') throw new Error(read.kind)
+    expect(JSON.parse(await decryptBackup(read.envelope, 'hasło do chmury'))).toEqual(file)
+    await expect(decryptBackup(read.envelope, 'inne')).rejects.toMatchObject({ code: 'wrongPassword' })
+  })
+
+  it('keeps a key that can neither be exported nor open a backup', async () => {
+    const { key } = await createBackupKey('hasło', FAST)
+    expect(key.extractable).toBe(false)
+    expect(key.usages).toEqual(['encrypt'])
   })
 })

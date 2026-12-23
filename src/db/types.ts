@@ -1,4 +1,4 @@
-import type { BackupFile, BackupSummary } from '@/domain/backup'
+import type { BackupFile, BackupKey, BackupSummary } from '@/domain/backup'
 import type { BibleTranslation } from '@/domain/bible/types'
 import type { InstallOffer } from '@/domain/install/offer'
 import type { FriendCard } from '@/domain/leaderboard/friends'
@@ -227,6 +227,21 @@ export interface RestorePointRow {
   /** What it holds, for the "undo" offer without reading the whole copy. */
   summary: BackupSummary
   file: BackupFile
+}
+
+/**
+ * The cloud copy of this device (DECISIONS #172), one row while it is switched on. Local only: never in a backup.
+ * The key can only encrypt and cannot be exported; the password itself is not stored.
+ */
+export interface CloudBackupRow {
+  key: 'drive'
+  backupKey: BackupKey
+  /** The Google account, so the sign-in goes straight to it; absent when Google did not say. */
+  email?: string
+  enabledAt: number
+  lastBackupAt?: number
+  /** "Later" on Today's one-tap reminder. */
+  snoozedAt?: number
 }
 
 /** A daily task (owner request 2026-10-05): say `textId` `timesPerDay` times a day from `startDay` to `endDay` (inclusive). */

@@ -16,15 +16,18 @@ const ORT_DIST = fileURLToPath(new URL('./node_modules/onnxruntime-web/dist/', i
  * Content-Security-Policy for the production build (GitHub Pages cannot set
  * headers, so it ships as a <meta> tag). Dev is left alone because Vite's HMR
  * relies on inline scripts. Hugging Face origins are only contacted when the
- * user explicitly downloads an offline Whisper model (v1.1).
+ * user explicitly downloads an offline Whisper model (v1.1); Google's only when
+ * they turn to the cloud backup (DECISIONS #172) — the paths Google documents for
+ * its sign-in script, and the Drive API.
  */
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'",
-  "style-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co",
+  "connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://accounts.google.com/gsi/ https://www.googleapis.com",
+  "frame-src 'self' https://accounts.google.com/gsi/",
   "worker-src 'self' blob:",
   "media-src 'self' blob:",
   "manifest-src 'self'",
