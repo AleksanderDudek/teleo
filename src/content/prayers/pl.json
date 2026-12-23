@@ -16274,10 +16274,10 @@
     ]
   },
   {
-    "key": "pl.psalms-150-121",
+    "key": "pl.psalms-51-150-121",
     "lang": "pl",
     "type": "prayer",
-    "title": "Psalmy 150 i 121",
+    "title": "Psalmy 51, 150 i 121",
     "splitMode": "line",
     "tags": [
       "Pismo",
@@ -16285,12 +16285,47 @@
       "psalm"
     ],
     "needs": [
-      "scripture",
+      "holiness",
       "thanksgiving",
       "protection"
     ],
-    "note": "Dwa psalmy jako jedna modlitwa: najpierw Psalm 150, uwielbienie na wszystkich instrumentach i każdym oddechem, potem Psalm 121, zaufanie Panu, który strzeże i nigdy nie śpi. Uwspółcześniona Biblia Gdańska. Nagłówka Psalmu 121, „Pieśń stopni”, nie wypowiada się.",
+    "note": "Trzy psalmy jako jedna modlitwa: najpierw Psalm 51, prośba Dawida o miłosierdzie i czyste serce, potem Psalm 150, uwielbienie na wszystkich instrumentach i każdym oddechem, na końcu Psalm 121, zaufanie Panu, który strzeże i nigdy nie śpi. Uwspółcześniona Biblia Gdańska. Nagłówków się nie wypowiada: Psalm 51 to „Psalm Dawida, gdy do niego przyszedł prorok Natan po tym, jak on wszedł do Batszeby”, a Psalm 121 – „Pieśń stopni”.",
     "segments": [
+      "Zmiłuj się nade mną, Boże, według twojego miłosierdzia; według twojej wielkiej litości zgładź moje występki.",
+      "Obmyj mnie zupełnie z mojej nieprawości i oczyść mnie z mego grzechu.",
+      "Uznaję bowiem moje występki, a mój grzech zawsze jest przede mną.",
+      {
+        "m": "Przeciw tobie, tobie samemu, zgrzeszyłem i zło uczyniłem na twoich oczach, abyś okazał się sprawiedliwy w swoich słowach i czysty w swoim sądzie.",
+        "f": "Przeciw tobie, tobie samemu, zgrzeszyłam i zło uczyniłam na twoich oczach, abyś okazał się sprawiedliwy w swoich słowach i czysty w swoim sądzie.",
+        "n": "Przeciw tobie, tobie samemu, jest mój grzech i zło popełnione na twoich oczach, abyś okazał się sprawiedliwy w swoich słowach i czysty w swoim sądzie."
+      },
+      {
+        "m": "Oto zostałem zrodzony w nieprawości i w grzechu poczęła mnie moja matka.",
+        "f": "Oto zostałam zrodzona w nieprawości i w grzechu poczęła mnie moja matka.",
+        "n": "Oto moje narodziny były w nieprawości i w grzechu poczęła mnie moja matka."
+      },
+      "Oto miłujesz prawdę wewnętrzną i w głębi serca dasz mi poznać mądrość.",
+      {
+        "m": "Oczyść mnie hizopem, a będę oczyszczony; obmyj mnie, a stanę się bielszy od śniegu.",
+        "f": "Oczyść mnie hizopem, a będę oczyszczona; obmyj mnie, a stanę się bielsza od śniegu.",
+        "n": "Oczyść mnie hizopem, a odzyskam czystość; obmyj mnie, a zajaśnieję bielą większą niż śnieg."
+      },
+      "Daj mi usłyszeć radość i wesele; niech się rozradują kości, które skruszyłeś.",
+      "Odwróć swe oblicze od moich grzechów i zgładź wszystkie moje nieprawości.",
+      "Stwórz we mnie serce czyste, o Boże, i odnów we mnie ducha prawego.",
+      "Nie odrzucaj mnie sprzed twego oblicza i nie odbieraj mi swego Ducha Świętego.",
+      "Przywróć mi radość twego zbawienia i wesprzyj mnie duchem ochoczym.",
+      {
+        "m": "Wtedy będę nauczał przestępców twoich dróg i grzesznicy nawrócą się do ciebie.",
+        "f": "Wtedy będę nauczała przestępców twoich dróg i grzesznicy nawrócą się do ciebie.",
+        "n": "Wtedy będę nauczać przestępców twoich dróg i grzesznicy nawrócą się do ciebie."
+      },
+      "Uwolnij mnie od winy za przelanie krwi, o Boże, Boże mego zbawienia, a mój język będzie wysławiał twoją sprawiedliwość.",
+      "Panie, otwórz moje wargi, a moje usta będą głosić twoją chwałę.",
+      "Ty bowiem nie pragniesz ofiar, choćbym ci je dał, ani nie przyjmiesz całopalenia.",
+      "Ofiary dla Boga to duch skruszony; sercem skruszonym i zgnębionym nie wzgardzisz, o Boże!",
+      "Okaż dobroć Syjonowi według twego upodobania; odbuduj mury Jeruzalem.",
+      "Wtedy przyjmiesz ofiary sprawiedliwości, ofiary ogniste i całopalenia; wtedy będą składać cielce na twoim ołtarzu.",
       "Alleluja. Chwalcie Boga w jego świątyni; chwalcie go na firmamencie jego mocy.",
       "Chwalcie go za jego potężne dzieła; chwalcie go za jego wielką dostojność.",
       "Chwalcie go na głośnych trąbach; chwalcie go na cytrze i na harfie.",

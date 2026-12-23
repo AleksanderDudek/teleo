@@ -13,7 +13,7 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 - **A safety net in the browser**: Teleo keeps copies of recent days beside its data, ready to restore if something goes wrong.
 - **“I have a backup” on the first screen**: a new phone, or a browser that lost its data, gets everything back from a
   file or from the Teleo folder before any setup.
-- **Psalms 150 and 121 as one prayer**, in English (KJV) and Polish (UBG).
+- **Psalms 51, 150 and 121 as one prayer**, in English (KJV) and Polish (UBG).
 - **A course: *Biblical Truths of God*** (*Biblijne Prawdy Boże*). 85 short lessons in nine parts, from the new
   birth to a life of grace: read for two or three minutes, then pray for two or three — aloud, sentence by sentence,
   checked like any prayer. It starts with the sinner's prayer and a school of prayer, then walks through a prepared
