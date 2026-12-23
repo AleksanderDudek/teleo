@@ -1661,3 +1661,11 @@ is evicted together, so no second copy *inside* the browser survives an eviction
       leaves the files.
 175. **Google Drive (#172) is on hold**: the owner could not get the app through Google's verification. The code stays, hidden
     without a client id; the privacy policy and copy no longer mention it.
+
+## Psalm 51 opens the psalm prayer (owner request, 2026-12-23)
+
+176. **`*.psalms-51-150-121`** replaces #170's `*.psalms-150-121`, which was never published, so its key needs no migration.
+    Psalm 51 (19 verses) comes first: repentance, praise, trust; 33 lines, a verse each. KJV and UBG number it alike and are
+    quoted verbatim; the heading is in the note, not spoken. In Polish four verses show the speaker's gender: the masculine
+    form is UBG's own wording, the feminine changes only the endings, the neutral rephrases (#26). Needs: *Repentance &
+    holiness*, *Thanksgiving*, *Protection* (three at most; Scripture stays as a tag). `SEED_VERSION` 24.
