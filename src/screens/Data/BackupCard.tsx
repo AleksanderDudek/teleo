@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/components/icons/Icon'
 import { Button } from '@/components/ui/Button'
@@ -8,17 +8,14 @@ import { canShareFile, prefersShare, shareFile } from '@/lib/saveFile'
 import { markBackupDone, prepareBackup } from '@/services/backup'
 import { toast } from '@/stores/ui'
 import { formatBytes } from './format'
-
-export const MIN_PASSWORD = 8
+import { NewPassword } from './NewPassword'
+import { passwordReady } from './password'
 
 interface Prepared {
   file: File
   size: number
   encrypted: boolean
 }
-
-const inputClass =
-  'mt-1.5 h-11 w-full rounded-2xl border border-line bg-surface px-4 text-ink placeholder:text-ink-faint focus:border-line-strong focus:outline-none'
 
 /**
  * Making a backup in two taps (DECISIONS #110): "Create" builds the file (reading everything and, with a
@@ -27,7 +24,6 @@ const inputClass =
  */
 export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
   const { t, i18n } = useTranslation()
-  const ids = { password: useId(), repeat: useId(), hint: useId() }
   const [protect, setProtect] = useState(false)
   const [password, setPassword] = useState('')
   const [repeat, setRepeat] = useState('')
@@ -35,9 +31,7 @@ export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
   const [prepared, setPrepared] = useState<Prepared | null>(null)
   const date = (ms: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(ms)
 
-  const tooShort = protect && password.length > 0 && password.length < MIN_PASSWORD
-  const mismatch = protect && repeat.length > 0 && password !== repeat
-  const ready = !protect || (password.length >= MIN_PASSWORD && password === repeat)
+  const ready = !protect || passwordReady(password, repeat)
 
   // A file made with other options is stale: make it again. (The options are locked while a file is being made.)
   const changed = <T,>(set: (value: T) => void) => (value: T) => {
@@ -98,50 +92,13 @@ export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
         <Switch checked={protect} onChange={changed(setProtect)} label={t('data.protect')} description={t('data.protectHint')} disabled={preparing} />
       </div>
       {protect && (
-        <div className="space-y-3">
-          <div>
-            <label htmlFor={ids.password} className="font-medium text-ink">
-              {t('data.password')}
-            </label>
-            <input
-              id={ids.password}
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              disabled={preparing}
-              onChange={(event) => changed(setPassword)(event.target.value)}
-              aria-invalid={tooShort || undefined}
-              aria-describedby={ids.hint}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor={ids.repeat} className="font-medium text-ink">
-              {t('data.passwordRepeat')}
-            </label>
-            <input
-              id={ids.repeat}
-              type="password"
-              autoComplete="new-password"
-              value={repeat}
-              disabled={preparing}
-              onChange={(event) => changed(setRepeat)(event.target.value)}
-              aria-invalid={mismatch || undefined}
-              className={inputClass}
-            />
-          </div>
-          <p id={ids.hint} className="text-sm text-ink-soft" aria-live="polite">
-            {mismatch ? (
-              <span className="font-semibold text-bad">{t('data.passwordMismatch')}</span>
-            ) : (
-              <span className={tooShort ? 'font-semibold text-bad' : undefined}>{t('data.passwordTooShort', { count: MIN_PASSWORD })}</span>
-            )}
-          </p>
-          <p className="flex gap-2 rounded-xl bg-near-soft px-3 py-2.5 text-sm text-near">
-            <Icon name="warning" size={18} tone="plain" className="mt-0.5 shrink-0" />
-            {t('data.passwordWarning')}
-          </p>
-        </div>
+        <NewPassword
+          password={password}
+          repeat={repeat}
+          disabled={preparing}
+          onPassword={changed(setPassword)}
+          onRepeat={changed(setRepeat)}
+        />
       )}
 
       {prepared ? (

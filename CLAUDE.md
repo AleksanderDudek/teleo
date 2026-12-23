@@ -88,6 +88,11 @@ npm run typecheck    # tsc -b
   the e2e round trip. Rows of retired features (language dialogues, moved to the separate app Fluentum) and retired builtins
   (the Hail Mary and the rosary decades, DECISIONS #135) are dropped by `src/domain/backup/retired.ts` — in the Dexie
   v4/v7 upgrades and on every restore (`replaceAll`).
+- Data loss (DECISIONS #171–#172): Today's `BackupNotice` (pure rules `src/domain/backup/notice.ts`), *I have a backup* on the
+  first screen → `/restore`. Drive backup: `src/lib/googleDrive.ts` (GIS token in memory only, `drive.appdata`),
+  `src/services/cloudBackup.ts`, `src/domain/cloud/retention.ts`, UI `src/screens/Data/CloudCard.tsx`; always sealed with a
+  password; its row is in `cloudBackup` (local only, never in `ALL_TABLES`). Hidden without `VITE_GOOGLE_CLIENT_ID`
+  (GitHub variable `GOOGLE_CLIENT_ID`, docs/GOOGLE_DRIVE.md). e2e fakes Google (`e2e/cloud.spec.ts`).
 - Favourites (DECISIONS #154): tables `favorites` and `savedSentences` (Dexie v9) — never fields on a text, a re-seed
   rewrites those rows. Pure rules in `src/domain/favorites/sentences.ts` (`savedFor` finds a sentence by row or words,
   `groupByText`, `composeDraft`), `src/services/favorites.ts`, hooks `src/hooks/useFavorites.ts`, `StarButton`

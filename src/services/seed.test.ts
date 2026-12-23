@@ -154,6 +154,16 @@ describe('seedCore and seedLibrary (the app awaits only the core, DECISIONS #126
     expect(segments.map((segment) => segment.content)).toEqual(def.variants.f)
     expect(await db.segments.where('textId').equals(builtinTextId(def.key)).count()).toBe(def.variants.f.length)
   })
+
+  it('leaves the content version of a backup restored meanwhile, so the next start updates its texts (DECISIONS #171)', async () => {
+    await seedCore()
+    const core = await db.texts.count()
+    const seeding = seedLibrary(Date.now(), { pauseMs: 5 })
+    while ((await db.texts.count()) === core) await new Promise((resolve) => setTimeout(resolve, 5))
+    await updateMeta({ installedAt: 12_345, seedVersion: SEED_VERSION - 1 }) // what a restore puts in place
+    await seeding
+    expect((await readSettings()).meta.seedVersion).toBe(SEED_VERSION - 1)
+  }, 20_000)
 })
 
 describe('applyContentPreferences', () => {

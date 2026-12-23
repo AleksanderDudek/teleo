@@ -16272,5 +16272,39 @@
       "Oby go Bóg pogromić raczył, pokornie o to prosimy.",
       "A Ty, Wodzu niebieskich zastępów, szatana i inne duchy złe, które na zgubę dusz ludzkich po tym świecie krążą, mocą Bożą strąć do piekła. Amen."
     ]
+  },
+  {
+    "key": "pl.psalms-150-121",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Psalmy 150 i 121",
+    "splitMode": "line",
+    "tags": [
+      "Pismo",
+      "UBG",
+      "psalm"
+    ],
+    "needs": [
+      "scripture",
+      "thanksgiving",
+      "protection"
+    ],
+    "note": "Dwa psalmy jako jedna modlitwa: najpierw Psalm 150, uwielbienie na wszystkich instrumentach i każdym oddechem, potem Psalm 121, zaufanie Panu, który strzeże i nigdy nie śpi. Uwspółcześniona Biblia Gdańska. Nagłówka Psalmu 121, „Pieśń stopni”, nie wypowiada się.",
+    "segments": [
+      "Alleluja. Chwalcie Boga w jego świątyni; chwalcie go na firmamencie jego mocy.",
+      "Chwalcie go za jego potężne dzieła; chwalcie go za jego wielką dostojność.",
+      "Chwalcie go na głośnych trąbach; chwalcie go na cytrze i na harfie.",
+      "Chwalcie go bębnem i tańcem; chwalcie go na strunach i na fletach.",
+      "Chwalcie go na głośnych cymbałach; chwalcie go na cymbałach brzęczących.",
+      "Niech wszystko, co oddycha, chwali Pana. Alleluja.",
+      "Oczy moje podnoszę ku górom, skąd przyjdzie mi pomoc.",
+      "Moja pomoc jest od Pana, który stworzył niebo i ziemię.",
+      "Nie pozwoli zachwiać się twojej nodze; twój stróż nie drzemie.",
+      "Oto ten, który strzeże Izraela, nie zdrzemnie się ani nie zaśnie.",
+      "Pan jest twoim stróżem, Pan jest cieniem twoim po twojej prawicy.",
+      "Słońce nie porazi cię za dnia ani księżyc w nocy.",
+      "Pan będzie cię strzegł od wszelkiego zła; on będzie strzegł twojej duszy.",
+      "Pan będzie strzegł twego wyjścia i przyjścia, odtąd aż na wieki."
+    ]
   }
 ]

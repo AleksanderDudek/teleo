@@ -1594,3 +1594,39 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       Psalm numbering in notes (Ps 22,4; Ps 31,16), the traditional Polish Saint Michael prayer. Gender-neutral wording
       where it reads naturally (*moje serce szukało*, *decyzji podjętej według gwiazd*), m/f/n forms in eight sentences (#26).
     - A content test holds the series (tagged, a note on each, the set of ten) and names no source. `SEED_VERSION` 22.
+
+## Psalms 150 and 121 as one prayer (owner request, 2026-12-23)
+
+170. **`*.psalms-150-121`**: one library text per language, Psalm 150 then Psalm 121, fourteen lines (a verse each, line
+    mode like the other psalms). English: KJV, with *LORD* as in the core psalms; Polish: UBG, the translation the course
+    quotes (#164), verbatim. The heading of Psalm 121 (*A Song of degrees* / *Pieśń stopni*) is in the note, not spoken.
+    `SEED_VERSION` 23.
+
+## Data that survives the browser (owner request, 2026-12-23)
+
+171. **Warned earlier, and a way back on the first screen.** The owner's phone lost its data after some weeks. The data
+    lives in one place, the browser's storage, which a browser may clear (Safari after 7 days of use without the site;
+    any browser when space runs low; the user by clearing site data). Changes: Today reminds first after 3 days, then
+    weekly (was 30 days; replaces spec §13 and the 30 days of #116); it warns at once when the browser has not granted
+    persistent storage, unless a backup is under a week old; *Later* is quiet for a week (`backupNotice`, pure). The first
+    screen links to `/restore` (*I have a backup*), open before onboarding, since a wiped phone looks like a new one. A
+    restore may now happen while the library is being seeded: `seedLibrary` marks its version only on the install it
+    started on.
+172. **Optional backup to the user's own Google Drive**, off by default. No server of ours, no cost: Drive API's standard
+    tier; the files use the user's own Drive space.
+    - **Sealed always**: the backup format of #111 with the JSON gzipped first (payload `v: 2`; ~7.5 MB → ~2.4 MB as sent), a
+      password required. The device keeps a non-extractable, encrypt-only key made from it, never the password, so later
+      copies need no typing and the stored key cannot open one. An older app version reports a `v: 2` file as damaged.
+    - **Least access**: scope `drive.appdata` (Teleo's hidden folder, a non-sensitive scope). The access token stays in
+      memory. The account's address is kept on the device, to sign in without the account list.
+    - **When**: without a server Google gives no refresh token, so a copy cannot be written silently for ever. While
+      signed in (about an hour) copies follow the practice, at most every ten minutes and never in the player; after
+      that Today offers one tap, at most daily, when something changed.
+    - **Never lose the good copy**: a new file each time; old ones go only after the new one arrived whole — the newest
+      five stay, and the newest of each of six more months, so a wiped phone cannot push them out. Turning to Drive on
+      such a phone lists the copies to restore before offering to make new ones; a restore from Drive goes on backing up
+      with the same password.
+    - **Google's script** (`accounts.google.com/gsi/client`) loads only when the user turns to the backup, or, once it is
+      on, on *Your data* and with Today's reminder. The CSP names only the paths Google documents and the Drive API.
+    - **Without a client id the feature is hidden** (`VITE_GOOGLE_CLIENT_ID`; docs/GOOGLE_DRIVE.md). Switching off can keep or
+      delete the copies; *Delete all data* switches it off and leaves the copies on Drive.

@@ -75,9 +75,6 @@
     "freezeNotice_few": "Twoja seria jest bezpieczna – użyliśmy {{count}} zamrożeń ({{days}}).",
     "freezeNotice_many": "Twoja seria jest bezpieczna – użyliśmy {{count}} zamrożeń ({{days}}).",
     "freezeNotice_other": "Twoja seria jest bezpieczna – użyliśmy zamrożeń ({{days}}).",
-    "backupTitle": "Czas na kopię zapasową",
-    "backupBody": "Wszystko jest zapisane tylko na tym urządzeniu. Raz w miesiącu wyeksportuj kopię, by nic nie przepadło.",
-    "backupAction": "Eksportuj kopię",
     "later": "Później",
     "nothingToStart": "Dodaj tekst lub sesję, aby zacząć.",
     "yourCharacter": "Twoja postać: {{name}}",
@@ -105,7 +102,22 @@
     "streakGoal_one": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dzień",
     "streakGoal_few": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dni",
     "streakGoal_many": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dni",
-    "streakGoal_other": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dnia"
+    "streakGoal_other": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dnia",
+    "backup": {
+      "action": "Zrób kopię",
+      "cloud": {
+        "title": "Zapisz dzisiejsze postępy",
+        "body": "Kopia na Dysku Google jest starsza niż Twoje dane. Jedno dotknięcie i będzie aktualna."
+      },
+      "unprotected": {
+        "title": "Przeglądarka może usunąć Twoje dane",
+        "body": "Ta przeglądarka nie obiecuje, że je zachowa, a nie masz świeżej kopii. Zrób kopię i zainstaluj Teleo na ekranie początkowym."
+      },
+      "due": {
+        "title": "Czas na kopię zapasową",
+        "body": "Twoje modlitwy i historia są tylko na tym urządzeniu. Raz w tygodniu zrób kopię, by nic nie przepadło."
+      }
+    }
   },
   "library": {
     "rubric": "Modlitwy · afirmacje · teksty",
@@ -517,13 +529,13 @@
     "reminderTaskTitle": "Teleo: {{title}} · {{count}}×",
     "reminderTaskBody": "Codzienne zadanie: wypowiedz {{count}} razy dziennie do {{date}}.",
     "sectionBackup": "Kopia zapasowa",
-    "backupHint": "Wszystkie dane są tylko na tym urządzeniu. Kopia zapasowa pozwala je zachować i przenieść.",
+    "backupHint": "Dane są tylko na tym urządzeniu, dopóki nie zrobisz kopii. Kopia zapasowa pozwala je zachować i przenieść.",
     "lastBackup": "Ostatnia kopia: {{date}}",
     "neverBackedUp": "Nie ma jeszcze kopii.",
     "dataLink": "Twoje dane: kopia, przywracanie, usuwanie",
     "openData": "Kopia i przywracanie",
     "sectionPrivacy": "Prywatność i dane",
-    "privacyHint": "Bez konta, bez serwera, bez śledzenia. Twoje teksty i historia zostają w tej przeglądarce.",
+    "privacyHint": "Bez konta, bez serwera, bez śledzenia. Twoje teksty i historia zostają w tej przeglądarce, chyba że włączysz zaszyfrowaną kopię na własnym Dysku Google.",
     "sectionAbout": "O aplikacji",
     "about": "Teleo {{version}} – bezpłatne i otwarte, działa w całości w Twojej przeglądarce.",
     "specLink": "Jak działa Teleo",
@@ -623,7 +635,8 @@
     "characterGuide": "Wybierz postać, która będzie Cię reprezentować. Zmienisz ją w każdej chwili.",
     "focusGuide": "Co chcesz praktykować? Przygotuję Twoją bibliotekę.",
     "begin": "Rozpocznij",
-    "goalLater": "Zmienisz go w każdej chwili w Ustawieniach."
+    "goalLater": "Zmienisz go w każdej chwili w Ustawieniach.",
+    "haveBackup": "Mam kopię – przywróć dane"
   },
   "textTypes": {
     "affirmation": "Afirmacja",
@@ -1964,7 +1977,7 @@
   "data": {
     "rubric": "Ustawienia",
     "title": "Twoje dane",
-    "lead": "Wszystko, co robisz w Teleo, jest zapisane tylko w tej przeglądarce na tym urządzeniu – bez konta i bez serwera. Kopia zapasowa to plik, który zachowasz gdzie indziej i przywrócisz na dowolnym urządzeniu.",
+    "lead": "Wszystko, co robisz w Teleo, jest zapisane w tej przeglądarce na tym urządzeniu – bez konta i bez serwera Teleo. Kopia zapasowa, w pliku lub na Twoim Dysku Google, pozwoli przywrócić dane na dowolnym urządzeniu.",
     "deviceTitle": "Na tym urządzeniu",
     "stats": {
       "sentences": "Wypowiedziane zdania",
@@ -2053,6 +2066,43 @@
       "invalidShape": "Kopia jest uszkodzona i nie można jej przywrócić. Nic nie zostało zmienione.",
       "wrongPassword": "Nieprawidłowe hasło (albo plik został zmieniony).",
       "noRestorePoint": "Nie ma już danych do przywrócenia."
+    },
+    "cloud": {
+      "title": "Kopia na Dysku Google",
+      "hint": "Kopia na Twoim własnym Dysku Google przetrwa zmianę telefonu i czyszczenie przeglądarki. Teleo szyfruje ją na tym urządzeniu Twoim hasłem – ani Google, ani twórca Teleo jej nie odczyta. Nic nie kosztuje; korzysta z miejsca na Twoim Dysku.",
+      "restoreHint": "Zaloguj się na konto Google, na którym jest kopia. Potrzebne będzie też jej hasło.",
+      "open": "Włącz kopię na Dysku",
+      "find": "Poszukaj na Dysku Google",
+      "consent": "Otworzy się okno logowania Google. Teleo prosi o dostęp tylko do własnego, ukrytego folderu – nie widzi Twoich plików.",
+      "signIn": "Zaloguj się do Google",
+      "working": "Chwileczkę…",
+      "copies": "Kopie na Dysku",
+      "noCopies": "Na tym koncie nie ma jeszcze kopii Teleo.",
+      "found": "Na tym koncie są już kopie. Jeśli to nowy telefon albo dane zniknęły, najpierw przywróć jedną z nich.",
+      "restore": "Przywróć",
+      "restoreOf": "Przywróć kopię z {{date}}",
+      "setPassword": "Ustaw hasło do kopii",
+      "enable": "Włącz i zapisz kopię",
+      "enabled": "Kopia na Dysku Google jest włączona",
+      "how": "Po zalogowaniu kopie zapisują się same po sesjach. Gdy logowanie Google wygaśnie, ekran Dziś przypomni – wystarczy jedno dotknięcie.",
+      "backUpNow": "Zapisz teraz",
+      "show": "Pokaż kopie",
+      "disable": "Wyłącz",
+      "disableTitle": "Wyłączyć kopię na Dysku?",
+      "disableBody": "Dane na tym urządzeniu zostają. Kopie na Dysku możesz zostawić na później albo usunąć.",
+      "disableKeep": "Wyłącz, zostaw kopie",
+      "disableDelete": "Wyłącz i usuń kopie",
+      "disabled": "Kopia na Dysku wyłączona",
+      "disabledDeleted": "Kopia wyłączona, kopie usunięte z Dysku",
+      "errors": {
+        "offline": "Nie ma połączenia z Google. Sprawdź internet i spróbuj ponownie.",
+        "popupBlocked": "Przeglądarka zablokowała okno logowania. Zezwól na wyskakujące okna i spróbuj ponownie.",
+        "cancelled": "Logowanie przerwane – nic się nie zmieniło.",
+        "denied": "Bez zgody na folder Teleo kopii nie da się zapisać.",
+        "signInNeeded": "Logowanie Google wygasło. Dotknij jeszcze raz, aby się zalogować.",
+        "driveFull": "Na Dysku Google brakuje miejsca.",
+        "failed": "Dysk Google nie odpowiedział poprawnie. Spróbuj ponownie później."
+      }
     }
   },
   "tasks": {
@@ -2513,5 +2563,10 @@
       "9": "Mikrofon odpoczywa, serce śpiewa.",
       "10": "Dzisiejszy cel — gotowe. Jutrzejszy już czeka z kawą."
     }
+  },
+  "restore": {
+    "title": "Przywróć swoje dane",
+    "lead": "Modlitwy, historia, seria i punkty wrócą z Twojej kopii. Potem od razu możesz mówić dalej.",
+    "fileTitle": "Z pliku"
   }
 }

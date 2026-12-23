@@ -152,9 +152,11 @@ export async function switchToRestorePoint(now = Date.now()): Promise<ImportResu
  * library searches kept beside the database (DECISIONS #161).
  */
 export async function wipeAllData(): Promise<void> {
-  await db.transaction('rw', [...tables(), db.restorePoints], async () => {
+  await db.transaction('rw', [...tables(), db.restorePoints, db.cloudBackup], async () => {
     for (const table of tables()) await table.clear()
     await db.restorePoints.clear()
+    // Off on this device; the copies on the user's Drive stay until they delete them (DECISIONS #172).
+    await db.cloudBackup.clear()
   })
   clearAllRecentSearches()
 }
