@@ -244,6 +244,31 @@ export interface CloudBackupRow {
   snoozedAt?: number
 }
 
+/**
+ * Copies that leave the browser by themselves (DECISIONS #174), one row while switched on: into a folder the user chose
+ * (`folder` = its handle), or to the downloads. Local only: never in a backup.
+ */
+export interface DeviceBackupRow {
+  key: 'device'
+  kind: 'folder' | 'downloads'
+  folder?: FileSystemDirectoryHandle
+  /** Files this device wrote there, oldest first: the only ones it may write over or delete. */
+  files: string[]
+  /** What the newest file holds: one that holds more is not written over. */
+  summary?: BackupSummary
+  /** Seals the files; absent = readable files. */
+  backupKey?: BackupKey
+  enabledAt: number
+  lastBackupAt?: number
+  /** Why the last automatic copy could not be written. */
+  problem?: FolderProblem
+  /** "Later" on Today's word about the problem. */
+  snoozedAt?: number
+}
+
+/** `permission` — the browser wants a tap again; `missing` — the folder is gone; `full` — no space; `failed` — the rest. */
+export type FolderProblem = 'permission' | 'missing' | 'full' | 'failed'
+
 /** A daily task (owner request 2026-10-05): say `textId` `timesPerDay` times a day from `startDay` to `endDay` (inclusive). */
 export interface TaskRow {
   id: string

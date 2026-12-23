@@ -1,5 +1,8 @@
 # Google Drive backup: one-time setup
 
+> **On hold** (owner, 2026-12-23; DECISIONS #175). The code is there but hidden while no client id is set. Before turning it
+> on, put the Drive section back into `public/privacy.html` (both languages; see commit `eade779`) and the changelog.
+
 The app needs an OAuth **client id**. It is public (it ends up in the built JavaScript) and there is no secret to keep.
 
 1. [Google Cloud Console](https://console.cloud.google.com/) → create a project, e.g. *Teleo*. Stay on the free standard

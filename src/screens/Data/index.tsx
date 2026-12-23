@@ -7,11 +7,15 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Dialog } from '@/components/ui/Dialog'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { InstallGuide } from '@/components/install/InstallGuide'
+import { isInstallable } from '@/domain/install/platform'
 import { cn } from '@/lib/cn'
+import { useInstallPlatform } from '@/lib/install'
 import { deviceSummary, readRestorePoint, requestPersistentStorage, storageStatus, switchToRestorePoint, wipeAllData, type StorageStatus } from '@/services/backup'
 import { useSettingsStore } from '@/stores/settings'
 import { toast } from '@/stores/ui'
 import { cloudAvailable } from '@/config/google'
+import { AutoCopiesCard } from './AutoCopiesCard'
 import { BackupCard } from './BackupCard'
 import { CloudCard } from './CloudCard'
 import { formatBytes } from './format'
@@ -34,6 +38,7 @@ function Section({ id, title, icon, children, framed }: { id: string; title: str
 /** Whether the browser promised to keep the data, and how much room Teleo takes (spec §10, DECISIONS #115). */
 function StorageLine() {
   const { t, i18n } = useTranslation()
+  const { platform } = useInstallPlatform()
   const [status, setStatus] = useState<StorageStatus | null>(null)
   useEffect(() => {
     void storageStatus().then(setStatus)
@@ -60,6 +65,12 @@ function StorageLine() {
         <Button size="sm" variant="secondary" icon="shield-check" onClick={() => void ask()}>
           {t('data.storageAsk')}
         </Button>
+      )}
+      {status.persisted === false && isInstallable(platform) && (
+        <details>
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-gold-ink">{t('data.storageInstall')}</summary>
+          <InstallGuide platform={platform} />
+        </details>
       )}
     </div>
   )
@@ -105,6 +116,10 @@ export default function Data() {
             </dl>
           )}
           <StorageLine />
+        </Section>
+
+        <Section id="auto" title={t('data.auto.title')} icon="shield-check">
+          <AutoCopiesCard device={device} />
         </Section>
 
         <Section id="backup" title={t('data.backupTitle')} icon="cloud-arrow-up" framed>

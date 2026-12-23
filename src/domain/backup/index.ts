@@ -1,4 +1,6 @@
 export * from './crypto'
+export * from './deviceCopies'
+export * from './gzip'
 export * from './renamed'
 export * from './retired'
 export * from './summary'

@@ -1630,3 +1630,34 @@ Design: [superpowers/specs/2026-12-05-sets-search-gentle-review-design.md](super
       on, on *Your data* and with Today's reminder. The CSP names only the paths Google documents and the Drive API.
     - **Without a client id the feature is hidden** (`VITE_GOOGLE_CLIENT_ID`; docs/GOOGLE_DRIVE.md). Switching off can keep or
       delete the copies; *Delete all data* switches it off and leaves the copies on Drive.
+
+## Copies that make themselves (owner request, 2026-12-23)
+
+The owner asked for automatic, persistent copies on phones and computers, free, that no time-out can clear, and for files
+under a known path. What browsers allow sets the limits: everything a site stores (IndexedDB, Cache, OPFS, localStorage)
+is evicted together, so no second copy *inside* the browser survives an eviction. Three things do help: persistent storage
+(asked for at every start, and now when the app is installed), installing on an iPhone's Home Screen (exempt from Safari's
+7-day rule), and files outside the browser.
+
+173. **Copies in the browser**, always on: a database of its own (`teleo-copies`, `src/db/copies.ts`), gzipped, at most one a
+    day (refreshed hourly when something changed), the newest three and one from each of three older months. They guard
+    against a damaged database, a bad update or a mistaken restore, and the screens say that they go with the browser's
+    data. A newer copy never replaces one of the same day that holds more progress. *Delete all data* deletes them.
+174. **Copies on the device**, switched on once, since a browser needs the user's choice (`currentDeviceMode`):
+    - **`folder`** (File System Access API: Chrome and Edge on computers, Android from 132): the user picks a folder; files go
+      to its subfolder **`Teleo/teleo-backup-YYYY-MM-DD.json`**. A site cannot choose the path itself, and Chrome refuses
+      *Documents* or *Downloads* themselves, hence a folder inside. Plain JSON, readable by other tools; sealing with a
+      password (#111) is optional and offered, because the folder may be synced. At most every ten minutes, never in the player.
+    - **It overwrites and deletes only files it wrote** (`files` in the row). A browser that lost its data starts a new file
+      (`-2`), so it cannot replace the good copy. The newest three and one of each of three older months stay.
+    - **Never an emptied or poorer copy over a good one**: a file of today that holds more progress is left and a new one
+      started; a copy begun before *Delete all data* is dropped, here and in the browser's copies.
+    - **Permission** may lapse between visits where the app is not installed: the row remembers the problem and Today offers
+      one tap. After a loss, `/restore` opens the folder, restores, and goes on saving there.
+    - **`downloads`** (Firefox, Safari on a Mac): a gzipped file weekly; a site cannot delete old downloads. Restore reads `.gz`.
+    - **`manual`** (iPhone, iPad, browsers inside other apps): no silent files there. Today's weekly reminder is now one tap
+      to the share sheet (*Save to Files*), its file prepared in advance.
+    - The row (`deviceBackup`, Dexie v12) holds the handle, is local only and never exported. *Delete all data* clears it and
+      leaves the files.
+175. **Google Drive (#172) is on hold**: the owner could not get the app through Google's verification. The code stays, hidden
+    without a client id; the privacy policy and copy no longer mention it.

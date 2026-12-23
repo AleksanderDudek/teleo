@@ -6,11 +6,13 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
-- **Backup to your own Google Drive** (optional, free, off by default). Copies are encrypted on the phone with your
-  password before they leave it. While you are signed in to Google they follow your sessions by themselves; otherwise
-  Today offers one tap. The newest copies and one from each earlier month are kept.
+- **Copies that make themselves.** In Chrome and Edge, on computers and on Android, choose a folder once: Teleo keeps a
+  `Teleo` folder there and saves a copy after your sessions, sealed with a password if you like. The files stay when the
+  browser clears its data. Firefox and Safari on a Mac can save a copy to Downloads every week; on an iPhone, Today offers
+  a copy for Files in one tap.
+- **A safety net in the browser**: Teleo keeps copies of recent days beside its data, ready to restore if something goes wrong.
 - **“I have a backup” on the first screen**: a new phone, or a browser that lost its data, gets everything back from a
-  file or from Google Drive before any setup.
+  file or from the Teleo folder before any setup.
 - **Psalms 150 and 121 as one prayer**, in English (KJV) and Polish (UBG).
 - **A course: *Biblical Truths of God*** (*Biblijne Prawdy Boże*). 85 short lessons in nine parts, from the new
   birth to a life of grace: read for two or three minutes, then pray for two or three — aloud, sentence by sentence,

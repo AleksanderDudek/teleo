@@ -26,6 +26,7 @@ export async function bootstrap(): Promise<void> {
   startAppearanceSync()
   // Spec §10: ask at every start — browsers often grant it only later (e.g. once installed).
   if (snapshot.app.onboardingCompleted) void requestPersistentStorage()
+  window.addEventListener('appinstalled', () => void requestPersistentStorage())
   // `<html data-library>` says whether the prayer library is in yet (e2e tests wait for it instead of racing the writes).
   const markLibrary = (state: 'loading' | 'ready') => (document.documentElement.dataset.library = state)
   if (!libraryPending) markLibrary('ready')
