@@ -9,7 +9,7 @@ import type { CloudCopy } from '@/domain/cloud/retention'
 import { downloadCopy, listCopies } from '@/lib/googleDrive'
 import { backUpToCloud, disableCloudBackup, enableCloudBackup, readCloudBackup } from '@/services/cloudBackup'
 import { toast } from '@/stores/ui'
-import { CloudCopies } from './CloudCopies'
+import { CopyList } from './CopyList'
 import { NewPassword } from './NewPassword'
 import { passwordReady } from './password'
 import { useDrive } from './useDrive'
@@ -117,7 +117,7 @@ export function CloudCard({ device, restoreOnly = false }: { device?: BackupSumm
       {copies && (row || restoreOnly || copies.length > 0) && (
         <>
           {!row && !restoreOnly && <p className="text-sm font-medium">{t('data.cloud.found')}</p>}
-          <CloudCopies copies={copies} disabled={unavailable} onRestore={bringBack} />
+          <CopyList copies={copies} label={t('data.cloud.copies')} empty={t('data.cloud.noCopies')} disabled={unavailable} onRestore={bringBack} />
         </>
       )}
 

@@ -117,7 +117,11 @@ test('Today warns about a browser that may delete the data, until "Later"', asyn
   await page.waitForURL(/summary$/)
   await page.goto('./#/')
   const warning = page.locator('.card', { hasText: 'Przeglądarka może usunąć Twoje dane' })
-  await expect(warning.getByRole('link', { name: 'Zrób kopię' })).toBeVisible()
+  // Where copies can save themselves Today offers that; on an iPhone, the backup in one tap (DECISIONS #174).
+  const offer = (await page.evaluate(() => /iPhone/.test(navigator.userAgent)))
+    ? warning.getByRole('button', { name: 'Zapisz w Plikach' })
+    : warning.getByRole('link', { name: 'Włącz automatyczne kopie' })
+  await expect(offer).toBeEnabled({ timeout: 20_000 })
   await warning.getByRole('button', { name: 'Później' }).click()
   await expect(warning).toHaveCount(0)
 })

@@ -90,18 +90,26 @@
     "streakGoal_one": "Next goal: {{days}} days in a row, {{count}} more day",
     "streakGoal_other": "Next goal: {{days}} days in a row, {{count}} more days",
     "backup": {
-      "action": "Make a backup",
+      "action": "Turn on automatic copies",
       "cloud": {
         "title": "Save today’s progress",
         "body": "The copy on Google Drive is older than your data. One tap brings it up to date."
       },
       "unprotected": {
         "title": "The browser may delete your data",
-        "body": "This browser does not promise to keep it, and you have no fresh backup. Make one, and install Teleo on your Home Screen."
+        "auto": "This browser does not promise to keep it, and you have no fresh backup. Turn on copies that save themselves as files on this device.",
+        "manual": "This browser does not promise to keep it, and you have no fresh backup. Save one with a tap, and install Teleo on your Home Screen."
       },
       "due": {
         "title": "Time for a backup",
-        "body": "Your prayers and history live only on this device. Make a backup once a week so nothing gets lost."
+        "auto": "Your prayers and history live only in this browser. Turn on copies that save themselves as files on this device.",
+        "manual": "Your prayers and history live only in this browser. Save a copy once a week so nothing gets lost."
+      },
+      "allow": "Allow and save",
+      "check": "Check",
+      "saveToFiles": "Save to Files",
+      "folder": {
+        "title": "Copies are no longer being saved"
       }
     }
   },
@@ -1915,7 +1923,7 @@
   "data": {
     "rubric": "Settings",
     "title": "Your data",
-    "lead": "Everything you do in Teleo is stored in this browser on this device — no account, no Teleo server. A backup, in a file or on your own Google Drive, brings the data back on any device.",
+    "lead": "Everything you do in Teleo is stored in this browser on this device — no account, no Teleo server. A backup file brings the data back even after the browser is cleared, and on another device.",
     "deviceTitle": "On this device",
     "stats": {
       "sentences": "Sentences said",
@@ -1989,7 +1997,7 @@
     "redoBody": "The data of the restored backup — with everything done after it — kept on {{date}}:",
     "redoTitle": "Back to the restored backup",
     "deleteTitle": "Delete everything",
-    "deleteHint": "Removes texts, sessions, history, achievements and settings from this device. Make a backup first if you may want them back one day.",
+    "deleteHint": "Removes texts, sessions, history, achievements and settings from this device. Make a backup first if you may want them back one day. Copies saved as files on the device stay.",
     "deleteAll": "Delete all data",
     "deleteConfirmTitle": "Delete everything?",
     "deleteBody": "Texts, sessions, history, achievements and settings will be removed from this device. Type {{word}} to confirm.",
@@ -2038,6 +2046,45 @@
         "signInNeeded": "The Google sign-in has ended. Tap again to sign in.",
         "driveFull": "There is no space left on Google Drive.",
         "failed": "Google Drive did not answer properly. Try again later."
+      }
+    },
+    "storageInstall": "Install Teleo — the best protection",
+    "auto": {
+      "title": "Automatic copies",
+      "hint": {
+        "folder": "Choose a folder on this device once, for example in Documents. Teleo creates a “Teleo” folder in it and saves a copy there by itself after your sessions. The files stay even if the browser deletes its data. In a folder synced with a cloud they survive a broken device too.",
+        "downloads": "Teleo can save a copy to your Downloads folder by itself once a week. The file stays even if the browser deletes its data. The first time, the browser may ask you to allow it.",
+        "manual": "This browser does not let sites save files by themselves. So once a week Today offers to save a copy to Files — one tap, then choose the place. Install Teleo on your Home Screen too: the data is safer there."
+      },
+      "choose": "Choose a folder",
+      "chooseOther": "Choose another folder",
+      "path": "Copies will go to: {{folder}}",
+      "found": "This folder already holds copies. If your data disappeared, restore one of them first (“Restore from a backup” below). Teleo will not write over them.",
+      "protect": "Seal the files with a password",
+      "protectHint": "Without one, anyone who uses this device or folder can read the file.",
+      "enable": "Turn on automatic copies",
+      "enabled": "Automatic copies are on",
+      "disabled": "Automatic copies are off. The saved files stay.",
+      "onFolder": "Copies are saved in: {{folder}}.",
+      "onDownloads": "Copies are saved in your Downloads folder.",
+      "savedAt": "Saved {{date}}.",
+      "howFolder": "One file a day. The newest three stay, and one from each of three earlier months; Teleo never touches files it did not write.",
+      "howDownloads": "Once a week, when something changed. You can delete the older files.",
+      "saveNow": "Save now",
+      "disable": "Turn off",
+      "inBrowserTitle": "Copies in this browser",
+      "inBrowserHint": "They make themselves, at most one a day. They help when something goes wrong with the data or an update. They are gone if the browser deletes all of Teleo’s data.",
+      "inBrowserList": "Copies in this browser",
+      "inBrowserNone": "The first copy appears soon after a session.",
+      "restoreHint": "If Teleo was saving copies to a folder on this device, choose that folder. A synced folder also brings back copies from another device.",
+      "openFolder": "Open the folder with copies",
+      "inFolderList": "Copies in the folder",
+      "folderEmpty": "There are no Teleo copies here ({{folder}}). Choose another folder.",
+      "errors": {
+        "permission": "The browser asks again whether Teleo may save to its folder. If you can, choose “Allow on every visit”.",
+        "missing": "The folder with the copies is gone. Turn automatic copies off and choose a folder again.",
+        "full": "There is not enough space on the device for a copy.",
+        "failed": "The copy could not be saved or read. Try again or choose another folder."
       }
     }
   },
@@ -2475,6 +2522,7 @@
   "restore": {
     "title": "Restore your data",
     "lead": "Your prayers, history, streak and points come back from your backup. Then you can go straight on.",
-    "fileTitle": "From a file"
+    "fileTitle": "From a file",
+    "folderTitle": "From a folder on this device"
   }
 }

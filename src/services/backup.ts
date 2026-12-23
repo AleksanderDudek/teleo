@@ -1,3 +1,4 @@
+import { clearBrowserCopies } from '@/db/copies'
 import { ALL_TABLES, db } from '@/db/schema'
 import type { RestorePointRow } from '@/db/types'
 import {
@@ -76,6 +77,21 @@ export async function markBackupDone(now = Date.now()): Promise<void> {
 
 export type ImportResult = { ok: true } | { ok: false; code: BackupErrorCode | 'noRestorePoint'; path?: string }
 
+/** Whether anything was said, written or set aside since `since`. */
+export async function changedSince(since = 0): Promise<boolean> {
+  const counts = await Promise.all([
+    db.attempts.where('timestamp').above(since).count(),
+    db.texts.where('updatedAt').above(since).count(),
+    db.favorites.where('createdAt').above(since).count(),
+    db.savedSentences.where('createdAt').above(since).count(),
+    db.tasks.filter((task) => task.createdAt > since).count(),
+    db.sessionTemplates.filter((template) => template.updatedAt > since).count(),
+  ])
+  if (counts.some((count) => count > 0)) return true
+  // Readings and lessons are finished by saying them, so they only matter for a device that never made a copy.
+  return since === 0 && (await db.bibleReadings.count()) + (await db.courseLessons.count()) > 0
+}
+
 /** What is on this device now, in the terms of a backup summary. */
 export async function deviceSummary(): Promise<BackupSummary> {
   const [dailyStats, texts, xpLedger, achievements, bibleReadings] = await Promise.all([
@@ -148,16 +164,21 @@ export async function switchToRestorePoint(now = Date.now()): Promise<ImportResu
 }
 
 /**
- * Removes every table's content and the restore point (the app re-creates defaults on the next start), and the recent
+ * Removes every table's content, the restore point and the browser's own copies (the app re-creates defaults on the next start), and the recent
  * library searches kept beside the database (DECISIONS #161).
  */
 export async function wipeAllData(): Promise<void> {
-  await db.transaction('rw', [...tables(), db.restorePoints, db.cloudBackup], async () => {
+  // Before and after: a copy being made right now is dropped too.
+  await clearBrowserCopies()
+  await db.transaction('rw', [...tables(), db.restorePoints, db.cloudBackup, db.deviceBackup], async () => {
     for (const table of tables()) await table.clear()
     await db.restorePoints.clear()
     // Off on this device; the copies on the user's Drive stay until they delete them (DECISIONS #172).
     await db.cloudBackup.clear()
+    // The files already saved on the device stay too: only the user deletes those (DECISIONS #174).
+    await db.deviceBackup.clear()
   })
+  await clearBrowserCopies()
   clearAllRecentSearches()
 }
 

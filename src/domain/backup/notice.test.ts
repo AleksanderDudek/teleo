@@ -36,4 +36,13 @@ describe('backupNotice (DECISIONS #171)', () => {
     expect(notice({ cloud: { changed: true, lastBackupAt: ago(0.5) } })).toBeNull()
     expect(notice({ cloud: { changed: true, lastBackupAt: ago(3), snoozedAt: ago(0.5) } })).toBeNull()
   })
+
+  it('trusts the copies that make themselves, and speaks up daily once something stops them', () => {
+    const stopped = { problem: true, changed: true }
+    expect(notice({ device: { problem: false, changed: true }, persisted: false })).toBeNull()
+    expect(notice({ device: stopped })).toBe('folder')
+    expect(notice({ device: { ...stopped, changed: false } })).toBeNull()
+    expect(notice({ device: { ...stopped, snoozedAt: ago(0.5) } })).toBeNull()
+    expect(notice({ device: { ...stopped, snoozedAt: ago(2) } })).toBe('folder')
+  })
 })

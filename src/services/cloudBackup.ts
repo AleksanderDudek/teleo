@@ -3,24 +3,12 @@ import type { CloudBackupRow } from '@/db/types'
 import { createBackupKey, sealBackup } from '@/domain/backup'
 import { copiesToDelete } from '@/domain/cloud/retention'
 import { accountEmail, deleteCopy, DriveError, forgetToken, listCopies, signedIn, uploadCopy } from '@/lib/googleDrive'
-import { backupFileName, exportBackup, markBackupDone } from './backup'
+import { backupFileName, changedSince, exportBackup, markBackupDone } from './backup'
 
 /** While signed in, copies follow the practice by themselves — at most this often. */
 export const AUTO_BACKUP_GAP_MS = 10 * 60_000
 
 export const readCloudBackup = (): Promise<CloudBackupRow | undefined> => db.cloudBackup.get('drive')
-
-/** Whether anything was said or written since `since`. */
-export async function changedSince(since = 0): Promise<boolean> {
-  const [attempts, texts, readings, lessons] = await Promise.all([
-    db.attempts.where('timestamp').above(since).count(),
-    db.texts.where('updatedAt').above(since).count(),
-    db.bibleReadings.count(),
-    db.courseLessons.count(),
-  ])
-  // Readings and lessons are finished by saying them, so they only matter for a device that never made a copy.
-  return attempts + texts > 0 || (since === 0 && readings + lessons > 0)
-}
 
 /**
  * Switches the cloud copy on for the signed-in account and writes the first one. Only the key made from the password is

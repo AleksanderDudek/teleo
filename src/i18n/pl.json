@@ -104,18 +104,26 @@
     "streakGoal_many": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dni",
     "streakGoal_other": "Następny cel: {{days}} dni z rzędu, jeszcze {{count}} dnia",
     "backup": {
-      "action": "Zrób kopię",
+      "action": "Włącz automatyczne kopie",
       "cloud": {
         "title": "Zapisz dzisiejsze postępy",
         "body": "Kopia na Dysku Google jest starsza niż Twoje dane. Jedno dotknięcie i będzie aktualna."
       },
       "unprotected": {
         "title": "Przeglądarka może usunąć Twoje dane",
-        "body": "Ta przeglądarka nie obiecuje, że je zachowa, a nie masz świeżej kopii. Zrób kopię i zainstaluj Teleo na ekranie początkowym."
+        "auto": "Ta przeglądarka nie obiecuje, że je zachowa, a nie masz świeżej kopii. Włącz kopie, które same zapisują się w plikach na tym urządzeniu.",
+        "manual": "Ta przeglądarka nie obiecuje, że je zachowa, a nie masz świeżej kopii. Zapisz ją jednym dotknięciem i zainstaluj Teleo na ekranie początkowym."
       },
       "due": {
         "title": "Czas na kopię zapasową",
-        "body": "Twoje modlitwy i historia są tylko na tym urządzeniu. Raz w tygodniu zrób kopię, by nic nie przepadło."
+        "auto": "Twoje modlitwy i historia są tylko w tej przeglądarce. Włącz kopie, które same zapisują się w plikach na tym urządzeniu.",
+        "manual": "Twoje modlitwy i historia są tylko w tej przeglądarce. Raz w tygodniu zapisz kopię, by nic nie przepadło."
+      },
+      "allow": "Zezwól i zapisz",
+      "check": "Sprawdź",
+      "saveToFiles": "Zapisz w Plikach",
+      "folder": {
+        "title": "Kopie przestały się zapisywać"
       }
     }
   },
@@ -1977,7 +1985,7 @@
   "data": {
     "rubric": "Ustawienia",
     "title": "Twoje dane",
-    "lead": "Wszystko, co robisz w Teleo, jest zapisane w tej przeglądarce na tym urządzeniu – bez konta i bez serwera Teleo. Kopia zapasowa, w pliku lub na Twoim Dysku Google, pozwoli przywrócić dane na dowolnym urządzeniu.",
+    "lead": "Wszystko, co robisz w Teleo, jest zapisane w tej przeglądarce na tym urządzeniu – bez konta i bez serwera Teleo. Kopia w pliku pozwoli przywrócić dane także po czyszczeniu przeglądarki i na innym urządzeniu.",
     "deviceTitle": "Na tym urządzeniu",
     "stats": {
       "sentences": "Wypowiedziane zdania",
@@ -2053,7 +2061,7 @@
     "redoBody": "Dane z przywróconej kopii – razem z tym, co zrobiono później – zachowane {{date}}:",
     "redoTitle": "Wróć do danych z kopii",
     "deleteTitle": "Usuń wszystko",
-    "deleteHint": "Usuwa teksty, sesje, historię, osiągnięcia i ustawienia z tego urządzenia. Zrób wcześniej kopię, jeśli chcesz kiedyś do nich wrócić.",
+    "deleteHint": "Usuwa teksty, sesje, historię, osiągnięcia i ustawienia z tego urządzenia. Zrób wcześniej kopię, jeśli chcesz kiedyś do nich wrócić. Kopie zapisane w plikach na urządzeniu zostają.",
     "deleteAll": "Usuń wszystkie dane",
     "deleteConfirmTitle": "Usunąć wszystko?",
     "deleteBody": "Teksty, sesje, historia, osiągnięcia i ustawienia zostaną usunięte z tego urządzenia. Wpisz {{word}}, aby potwierdzić.",
@@ -2102,6 +2110,45 @@
         "signInNeeded": "Logowanie Google wygasło. Dotknij jeszcze raz, aby się zalogować.",
         "driveFull": "Na Dysku Google brakuje miejsca.",
         "failed": "Dysk Google nie odpowiedział poprawnie. Spróbuj ponownie później."
+      }
+    },
+    "storageInstall": "Zainstaluj Teleo – to najlepsza ochrona",
+    "auto": {
+      "title": "Automatyczne kopie",
+      "hint": {
+        "folder": "Wybierz raz folder na tym urządzeniu, np. w Dokumentach. Teleo założy w nim folder „Teleo” i po sesjach samo zapisze tam kopię. Pliki zostają nawet wtedy, gdy przeglądarka usunie swoje dane. Jeśli wybierzesz folder synchronizowany z chmurą, przetrwają też awarię urządzenia.",
+        "downloads": "Teleo może raz w tygodniu samo zapisać kopię w folderze Pobrane. Plik zostaje nawet wtedy, gdy przeglądarka usunie swoje dane. Przy pierwszym razie przeglądarka może zapytać o zgodę.",
+        "manual": "Ta przeglądarka nie pozwala stronom samodzielnie zapisywać plików. Dlatego raz w tygodniu ekran Dziś zaproponuje zapisanie kopii w Plikach – wystarczy jedno dotknięcie i wybór miejsca. Zainstaluj też Teleo na ekranie początkowym: tam dane są bezpieczniejsze."
+      },
+      "choose": "Wybierz folder",
+      "chooseOther": "Wybierz inny folder",
+      "path": "Kopie trafią do: {{folder}}",
+      "found": "W tym folderze są już kopie. Jeśli Twoje dane zniknęły, najpierw przywróć jedną z nich („Przywróć z kopii” niżej). Teleo ich nie nadpisze.",
+      "protect": "Zabezpiecz pliki hasłem",
+      "protectHint": "Bez hasła plik może odczytać każdy, kto korzysta z tego urządzenia lub folderu.",
+      "enable": "Włącz automatyczne kopie",
+      "enabled": "Automatyczne kopie są włączone",
+      "disabled": "Automatyczne kopie wyłączone. Zapisane pliki zostały.",
+      "onFolder": "Kopie zapisują się w: {{folder}}.",
+      "onDownloads": "Kopie zapisują się w folderze Pobrane.",
+      "savedAt": "Zapisano {{date}}.",
+      "howFolder": "Jeden plik na dzień. Zostają trzy najnowsze i po jednym z trzech wcześniejszych miesięcy; plików, których nie zapisało samo, Teleo nie rusza.",
+      "howDownloads": "Raz w tygodniu, jeśli coś się zmieniło. Starsze pliki możesz usuwać.",
+      "saveNow": "Zapisz teraz",
+      "disable": "Wyłącz",
+      "inBrowserTitle": "Kopie w tej przeglądarce",
+      "inBrowserHint": "Robią się same, najwyżej jedna na dzień. Pomagają, gdy coś pójdzie nie tak z danymi lub aktualizacją. Znikną, jeśli przeglądarka usunie wszystkie dane Teleo.",
+      "inBrowserList": "Kopie w tej przeglądarce",
+      "inBrowserNone": "Pierwsza kopia pojawi się wkrótce po sesji.",
+      "restoreHint": "Jeśli Teleo zapisywało kopie w folderze na tym urządzeniu, wskaż ten folder. Możesz też przywrócić kopię z innego urządzenia, jeśli folder jest synchronizowany.",
+      "openFolder": "Otwórz folder z kopiami",
+      "inFolderList": "Kopie w folderze",
+      "folderEmpty": "Nie ma tu kopii Teleo ({{folder}}). Wybierz inny folder.",
+      "errors": {
+        "permission": "Przeglądarka znów prosi o zgodę na zapis w folderze Teleo. Jeśli będzie taka możliwość, wybierz „Zezwalaj przy każdej wizycie”.",
+        "missing": "Nie ma już folderu z kopiami. Wyłącz automatyczne kopie i wybierz folder jeszcze raz.",
+        "full": "Na urządzeniu brakuje miejsca na kopię.",
+        "failed": "Nie udało się zapisać lub odczytać kopii. Spróbuj ponownie albo wybierz inny folder."
       }
     }
   },
@@ -2567,6 +2614,7 @@
   "restore": {
     "title": "Przywróć swoje dane",
     "lead": "Modlitwy, historia, seria i punkty wrócą z Twojej kopii. Potem od razu możesz mówić dalej.",
-    "fileTitle": "Z pliku"
+    "fileTitle": "Z pliku",
+    "folderTitle": "Z folderu na tym urządzeniu"
   }
 }

@@ -1,3 +1,4 @@
+import { canGzip, through } from './gzip'
 import { BACKUP_APP, BACKUP_SCHEMA_VERSION, type BackupErrorCode, type BackupFile } from './validate'
 
 /*
@@ -91,13 +92,9 @@ export async function createBackupKey(password: string, options: { iterations?: 
   return { key: await deriveKey(password, salt, iterations, 'encrypt'), salt, iterations }
 }
 
-async function through(bytes: Uint8Array<ArrayBuffer>, transform: CompressionStream | DecompressionStream): Promise<Uint8Array<ArrayBuffer>> {
-  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(transform)).arrayBuffer())
-}
-
 /** Seals a backup with a ready key; every call takes a fresh nonce. `gzip` is ignored where the browser cannot. */
 export async function sealBackup(file: BackupFile, { key, salt, iterations }: BackupKey, options: { gzip?: boolean } = {}): Promise<EncryptedBackup> {
-  const gzip = !!options.gzip && typeof CompressionStream === 'function'
+  const gzip = !!options.gzip && canGzip()
   const json = encoder.encode(JSON.stringify(file))
   const plain = gzip ? await through(json, new CompressionStream('gzip')) : json
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES))

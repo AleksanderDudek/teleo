@@ -1,15 +1,23 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
-import type { CloudCopy } from '@/domain/cloud/retention'
 import { formatBytes } from './format'
 
-/** The copies on the user's Drive, newest first, each with its way back. */
-export function CloudCopies({ copies, disabled, onRestore }: { copies: readonly CloudCopy[]; disabled: boolean; onRestore: (copy: CloudCopy) => void }) {
+interface CopyListProps<T> {
+  copies: readonly T[]
+  label: string
+  /** Said when there are none. */
+  empty: string
+  disabled?: boolean
+  onRestore: (copy: T) => void
+}
+
+/** Copies kept somewhere — this browser, a folder, the user's Drive — newest first, each with its way back. */
+export function CopyList<T extends { id: string; createdAt: number; size: number }>({ copies, label, empty, disabled = false, onRestore }: CopyListProps<T>) {
   const { t, i18n } = useTranslation()
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' })
-  if (copies.length === 0) return <p className="text-sm text-ink-soft">{t('data.cloud.noCopies')}</p>
+  if (copies.length === 0) return <p className="text-sm text-ink-soft">{empty}</p>
   return (
-    <ul aria-label={t('data.cloud.copies')} className="divide-y divide-line rounded-2xl bg-sunk px-4">
+    <ul aria-label={label} className="divide-y divide-line rounded-2xl bg-sunk px-4">
       {copies.map((copy) => (
         <li key={copy.id} className="flex items-center gap-3 py-3">
           <span className="min-w-0 flex-1">

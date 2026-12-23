@@ -3,6 +3,7 @@ import { CelebrationHost } from '@/components/celebration/CelebrationHost'
 import { Toasts } from '@/components/ui/Toasts'
 import { useSettingsStore } from '@/stores/settings'
 import { CloudBackupEffects } from './CloudBackupEffects'
+import { DeviceBackupEffects } from './DeviceBackupEffects'
 import { PwaUpdatePrompt } from './PwaUpdatePrompt'
 import { ReminderEffects } from './ReminderEffects'
 
@@ -24,6 +25,7 @@ export function Root() {
       <PwaUpdatePrompt />
       <ReminderEffects />
       <CloudBackupEffects />
+      <DeviceBackupEffects />
       <ScrollRestoration />
     </>
   )

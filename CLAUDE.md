@@ -93,6 +93,11 @@ npm run typecheck    # tsc -b
   `src/services/cloudBackup.ts`, `src/domain/cloud/retention.ts`, UI `src/screens/Data/CloudCard.tsx`; always sealed with a
   password; its row is in `cloudBackup` (local only, never in `ALL_TABLES`). Hidden without `VITE_GOOGLE_CLIENT_ID`
   (GitHub variable `GOOGLE_CLIENT_ID`, docs/GOOGLE_DRIVE.md). e2e fakes Google (`e2e/cloud.spec.ts`).
+- Copies that make themselves (DECISIONS #173–#175; Drive is on hold): `src/app/DeviceBackupEffects.tsx` runs
+  `src/services/browserCopies.ts` (own database `src/db/copies.ts`) and `src/services/deviceBackup.ts` (row `deviceBackup`, local
+  only, never in `ALL_TABLES`): a user-chosen folder via `src/lib/backupFolder.ts`, or weekly downloads; pure rules in
+  `src/domain/backup/deviceCopies.ts`. Only files listed in the row may be overwritten or deleted. UI
+  `src/screens/Data/AutoCopiesCard.tsx`, `FolderRestore.tsx`, Today's `QuickBackup` (iPhone); e2e `e2e/copies.spec.ts`.
 - Favourites (DECISIONS #154): tables `favorites` and `savedSentences` (Dexie v9) — never fields on a text, a re-seed
   rewrites those rows. Pure rules in `src/domain/favorites/sentences.ts` (`savedFor` finds a sentence by row or words,
   `groupByText`, `composeDraft`), `src/services/favorites.ts`, hooks `src/hooks/useFavorites.ts`, `StarButton`
