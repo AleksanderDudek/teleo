@@ -6,10 +6,17 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **“Protect your progress!”** A third ribbon, under the support and share ribbons, while your prayers and history live
+  only in this browser. One tap opens the one way that protects them on your device — a folder chosen once, a weekly
+  copy to Downloads, or a file for Files on an iPhone — and the ribbon goes once copies make themselves. If they stop,
+  it says so and puts them right.
+- **Your data, in order**: a verdict first (is it safe outside this browser?), then the recommended way for this device,
+  the other ways, every way back in one place, and deleting last.
+
 - **Copies that make themselves.** In Chrome and Edge, on computers and on Android, choose a folder once: Teleo keeps a
   `Teleo` folder there and saves a copy after your sessions, sealed with a password if you like. The files stay when the
-  browser clears its data. Firefox and Safari on a Mac can save a copy to Downloads every week; on an iPhone, Today offers
-  a copy for Files in one tap.
+  browser clears its data. Firefox and Safari on a Mac can save a copy to Downloads every week; on an iPhone, the
+  protection ribbon offers a copy for Files in one tap.
 - **A safety net in the browser**: Teleo keeps copies of recent days beside its data, ready to restore if something goes wrong.
 - **“I have a backup” on the first screen**: a new phone, or a browser that lost its data, gets everything back from a
   file or from the Teleo folder before any setup.

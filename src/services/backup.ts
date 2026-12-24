@@ -77,15 +77,39 @@ export async function markBackupDone(now = Date.now()): Promise<void> {
 
 export type ImportResult = { ok: true } | { ok: false; code: BackupErrorCode | 'noRestorePoint'; path?: string }
 
+/**
+ * Whether the user has anything of their own here (DECISIONS #177): a try, an own text or session, a favourite, a saved
+ * sentence, a task, a finished reading or lesson. The seeded library is not theirs — `changedSince(0)` counts it.
+ */
+export async function hasOwnData(): Promise<boolean> {
+  const counts = await Promise.all([
+    db.attempts.count(),
+    db.texts.where('source').equals('user').count(),
+    db.sessionTemplates.filter((template) => template.source === 'user').count(),
+    db.favorites.count(),
+    db.savedSentences.count(),
+    db.tasks.count(),
+    db.bibleReadings.count(),
+    db.courseLessons.count(),
+  ])
+  return counts.some((count) => count > 0)
+}
+
 /** Whether anything was said, written or set aside since `since`. */
 export async function changedSince(since = 0): Promise<boolean> {
   const counts = await Promise.all([
     db.attempts.where('timestamp').above(since).count(),
-    db.texts.where('updatedAt').above(since).count(),
+    // The library is re-seeded with every release and its rows get a new `updatedAt`: only the user's own texts, and
+    // the ones they hid, are theirs (DECISIONS #177).
+    db.texts
+      .where('updatedAt')
+      .above(since)
+      .filter((text) => text.source === 'user' || !!text.archived)
+      .count(),
     db.favorites.where('createdAt').above(since).count(),
     db.savedSentences.where('createdAt').above(since).count(),
     db.tasks.filter((task) => task.createdAt > since).count(),
-    db.sessionTemplates.filter((template) => template.updatedAt > since).count(),
+    db.sessionTemplates.filter((template) => (template.source === 'user' || template.archived || template.pinned) && template.updatedAt > since).count(),
   ])
   if (counts.some((count) => count > 0)) return true
   // Readings and lessons are finished by saying them, so they only matter for a device that never made a copy.

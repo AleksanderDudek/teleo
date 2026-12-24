@@ -100,28 +100,3 @@ test('Drive backup: sealed copies, then a wiped phone gets everything back from 
   await expect(cloud.getByRole('button', { name: 'Włącz kopię na Dysku' })).toBeVisible()
   expect(google.files.size).toBe(0)
 })
-
-test('Today warns about a browser that may delete the data, until "Later"', async ({ page }) => {
-  await page.addInitScript(() => {
-    if (!navigator.storage) return
-    navigator.storage.persisted = async () => false
-    navigator.storage.persist = async () => false
-  })
-  await installFakeSpeech(page, { live: true, wordDelayMs: 10 })
-  await finishOnboarding(page)
-  await expect(page.getByText('Przeglądarka może usunąć Twoje dane')).toHaveCount(0)
-  await page.goto('./#/library/builtin%3Apl.chwala-ojcu')
-  await page.getByRole('button', { name: 'Powiedz teraz' }).click()
-  await page.getByRole('button', { name: 'Mów' }).click()
-  await page.getByRole('button', { name: 'Rozumiem – dalej' }).click()
-  await page.waitForURL(/summary$/)
-  await page.goto('./#/')
-  const warning = page.locator('.card', { hasText: 'Przeglądarka może usunąć Twoje dane' })
-  // Where copies can save themselves Today offers that; on an iPhone, the backup in one tap (DECISIONS #174).
-  const offer = (await page.evaluate(() => /iPhone/.test(navigator.userAgent)))
-    ? warning.getByRole('button', { name: 'Zapisz w Plikach' })
-    : warning.getByRole('link', { name: 'Włącz automatyczne kopie' })
-  await expect(offer).toBeEnabled({ timeout: 20_000 })
-  await warning.getByRole('button', { name: 'Później' }).click()
-  await expect(warning).toHaveCount(0)
-})

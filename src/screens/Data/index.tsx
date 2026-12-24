@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { StatTile } from '@/components/progress/StatTile'
 import { Icon } from '@/components/icons/Icon'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -15,20 +14,42 @@ import { deviceSummary, readRestorePoint, requestPersistentStorage, storageStatu
 import { useSettingsStore } from '@/stores/settings'
 import { toast } from '@/stores/ui'
 import { cloudAvailable } from '@/config/google'
+import { ProtectionVerdict } from '@/components/backup/ProtectionVerdict'
+import { canPickFolder } from '@/lib/backupFolder'
+import { currentDeviceMode } from '@/lib/deviceMode'
+import { readProtection } from '@/services/protection'
 import { AutoCopiesCard } from './AutoCopiesCard'
 import { BackupCard } from './BackupCard'
+import { BrowserCopies } from './BrowserCopies'
 import { CloudCard } from './CloudCard'
+import { FolderRestore } from './FolderRestore'
 import { formatBytes } from './format'
 import { RestoreCard } from './RestoreCard'
 import { restartApp } from './restart'
 import { SummaryTable } from './SummaryTable'
 
-function Section({ id, title, icon, children, framed }: { id: string; title: string; icon: Parameters<typeof Icon>[0]['name']; children: ReactNode; framed?: boolean }) {
+function Section({
+  id,
+  title,
+  icon,
+  children,
+  framed,
+  badge,
+}: {
+  id: string
+  title: string
+  icon: Parameters<typeof Icon>[0]['name']
+  children: ReactNode
+  framed?: boolean
+  /** A word beside the title, e.g. *Recommended*. */
+  badge?: string
+}) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6">
-      <h2 id={`${id}-title`} className="mb-3 flex items-center gap-2 text-2xl font-semibold">
+      <h2 id={`${id}-title`} className="mb-3 flex flex-wrap items-center gap-2 text-2xl font-semibold">
         <Icon name={icon} size={24} className="text-gold-ink" />
         {title}
+        {badge && <span className="rounded-full bg-frost-soft px-2.5 py-0.5 font-sans text-xs font-semibold tracking-wide text-ink">{badge}</span>}
       </h2>
       <Card className={cn('space-y-4', framed && 'card-framed')}>{children}</Card>
     </section>
@@ -50,7 +71,7 @@ function StorageLine() {
     toast({ kind: granted ? 'success' : 'info', title: t(granted ? 'data.storageGranted' : 'data.storageRefused') })
   }
   return (
-    <div className="space-y-2 border-t border-line pt-4 text-sm">
+    <div className="space-y-2 pt-1 text-sm">
       <p className="flex gap-2">
         <Icon
           name={status.persisted ? 'shield-check' : 'warning'}
@@ -76,12 +97,18 @@ function StorageLine() {
   )
 }
 
-/** Your data (owner request 2026-10-01): what is on this device, backups that leave it, restore, undo, delete. */
+/**
+ * Your data (owner request 2026-10-01; reorganised 2026-12-24, DECISIONS #179): first the verdict — is it safe outside
+ * this browser — then the one way that protects it on this device (copies that make themselves; on an iPhone, a file),
+ * the other ways, every way back in one place, and deleting last.
+ */
 export default function Data() {
   const { t, i18n } = useTranslation()
   const meta = useSettingsStore((s) => s.meta)
   const device = useLiveQuery(deviceSummary)
+  const reading = useLiveQuery(() => readProtection())
   const restorePoint = useLiveQuery(readRestorePoint)
+  const [mode] = useState(currentDeviceMode)
   const [undoing, setUndoing] = useState<'ask' | 'busy' | null>(null)
   const [deleting, setDeleting] = useState(false)
   const [deleteWord, setDeleteWord] = useState('')
@@ -89,6 +116,11 @@ export default function Data() {
   const redo = restorePoint?.kind === 'beforeUndo'
   const number = new Intl.NumberFormat(i18n.language)
   const date = (ms: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(ms)
+  const state = reading?.state
+  // One lit button, and only where something needs doing (DECISIONS #161).
+  const autoLit = state === 'setup' || state === 'stopped'
+  const fileLit = state === 'manual'
+  const manual = mode === 'manual'
 
   const undo = async () => {
     setUndoing('busy')
@@ -102,49 +134,78 @@ export default function Data() {
     restartApp()
   }
 
+  const auto = (
+    <Section key="auto" id="auto" title={t('data.auto.title')} icon="shield-check" badge={manual ? undefined : t('protect.recommended')}>
+      <AutoCopiesCard lit={autoLit} />
+    </Section>
+  )
+  const file = (
+    <Section key="backup" id="backup" title={t('data.backupTitle')} icon="cloud-arrow-up" framed={manual} badge={manual ? t('protect.recommended') : undefined}>
+      <BackupCard lastBackupAt={meta.lastBackupAt} lit={fileLit} />
+    </Section>
+  )
+  const cloud = cloudAvailable && (
+    <Section key="cloud" id="cloud" title={t('data.cloud.title')} icon="lock-simple">
+      <CloudCard device={device} />
+    </Section>
+  )
+
   return (
     <>
       <PageHeader backTo="/settings" rubric={t('data.rubric')} title={t('data.title')} subtitle={t('data.lead')} />
       <div className="space-y-10">
-        <Section id="device" title={t('data.deviceTitle')} icon="hard-drives">
-          {device && (
-            <dl className="grid grid-cols-2 gap-3">
-              <StatTile label={t('data.stats.sentences')} value={number.format(device.sentences)} />
-              <StatTile label={t('data.stats.activeDays')} value={number.format(device.activeDays)} />
-              <StatTile label={t('data.stats.xp')} value={number.format(device.xp)} />
-              <StatTile label={t('data.stats.ownTexts')} value={number.format(device.ownTexts)} />
-            </dl>
+        <Section id="protection" title={t('protect.sectionTitle')} icon="hard-drives">
+          {reading && <ProtectionVerdict reading={reading} />}
+          {restorePoint && (
+            <a href="#restore" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-ink underline-offset-4 hover:underline">
+              {t(redo ? 'data.redoTitle' : 'data.undoTitle')}
+            </a>
           )}
-          <StorageLine />
+          {device && (
+            <p className="text-sm text-ink-soft">
+              {[
+                [t('data.stats.sentences'), device.sentences],
+                [t('data.stats.activeDays'), device.activeDays],
+                [t('data.stats.xp'), device.xp],
+                [t('data.stats.ownTexts'), device.ownTexts],
+              ]
+                .map(([label, value]) => `${label}: ${number.format(Number(value))}`)
+                .join(' · ')}
+            </p>
+          )}
+          <details className="border-t border-line pt-2">
+            <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-gold-ink">{t('protect.storageDetails')}</summary>
+            <StorageLine />
+          </details>
         </Section>
 
-        <Section id="auto" title={t('data.auto.title')} icon="shield-check">
-          <AutoCopiesCard device={device} />
-        </Section>
-
-        <Section id="backup" title={t('data.backupTitle')} icon="cloud-arrow-up" framed>
-          <BackupCard lastBackupAt={meta.lastBackupAt} />
-        </Section>
-
-        {cloudAvailable && (
-          <Section id="cloud" title={t('data.cloud.title')} icon="lock-simple">
-            <CloudCard device={device} />
-          </Section>
-        )}
+        {/* Where nothing saves by itself, the file is the protection and goes first (DECISIONS #179). */}
+        {manual ? [file, auto, cloud] : [auto, cloud, file]}
 
         <Section id="restore" title={t('data.restoreTitle')} icon="upload-simple">
+          {restorePoint && (
+            <div className="space-y-3 border-b border-line pb-4">
+              <h3 className="text-lg font-semibold">{t(redo ? 'data.redoTitle' : 'data.undoTitle')}</h3>
+              <p className="text-sm text-ink-soft">{t(redo ? 'data.redoBody' : 'data.undoBody', { date: date(restorePoint.createdAt) })}</p>
+              <SummaryTable file={restorePoint.summary} device={device} fileLabel={t('data.kept')} />
+              <Button variant="secondary" icon="arrow-counter-clockwise" onClick={() => setUndoing('ask')}>
+                {t(redo ? 'data.redo' : 'data.undo')}
+              </Button>
+            </div>
+          )}
           <RestoreCard device={device} />
+          {canPickFolder() && (
+            <div className="space-y-3 border-t border-line pt-4">
+              <h3 className="font-semibold">{t('restore.folderTitle')}</h3>
+              <FolderRestore device={device} />
+            </div>
+          )}
+          <div className="space-y-3 border-t border-line pt-4">
+            <h3 className="font-semibold">{t('data.auto.inBrowserTitle')}</h3>
+            <p className="text-sm text-ink-soft">{t('data.auto.inBrowserHint')}</p>
+            <BrowserCopies device={device} />
+          </div>
         </Section>
-
-        {restorePoint && (
-          <Section id="undo" title={t(redo ? 'data.redoTitle' : 'data.undoTitle')} icon="clock-counter-clockwise">
-            <p className="text-sm text-ink-soft">{t(redo ? 'data.redoBody' : 'data.undoBody', { date: date(restorePoint.createdAt) })}</p>
-            <SummaryTable file={restorePoint.summary} device={device} fileLabel={t('data.kept')} />
-            <Button variant="secondary" icon="arrow-counter-clockwise" onClick={() => setUndoing('ask')}>
-              {t(redo ? 'data.redo' : 'data.undo')}
-            </Button>
-          </Section>
-        )}
 
         <Section id="delete" title={t('data.deleteTitle')} icon="trash">
           <p className="text-sm text-ink-soft">{t('data.deleteHint')}</p>

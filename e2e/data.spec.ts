@@ -30,7 +30,7 @@ async function downloadBackup(page: Page, path: string, password?: string) {
   await page.getByRole('link', { name: 'Kopia i przywracanie' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Twoje dane')
   if (password) {
-    const backup = page.getByRole('region', { name: 'Kopia zapasowa' })
+    const backup = page.getByRole('region', { name: 'Kopia w pliku' })
     await backup.getByRole('switch', { name: 'Chroń hasłem' }).click()
     await backup.getByLabel('Hasło', { exact: true }).fill(password)
     await backup.getByLabel('Powtórz hasło').fill(password)

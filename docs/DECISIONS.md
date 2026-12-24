@@ -1669,3 +1669,45 @@ is evicted together, so no second copy *inside* the browser survives an eviction
     quoted verbatim; the heading is in the note, not spoken. In Polish four verses show the speaker's gender: the masculine
     form is UBG's own wording, the feminine changes only the endings, the neutral rephrases (#26). Needs: *Repentance &
     holiness*, *Thanksgiving*, *Protection* (three at most; Scripture stays as a tag). `SEED_VERSION` 24.
+
+## A third ribbon: protect your progress (owner request, 2026-12-24)
+
+The owner asked for a third ribbon under the support and share ribbons, *Zabezpiecz swoje wyniki!*, that leads the user to
+copies that make themselves and goes once they chose them; and for the save options to be put in order. The plan was put to
+an independent critic before it was built; its findings decided the points marked *(critic)*.
+
+177. **The protection ribbon** (`src/components/backup/BackupStrip.tsx`, rule `src/domain/backup/protection.ts`, reading
+    `src/services/protection.ts`): *Zabezpiecz swoje wyniki!* / *Protect your progress!*, a vellum band washed in azure (the
+    palette's protection colour) with ink words, under the share ribbon on every screen outside a session, a form and
+    *Your data* (that screen is its answer).
+    - **It scrolls with the page** *(critic)*: three stuck bands and the app bar would take a quarter of an iPhone's screen.
+      It needs no room in `--chrome-top`.
+    - **When it shows** (`protection`): only once the user has something of their own (a try, an own text or session, a
+      favourite, a saved sentence, a task, a finished reading or lesson — `hasOwnData`; the seeded library is not theirs),
+      something changed since the last copy outside the browser, and that copy is over 7 days old (or there is none).
+      Copies that make themselves (a folder, the weekly downloads, the Drive copy) quiet it for good; a file saved by hand
+      quiets it for a week, on every device *(critic)*. On an iPhone or iPad, where nothing saves by itself, that weekly
+      file is the protection. In a browser inside another app the way out is a real browser.
+    - **Copies that stopped** bring it back as *Kopie przestały się zapisywać*, but only with unsaved work and a day after
+      the last good copy *(critic)*: where the app is not installed, a folder's permission lapses between visits as a rule.
+    - **Its reading is taken when a screen opens** (`useLatchedProtection`, keyed on the path) and after the user's own
+      change, never in the middle of a screen *(critic)*: the automatic copy that runs a moment after a screen opens may
+      record a problem, and a band appearing then would push the page under a thumb aimed at *Start*.
+    - **The weekly downloads count as automatic although nothing confirms them** *(critic)*: a browser may block a
+      download no tap started. *Your data* says so and names the file to look for.
+    - **Its tap opens one window** (`ProtectDialog`): the reason in one sentence (plus *this browser has not promised to
+      keep them* where `persisted()` says no), then the one way for this device — choose a folder (and *Allow on every
+      visit*), turn on the downloads, *Save to Files* in one tap with the Home Screen guide under it, the way out of an
+      in-app browser, or the repair of stopped copies (allow again, retry, choose the folder again —
+      `replaceDeviceFolder` keeps the password). The password is optional and folded. *All backup options* leads to
+      *Your data*. After a success, focus goes to the screen, not to the band that went away.
+178. **One word in one place.** Today's backup card keeps only the Drive copy's daily tap (#172); *due*, *unprotected* and
+    *stopped* are the ribbon's. Its *Later* went with them (the ribbon has nothing to dismiss: protecting the data is how
+    it goes); `backupReminderSnoozedAt` and the device row's `snoozedAt` stay readable for old data and are no longer written.
+179. **Your data, in order** (`src/screens/Data`): first **Data protection** — the verdict from the same rule
+    (`ProtectionVerdict`, also in Settings), the device's numbers on one line, browser storage folded; then the way that
+    protects this device — **Automatic copies** (*Recommended*) where the browser can write files, **Backup file** first
+    (*Recommended*) on an iPhone or iPad; then the Drive copy and the other way; then **Restore**, every way back in one
+    place (undo a restore first — it is the urgent one — then a file, the Teleo folder where the browser can open one, and
+    the copies in this browser, moved out of *Automatic copies*); **Delete everything** last. A button is lit only where
+    something needs doing (#161): the copies' setup or repair, or the file on an iPhone with a copy due.

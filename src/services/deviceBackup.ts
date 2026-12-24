@@ -111,8 +111,20 @@ export async function autoBackUpToDevice(now = Date.now()): Promise<boolean> {
   }
 }
 
-export async function snoozeDeviceBackup(now = Date.now()): Promise<void> {
-  await db.deviceBackup.update('device', { snoozedAt: now })
+/**
+ * Points the copies at another folder (the old one is gone, full, or refuses), with a first copy there. The password
+ * stays; the old folder's files stay where they are and are no longer this device's to write over.
+ */
+export async function replaceDeviceFolder(folder: FileSystemDirectoryHandle, now = Date.now()): Promise<void> {
+  for (;;) {
+    // A copy already on its way finishes into the old folder first; joining it would leave the new folder empty.
+    while (writing) await writing.catch(() => undefined)
+    const row = await readDeviceBackup()
+    if (!row) throw new FolderError('failed')
+    if (writing) continue
+    writing = write({ ...row, kind: 'folder', folder, files: [] }, now).finally(() => (writing = undefined))
+    return writing
+  }
 }
 
 /** Stops the copies; the files already saved stay. */

@@ -6,7 +6,7 @@ import { FolderError } from '@/lib/backupFolder'
 import { resetDb } from '@/test/db'
 import { importBackupJson, wipeAllData } from './backup'
 import { autoCopyInBrowser, listBrowserCopies, readBrowserCopy } from './browserCopies'
-import { autoBackUpToDevice, backUpToDevice, disableDeviceBackup, enableDeviceBackup, readDeviceBackup } from './deviceBackup'
+import { autoBackUpToDevice, backUpToDevice, disableDeviceBackup, enableDeviceBackup, readDeviceBackup, replaceDeviceFolder } from './deviceBackup'
 import { readSettings } from './settings'
 import { createText } from './texts'
 
@@ -113,6 +113,27 @@ describe('copies in a folder on the device (DECISIONS #174)', () => {
     disk.missing = true
     expect(await auto(start + 2 * DAY)).toBe(false)
     expect((await readDeviceBackup())?.problem).toBe('missing')
+  })
+
+  it('moves to another folder with the same password, and forgets the files of the old one', async () => {
+    await enableDeviceBackup({ folder }, { password: 'hasło-123', iterations: 1000, now: start })
+    disk.missing = true
+    await write('Druga', start + DAY - 1)
+    expect(await auto(start + DAY)).toBe(false)
+    expect((await readDeviceBackup())?.problem).toBe('missing')
+    disk.missing = false
+    disk.files.clear()
+    const other = { name: 'Inny' } as FileSystemDirectoryHandle
+    await replaceDeviceFolder(other, start + DAY)
+    const row = (await readDeviceBackup())!
+    expect(row.folder).toEqual(other)
+    expect(row.problem).toBeUndefined()
+    expect(row.backupKey).toBeDefined()
+    expect(row.files).toEqual(['teleo-backup-2026-12-02-protected.json'])
+  })
+
+  it('cannot move copies that are switched off', async () => {
+    await expect(replaceDeviceFolder(folder)).rejects.toBeInstanceOf(FolderError)
   })
 
   it('keeps today’s fuller file when the data went back to less', async () => {
