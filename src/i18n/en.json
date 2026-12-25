@@ -90,27 +90,12 @@
     "streakGoal_one": "Next goal: {{days}} days in a row, {{count}} more day",
     "streakGoal_other": "Next goal: {{days}} days in a row, {{count}} more days",
     "backup": {
-      "action": "Turn on automatic copies",
       "cloud": {
         "title": "Save today’s progress",
         "body": "The copy on Google Drive is older than your data. One tap brings it up to date."
       },
-      "unprotected": {
-        "title": "The browser may delete your data",
-        "auto": "This browser does not promise to keep it, and you have no fresh backup. Turn on copies that save themselves as files on this device.",
-        "manual": "This browser does not promise to keep it, and you have no fresh backup. Save one with a tap, and install Teleo on your Home Screen."
-      },
-      "due": {
-        "title": "Time for a backup",
-        "auto": "Your prayers and history live only in this browser. Turn on copies that save themselves as files on this device.",
-        "manual": "Your prayers and history live only in this browser. Save a copy once a week so nothing gets lost."
-      },
       "allow": "Allow and save",
-      "check": "Check",
-      "saveToFiles": "Save to Files",
-      "folder": {
-        "title": "Copies are no longer being saved"
-      }
+      "saveToFiles": "Save to Files"
     }
   },
   "library": {
@@ -506,8 +491,6 @@
     "reminderTaskBody": "Daily task: say it {{count}} times a day until {{date}}.",
     "sectionBackup": "Backup",
     "backupHint": "The data lives only on this device until you make a backup. A backup keeps it safe and lets you move it.",
-    "lastBackup": "Last backup: {{date}}",
-    "neverBackedUp": "No backup yet.",
     "dataLink": "Your data: backup, restore, delete",
     "openData": "Backup and restore",
     "sectionPrivacy": "Privacy & data",
@@ -1923,7 +1906,7 @@
   "data": {
     "rubric": "Settings",
     "title": "Your data",
-    "lead": "Everything you do in Teleo is stored in this browser on this device — no account, no Teleo server. A backup file brings the data back even after the browser is cleared, and on another device.",
+    "lead": "Everything you do in Teleo is stored in this browser on this device — no account, no Teleo server.",
     "deviceTitle": "On this device",
     "stats": {
       "sentences": "Sentences said",
@@ -1942,7 +1925,7 @@
     "storageAsk": "Ask to protect the data",
     "storageGranted": "The browser now protects Teleo's data",
     "storageRefused": "The browser declined for now — it usually agrees once Teleo is installed",
-    "backupTitle": "Backup",
+    "backupTitle": "Backup file",
     "backupHint": "Keep a backup off this device: in Files or iCloud, on Google Drive or in an e-mail to yourself. Once a week is a good habit.",
     "lastBackup": "Last backup: {{date}}",
     "neverBackedUp": "You have no backup yet.",
@@ -2082,7 +2065,7 @@
       "folderEmpty": "There are no Teleo copies here ({{folder}}). Choose another folder.",
       "errors": {
         "permission": "The browser asks again whether Teleo may save to its folder. If you can, choose “Allow on every visit”.",
-        "missing": "The folder with the copies is gone. Turn automatic copies off and choose a folder again.",
+        "missing": "The folder with the copies is gone. Choose it again.",
         "full": "There is not enough space on the device for a copy.",
         "failed": "The copy could not be saved or read. Try again or choose another folder."
       }
@@ -2524,5 +2507,38 @@
     "lead": "Your prayers, history, streak and points come back from your backup. Then you can go straight on.",
     "fileTitle": "From a file",
     "folderTitle": "From a folder on this device"
+  },
+  "protect": {
+    "strip": "Protect your progress!",
+    "stripStatus": "Your data is only in this browser. Open to protect it.",
+    "stripStoppedStatus": "Automatic copies are not being saved. Open to fix it.",
+    "title": "Protect your progress",
+    "stoppedTitle": "Copies are no longer being saved",
+    "reason": "Your prayers, texts and whole history are only in this browser – they would go with its data.",
+    "reasonUnpersisted": "This browser has not promised to keep them.",
+    "howFolder": "Choose a folder on this device once, e.g. in Documents. Teleo makes a “Teleo” folder in it and saves a copy there after your sessions. When the browser asks for permission, choose “Allow on every visit”.",
+    "howDownloads": "Once a week Teleo saves a copy to your Downloads by itself. The first one is made now – if the browser asks whether to allow downloads, allow them.",
+    "howManual": "This browser cannot save files by itself. Save a copy to Files or iCloud – one tap. We’ll remind you of the next one in a week.",
+    "howInApp": "You opened Teleo in a browser built into another app. Such a browser loses data quickly and cannot save files. Open Teleo in Safari or Chrome and protect your progress there.",
+    "permissionTip": "When the browser asks, choose “Allow on every visit”. Installed, Teleo keeps the permission for good.",
+    "chooseAgain": "Choose the folder again",
+    "install": "Install Teleo on your Home Screen – then Safari won’t delete the data after 7 days",
+    "allOptions": "All backup options",
+    "passwordOption": "Password for the files (optional)",
+    "recommended": "Recommended",
+    "sectionTitle": "Data protection",
+    "storageDetails": "Browser storage",
+    "verdict": {
+      "nothing": "Nothing to protect yet – your progress starts with your first prayer.",
+      "unprotected": "Not protected: your data is only in this browser.",
+      "folder": "Protected: copies save themselves to {{folder}}.",
+      "last": "Latest: {{date}}.",
+      "downloads": "A copy goes to your Downloads every week.",
+      "downloadsCheck": "Teleo cannot see whether the file arrived – look in Downloads now and then for teleo-backup-….json.gz.",
+      "cloud": "Protected: copies save themselves to your Google Drive.",
+      "fresh": "Copy outside the browser from {{date}}.",
+      "freshHint": "Copies that make themselves would spare you remembering.",
+      "freshHintManual": "Save a copy once a week – we’ll remind you."
+    }
   }
 }

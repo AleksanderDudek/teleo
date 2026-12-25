@@ -262,7 +262,7 @@ export interface DeviceBackupRow {
   lastBackupAt?: number
   /** Why the last automatic copy could not be written. */
   problem?: FolderProblem
-  /** "Later" on Today's word about the problem. */
+  /** "Later" on Today's old word about the problem; no longer written (DECISIONS #177), kept for old rows. */
   snoozedAt?: number
 }
 

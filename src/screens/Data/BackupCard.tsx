@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { Switch } from '@/components/ui/Switch'
 import { download } from '@/lib/download'
 import { canShareFile, prefersShare, shareFile } from '@/lib/saveFile'
+import { protectionChanged } from '@/hooks/useProtection'
 import { markBackupDone, prepareBackup } from '@/services/backup'
 import { toast } from '@/stores/ui'
 import { formatBytes } from './format'
@@ -15,14 +16,16 @@ interface Prepared {
   file: File
   size: number
   encrypted: boolean
+  /** When the data was read: what is done after it is not in the file (DECISIONS #177). */
+  madeAt: number
 }
 
 /**
  * Making a backup in two taps (DECISIONS #110): "Create" builds the file (reading everything and, with a
  * password, encrypting takes a moment); then saving or sharing it is a fresh tap, which iOS requires for the
- * share sheet.
+ * share sheet. `lit`: the file is this screen's one action (an iPhone with a copy due, DECISIONS #179).
  */
-export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
+export function BackupCard({ lastBackupAt, lit = false }: { lastBackupAt?: number; lit?: boolean }) {
   const { t, i18n } = useTranslation()
   const [protect, setProtect] = useState(false)
   const [password, setPassword] = useState('')
@@ -42,8 +45,9 @@ export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
   const create = async () => {
     setPreparing(true)
     try {
-      const backup = await prepareBackup({ password: protect ? password : undefined })
-      setPrepared({ file: new File([backup.blob], backup.fileName, { type: 'application/json' }), size: backup.size, encrypted: backup.encrypted })
+      const madeAt = Date.now()
+      const backup = await prepareBackup({ password: protect ? password : undefined, now: madeAt })
+      setPrepared({ file: new File([backup.blob], backup.fileName, { type: 'application/json' }), size: backup.size, encrypted: backup.encrypted, madeAt })
     } catch (error) {
       console.error('[teleo] creating a backup failed', error)
       toast({ kind: 'error', title: t('data.createFailed') })
@@ -52,21 +56,22 @@ export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
     }
   }
 
-  const done = async () => {
-    await markBackupDone()
+  const done = async (madeAt: number) => {
+    await markBackupDone(madeAt)
     toast({ kind: 'success', title: t('data.saved') })
+    protectionChanged()
   }
 
   const save = () => {
     if (!prepared) return
     download(prepared.file, prepared.file.name)
-    void done()
+    void done(prepared.madeAt)
   }
 
   const share = async () => {
     if (!prepared) return
     const result = await shareFile(prepared.file, t('data.shareTitle'))
-    if (result === 'shared') void done()
+    if (result === 'shared') void done(prepared.madeAt)
     else if (result === 'failed') toast({ kind: 'error', title: t('data.shareFailed') })
   }
 
@@ -117,7 +122,7 @@ export function BackupCard({ lastBackupAt }: { lastBackupAt?: number }) {
           <p className="text-xs text-ink-faint">{shareable ? t('data.whereToKeep') : t('data.whereToKeepDownload')}</p>
         </div>
       ) : (
-        <Button icon="database" onClick={() => void create()} disabled={!ready || preparing}>
+        <Button variant={lit ? 'primary' : 'secondary'} icon="database" onClick={() => void create()} disabled={!ready || preparing}>
           {preparing ? t('data.preparing') : t('data.create')}
         </Button>
       )}

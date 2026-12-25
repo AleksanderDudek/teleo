@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useMatches, useNavigation } from 'react-router'
+import { BackupStrip } from '@/components/backup/BackupStrip'
 import { Icon } from '@/components/icons/Icon'
 import { TeleoMark } from '@/components/Ornaments'
 import { ShareAppBanner } from '@/components/share/ShareAppBanner'
@@ -103,7 +104,8 @@ function useFocusOnNavigate() {
 }
 
 /**
- * Layout of every screen outside a session: the support ribbon on top, the content column, the support
+ * Layout of every screen outside a session: the support ribbon on top (with the share and protection ribbons under
+ * it), the content column, the support
  * window at its end, the bottom tab bar (a left rail on desktop). Editing forms hide the tab bar and the
  * window on phones — a focused task, no accidental leave.
  */
@@ -119,6 +121,8 @@ export function TabsLayout() {
       <SupportStrip />
       {/* Sharing, always in sight under the support ribbon (DECISIONS #153); not over a form being filled in. */}
       {!form && <ShareStrip />}
+      {/* Protection, under both (DECISIONS #177): scrolls with the page; not on Your data, which is its answer. */}
+      {!form && pathname !== '/settings/data' && <BackupStrip />}
       <NavProgress />
       <main id="main" tabIndex={-1} className={cn('mx-auto w-full max-w-2xl px-5 outline-none sm:px-8 lg:pb-16', form ? 'pb-8' : 'pb-32')}>
         <Outlet />

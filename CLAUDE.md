@@ -88,8 +88,12 @@ npm run typecheck    # tsc -b
   the e2e round trip. Rows of retired features (language dialogues, moved to the separate app Fluentum) and retired builtins
   (the Hail Mary and the rosary decades, DECISIONS #135) are dropped by `src/domain/backup/retired.ts` — in the Dexie
   v4/v7 upgrades and on every restore (`replaceAll`).
-- Data loss (DECISIONS #171–#172): Today's `BackupNotice` (pure rules `src/domain/backup/notice.ts`), *I have a backup* on the
-  first screen → `/restore`. Drive backup: `src/lib/googleDrive.ts` (GIS token in memory only, `drive.appdata`),
+- Data loss (DECISIONS #171–#172, #177–#179): one rule, `src/domain/backup/protection.ts` (read by
+  `src/services/protection.ts`; "own data" = `hasOwnData`, never `changedSince(0)`, which counts the seeded library), drives
+  the protection ribbon (`src/components/backup/BackupStrip.tsx` + `ProtectDialog`, its reading latched per screen by
+  `useLatchedProtection`; call `protectionChanged()` after a change the user made), the verdict at the top of *Your data* and
+  in Settings (`ProtectionVerdict`). Today's `BackupNotice` keeps only the Drive copy (`src/domain/backup/notice.ts`).
+  *I have a backup* on the first screen → `/restore`. Drive backup: `src/lib/googleDrive.ts` (GIS token in memory only, `drive.appdata`),
   `src/services/cloudBackup.ts`, `src/domain/cloud/retention.ts`, UI `src/screens/Data/CloudCard.tsx`; always sealed with a
   password; its row is in `cloudBackup` (local only, never in `ALL_TABLES`). Hidden without `VITE_GOOGLE_CLIENT_ID`
   (GitHub variable `GOOGLE_CLIENT_ID`, docs/GOOGLE_DRIVE.md). e2e fakes Google (`e2e/cloud.spec.ts`).
@@ -97,7 +101,8 @@ npm run typecheck    # tsc -b
   `src/services/browserCopies.ts` (own database `src/db/copies.ts`) and `src/services/deviceBackup.ts` (row `deviceBackup`, local
   only, never in `ALL_TABLES`): a user-chosen folder via `src/lib/backupFolder.ts`, or weekly downloads; pure rules in
   `src/domain/backup/deviceCopies.ts`. Only files listed in the row may be overwritten or deleted. UI
-  `src/screens/Data/AutoCopiesCard.tsx`, `FolderRestore.tsx`, Today's `QuickBackup` (iPhone); e2e `e2e/copies.spec.ts`.
+  `src/screens/Data/AutoCopiesCard.tsx` (setup shared with the ribbon's window: `src/components/backup/AutoCopiesSetup.tsx`),
+  `FolderRestore.tsx`, `QuickBackup` (iPhone, `src/components/backup/`); e2e `e2e/copies.spec.ts`, `e2e/protect.spec.ts`.
 - Favourites (DECISIONS #154): tables `favorites` and `savedSentences` (Dexie v9) — never fields on a text, a re-seed
   rewrites those rows. Pure rules in `src/domain/favorites/sentences.ts` (`savedFor` finds a sentence by row or words,
   `groupByText`, `composeDraft`), `src/services/favorites.ts`, hooks `src/hooks/useFavorites.ts`, `StarButton`
@@ -141,7 +146,8 @@ npm run typecheck    # tsc -b
   through `src/db/name.ts` — never import `@/db/schema` (or anything that instantiates `db`) there.
 - Support link follows the interface language: `src/components/support/links.ts` (`supportUrl(lang)`).
 - App shell (`src/app/TabsLayout.tsx`): support ribbon on top (`SupportStrip`), share ribbon under it (`ShareStrip`, not on
-  forms; its height `--share-h` is part of `--chrome-top`, DECISIONS #153), support window at the end of the five
+  forms; its height `--share-h` is part of `--chrome-top`, DECISIONS #153), the protection ribbon under that (`BackupStrip`,
+  in the page flow, not sticky, not on forms or `/settings/data`, DECISIONS #177), support window at the end of the five
   main screens (`SupportBanner`, DECISIONS #128), tab bar (`src/app/tabs.ts` maps screens to tabs), the guided tour host
   (`src/components/tour/`, script in `src/domain/tour/tour.ts`; anchors are `data-tour` attributes, DECISIONS #127). Editing forms set the route handle
   `{ form: true }` (no tab bar/window on phones). Screens start with `PageHeader` (sticky compact bar with back button

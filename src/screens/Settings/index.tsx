@@ -1,6 +1,8 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
+import { ProtectionVerdict } from '@/components/backup/ProtectionVerdict'
 import { CharacterPicker } from '@/components/brand/CharacterPicker'
 import { Icon } from '@/components/icons/Icon'
 import { InstallGuide } from '@/components/install/InstallGuide'
@@ -15,6 +17,7 @@ import type { AppSettings, FontSize, ThemePreference } from '@/db/types'
 import { isInstallable } from '@/domain/install/platform'
 import type { Checking, ContentFocus, GrammaticalForm, Lang } from '@/domain/types'
 import { useInstallPlatform } from '@/lib/install'
+import { readProtection } from '@/services/protection'
 import { applyContentPreferences, applyGrammaticalForm, applyLanguage } from '@/services/seed'
 import { DAILY_GOAL, DAY_START_HOURS, updateAppSettings } from '@/services/settings'
 import { useSettingsStore } from '@/stores/settings'
@@ -111,13 +114,12 @@ function DisplayName({ value, placeholder, onSave }: { value: string; placeholde
 }
 
 export default function Settings() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const app = useSettingsStore((s) => s.app)
-  const meta = useSettingsStore((s) => s.meta)
+  const protection = useLiveQuery(() => readProtection())
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const set = (patch: Partial<AppSettings>) => void updateAppSettings(patch)
-  const date = (ms: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(ms)
 
   const section = params.get('section')
   // Read once: the fold must not snap shut under a finger when the engine changes while it is open.
@@ -323,9 +325,8 @@ export default function Settings() {
         <InstallSection />
 
         <Section id="backup" title={t('settings.sectionBackup')}>
-          <p className="text-sm text-ink-soft">{t('settings.backupHint')}</p>
-          <p className="text-sm font-medium">{meta.lastBackupAt ? t('settings.lastBackup', { date: date(meta.lastBackupAt) }) : t('settings.neverBackedUp')}</p>
-          <ButtonLink to="/settings/data" icon="database">
+          {protection ? <ProtectionVerdict reading={protection} /> : <p className="text-sm text-ink-soft">{t('settings.backupHint')}</p>}
+          <ButtonLink to="/settings/data" variant="secondary" icon="database">
             {t('settings.openData')}
           </ButtonLink>
         </Section>
