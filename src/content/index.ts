@@ -40,10 +40,13 @@ export type LibrarySentence = string | Record<GrammaticalForm, string>
 /** How the prayer library is stored: gendered sentences inline, not three full lists (half the download). */
 export interface LibraryTextDef extends Omit<BuiltinTextDef, 'segments' | 'variants'> {
   segments: LibrarySentence[]
+  /** Says all the sentences this many times over (the Jesus Prayer in counts, DECISIONS #183); once when absent. */
+  repeat?: number
 }
 
 /** A library text as a builtin definition: `variants` as soon as one sentence has m/f/n forms. */
-export function expandLibraryText({ segments, ...def }: LibraryTextDef): BuiltinTextDef {
+export function expandLibraryText({ segments: once, repeat = 1, ...def }: LibraryTextDef): BuiltinTextDef {
+  const segments = Array.from({ length: repeat }, () => once).flat()
   if (segments.every((segment) => typeof segment === 'string')) return { ...def, segments }
   const form = (f: GrammaticalForm) => segments.map((segment) => (typeof segment === 'string' ? segment : segment[f]))
   return { ...def, variants: { m: form('m'), f: form('f'), n: form('n') } }

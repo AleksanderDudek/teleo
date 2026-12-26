@@ -71,7 +71,7 @@ describe('own prayers in a link (DECISIONS #149)', () => {
     ['no sentences', { sentences: [] }],
     ['an empty sentence', { sentences: ['Amen.', ' — '] }],
     ['a sentence over 80 words', { sentences: ['słowo '.repeat(81)] }],
-    ['over 150 sentences', { sentences: Array.from({ length: 151 }, () => 'Amen.') }],
+    ['over 333 sentences', { sentences: Array.from({ length: 334 }, () => 'Amen.') }],
     ['a strange need', { needs: ['<script>'] }],
     ['an extra field', { evil: true }],
   ])('reject a prayer the editor would not take: %s', async (_, change) => {

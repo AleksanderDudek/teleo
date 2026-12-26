@@ -75,7 +75,7 @@ describe('createText', () => {
     [input(['Ok zdanie.'], { title: '  ' }), 'titleEmpty'],
     [input(['Ok zdanie.'], { title: 'x'.repeat(121) }), 'titleTooLong'],
     [input([]), 'noSegments'],
-    [input(Array.from({ length: 151 }, () => 'Jedno zdanie.')), 'tooManySegments'],
+    [input(Array.from({ length: 334 }, () => 'Jedno zdanie.')), 'tooManySegments'],
     [input([Array.from({ length: 81 }, () => 'słowo').join(' ')]), 'segmentTooLong'],
     [input(['—']), 'segmentEmpty'],
   ])('rejects invalid input (%#)', async (bad, code) => {
@@ -207,7 +207,7 @@ describe('shared prayers (DECISIONS #149)', () => {
   })
 
   it('are checked against the editor limits the link codec repeats', () => {
-    expect([MAX_TITLE_LENGTH, MAX_SEGMENTS, MAX_SEGMENT_WORDS]).toEqual([120, 150, 80])
+    expect([MAX_TITLE_LENGTH, MAX_SEGMENTS, MAX_SEGMENT_WORDS]).toEqual([120, 333, 80])
     expect(MAX_PRAYER_CODE).toBeGreaterThan(1000)
   })
 })

@@ -1716,3 +1716,15 @@ an independent critic before it was built; its findings decided the points marke
     `public/og-en.jpg`, a new file name so networks that cached the Polish picture fetch the new one. `npm run og` draws
     it and its Polish twin `public/og.jpg`, kept for posts shared earlier. The preview makes no claim about where the
     voice is processed. The page title, description and the app itself are unchanged: the interface still follows its own language.
+
+## The Jesus Prayer in counts (owner request, 2026-12-26)
+
+183. **`*.orthodox-jesus-prayer-77`, `-150` and `-333`**: the one sentence of `*.orthodox-jesus-prayer`, that many times,
+    as texts of their own in both languages. (#181–#182 belong to the novenas, on their own branch.)
+    - **Each repetition is a sentence**, not a session item with a repeat count: the player counts it, a stopped session
+      resumes at it, and the whole prayer is one repetition of the text. The JSON holds the sentence once with
+      `repeat: n`; `expandLibraryText` writes it out. `SEED_VERSION` 25.
+    - **The limits rise from 150 to 333** so the longest fits in one session: sentences per session, repeats of an item,
+      sentences per text (an own copy of the prayer must be possible) and sentences in a shared link. The achievement
+      `session.long` still asks for 150.
+    - The content test that refuses texts sharing half their sentences lets these four pass, by key.

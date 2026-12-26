@@ -197,7 +197,7 @@ test('the text picker of a new session narrows the list by need', async ({ page 
   await dialog.getByRole('combobox', { name: 'What it is for' }).selectOption({ label: 'Sleep & nightmares (9)' })
   await expect(dialog.getByRole('listitem')).toHaveCount(9)
   await dialog.getByRole('button', { name: /Against Nightmares and Night Attacks/ }).click()
-  await expect(page.getByText('28 / 150 sentences')).toBeVisible()
+  await expect(page.getByText('28 / 333 sentences')).toBeVisible()
 })
 
 test.describe('in Polish', () => {
@@ -246,4 +246,18 @@ test.describe('in Polish', () => {
     await expect(note).toContainText('możesz się nią modlić samodzielnie')
     await expect(page.getByRole('link', { name: 'Warownie i złe wzorce', exact: true })).toBeVisible()
   })
+})
+
+test('the Jesus Prayer in counts: 333 sentences in one text and in one session (DECISIONS #183)', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop-en')
+  await installFakeSpeech(page)
+  await finishOnboarding(page)
+  await page.goto('#/library?q=jesus+prayer')
+  await expect(page.getByRole('link', { name: /The Jesus Prayer – 77 times/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /The Jesus Prayer – 150 times/ })).toBeVisible()
+  await page.getByRole('link', { name: /The Jesus Prayer – 333 times/ }).click()
+  await expect(page.getByText('Lord Jesus Christ, Son of God, have mercy on me, a sinner.', { exact: true })).toHaveCount(333)
+  await page.getByRole('button', { name: 'Say it now' }).click()
+  await expect(page).toHaveURL(/#\/play\//)
+  await expect(page.getByText('1/333', { exact: true })).toBeVisible()
 })

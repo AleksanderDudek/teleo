@@ -72,24 +72,24 @@ describe('pickDailyTexts', () => {
     expect(result).toEqual(['a', 'b', 'c'])
   })
 
-  it('skips (without stopping) a text that would push the total above 150', () => {
+  it('skips (without stopping) a text that would push the total above 333', () => {
     const result = pickDailyTexts({
       candidates: [
-        { id: 'a', segmentCount: 100 },
-        { id: 'b', segmentCount: 100 },
+        { id: 'a', segmentCount: 200 },
+        { id: 'b', segmentCount: 200 },
         { id: 'c', segmentCount: 10 },
       ],
       practicedToday: new Set(),
-      targetSegments: 150,
+      targetSegments: 333,
     })
-    // a -> total 100. b would push to 200 (>150) so it's skipped. c -> total 110.
+    // a -> total 200. b would push to 400 (>333) so it's skipped. c -> total 210.
     expect(result).toEqual(['a', 'c'])
   })
 
-  it('always returns at least one text, even if it alone exceeds 150', () => {
+  it('always returns at least one text, even if it alone exceeds 333', () => {
     const result = pickDailyTexts({
       candidates: [
-        { id: 'huge', segmentCount: 200 },
+        { id: 'huge', segmentCount: 400 },
         { id: 'small', segmentCount: 5 },
       ],
       practicedToday: new Set(),

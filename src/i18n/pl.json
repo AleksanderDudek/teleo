@@ -189,7 +189,7 @@
       "titleEmpty": "Nadaj tekstowi tytuł.",
       "titleTooLong": "Tytuł jest za długi.",
       "noSegments": "Najpierw dodaj treść.",
-      "tooManySegments": "Za dużo zdań (maks. 150).",
+      "tooManySegments": "Za dużo zdań (maks. 333).",
       "segmentTooLong": "Jedno ze zdań jest za długie (maks. 80 słów).",
       "segmentEmpty": "Zdanie nie zawiera słów.",
       "notEditable": "Tego tekstu nie można edytować."
@@ -259,7 +259,7 @@
     "builtin": "Wbudowana",
     "own": "Moja",
     "emptyTitle": "Nie masz jeszcze sesji",
-    "emptyBody": "Sesja to lista tekstów do wypowiedzenia za jednym razem, z powtórzeniami – do 150 zdań.",
+    "emptyBody": "Sesja to lista tekstów do wypowiedzenia za jednym razem, z powtórzeniami – do 333 zdań.",
     "resumeTitle": "Niedokończona sesja",
     "resume": "Wznów",
     "progressOf": "{{done}} z {{total}}",
@@ -299,7 +299,7 @@
     "errors": {
       "nameEmpty": "Nadaj sesji nazwę.",
       "noItems": "Dodaj przynajmniej jeden tekst.",
-      "overLimit": "Za dużo zdań (maks. 150).",
+      "overLimit": "Za dużo zdań (maks. 333).",
       "empty": "Wybrane teksty nie mają zdań.",
       "notFound": "Ta sesja już nie istnieje.",
       "notEditable": "Sesji wbudowanych nie można edytować – najpierw ją zduplikuj."

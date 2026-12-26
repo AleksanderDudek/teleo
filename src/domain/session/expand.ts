@@ -42,7 +42,7 @@ function resolveItem(item: TemplateItem, segments: SegmentsByText): ResolvedItem
   return { segmentIds: selected, fullText }
 }
 
-/** Total segments a template would expand to, ignoring the 150-segment session cap. */
+/** Total segments a template would expand to, ignoring the session cap. */
 export function countTemplateSegments(
   items: readonly TemplateItem[],
   segments: SegmentsByText,

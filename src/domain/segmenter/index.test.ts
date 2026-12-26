@@ -3,7 +3,7 @@ import * as segmenter from './index'
 
 describe('segmenter public API', () => {
   it('re-exports the full contract', () => {
-    expect(segmenter.MAX_SEGMENTS_PER_TEXT).toBe(150)
+    expect(segmenter.MAX_SEGMENTS_PER_TEXT).toBe(333)
     expect(segmenter.MAX_WORDS_PER_SEGMENT).toBe(80)
     expect(segmenter.LONG_SEGMENT_WORDS).toBe(40)
     expect(segmenter.SHORT_SEGMENT_WORDS).toBe(3)

@@ -48,7 +48,7 @@ Nazwa: **Teleo** (gr. *τελέω* – „doprowadzać do końca, wypełniać”
 ### 2.1 MVP (wersja 1.0)
 1. Biblioteka tekstów: wbudowane (PL/EN) + własne użytkownika.
 2. Automatyczny podział tekstu na segmenty (domyślnie zdania) z ręczną korektą.
-3. Sesje: lista 1–150 segmentów, budowana z tekstów, z powtórzeniami.
+3. Sesje: lista 1–333 segmentów, budowana z tekstów, z powtórzeniami.
 4. Rozpoznawanie mowy PL i EN, porównanie ze źródłem, próg 95%, zero dodatkowych słów.
 5. Liczniki powtórzeń (segmentów i całych tekstów), historia prób.
 6. Gamifikacja: XP, poziomy, osiągnięcia (globalne + automatycznie podpinane do każdego tekstu), serie dni, cel dzienny.
@@ -261,7 +261,7 @@ Każdy tekst ma **jeden język** (`pl` | `en`) – wyznacza język rozpoznawania
 4. **Długie zdania > 40 słów** → sugerowany podział po `;` / `:` / `,` najbliżej środka (użytkownik zatwierdza). Powód: rozpoznawanie mowy traci trafność przy długich wypowiedziach, a timeouty przeglądarki ucinają nagranie.
 5. Segmenty < 3 słów (np. „Amen.”) → sugestia scalenia z poprzednim.
 6. Podgląd w edytorze: lista segmentów z przyciskami **Podziel tutaj / Scal z następnym / Edytuj**.
-7. Limit: maks. 150 segmentów na tekst (spójne z limitem sesji), maks. 80 słów na segment.
+7. Limit: maks. 333 segmentów na tekst (spójne z limitem sesji), maks. 80 słów na segment.
 
 ### 7.3 Tryby wyświetlania w sesji
 - **Czytanie** (domyślny) – pełny tekst segmentu widoczny.
@@ -296,7 +296,7 @@ I am calm and focused. · Every day I am becoming a better version of myself. ·
 
 ### 8.1 Definicje
 - **Szablon sesji** – zapisana lista pozycji: `{ textId, segmentIds?: string[], repeat: number }`. Pozycja może być całym tekstem lub wybranymi segmentami.
-- **Rozwinięta sesja** – płaska lista segmentów po uwzględnieniu powtórzeń. **Limit: 1–150 segmentów** (walidacja w kreatorze z licznikiem „87/150”).
+- **Rozwinięta sesja** – płaska lista segmentów po uwzględnieniu powtórzeń. **Limit: 1–333 segmentów** (walidacja w kreatorze z licznikiem „87/333”).
 - **Przebieg sesji (SessionRun)** – jedno faktyczne wykonanie sesji.
 
 ### 8.2 Szybki start
@@ -498,7 +498,7 @@ interface SessionTemplate { id: string; name: string; pinned: boolean;
 
 interface SessionRun { id: string; templateId?: string; dayKey: string; // 'YYYY-MM-DD' wg godziny startu dnia
   startedAt: number; endedAt?: number; status: 'in_progress' | 'completed' | 'partial';
-  plan: string[]; /* segmentIds w kolejności, max 150 */ cursor: number; xpEarned: number; }
+  plan: string[]; /* segmentIds w kolejności, max 333 */ cursor: number; xpEarned: number; }
 
 interface Attempt { id: string; segmentId: string; textId: string; sessionRunId: string; dayKey: string;
   timestamp: number; transcript?: string; coverage: number; extra: number; wrong: number;
@@ -524,7 +524,7 @@ Przy starcie aplikacji: `navigator.storage.persist()` – prośba o trwałe prze
 1. **Onboarding (4 kroki, pomijalny):** język interfejsu → co chcesz praktykować (modlitwy / afirmacje / oba / własne teksty) + forma gramatyczna afirmacji PL (m/ż/neutralna) → test mikrofonu (powiedz „Teleo” / „Dzień dobry”) z informacją o prywatności silnika → cel dzienny.
 2. **Dziś (ekran główny):** seria 🔥, pierścień celu dziennego, pasek poziomu, przycisk „Rozpocznij”, przypięte sesje, „Sesja dnia”.
 3. **Biblioteka:** filtry (typ, język, własne/wbudowane), wyszukiwarka, na kartach licznik powtórzeń i najbliższe osiągnięcie („jeszcze 12 do Setki”).
-4. **Edytor tekstu:** tytuł, typ, język, treść (wklej), tryb podziału, podgląd segmentów z edycją, ostrzeżenia (za długie zdanie, cyfry, > 150 segmentów).
+4. **Edytor tekstu:** tytuł, typ, język, treść (wklej), tryb podziału, podgląd segmentów z edycją, ostrzeżenia (za długie zdanie, cyfry, > 333 segmentów).
 5. **Sesje:** lista szablonów, kreator (dodaj teksty/segmenty, ustaw powtórzenia, licznik n/150, przeciągnij by zmienić kolejność).
 6. **Odtwarzacz sesji** (8.3).
 7. **Podsumowanie sesji** (8.3 pkt 8), z animacją odblokowanych osiągnięć.
