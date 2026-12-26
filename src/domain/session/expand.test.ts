@@ -10,11 +10,11 @@ describe('clampRepeat', () => {
   it.each([
     [0, 1],
     [2.6, 3],
-    [999, 150],
+    [999, 333],
     [Number.NaN, 1],
     [1, 1],
-    [150, 150],
-    [150.4, 150],
+    [333, 333],
+    [333.4, 333],
     [-3, 1],
   ])('clamps %j to %j', (input, expected) => {
     expect(clampRepeat(input)).toBe(expected)
@@ -156,52 +156,52 @@ describe('expandTemplate', () => {
     expect(plan.every((e) => e.block === 0)).toBe(true)
   })
 
-  it('truncates to 150 entries and marks the cut block as not fullText', () => {
+  it('truncates to 333 entries and marks the cut block as not fullText', () => {
     const dIds = Array.from({ length: 7 }, (_, i) => `d${i + 1}`)
     const segments: SegmentsByText = new Map([['D', segs(...dIds)]])
-    const items: TemplateItem[] = [{ textId: 'D', repeat: 25 }] // 175 raw entries, 7 per block
+    const items: TemplateItem[] = [{ textId: 'D', repeat: 50 }] // 350 raw entries, 7 per block
 
     const { plan, overLimit, missingTextIds } = expandTemplate(items, segments)
 
     expect(overLimit).toBe(true)
     expect(missingTextIds).toEqual([])
-    expect(plan).toHaveLength(150)
+    expect(plan).toHaveLength(333)
 
-    // Block 20 (indices 140..146) is fully included and stays fullText.
-    expect(plan[140]?.block).toBe(20)
-    expect(plan.slice(140, 147).every((e) => e.fullText === true)).toBe(true)
+    // Block 46 (indices 322..328) is fully included and stays fullText.
+    expect(plan[322]?.block).toBe(46)
+    expect(plan.slice(322, 329).every((e) => e.fullText === true)).toBe(true)
 
-    // Block 21 (indices 147..153) is cut at 149; the surviving entries lose fullText.
-    expect(plan.slice(147, 150).every((e) => e.block === 21)).toBe(true)
-    expect(plan.slice(147, 150).every((e) => e.fullText === false)).toBe(true)
-    expect(plan[149]?.segmentId).toBe('d3')
+    // Block 47 (indices 329..335) is cut at 332; the surviving entries lose fullText.
+    expect(plan.slice(329, 333).every((e) => e.block === 47)).toBe(true)
+    expect(plan.slice(329, 333).every((e) => e.fullText === false)).toBe(true)
+    expect(plan[332]?.segmentId).toBe('d4')
 
     const blockNumbers = new Set(plan.map((e) => e.block))
-    expect(blockNumbers.size).toBe(22)
+    expect(blockNumbers.size).toBe(48)
   })
 
-  it('does not set overLimit when the plan lands exactly at 150', () => {
-    const segments: SegmentsByText = new Map([['A', segs('a1', 'a2')]])
-    const items: TemplateItem[] = [{ textId: 'A', repeat: 75 }] // 150 entries exactly
+  it('does not set overLimit when the plan lands exactly at 333', () => {
+    const segments: SegmentsByText = new Map([['A', segs('a1', 'a2', 'a3')]])
+    const items: TemplateItem[] = [{ textId: 'A', repeat: 111 }] // 333 entries exactly
 
     const { plan, overLimit } = expandTemplate(items, segments)
 
-    expect(plan).toHaveLength(150)
+    expect(plan).toHaveLength(333)
     expect(overLimit).toBe(false)
     expect(plan.every((e) => e.fullText === true)).toBe(true)
   })
 
-  it('does not force fullText false when the 150-cap lands exactly on a block boundary', () => {
-    // 5 segments/block, 31 repeats = 155 raw entries; 150 is exactly 30 blocks (block 29 ends at 149).
-    const eIds = Array.from({ length: 5 }, (_, i) => `e${i + 1}`)
+  it('does not force fullText false when the 333-cap lands exactly on a block boundary', () => {
+    // 9 segments/block, 38 repeats = 342 raw entries; 333 is exactly 37 blocks (block 36 ends at 332).
+    const eIds = Array.from({ length: 9 }, (_, i) => `e${i + 1}`)
     const segments: SegmentsByText = new Map([['E', segs(...eIds)]])
-    const items: TemplateItem[] = [{ textId: 'E', repeat: 31 }]
+    const items: TemplateItem[] = [{ textId: 'E', repeat: 38 }]
 
     const { plan, overLimit } = expandTemplate(items, segments)
 
     expect(overLimit).toBe(true)
-    expect(plan).toHaveLength(150)
-    expect(plan[149]?.block).toBe(29)
+    expect(plan).toHaveLength(333)
+    expect(plan[332]?.block).toBe(36)
     expect(plan.every((e) => e.fullText === true)).toBe(true)
   })
 
@@ -228,20 +228,20 @@ describe('expandTemplate', () => {
     expect(plan.every((e) => e.fullText === true)).toBe(true)
   })
 
-  it('still collects missingTextIds from items after the 150-entry cap is reached', () => {
+  it('still collects missingTextIds from items after the 333-entry cap is reached', () => {
     const segments: SegmentsByText = new Map([
       ['A', segs('a1', 'a2')],
       // 'Z' intentionally absent from the map -> missing
     ])
     const items: TemplateItem[] = [
-      { textId: 'A', repeat: 150 }, // fills the plan to the cap well before item 1 is reached
+      { textId: 'A', repeat: 333 }, // fills the plan to the cap well before item 1 is reached
       { textId: 'Z', repeat: 1 },
     ]
 
     const { plan, overLimit, missingTextIds } = expandTemplate(items, segments)
 
     expect(overLimit).toBe(true)
-    expect(plan).toHaveLength(150)
+    expect(plan).toHaveLength(333)
     expect(missingTextIds).toEqual(['Z'])
   })
 
@@ -255,7 +255,7 @@ describe('expandTemplate', () => {
     const elapsedMs = performance.now() - start
 
     expect(overLimit).toBe(true)
-    expect(plan).toHaveLength(150)
+    expect(plan).toHaveLength(333)
     expect(elapsedMs).toBeLessThan(500)
   })
 })

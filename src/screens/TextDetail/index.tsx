@@ -201,7 +201,7 @@ export default function TextDetail() {
               const on = saved !== undefined && savedFor(saved, text.id, segment) !== undefined
               return (
                 <li key={segment.id} className={cn('flex items-start gap-3 py-2 pr-2 pl-5 transition-colors', on && 'bg-gold-soft/35')}>
-                  <span className="tabular mt-3 w-5 shrink-0 text-right text-sm font-bold text-gold-ink">{index + 1}</span>
+                  <span className="tabular mt-3 min-w-5 shrink-0 text-right text-sm font-bold text-gold-ink">{index + 1}</span>
                   <p className="min-w-0 flex-1 py-2 font-serif text-lg leading-snug text-ink">{segment.content}</p>
                   <StarButton
                     on={on}

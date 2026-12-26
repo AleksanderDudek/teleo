@@ -9,7 +9,7 @@ import { newId } from '@/lib/id'
 import { evaluateGlobalAchievements } from './progress'
 
 export const MAX_TITLE_LENGTH = 120
-export const MAX_SEGMENTS = 150
+export const MAX_SEGMENTS = 333
 export const MAX_SEGMENT_WORDS = 80
 
 export type TextValidationCode = 'titleEmpty' | 'titleTooLong' | 'noSegments' | 'tooManySegments' | 'segmentTooLong' | 'segmentEmpty' | 'notEditable'

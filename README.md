@@ -35,7 +35,7 @@ servers, no tracking. Polish 🇵🇱 and English 🇺🇸.
 - **Texts & sessions:** builtin public-domain prayers (PL/EN, incl. the Rosary decade and Psalm 23),
   a library of over 300 prayers (EN and PL, among them an Orthodox prayer book) filtered by what you pray for
   (nine areas of life, 43 needs), and original affirmations, your own texts with automatic sentence/line splitting and manual
-  split/merge, sessions of up to 150 sentences with repetitions and drag-and-drop ordering.
+  split/merge, sessions of up to 333 sentences with repetitions and drag-and-drop ordering.
 - **Calm gamification:** XP, 20 plant-themed levels (then “circles”), 65 achievements (every text gets
   its own automatically), streaks with freezes, daily goal, comeback and “steady rhythm” rewards.
 - **Bible challenge:** read the whole Bible aloud (KJV or Biblia Gdańska) in readings of about a minute that always

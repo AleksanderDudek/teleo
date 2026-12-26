@@ -221,6 +221,63 @@
     ]
   },
   {
+    "key": "pl.orthodox-jesus-prayer-77",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa Jezusowa – 77 razy",
+    "splitMode": "sentence",
+    "tags": [
+      "Modlitewnik prawosławny"
+    ],
+    "needs": [
+      "closeness",
+      "traditional"
+    ],
+    "note": "Modlitwa Jezusowa odmówiona 77 razy z rzędu, zdanie po zdaniu – odtwarzacz liczy za Ciebie. Nie spiesz się. Możesz przerwać w dowolnym miejscu i później wrócić do tego samego zdania.",
+    "repeat": 77,
+    "segments": [
+      "Panie Jezu Chryste, Synu Boży, zmiłuj się nade mną, grzesznym."
+    ]
+  },
+  {
+    "key": "pl.orthodox-jesus-prayer-150",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa Jezusowa – 150 razy",
+    "splitMode": "sentence",
+    "tags": [
+      "Modlitewnik prawosławny"
+    ],
+    "needs": [
+      "closeness",
+      "traditional"
+    ],
+    "note": "Modlitwa Jezusowa odmówiona 150 razy z rzędu, zdanie po zdaniu – odtwarzacz liczy za Ciebie. Nie spiesz się. Możesz przerwać w dowolnym miejscu i później wrócić do tego samego zdania.",
+    "repeat": 150,
+    "segments": [
+      "Panie Jezu Chryste, Synu Boży, zmiłuj się nade mną, grzesznym."
+    ]
+  },
+  {
+    "key": "pl.orthodox-jesus-prayer-333",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Modlitwa Jezusowa – 333 razy",
+    "splitMode": "sentence",
+    "tags": [
+      "Modlitewnik prawosławny"
+    ],
+    "needs": [
+      "closeness",
+      "traditional"
+    ],
+    "note": "Modlitwa Jezusowa odmówiona 333 razy z rzędu, zdanie po zdaniu – odtwarzacz liczy za Ciebie. Nie spiesz się. Możesz przerwać w dowolnym miejscu i później wrócić do tego samego zdania.",
+    "repeat": 333,
+    "segments": [
+      "Panie Jezu Chryste, Synu Boży, zmiłuj się nade mną, grzesznym."
+    ]
+  },
+  {
     "key": "pl.orthodox-through-the-prayers-of-our-holy-fathers",
     "lang": "pl",
     "type": "prayer",

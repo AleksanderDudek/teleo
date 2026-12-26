@@ -6,6 +6,8 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **The Jesus Prayer 77, 150 and 333 times**, in English and Polish: the same sentence again and again, counted for you.
+  Sessions and texts now hold up to 333 sentences (150 before).
 - **“Protect your progress!”** A third ribbon, under the support and share ribbons, while your prayers and history live
   only in this browser. One tap opens the one way that protects them on your device — a folder chosen once, a weekly
   copy to Downloads, or a file for Files on an iPhone — and the ribbon goes once copies make themselves. If they stop,

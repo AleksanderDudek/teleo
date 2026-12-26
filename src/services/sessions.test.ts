@@ -40,7 +40,7 @@ describe('templates', () => {
     expect(template).toMatchObject({ name: 'Moja sesja', source: 'user', pinned: false, archived: false, createdAt: 5 })
     await expect(createTemplate(' ', [{ textId: text.id, repeat: 1 }])).rejects.toMatchObject({ code: 'nameEmpty' })
     await expect(createTemplate('X', [])).rejects.toMatchObject({ code: 'noItems' })
-    await expect(createTemplate('X', [{ textId: text.id, repeat: 100 }, { textId: text.id, repeat: 51 }])).rejects.toMatchObject({ code: 'overLimit' })
+    await expect(createTemplate('X', [{ textId: text.id, repeat: 300 }, { textId: text.id, repeat: 34 }])).rejects.toMatchObject({ code: 'overLimit' })
     await expect(createTemplate('X', [{ textId: 'missing', repeat: 1 }])).rejects.toBeInstanceOf(SessionError)
   })
 

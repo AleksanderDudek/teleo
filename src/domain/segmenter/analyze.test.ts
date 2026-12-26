@@ -101,13 +101,13 @@ describe('analyzeSegments', () => {
     expect(analyzeSegments(['Mam 10 celów.'])).toEqual([{ kind: 'digits', index: 0 }])
   })
 
-  it('flags more than 150 segments as tooMany', () => {
-    const segments = Array<string>(151).fill('Ala ma kota.')
-    expect(analyzeSegments(segments)).toEqual([{ kind: 'tooMany', count: 151 }])
+  it('flags more than 333 segments as tooMany', () => {
+    const segments = Array<string>(334).fill('Ala ma kota.')
+    expect(analyzeSegments(segments)).toEqual([{ kind: 'tooMany', count: 334 }])
   })
 
-  it('does not flag exactly 150 segments', () => {
-    const segments = Array<string>(150).fill('Ala ma kota.')
+  it('does not flag exactly 333 segments', () => {
+    const segments = Array<string>(333).fill('Ala ma kota.')
     expect(analyzeSegments(segments)).toEqual([])
   })
 
@@ -116,7 +116,7 @@ describe('analyzeSegments', () => {
   })
 
   it('orders issues by index, with tooMany first', () => {
-    const segments = [...Array<string>(151).fill('Ala ma kota.')]
+    const segments = [...Array<string>(334).fill('Ala ma kota.')]
     segments[3] = 'Amen.'
     segments[80] = words(41)
     const issues = analyzeSegments(segments)

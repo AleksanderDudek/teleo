@@ -221,6 +221,63 @@
     ]
   },
   {
+    "key": "en.orthodox-jesus-prayer-77",
+    "lang": "en",
+    "type": "prayer",
+    "title": "The Jesus Prayer – 77 times",
+    "splitMode": "sentence",
+    "tags": [
+      "Orthodox prayer book"
+    ],
+    "needs": [
+      "closeness",
+      "traditional"
+    ],
+    "note": "The Jesus Prayer said 77 times in a row, sentence after sentence – the player keeps count for you. Take your time. You can stop anywhere and come back to the same sentence later.",
+    "repeat": 77,
+    "segments": [
+      "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+    ]
+  },
+  {
+    "key": "en.orthodox-jesus-prayer-150",
+    "lang": "en",
+    "type": "prayer",
+    "title": "The Jesus Prayer – 150 times",
+    "splitMode": "sentence",
+    "tags": [
+      "Orthodox prayer book"
+    ],
+    "needs": [
+      "closeness",
+      "traditional"
+    ],
+    "note": "The Jesus Prayer said 150 times in a row, sentence after sentence – the player keeps count for you. Take your time. You can stop anywhere and come back to the same sentence later.",
+    "repeat": 150,
+    "segments": [
+      "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+    ]
+  },
+  {
+    "key": "en.orthodox-jesus-prayer-333",
+    "lang": "en",
+    "type": "prayer",
+    "title": "The Jesus Prayer – 333 times",
+    "splitMode": "sentence",
+    "tags": [
+      "Orthodox prayer book"
+    ],
+    "needs": [
+      "closeness",
+      "traditional"
+    ],
+    "note": "The Jesus Prayer said 333 times in a row, sentence after sentence – the player keeps count for you. Take your time. You can stop anywhere and come back to the same sentence later.",
+    "repeat": 333,
+    "segments": [
+      "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+    ]
+  },
+  {
     "key": "en.orthodox-through-the-prayers-of-our-holy-fathers",
     "lang": "en",
     "type": "prayer",

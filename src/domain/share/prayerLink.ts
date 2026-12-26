@@ -25,12 +25,12 @@ export type SharedPrayerRef = { kind: 'builtin'; key: string } | { kind: 'own'; 
 export const MAX_PRAYER_CODE = 12_000
 /** The editor's limits (`src/services/texts.ts`), repeated here: the domain does not reach into services. */
 const MAX_TITLE = 120
-const MAX_SENTENCES = 150
+const MAX_SENTENCES = 333
 const MAX_SENTENCE_WORDS = 80
 const MAX_NOTE = 4_000
 const MAX_NEEDS = 6
 /** No prayer within the limits comes near this; a "zip bomb" stops here. */
-const MAX_JSON_BYTES = 256 * 1024
+const MAX_JSON_BYTES = 512 * 1024
 const SPLIT_MODES: readonly SplitMode[] = ['sentence', 'line']
 const KEYS = new Set(['v', 'title', 'lang', 'type', 'split', 'sentences', 'needs', 'note'])
 const BUILTIN_KEY = /^(pl|en)\.[a-z0-9-]{1,80}$/

@@ -1,7 +1,7 @@
 import type { Lang } from '@/domain/types'
 
-/** Hard cap on segments per text; blocks saving above this (spec §7.2/6). */
-export const MAX_SEGMENTS_PER_TEXT = 150
+/** Hard cap on segments per text; blocks saving above this (spec §7.2/6; as many as a session holds, DECISIONS #183). */
+export const MAX_SEGMENTS_PER_TEXT = 333
 
 /** Hard cap on words per segment; blocks saving above this (spec §7.2/4,6). */
 export const MAX_WORDS_PER_SEGMENT = 80

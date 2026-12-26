@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { RETIRED_BUILTIN_SESSIONS, RETIRED_BUILTIN_TEXTS } from '@/domain/backup/retired'
+import { MAX_SEGMENTS_PER_TEXT } from '@/domain/segmenter'
+import { MAX_SESSION_SEGMENTS } from '@/domain/session'
 import { countWords } from '@/domain/text/countWords'
 import { NEED_IDS, needsOf } from '@/domain/text/needs'
 import { BUILTIN_SESSIONS, builtinSegments, CORE_TEXTS, expandLibraryText, loadBuiltinTexts, type LibraryTextDef } from './index'
@@ -100,9 +102,20 @@ describe('builtin content', () => {
 
   it('ships the Orthodox prayer book in both languages, tagged as such (DECISIONS #138)', () => {
     const book = BUILTIN_TEXTS.filter((def) => def.key.includes('.orthodox-'))
-    expect(book).toHaveLength(286)
+    expect(book).toHaveLength(292)
     const tag = (lang: string) => (lang === 'en' ? 'Orthodox prayer book' : 'Modlitewnik prawosławny')
     expect(book.filter((def) => !def.tags.includes(tag(def.lang))).map((def) => def.key)).toEqual([])
+  })
+
+  it('says the Jesus Prayer seventy-seven, a hundred and fifty and three hundred and thirty-three times (DECISIONS #183)', () => {
+    for (const lang of ['en', 'pl']) {
+      const said = (key: string) => builtinSegments(BUILTIN_TEXTS.find((def) => def.key === `${lang}.${key}`)!, 'n')
+      const [sentence] = said('orthodox-jesus-prayer')
+      for (const count of [77, 150, 333]) expect(said(`orthodox-jesus-prayer-${count}`)).toEqual(Array(count).fill(sentence))
+    }
+    // Each fits in one text, so an own copy can be made, and in one session.
+    const longest = Math.max(...BUILTIN_TEXTS.map((def) => builtinSegments(def, 'n').length))
+    expect(longest).toBeLessThanOrEqual(Math.min(MAX_SEGMENTS_PER_TEXT, MAX_SESSION_SEGMENTS))
   })
 
   it('tags every prayer-point text and says before it where it stands and what to read (DECISIONS #143)', () => {
@@ -110,7 +123,7 @@ describe('builtin content', () => {
     expect(points.length).toBeGreaterThanOrEqual(34)
     const tag = (lang: string) => (lang === 'en' ? 'Prayer points' : 'Punkty modlitewne')
     expect(points.filter((def) => !def.tags.includes(tag(def.lang)) || !def.note).map((def) => def.key)).toEqual([])
-    // A session can hold 150 sentences: long pages become several texts.
+    // Nobody says hundreds of points in one go: long pages become several texts.
     expect(points.filter((def) => builtinSegments(def, 'n').length > 60).map((def) => def.key)).toEqual([])
   })
 
@@ -155,7 +168,9 @@ describe('builtin content', () => {
         for (let j = i + 1; j < sentences.length; j++) {
           const b = sentences[j] as Set<string>
           const shared = [...a].filter((sentence) => b.has(sentence)).length
-          if (shared / Math.min(a.size, b.size) >= 0.5) problems.push(`${texts[i]?.key} ~ ${texts[j]?.key}`)
+          if (shared / Math.min(a.size, b.size) < 0.5) continue
+          // The Jesus Prayer comes once and in counts, on purpose (DECISIONS #183).
+          if (![i, j].every((at) => texts[at]?.key.includes('.orthodox-jesus-prayer'))) problems.push(`${texts[i]?.key} ~ ${texts[j]?.key}`)
         }
       }
     }

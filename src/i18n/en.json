@@ -171,7 +171,7 @@
       "titleEmpty": "Give the text a title.",
       "titleTooLong": "The title is too long.",
       "noSegments": "Add some text first.",
-      "tooManySegments": "Too many sentences (max 150).",
+      "tooManySegments": "Too many sentences (max 333).",
       "segmentTooLong": "One of the sentences is too long (max 80 words).",
       "segmentEmpty": "A sentence has no words.",
       "notEditable": "This text can’t be edited."
@@ -239,7 +239,7 @@
     "builtin": "Built-in",
     "own": "Mine",
     "emptyTitle": "No sessions yet",
-    "emptyBody": "A session is a list of texts to say in one go, with repetitions — up to 150 sentences.",
+    "emptyBody": "A session is a list of texts to say in one go, with repetitions — up to 333 sentences.",
     "resumeTitle": "Unfinished session",
     "resume": "Resume",
     "progressOf": "{{done}} of {{total}}",
@@ -277,7 +277,7 @@
     "errors": {
       "nameEmpty": "Give the session a name.",
       "noItems": "Add at least one text.",
-      "overLimit": "Too many sentences (max 150).",
+      "overLimit": "Too many sentences (max 333).",
       "empty": "The chosen texts have no sentences.",
       "notFound": "This session no longer exists.",
       "notEditable": "Built-in sessions can’t be edited — duplicate it first."
