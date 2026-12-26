@@ -310,6 +310,7 @@ function Player({ data }: { data: PlayerData }) {
           resumeTap: !live && app.handsFree && !app.listenFirst,
         }
     celebrationRef.current = state
+    micWasOn.current = false // from here the celebration knows whether the microphone comes back
     spokenIndex.current = -1 // listen-first reads the next sentence once the celebration is over
     stopAll()
     setCelebration(state)
