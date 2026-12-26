@@ -12,7 +12,7 @@ import '@/index.css'
 
 /*
  * Development only (`npm run og`, scripts/social/render.html): draws the same pictures and film frames as the app's
- * share sheets, for the link preview `public/og.jpg` and for looking at every format at once.
+ * share sheets, for the link previews `public/og-en.jpg` and `public/og.jpg`, and for looking at every format at once.
  */
 
 let figure: Promise<HTMLImageElement | null> | undefined
@@ -60,9 +60,10 @@ const formatOf = (id: MediaFormatId | MediaFormat): MediaFormat => (typeof id ==
 
 const api = {
   /** `type` 'image/jpeg' for the link preview: messengers drop previews of more than about 600 KB. */
-  async promoImage(lang: Lang, format: MediaFormatId | MediaFormat, type?: string) {
+  async promoImage(lang: Lang, format: MediaFormatId | MediaFormat, type?: string, points?: PromoArt['points']) {
     await fontsReady()
-    const art = await promoArt(lang)
+    const own = await promoArt(lang)
+    const art = points ? { ...own, points } : own
     return draw(formatOf(format), (ctx) => paintPromoImage(ctx, formatOf(format), art), type)
   },
   async promoFrame(lang: Lang, format: MediaFormatId, time: number) {

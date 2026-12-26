@@ -1711,3 +1711,8 @@ an independent critic before it was built; its findings decided the points marke
     place (undo a restore first — it is the urgent one — then a file, the Teleo folder where the browser can open one, and
     the copies in this browser, moved out of *Automatic copies*); **Delete everything** last. A button is lit only where
     something needs doing (#161): the copies' setup or repair, or the file on an iPhone with a copy due.
+180. **The link preview speaks English** (amends #151). Owner request: the app is promoted to English-speaking believers,
+    and a link has one preview for everyone. The Open Graph and X tags in `index.html` are English and name
+    `public/og-en.jpg`, a new file name so networks that cached the Polish picture fetch the new one. `npm run og` draws
+    it and its Polish twin `public/og.jpg`, kept for posts shared earlier. The preview makes no claim about where the
+    voice is processed. The page title, description and the app itself are unchanged: the interface still follows its own language.
