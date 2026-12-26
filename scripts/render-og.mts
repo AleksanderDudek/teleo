@@ -1,4 +1,4 @@
-// Renders the link preview `public/og.jpg` (1200 × 630, Open Graph and X cards; JPEG, as WhatsApp drops previews of
+// Renders the link preview `public/og-en.jpg` (the one index.html names) and its Polish twin `public/og.jpg` (1200 × 630, Open Graph and X cards; JPEG, as WhatsApp drops previews of
 // more than about 600 KB) with the app's own drawing code:
 // a Vite dev server serves scripts/social/render.html, headless Chromium draws it. Run after changing the promo art:
 // `npm run og` (the output is committed). DECISIONS #151.
@@ -12,7 +12,7 @@ import { createServer } from 'vite'
 
 type Size = { width: number; height: number }
 interface Social {
-  promoImage: (lang: string, format: string | Size, type?: string) => Promise<string>
+  promoImage: (lang: string, format: string | Size, type?: string, points?: string[]) => Promise<string>
   promoFrame: (lang: string, format: string, time: number) => Promise<string>
   prayerImage: (lang: string, format: string, title: string, sentences: string[]) => Promise<string>
   prayerFrame: (lang: string, format: string, title: string, sentences: string[], time: number) => Promise<string>
@@ -22,6 +22,9 @@ type Call = { [K in keyof Social]: [K, ...Parameters<Social[K]>] }[keyof Social]
 const PORT = 5199
 const previewAt = process.argv.indexOf('--preview')
 const previewDir = previewAt >= 0 ? resolve(process.argv[previewAt + 1] ?? 'social-preview') : null
+
+// The public preview promises only what holds for everyone, so it says nothing about where the voice is processed.
+const EN_POINTS = ['Free, no ads, no account', 'Works on your phone, even offline', 'Hundreds of prayers in English and Polish']
 
 const SAMPLE = {
   pl: {
@@ -84,8 +87,11 @@ try {
   await page.waitForFunction(() => 'teleoSocial' in window)
   if (previewDir) await preview(page, previewDir)
   else {
-    await writeFile(new URL('../public/og.jpg', import.meta.url), await draw(page, ['promoImage', 'pl', { width: 1200, height: 630 }, 'image/jpeg']))
-    console.log('wrote public/og.jpg')
+    for (const [lang, name] of [['en', 'og-en.jpg'], ['pl', 'og.jpg']] as const) {
+      const points = lang === 'en' ? EN_POINTS : undefined
+      await writeFile(new URL(`../public/${name}`, import.meta.url), await draw(page, ['promoImage', lang, { width: 1200, height: 630 }, 'image/jpeg', points]))
+      console.log(`wrote public/${name}`)
+    }
   }
 } finally {
   await browser.close()

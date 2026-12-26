@@ -151,7 +151,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,mp3}'],
         // Never precached: install-sheet screenshots, the link-preview picture (for the networks' crawlers only),
         // and the Whisper runtime (tens of MB, cached at runtime by `src/sw.ts`).
-        globIgnores: ['screenshots/**', 'og.jpg', '**/ort/**'],
+        globIgnores: ['screenshots/**', 'og*.jpg', '**/ort/**'],
         // Room for the Whisper worker chunk (transformers.js + onnxruntime glue), needed offline;
         // anything bigger is a mistake and stays out of the precache.
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
