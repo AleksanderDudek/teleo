@@ -2632,5 +2632,22 @@
       "freshHint": "Kopie, które robią się same, zwolnią Cię z pamiętania o tym.",
       "freshHintManual": "Zapisuj kopię raz w tygodniu – przypomnimy."
     }
+  },
+  "ownWords": {
+    "rubric": "Własnymi słowami",
+    "time": "Czas na własne słowa",
+    "upTo": "Nie spiesz się. Po {{time}} modlitwa ruszy dalej sama.",
+    "private": "Mikrofon jest wyłączony. Tego, co mówisz, aplikacja nie słyszy, nie sprawdza i nie zapisuje.",
+    "finish": "Skończone, dalej",
+    "ready": "Przejdź dalej, kiedy zechcesz.",
+    "opensIn": "Dalej możesz przejść za {{time}}",
+    "insert": "Dodaj miejsce na własne słowa",
+    "insertHint": "Modlitwa się tam zatrzyma, mikrofon się wyłączy, a Ty masz czas mówić swobodnie.",
+    "defaultPrompt": "powiedz, o co prosisz",
+    "settingsTitle": "Czas na własne słowa",
+    "settingsHint": "Niektóre modlitwy zostawiają miejsce na to, co chcesz powiedzieć od siebie. Zamiast mikrofonu biegnie wtedy zegar.",
+    "settingsMin": "Co najmniej",
+    "settingsMax": "Najwyżej",
+    "none": "Bez minimum"
   }
 }

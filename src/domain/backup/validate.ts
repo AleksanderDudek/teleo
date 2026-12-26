@@ -204,6 +204,9 @@ const appSettings: Checker = objectFields([
   ['sounds', optional(boolean_)],
   // v1.9 (DECISIONS #167); older backups get the pop-ups on.
   ['celebrations', optional(boolean_)],
+  // v1.14 (DECISIONS #181).
+  ['ownWordsMin', optional(nonNegativeInt)],
+  ['ownWordsMax', optional(positiveInt)],
   ['displayName', optional(string_)],
   // v1.8 (DECISIONS #133); older backups get the gentle default.
   ['checking', optional(enumOf(...CHECKINGS))],

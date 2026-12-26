@@ -366,6 +366,9 @@ export interface AppSettings {
   celebrations: boolean
   /** How sentences are checked: gentle (60 %, the default) or strict (90/80/70 %) — DECISIONS #133. */
   checking: Checking
+  /** Seconds before a moment for one's own words can be ended, and after which it ends itself (DECISIONS #181). */
+  ownWordsMin: number
+  ownWordsMax: number
   /** Name on shared cards and friends' leaderboards; empty = the character's name. */
   displayName: string
 }

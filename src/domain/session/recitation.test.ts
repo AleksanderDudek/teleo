@@ -125,3 +125,12 @@ describe('reviewSentence (DECISIONS #148)', () => {
     expect(review.parts.every((p) => p.status === 'missing')).toBe(true)
   })
 })
+
+describe('one’s own words in a recitation (DECISIONS #181)', () => {
+  it('are left out: nobody listened, so there is nothing to review', () => {
+    const plan = [{ segmentId: 'a' }, { segmentId: 'b' }]
+    const entries = plan.map(() => ({ status: 'accepted' as const, attempts: 1 }))
+    const content = (id: string) => (id === 'a' ? 'Hear my prayer.' : '[… name your request]')
+    expect(recitedSentences([0, 1], plan, entries, content, []).map((s) => s.source)).toEqual(['Hear my prayer.'])
+  })
+})

@@ -133,3 +133,12 @@ describe('analyzeSegments', () => {
     ])
   })
 })
+
+describe('moments for one’s own words (DECISIONS #181)', () => {
+  it('raise no warnings and are never merged into', () => {
+    expect(analyzeSegments(['Hear my humble prayer.', '[… name 3]', 'Amen.', 'Glory be to God.'])).toEqual([
+      { kind: 'short', index: 2, words: 1, mergeWith: 'next' },
+    ])
+    expect(analyzeSegments(['Amen.', '[… name it]'])).toEqual([])
+  })
+})

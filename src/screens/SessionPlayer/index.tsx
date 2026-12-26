@@ -20,9 +20,11 @@ import { fanfarePlan } from '@/domain/feedback/fanfare'
 import { utteranceSilenceMs } from '@/domain/live/pauses'
 import { buildDiff, coverageNeeded, evaluate, type DiffPart, type MatchResult } from '@/domain/matcher'
 import { firstTryCombo } from '@/domain/session'
+import { clockLabel, type OwnWordsLimits } from '@/domain/session/ownWordsTimer'
 import { biasPhrases } from '@/domain/speech/phrases'
 import type { SpeechResult } from '@/domain/speech/SpeechEngine'
 import { countWords } from '@/domain/text/countWords'
+import { isOwnWords, ownWordsPrompt } from '@/domain/text/ownWords'
 import { SPEECH_LANG, type EngineId } from '@/domain/types'
 import { useOnline } from '@/hooks/useOnline'
 import { useSpaceKey } from '@/hooks/useSpaceKey'
@@ -38,9 +40,11 @@ import { celebrate } from '@/stores/celebrations'
 import { useAppSettings } from '@/stores/settings'
 import { celebrationLines } from './celebrate'
 import { GoalFanfare } from './GoalFanfare'
+import { OwnWordsStage } from './OwnWordsStage'
 import { repetitionLabel } from './repetition'
 import { SegmentStage } from './SegmentStage'
 import { useLiveSession, type LiveSentence } from './useLiveSession'
+import { useOwnWordsTimer } from './useOwnWordsTimer'
 import { usePlayerData, type PlayerData } from './usePlayerData'
 
 const AUTO_LISTEN_DELAY_MS = 600
@@ -48,6 +52,23 @@ const AUTO_LISTEN_DELAY_MS = 600
 /** Smooth scrolling unless the user asked for less motion. */
 const scrollBehavior = (): ScrollBehavior => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 const SKIP_AFTER_FAILS = 3
+
+/** One's own words count as said: nobody listened, so there is nothing to compare (DECISIONS #181). */
+const OWN_WORDS_SAID: MatchResult = {
+  accepted: true,
+  coverage: 1,
+  matched: 0,
+  near: 0,
+  missing: 0,
+  extra: 0,
+  wrong: 0,
+  ops: [],
+  bestAlternativeIndex: -1,
+  sourceWords: 0,
+  threshold: 0,
+  reason: null,
+  transcript: '',
+}
 
 export default function SessionPlayer() {
   const { runId } = useParams()
@@ -107,9 +128,19 @@ function Player({ data }: { data: PlayerData }) {
   const gentle = app.checking === 'gentle'
   // The recogniser is told what comes: this sentence and the next two (DECISIONS #147).
   const phrases = useMemo(
-    () => biasPhrases(run.plan.slice(index, index + 3).flatMap(({ segmentId }) => segments.get(segmentId)?.content ?? [])),
+    () =>
+      biasPhrases(
+        run.plan
+          .slice(index, index + 3)
+          .flatMap(({ segmentId }) => segments.get(segmentId)?.content ?? [])
+          .filter((content) => !isOwnWords(content)),
+      ),
     [run.plan, index, segments],
   )
+
+  // A place for one's own words (DECISIONS #181): no microphone, a clock and a button instead.
+  const ownWords = segment && !finished ? ownWordsPrompt(segment.content) : null
+  const limits: OwnWordsLimits = { minSeconds: app.ownWordsMin, maxSeconds: app.ownWordsMax }
 
   const engineState = useSpeechEngine(SPEECH_LANG[lang])
   const engine = engineState.status === 'ready' ? engineState.engine : null
@@ -132,6 +163,12 @@ function Player({ data }: { data: PlayerData }) {
   const celebrationRef = useRef<CelebrationState | null>(null)
   /** The run ended while something celebrated: go to the summary once it is over. */
   const finishAfterCelebration = useRef(false)
+  /** The microphone was on when a moment for own words began: it comes back after it. */
+  const micWasOn = useRef(false)
+  const finishingMoment = useRef(false)
+  /** A moment is over and nothing celebrates: the microphone may open for the next sentence. */
+  const micReturns = useRef(false)
+  const [momentsDone, setMomentsDone] = useState(0)
   const spokenIndex = useRef(-1)
   const allowLeave = useRef(false)
   const finishing = useRef(false)
@@ -165,8 +202,8 @@ function Player({ data }: { data: PlayerData }) {
     if (app.sounds && !data.goalReachedToday) preloadFanfare(fanfarePlan(data.goalDays + 1))
   }, [app.sounds, data.goalReachedToday, data.goalDays])
 
-  /** Stores a verdict; returns whether the session just reached its end. */
-  const record = async (entryIndex: number, result: MatchResult, durationMs: number, engineId: EngineId): Promise<boolean> => {
+  /** Stores a verdict; returns whether the session just reached its end. `resumeMic`: it was on before a moment. */
+  const record = async (entryIndex: number, result: MatchResult, durationMs: number, engineId: EngineId, resumeMic = false): Promise<boolean> => {
     const outcome = await recordAttempt({ runId: run.id, entryIndex, evaluation: result, engine: engineId, durationMs })
     // Every achievement and a new level pop up (DECISIONS #167); switched off, they stay quiet lines as before.
     const popups = app.celebrations
@@ -178,7 +215,7 @@ function Player({ data }: { data: PlayerData }) {
     }
     const goalDays = outcome.goalReached ? (outcome.goalDays ?? data.goalDays + 1) : undefined
     const celebrating = goalDays !== undefined || queue.items.length > 0
-    if (celebrating) openCelebration(goalDays, queue)
+    if (celebrating) openCelebration(goalDays, queue, resumeMic)
     if (result.accepted) {
       // The pop-up rings and buzzes by itself.
       if (!celebrating) navigator.vibrate?.(35)
@@ -196,7 +233,7 @@ function Player({ data }: { data: PlayerData }) {
   }
 
   // --- live mode --------------------------------------------------------------
-  const liveTarget: LiveSentence | null = live && !finished && segment ? { entryIndex: index, source: segment.content, lang, threshold: needed, gentle } : null
+  const liveTarget: LiveSentence | null = live && !finished && segment && ownWords === null ? { entryIndex: index, source: segment.content, lang, threshold: needed, gentle } : null
   const liveSession = useLiveSession({
     engine: live ? engine : null,
     target: liveTarget,
@@ -212,7 +249,7 @@ function Player({ data }: { data: PlayerData }) {
 
   // --- tap mode ---------------------------------------------------------------
   const onTapResult = async (speech: SpeechResult) => {
-    if (!segment) return
+    if (!segment || ownWords !== null) return
     const result = evaluate(segment.content, speech.alternatives, { lang, threshold: needed, gentle })
     if (result.reason === 'empty') {
       // Nothing was heard (accidental tap, microphone muted): tell the user, but it is not an attempt.
@@ -223,7 +260,7 @@ function Player({ data }: { data: PlayerData }) {
     try {
       const ended = await record(index, result, speech.durationMs, speech.engine)
       if (ended) await finishWhenCelebrated()
-      else if (result.accepted && app.handsFree && !app.listenFirst && !celebrationRef.current) later(() => void capture.start(), AUTO_LISTEN_DELAY_MS)
+      else if (result.accepted && app.handsFree && !app.listenFirst && !celebrationRef.current) later(startTapUnlessMoment, AUTO_LISTEN_DELAY_MS)
     } finally {
       setBusy(false)
     }
@@ -235,6 +272,16 @@ function Player({ data }: { data: PlayerData }) {
     phrases,
     onResult: (speech) => void onTapResult(speech),
   })
+
+  const inMoment = useRef(ownWords !== null)
+  useLayoutEffect(() => {
+    inMoment.current = ownWords !== null
+  })
+  /** Hands-free tap mode listens for the next sentence — or, before a moment, once it is over. */
+  const startTapUnlessMoment = () => {
+    if (inMoment.current) micWasOn.current = true
+    else void capture.start()
+  }
 
   const listening = live ? liveSession.phase === 'listening' : capture.phase === 'listening'
   const starting = live ? liveSession.phase === 'starting' : capture.phase === 'starting'
@@ -252,14 +299,14 @@ function Player({ data }: { data: PlayerData }) {
    * The daily goal is met or something unlocked: pause the microphone as listen-first does, and celebrate (DECISIONS
    * #159, #167). A verdict that lands while a celebration is on adds its pop-ups to the end.
    */
-  const openCelebration = (goalDays: number | undefined, queue: CelebrationQueue) => {
+  const openCelebration = (goalDays: number | undefined, queue: CelebrationQueue, resumeMic: boolean) => {
     const current = celebrationRef.current
     const state: CelebrationState = current
       ? { ...current, goalDays: current.goalDays ?? goalDays, queue: { items: [...current.queue.items, ...queue.items], more: current.queue.more + queue.more } }
       : {
           goalDays,
           queue,
-          resumeLive: live && liveSession.phase !== 'idle',
+          resumeLive: live && (resumeMic || liveSession.phase !== 'idle'),
           resumeTap: !live && app.handsFree && !app.listenFirst,
         }
     celebrationRef.current = state
@@ -287,16 +334,22 @@ function Player({ data }: { data: PlayerData }) {
     if (finishAfterCelebration.current) return void finish()
     // Never open the microphone in the background (the overlay may close by itself while the page is hidden).
     if (document.visibilityState === 'hidden') return
+    if (ownWords !== null) {
+      micWasOn.current = !!state && (state.resumeLive || state.resumeTap)
+      return
+    }
     if (state?.resumeLive) void liveSession.start()
-    else if (state?.resumeTap) later(() => void capture.start(), AUTO_LISTEN_DELAY_MS)
+    else if (state?.resumeTap) later(startTapUnlessMoment, AUTO_LISTEN_DELAY_MS)
   }
 
   // --- listen first (spec §7.3) -------------------------------------------------
   /** Reads the current sentence aloud with the microphone paused, so it can't hear itself. */
   const readAloud = async (auto: boolean) => {
-    if (!segment || speaking) return
-    const resumeLive = live && liveSession.phase !== 'idle'
-    const resumeTap = !live && (capture.phase === 'listening' || (auto && app.handsFree && praiseKey > 0))
+    if (!segment || speaking || ownWords !== null) return
+    const afterMoment = micWasOn.current
+    micWasOn.current = false
+    const resumeLive = live && (afterMoment || liveSession.phase !== 'idle')
+    const resumeTap = !live && (afterMoment || capture.phase === 'listening' || (auto && app.handsFree && praiseKey > 0))
     liveSession.stop()
     capture.cancel()
     setSpeaking(true)
@@ -312,11 +365,57 @@ function Player({ data }: { data: PlayerData }) {
     readAloudRef.current = readAloud
   })
   useEffect(() => {
-    if (!app.listenFirst || finished || celebration || spokenIndex.current === index) return
+    if (!app.listenFirst || finished || celebration || ownWords !== null || spokenIndex.current === index) return
     spokenIndex.current = index
     void readAloudRef.current(true)
-  }, [app.listenFirst, finished, index, celebration])
+  }, [app.listenFirst, finished, index, celebration, ownWords])
   useEffect(() => () => stopSpeaking(), [])
+
+  // --- own words (DECISIONS #181) -------------------------------------------------
+  const silence = useRef(() => {})
+  const openMic = useRef(() => {})
+  useLayoutEffect(() => {
+    silence.current = () => {
+      if (live ? liveSession.phase !== 'idle' : capture.phase !== 'idle') micWasOn.current = true
+      stopAll()
+    }
+    openMic.current = () => {
+      // The next sentence is read aloud first: that gives the microphone back when it is done.
+      if (app.listenFirst || !micWasOn.current) return
+      micWasOn.current = false
+      if (document.visibilityState === 'hidden') return
+      if (live) void liveSession.start()
+      else void capture.start()
+    }
+  })
+  // A moment begins: whatever was listening stops, before a word of it is heard.
+  useEffect(() => {
+    if (ownWords !== null) silence.current()
+  }, [ownWords, index])
+  useEffect(() => {
+    if (!micReturns.current || ownWords !== null || celebration || finished) return
+    micReturns.current = false
+    openMic.current()
+  }, [momentsDone, ownWords, celebration, finished])
+
+  const finishMoment = async (spentMs: number) => {
+    if (ownWords === null || finishingMoment.current || celebrationRef.current) return
+    finishingMoment.current = true
+    unlockAudio()
+    micReturns.current = false
+    try {
+      const ended = await record(index, OWN_WORDS_SAID, spentMs, engine?.id ?? 'webspeech', micWasOn.current)
+      if (ended) await finishWhenCelebrated()
+      else if (!celebrationRef.current) {
+        micReturns.current = true
+        setMomentsDone((n) => n + 1)
+      }
+    } catch (error) {
+      if (!(error instanceof PracticeError && error.code === 'outOfOrder')) throw error
+    } finally {
+      finishingMoment.current = false
+    }
+  }
 
   // --- memory mode --------------------------------------------------------------
   const memoryLevel = run.mode === 'memory' ? run.memoryLevel : undefined
@@ -326,7 +425,7 @@ function Player({ data }: { data: PlayerData }) {
   }
 
   const toggleMic = () => {
-    if (busy || finished || speaking || celebrationRef.current) return
+    if (busy || finished || speaking || ownWords !== null || celebrationRef.current) return
     unlockAudio()
     const idle = live ? liveSession.phase === 'idle' : capture.phase === 'idle'
     if (idle && !app.speechPrivacyAcknowledged) return setAskPrivacy(true)
@@ -338,8 +437,6 @@ function Player({ data }: { data: PlayerData }) {
     if (idle) setFeedback(null)
     capture.toggle()
   }
-
-  useSpaceKey(toggleMic)
 
   // Never keep the microphone open in the background.
   useEffect(() => {
@@ -359,6 +456,17 @@ function Player({ data }: { data: PlayerData }) {
     ({ nextLocation }) => hasProgress && !allowLeave.current && !finished && !nextLocation.pathname.endsWith('/summary'),
   )
   const leaveDialogOpen = leaving || blocker.state === 'blocked'
+  // The time waits while something covers the prayer; at its end the prayer goes on by itself.
+  const timer = useOwnWordsTimer({
+    moment: ownWords !== null ? index : null,
+    held: celebration !== null || leaveDialogOpen,
+    limits,
+    onOver: (spentMs) => void finishMoment(spentMs),
+  })
+  const endMoment = () => {
+    if (timer.canFinish) void finishMoment(timer.spent())
+  }
+  useSpaceKey(ownWords === null ? toggleMic : endMoment)
   const stay = () => {
     setLeaving(false)
     if (blocker.state === 'blocked') blocker.reset()
@@ -391,6 +499,7 @@ function Player({ data }: { data: PlayerData }) {
 
   const switchMode = async () => {
     stopAll()
+    micWasOn.current = false
     setFeedback(null)
     await updateAppSettings({ handsFree: !app.handsFree })
   }
@@ -509,7 +618,8 @@ function Player({ data }: { data: PlayerData }) {
               </Button>
             </div>
           )}
-          {segment && (
+          {ownWords !== null && <OwnWordsStage key={index} prompt={ownWords} seconds={timer.seconds} maxSeconds={limits.maxSeconds} />}
+          {segment && ownWords === null && (
             <SegmentStage
               previous={previous}
               previousDone={!!previousEntry && run.entries[index - 1]?.status === 'accepted'}
@@ -578,7 +688,17 @@ function Player({ data }: { data: PlayerData }) {
             <p className="line-clamp-2 text-center font-serif text-ink-soft italic">{capture.transcript}</p>
           )}
         </div>
-        <div className="flex items-center gap-5">
+        {ownWords !== null && (
+          <div className="flex w-full max-w-sm flex-col items-center gap-2 pb-2">
+            <Button size="hero" block icon="check" disabled={!timer.canFinish} onClick={endMoment}>
+              {t('ownWords.finish')}
+            </Button>
+            <p role="status" className="min-h-5 text-center text-sm font-medium text-ink-soft">
+              {timer.canFinish ? t('ownWords.ready') : <span aria-hidden>{t('ownWords.opensIn', { time: clockLabel(timer.untilFinish) })}</span>}
+            </p>
+          </div>
+        )}
+        <div className={cn('flex items-center gap-5', ownWords !== null && 'hidden')}>
           {ttsSupported() && segment ? (
             <IconButton outlined label={t('player.listen')} icon="speaker-high" onClick={() => void readAloud(false)} disabled={speaking || finished} />
           ) : (
@@ -608,8 +728,8 @@ function Player({ data }: { data: PlayerData }) {
             <span className="size-12" />
           )}
         </div>
-        <p className="h-5 text-sm font-medium text-ink-soft">{status}</p>
-        {memoryLevel && <p className="max-w-sm text-center text-xs text-ink-faint">{t('memory.hintNote')}</p>}
+        {ownWords === null && <p className="h-5 text-sm font-medium text-ink-soft">{status}</p>}
+        {ownWords === null && memoryLevel && <p className="max-w-sm text-center text-xs text-ink-faint">{t('memory.hintNote')}</p>}
         {failed >= SKIP_AFTER_FAILS && (live || !listening) && (
           <div className="flex flex-col items-center gap-1">
             <Button variant="ghost" size="sm" onClick={() => void skip()}>

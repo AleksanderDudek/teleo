@@ -2540,5 +2540,22 @@
       "freshHint": "Copies that make themselves would spare you remembering.",
       "freshHintManual": "Save a copy once a week – we’ll remind you."
     }
+  },
+  "ownWords": {
+    "rubric": "In your own words",
+    "time": "Time for your own words",
+    "upTo": "Take your time. After {{time}} the prayer goes on by itself.",
+    "private": "The microphone is off. What you say here is not heard, checked or saved.",
+    "finish": "I have finished",
+    "ready": "Whenever you are ready.",
+    "opensIn": "You can go on in {{time}}",
+    "insert": "Add a moment for your own words",
+    "insertHint": "The prayer stops there, the microphone goes off, and you have time to speak freely.",
+    "defaultPrompt": "name your request",
+    "settingsTitle": "Time for your own words",
+    "settingsHint": "Some prayers leave room for what you want to say yourself. Then a clock runs instead of the microphone.",
+    "settingsMin": "At least",
+    "settingsMax": "At most",
+    "none": "No minimum"
   }
 }

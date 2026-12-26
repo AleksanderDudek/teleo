@@ -308,3 +308,11 @@ describe('splitIntoSegments — fallback without Intl.Segmenter', () => {
     ])
   })
 })
+
+describe('moments for one’s own words (DECISIONS #181)', () => {
+  it('stand as sentences of their own in both modes', () => {
+    const body = 'Hear my prayer [… name your request. Take your time] through Christ. Amen.'
+    expect(splitIntoSegments(body, 'en', 'sentence')).toEqual(['Hear my prayer', '[… name your request. Take your time]', 'through Christ.', 'Amen.'])
+    expect(splitIntoSegments('- Proszę [... powiedz, o co prosisz]\n- Amen', 'pl', 'line')).toEqual(['Proszę', '[... powiedz, o co prosisz]', 'Amen'])
+  })
+})
