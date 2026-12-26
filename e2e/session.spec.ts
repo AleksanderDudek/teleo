@@ -12,7 +12,7 @@ async function startPrayers(page: Page) {
   }
   const repeat = page.getByRole('group', { name: 'Powtórzenia' }).last()
   for (let n = 1; n < 10; n++) await repeat.getByRole('button', { name: 'Powtórzenia: +1' }).click()
-  await expect(page.getByText('24 / 150 zdań')).toBeVisible()
+  await expect(page.getByText('24 / 333 zdań')).toBeVisible()
   await page.getByRole('button', { name: 'Zapisz sesję' }).click()
   await expect(page).toHaveURL(/#\/sessions$/)
   await page.locator('.card', { hasText: 'Moja chwała' }).getByRole('button', { name: 'Rozpocznij' }).click()

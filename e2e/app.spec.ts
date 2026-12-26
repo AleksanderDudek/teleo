@@ -114,7 +114,7 @@ test.describe('session builder', () => {
     const repeat = page.getByRole('group', { name: 'Powtórzenia' })
     await repeat.getByRole('button', { name: 'Powtórzenia: +1' }).click()
     await repeat.getByRole('button', { name: 'Powtórzenia: +1' }).click()
-    await expect(page.getByText('6 / 150 zdań')).toBeVisible()
+    await expect(page.getByText('6 / 333 zdań')).toBeVisible()
     await page.getByRole('button', { name: 'Zapisz sesję' }).click()
     await expect(page).toHaveURL(/#\/sessions$/)
     const card = page.locator('.card', { hasText: 'Wieczorna chwała' })
