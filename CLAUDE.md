@@ -117,7 +117,7 @@ npm run typecheck    # tsc -b
   `src/components/share/media/` (9:16 safe areas), MP4 via WebCodecs + Mediabunny (lazy import only), WebM fallback.
   `MediaKit` makes pictures and films on open, no button (DECISIONS #166): films are variable-frame-rate
   (`filmFrames` + a painter's frame key), kits cached for the open app in `src/components/share/media/cache.ts`.
-  `public/og.jpg` (link preview, not precached) is drawn by `npm run og` (`scripts/render-og.mts`, dev page
+  `public/og-en.jpg` (link preview, English, DECISIONS #180; Polish twin `og.jpg`; not precached) is drawn by `npm run og` (`scripts/render-og.mts`, dev page
   `scripts/social/render.html` + `src/dev/socialRender.tsx`); `npm run og -- --preview <dir>` draws every format.
 - Daily tasks: rules in `src/domain/tasks` (pure), `src/services/tasks.ts` (`createTask`, `taskViews`,
   `logTaskRepetition` — called inside `recordAttempt` when a full-text block completes), screens `src/screens/Tasks`,
