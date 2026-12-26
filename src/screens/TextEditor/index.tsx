@@ -20,6 +20,7 @@ import {
   type SegmentIssue,
 } from '@/domain/segmenter'
 import { isComposedDraft, type ComposedDraft } from '@/domain/favorites/sentences'
+import { isOwnWords, ownWordsSentence } from '@/domain/text/ownWords'
 import { NEED_AREAS, NEEDS_BY_AREA, needsOf, type NeedId } from '@/domain/text/needs'
 import type { Lang, SplitMode, TextType } from '@/domain/types'
 import { TEXT_TYPES } from '@/domain/types'
@@ -60,6 +61,7 @@ export default function TextEditor() {
   const [segments, setSegments] = useState<string[]>(() => draft?.segments ?? [])
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const bodyField = useRef<HTMLTextAreaElement>(null)
   const loadedFor = useRef<string | null>(null)
   /** True after split/merge/edit: the list, not the textarea, holds the user's intent. */
   const manual = useRef(draft !== undefined)
@@ -91,6 +93,26 @@ export default function TextEditor() {
     manual.current = true
     setSegments(next)
     setBody(joinBody(next, splitMode))
+  }
+
+  /** Puts a moment for own words (DECISIONS #181) where the cursor is; its prompt is selected, ready to be rewritten. */
+  const insertOwnWords = () => {
+    const field = bodyField.current
+    const [from, to] = field ? [field.selectionStart, field.selectionEnd] : [body.length, body.length]
+    const gap = splitMode === 'line' ? '\n' : ' '
+    const before = body.slice(0, from).trimEnd()
+    const after = body.slice(to).trimStart()
+    const prompt = t('ownWords.defaultPrompt')
+    const sentence = ownWordsSentence(prompt)
+    const start = before === '' ? 0 : before.length + gap.length
+    const next = [before, sentence, after].filter((part) => part !== '').join(gap)
+    setBody(next)
+    resplit(next, lang, splitMode)
+    requestAnimationFrame(() => {
+      field?.focus()
+      const at = start + sentence.indexOf(prompt)
+      field?.setSelectionRange(at, at + prompt.length)
+    })
   }
 
   const issues = useMemo(() => analyzeSegments(segments), [segments])
@@ -220,9 +242,11 @@ export default function TextEditor() {
               ))}
             </div>
           </details>
+          <div>
           <label className="block">
             <span className="mb-2 block font-medium text-ink">{t('editor.fieldBody')}</span>
             <textarea
+              ref={bodyField}
               value={body}
               onChange={(e) => {
                 setBody(e.target.value)
@@ -233,6 +257,11 @@ export default function TextEditor() {
               className="w-full rounded-xl border border-line-strong bg-paper p-4 font-serif text-lg leading-relaxed text-ink placeholder:text-ink-faint focus:outline-2 focus:outline-gold"
             />
           </label>
+            <Button size="sm" variant="ghost" icon="hourglass" className="mt-2 -ml-2" onClick={insertOwnWords}>
+              {t('ownWords.insert')}
+            </Button>
+            <p className="mt-1 text-sm text-ink-soft">{t('ownWords.insertHint')}</p>
+          </div>
         </Card>
 
         <section aria-labelledby="segments-heading">
@@ -261,7 +290,7 @@ export default function TextEditor() {
                   index={index}
                   content={content}
                   issues={issuesByIndex.get(index) ?? []}
-                  isLast={index === segments.length - 1}
+                  canMerge={index < segments.length - 1 && !isOwnWords(content) && !isOwnWords(segments[index + 1]!)}
                   onSplit={(wordIndex) => editSegments(splitSegmentAt(segments, index, wordIndex))}
                   onMergeNext={() => editSegments(mergeWithNext(segments, index))}
                   onMergePrevious={() => editSegments(mergeWithNext(segments, index - 1))}

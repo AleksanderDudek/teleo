@@ -16,7 +16,7 @@ import { achievementName } from '@/i18n/dynamic'
 import { BibleShelf } from './BibleShelf'
 import { MilestoneCard } from './MilestoneCard'
 
-const CATEGORY_ORDER: AchievementCategory[] = ['streak', 'golden', 'bible', 'course', 'consistency', 'daily', 'volume', 'sessions', 'time', 'other', 'level']
+const CATEGORY_ORDER: AchievementCategory[] = ['streak', 'golden', 'bible', 'course', 'novena', 'consistency', 'daily', 'volume', 'sessions', 'time', 'other', 'level']
 
 interface GalleryProps {
   global: Record<GlobalMetric, number>

@@ -1,4 +1,5 @@
 import { buildDiff, evaluate, normalize, type DiffPart, type OpEntry } from '@/domain/matcher'
+import { isOwnWords } from '@/domain/text/ownWords'
 import type { Checking, Lang } from '@/domain/types'
 
 /*
@@ -59,10 +60,13 @@ export function recitedSentences(
     const own = attempts.filter((attempt) =>
       attempt.entryIndex === undefined ? attempt.segmentId === planned.segmentId : attempt.entryIndex === index,
     )
+    const source = contentOf(planned.segmentId) ?? ''
+    // One's own words were not listened to: there is nothing to review (DECISIONS #181).
+    if (isOwnWords(source)) return []
     const last = own.reduce<AttemptLike | undefined>((latest, attempt) => (!latest || attempt.timestamp > latest.timestamp ? attempt : latest), undefined)
     return [
       {
-        source: contentOf(planned.segmentId) ?? '',
+        source,
         said: last?.transcript ?? '',
         status: entry.status,
         coverage: last?.coverage ?? 0,

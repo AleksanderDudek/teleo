@@ -309,8 +309,12 @@ export default function Library() {
           ) : (
             <span />
           )}
-          <div className="flex shrink-0 items-center gap-3">
-            {/* The course (DECISIONS #163) and the Bible challenge: the two ways through, beside the prayers. */}
+          <div className="flex flex-wrap items-center gap-x-3">
+            {/* The novenas (DECISIONS #182), the course (#163) and the Bible challenge: the ways through, beside the prayers. */}
+            <Link to="/novenas" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
+              <IconHalo icon="church" size={32} iconSize={16} />
+              {t('novena.libraryTitle')}
+            </Link>
             <Link to="/course" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
               <IconHalo icon="book-open-text" size={32} iconSize={16} />
               {t('course.libraryTitle')}

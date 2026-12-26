@@ -76,6 +76,8 @@ describe('metric names', () => {
       'frozenDays',
       'courseLessons',
       'courseWhole',
+      'novenaDays',
+      'novenasFinished',
     ])
     expectTypeOf<(typeof BASE_GLOBAL_METRICS)[number]>().toEqualTypeOf<
       | 'bestStreak'
@@ -108,6 +110,8 @@ describe('metric names', () => {
       | 'frozenDays'
       | 'courseLessons'
       | 'courseWhole'
+      | 'novenaDays'
+      | 'novenasFinished'
     >()
   })
 
@@ -212,6 +216,8 @@ describe('buildGlobalMetrics', () => {
       frozenDays: 1,
       courseLessons: 0,
       courseWhole: 0,
+      novenaDays: 0,
+      novenasFinished: 0,
     })
   })
 

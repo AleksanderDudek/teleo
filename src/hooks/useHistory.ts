@@ -10,10 +10,11 @@ export interface HistoryText {
   to: string
 }
 
-/** A said text's place: its library page, the Bible challenge or its course lesson (DECISIONS #163). */
-export function historyTextLink(text: Pick<TextItem, 'id' | 'source' | 'course'>): string {
+/** A said text's place: its library page, the Bible challenge, its course lesson (DECISIONS #163) or its novena (#182). */
+export function historyTextLink(text: Pick<TextItem, 'id' | 'source' | 'course' | 'novena'>): string {
   if (text.source === 'bible') return '/bible'
   if (text.course) return `/course/${text.course.lesson}`
+  if (text.novena) return `/novenas/${encodeURIComponent(text.novena.id)}`
   return `/library/${encodeURIComponent(text.id)}`
 }
 

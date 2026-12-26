@@ -1,0 +1,3855 @@
+[
+{
+"id": "30-day-to-st-joseph",
+"title": "30 Day Novena to St. Joseph",
+"days": 30,
+"words": 610,
+"start": "02-17",
+"feast": "03-19",
+"patron": "husbands and fathers, the Universal Church, unborn children, immigrants, workers, employment, explorers, pilgrims, travellers, carpenters, realtors, against doubt and hesitation, and of a happy death"
+},
+{
+"id": "54-day-rosary",
+"title": "The 54 Day Rosary Novena",
+"days": 54,
+"words": 923,
+"start": "03-20",
+"feast": "05-13",
+"patron": "any special intention"
+},
+{
+"id": "all-saints",
+"title": "All Saints Novena",
+"days": 9,
+"words": 429,
+"start": "10-23",
+"feast": "11-01",
+"patron": "salvation and the intercession of the saints"
+},
+{
+"id": "angelic-warfare-confraternity",
+"title": "Angelic Warfare Confraternity Novena",
+"days": 9,
+"words": 911,
+"start": "01-19",
+"feast": "01-28",
+"patron": "purity, chastity, members of the Confraternity"
+},
+{
+"id": "annunciation",
+"title": "Annunciation Novena",
+"days": 9,
+"words": 337,
+"start": "03-16",
+"feast": "03-25",
+"patron": "faithfulness, humility"
+},
+{
+"id": "annunciation-9-month-impossible-requests",
+"title": "Annunciation Impossible Requests 9 Month Novena",
+"days": 275,
+"words": 642,
+"start": "03-25",
+"feast": "12-25",
+"patron": "impossible requests"
+},
+{
+"id": "ascension",
+"title": "Ascension Novena, Prayer to Christ Ascended into Heaven",
+"days": 9,
+"words": 437,
+"start": [
+"easter",
+30
+],
+"patron": "all who seek heaven, missionaries and those who bear witness to Christ, and all who long for hope"
+},
+{
+"id": "assumption",
+"title": "Assumption Novena",
+"days": 9,
+"words": 367,
+"start": "08-06",
+"feast": "08-15",
+"patron": "salvation, grace of a happy death"
+},
+{
+"id": "black-nazarene",
+"title": "Black Nazarene Novena",
+"days": 9,
+"words": 770,
+"start": "12-31",
+"feast": "01-09",
+"patron": "the Philippines, the poor and the suffering, and all who carry heavy crosses"
+},
+{
+"id": "blessed-alberto-marvelli",
+"title": "Blessed Alberto Marvelli Novena",
+"days": 9,
+"words": 544,
+"start": "09-26",
+"feast": "10-05",
+"patron": "engineers and young professionals, Catholic Action and the lay apostolate, those in politics and public service, the homeless, and cyclists"
+},
+{
+"id": "blessed-anna-maria-taigi",
+"title": "Blessed Anna Maria Taigi Novena",
+"days": 9,
+"words": 418,
+"start": "05-31",
+"feast": "06-09",
+"patron": "mothers, housewives, families, difficult marriages, and victims of verbal abuse"
+},
+{
+"id": "blessed-anne-catherine-emmerich",
+"title": "Blessed Anne Catherine Emmerich Novena",
+"days": 9,
+"words": 547,
+"start": "01-31",
+"feast": "02-09",
+"patron": "the sick and the bedridden, those in long or chronic illness, the housebound who cannot come to Mass, contemplatives, and the souls in Purgatory"
+},
+{
+"id": "blessed-anuarite-nengapeta",
+"title": "Blessed Anuarite Nengapeta Novena",
+"days": 9,
+"words": 411,
+"start": "11-22",
+"feast": "12-01",
+"patron": "vegetarians, good humour and fun, forgiveness of enemies, victims of sexual assault, youth, teachers, against family strife, and runaways"
+},
+{
+"id": "blessed-benedict-daswa",
+"title": "Blessed Benedict Daswa Novena (Against Witchcraft)",
+"days": 9,
+"words": 421,
+"start": "01-23",
+"feast": "02-01",
+"patron": "protection against witchcraft and the occult, persecuted Christians, teachers and school principals, fathers and families, and South Africa"
+},
+{
+"id": "blessed-carlo-acutis",
+"title": "St. Carlo Acutis Novena",
+"days": 9,
+"words": 337,
+"start": "10-03",
+"feast": "10-12",
+"patron": "computers, computer programmers, video gamers, and youth"
+},
+{
+"id": "blessed-chiara-badano",
+"title": "Blessed Chiara Badano Novena",
+"days": 9,
+"words": 306,
+"start": "10-20",
+"feast": "10-29",
+"patron": "young people, those suffering from cancer, the terminally ill and those who nurse them, and all who must accept what they did not choose"
+},
+{
+"id": "blessed-daudi-okello-and-jildo-irwa",
+"title": "Blessed Daudi Okello and Jildo Irwa Novena (Martyrs of Paimol)",
+"days": 9,
+"words": 379,
+"start": "10-11",
+"feast": "10-20",
+"patron": "catechists, young people, the Acholi people and northern Uganda, and all who teach the faith"
+},
+{
+"id": "blessed-francis-xavier-seelos",
+"title": "Blessed Francis Xavier Seelos Novena",
+"days": 9,
+"words": 398,
+"start": "09-26",
+"feast": "10-05",
+"patron": "the poor, for healing, and for guidance in God's will for your life"
+},
+{
+"id": "blessed-giuseppe-ambrosoli",
+"title": "Blessed Giuseppe Ambrosoli Novena (Doctor of Kalongo)",
+"days": 9,
+"words": 241,
+"start": "07-19",
+"feast": "07-28",
+"patron": "the sick and suffering, doctors, nurses, and midwives, the people of northern Uganda, and missionaries"
+},
+{
+"id": "blessed-jerzy-popieluszko",
+"title": "Blessed Jerzy Popieluszko Novena",
+"days": 9,
+"words": 357,
+"start": "10-10",
+"feast": "10-19",
+"patron": "workers, those persecuted for the faith, and all who defend truth, freedom and the dignity of the human person"
+},
+{
+"id": "blessed-joseph-gerard",
+"title": "Blessed Joseph Gerard Novena",
+"days": 9,
+"words": 420,
+"start": "05-20",
+"feast": "05-29",
+"patron": "Lesotho, missionaries, and all who persevere in discouragement"
+},
+{
+"id": "blessed-karl-of-austria",
+"title": "Blessed Karl of Austria Novena",
+"days": 9,
+"words": 547,
+"start": "10-12",
+"feast": "10-21",
+"patron": "peace among nations, families and fathers, statesmen and those in authority, the exiled and the dispossessed, and those who suffer discouragement and depression"
+},
+{
+"id": "blessed-karolina-gerhardinger",
+"title": "Blessed Karolina Gerhardinger Novena",
+"days": 9,
+"words": 552,
+"start": "04-30",
+"feast": "05-09",
+"patron": "teachers and students, Catholic schools, the education of girls and young women, the School Sisters of Notre Dame, and immigrants"
+},
+{
+"id": "blessed-maria-gabriella-sagheddu",
+"title": "Blessed Maria Gabriella Sagheddu Novena",
+"days": 9,
+"words": 402,
+"start": "04-13",
+"feast": "04-22",
+"patron": "Christian unity and ecumenism, and all who pray and offer sacrifices for the unity of the Church"
+},
+{
+"id": "blessed-maria-maddalena-martinengo",
+"title": "Blessed Maria Maddalena Martinengo Novena",
+"days": 9,
+"words": 413,
+"start": "07-18",
+"feast": "07-27",
+"patron": "Capuchin Poor Clares, contemplative religious, and Brescia"
+},
+{
+"id": "blessed-michael-sopocko",
+"title": "Blessed Michael Sopocko Novena (Apostle of Divine Mercy)",
+"days": 9,
+"words": 329,
+"start": "02-06",
+"feast": "02-15",
+"patron": "apostles of Divine Mercy, priests, confessors and spiritual directors, and all who suffer trials"
+},
+{
+"id": "blessed-pier-giorgio-frassati",
+"title": "St. Pier Giorgio Frassati Novena",
+"days": 9,
+"words": 284,
+"start": "06-25",
+"feast": "07-04",
+"patron": "students, young Catholics, mountaineers, youth groups, Catholic Action, Dominican tertiaries, World Youth Day"
+},
+{
+"id": "blessed-rolando-rivi",
+"title": "Blessed Rolando Rivi Novena",
+"days": 9,
+"words": 420,
+"start": "04-04",
+"feast": "04-13",
+"patron": "seminarians, altar servers, and young people"
+},
+{
+"id": "blessed-stanley-rother",
+"title": "Blessed Stanley Rother Novena",
+"days": 9,
+"words": 300,
+"start": "07-19",
+"feast": "07-28",
+"patron": "Indigenous Peoples"
+},
+{
+"id": "blessed-theodore-romzha",
+"title": "Blessed Theodore Romzha Novena",
+"days": 9,
+"words": 433,
+"start": "10-22",
+"feast": "10-31",
+"patron": "persecuted Christians, the Greek Catholic Church, and protection from harmful or experimental medical treatment"
+},
+{
+"id": "blessed-thevarparampil-kunjachan",
+"title": "Blessed Thevarparampil Kunjachan Novena",
+"days": 9,
+"words": 433,
+"start": "10-07",
+"feast": "10-16",
+"patron": "the Dalits, the poor and the outcast, and all who suffer discrimination"
+},
+{
+"id": "blessed-ulma-family",
+"title": "Blessed Ulma Family Novena",
+"days": 9,
+"words": 436,
+"start": "06-28",
+"feast": "07-07",
+"patron": "families, married couples, unborn children, and those who risk their lives to save others"
+},
+{
+"id": "cardinal-burke-our-lady-of-guadalupe",
+"title": "9 Month Novena to Our Lady of Guadalupe",
+"days": 275,
+"words": 446,
+"start": "03-12",
+"feast": "12-12",
+"patron": "the Americas, pro-life, conversion, return to Our Lady"
+},
+{
+"id": "christ-the-king",
+"title": "Christ the King Novena",
+"days": 9,
+"words": 356,
+"start": [
+"advent",
+-16
+],
+"patron": "the Kingdom of Jesus"
+},
+{
+"id": "consecration-of-the-election-to-the-blessed-virgin-mary",
+"title": "Consecration of the Election to the Blessed Virgin Mary Novena",
+"days": 54,
+"words": 281,
+"start": "09-12",
+"feast": "11-05",
+"patron": "United States Election"
+},
+{
+"id": "corpus-christi",
+"title": "Corpus Christi Novena",
+"days": 9,
+"words": 540,
+"start": [
+"easter",
+51
+],
+"patron": "Blessed Sacrament, Eucharist, Real Presence"
+},
+{
+"id": "divine-infant-king",
+"title": "Novena to the Divine Infant King",
+"days": 9,
+"words": 198,
+"start": "03-17",
+"feast": "03-26",
+"patron": "Institute of Christ the King Sovereign Priest, ICKSP, humility, innocence, meekness, joy, obedience"
+},
+{
+"id": "divine-mercy",
+"title": "Divine Mercy Novena",
+"days": 9,
+"words": 1072,
+"start": [
+"easter",
+-2
+],
+"patron": "Mercy (St. Faustina)"
+},
+{
+"id": "election",
+"title": "Election Novena",
+"days": 9,
+"words": 235,
+"start": "10-27",
+"feast": "11-05",
+"patron": "elections"
+},
+{
+"id": "english-martyrs",
+"title": "English Martyrs Novena",
+"days": 9,
+"words": 334,
+"start": "04-25",
+"feast": "05-04",
+"patron": "steadfastness in the midst of persecution"
+},
+{
+"id": "epiphany-holy-magi",
+"title": "Novena to the Magi in Anticipation of the Epiphany",
+"days": 9,
+"words": 430,
+"start": "12-28",
+"feast": "01-06",
+"patron": "Epiphany"
+},
+{
+"id": "fourteen-holy-helpers",
+"title": "Fourteen Holy Helpers Novena",
+"days": 9,
+"words": 259,
+"start": "07-30",
+"feast": "08-08",
+"patron": "against the plague, headaches, throat illnesses, abdominal maladies, fever, epilepsy, physicians, temptation on the deathbed, protection against a sudden and unprovided-for death, good confession, family troubles, Domestic animals, safe childbirth"
+},
+{
+"id": "fr-michael-mcgivney",
+"title": "Bl Fr Michael McGivney Novena",
+"days": 9,
+"words": 367,
+"start": "08-04",
+"feast": "08-13",
+"patron": "Knights of Columbus"
+},
+{
+"id": "fr-vincent-capodanno",
+"title": "Novena for the Canonization of Father Vincent Capodanno",
+"days": 9,
+"words": 506,
+"start": "08-26",
+"feast": "09-04",
+"patron": "Marines, Navy"
+},
+{
+"id": "fulton-sheen",
+"title": "Blessed Fulton Sheen Novena",
+"days": 9,
+"words": 347,
+"start": "11-30",
+"feast": "12-09",
+"patron": "for his canonization"
+},
+{
+"id": "guardian-angel",
+"title": "Guardian Angel Novena",
+"days": 9,
+"words": 441,
+"start": "09-23",
+"feast": "10-02",
+"patron": "every person"
+},
+{
+"id": "holy-cloak-of-st-joseph-30-days",
+"title": "Holy Cloak of St. Joseph Novena 30 Days",
+"days": 30,
+"words": 3265,
+"start": "04-01",
+"feast": "05-01",
+"patron": "husbands and fathers, the Universal Church, unborn children, immigrants, workers, employment, explorers, pilgrims, travellers, carpenters, realtors, against doubt and hesitation, and of a happy death"
+},
+{
+"id": "holy-cross",
+"title": "Holy Cross Novena",
+"days": 9,
+"words": 308,
+"start": "09-05",
+"feast": "09-14",
+"patron": "the Cross"
+},
+{
+"id": "holy-face",
+"title": "Holy Face of Jesus Novena",
+"days": 9,
+"words": 622,
+"start": [
+"easter",
+-56
+],
+"patron": "reparation for sin, final perseverance"
+},
+{
+"id": "holy-family",
+"title": "Holy Family Novena",
+"days": 9,
+"words": 493,
+"start": "12-18",
+"patron": "for holy families"
+},
+{
+"id": "holy-innocents",
+"title": "Holy Innocents Novena",
+"days": 9,
+"words": 370,
+"start": "12-19",
+"feast": "12-28",
+"patron": "foundlings, babies, and children's choirs"
+},
+{
+"id": "holy-name-of-jesus",
+"title": "Holy Name of Jesus Novena",
+"days": 9,
+"words": 855,
+"start": "12-25",
+"feast": "01-03",
+"patron": "the Holy Name"
+},
+{
+"id": "holy-orders",
+"title": "Holy Orders Novena for an Ordination to the Priesthood",
+"days": 9,
+"words": 489,
+"start": "03-16",
+"feast": "03-25",
+"patron": "men preparing for ordination, seminarians, deacons, priests and bishops, and vocations to the priesthood"
+},
+{
+"id": "holy-spirit",
+"title": "Holy Spirit Novena",
+"days": 9,
+"words": 643,
+"start": [
+"easter",
+40
+],
+"patron": "love, self-mastery"
+},
+{
+"id": "holy-trinity",
+"title": "Holy Trinity Novena",
+"days": 9,
+"words": 468,
+"start": [
+"easter",
+47
+],
+"patron": "all the faithful, families, and all who seek to grow in faith, hope and love"
+},
+{
+"id": "humility",
+"title": "Humility Novena with the Litany of Humility of Cardinal Merry del Val",
+"days": 9,
+"words": 519,
+"start": "03-16",
+"feast": "03-25",
+"patron": "growth in humility, freedom from pride, vanity and the fear of others' opinions, and charity toward our neighbor"
+},
+{
+"id": "immaculate-conception",
+"title": "Immaculate Conception Novena",
+"days": 9,
+"words": 304,
+"start": "11-29",
+"feast": "12-08",
+"patron": "United States"
+},
+{
+"id": "immaculate-heart-of-mary",
+"title": "Immaculate Heart of Mary Novena",
+"days": 9,
+"words": 267,
+"start": [
+"easter",
+61
+],
+"patron": "Apostleship of Prayer, Ratnapura Diocese, Alliance of Sacred Hearts, Russian Territories, Scotland, Central Africa, Republic of the Congo, Angola, Ecuador, Panama, Minglanilla, Cebu, Philippines, and, Georgia"
+},
+{
+"id": "infant-christmas",
+"title": "Infant Christmas Novena",
+"days": 9,
+"words": 1381,
+"start": "12-16",
+"feast": "12-25",
+"patron": "the Nativity of Our Lord, the season of Advent, and hearts preparing for Christmas"
+},
+{
+"id": "infant-of-prague",
+"title": "Infant of Prague Novena",
+"days": 9,
+"words": 246,
+"start": "01-05",
+"feast": "01-14",
+"patron": "getting out of debt, finances, blessings"
+},
+{
+"id": "lapsed-catholics",
+"title": "Novena for Lapsed Catholics",
+"days": 9,
+"words": 291,
+"start": "08-18",
+"feast": "08-27",
+"patron": "those who have lapsed from the practice of the Catholic Faith, and all who pray for their return to the sacraments"
+},
+{
+"id": "lord-of-miracles",
+"title": "Lord of Miracles Novena",
+"days": 9,
+"words": 886,
+"start": "10-19",
+"feast": "10-28",
+"patron": "Lima and Peru, Peruvians throughout the world, and protection from earthquakes and natural disasters"
+},
+{
+"id": "marriage",
+"title": "Novena for Marriage",
+"days": 9,
+"words": 471,
+"start": "03-06",
+"feast": "03-15",
+"patron": "married couples, husbands and wives, and families"
+},
+{
+"id": "mary-help-of-christians",
+"title": "Mary, Help of Christians Novena",
+"days": 9,
+"words": 438,
+"start": "05-15",
+"feast": "05-24",
+"patron": "battling against sin and evil"
+},
+{
+"id": "mary-queen-of-the-apostles",
+"title": "Mary, Queen of the Apostles Novena",
+"days": 9,
+"words": 311,
+"start": [
+"easter",
+32
+],
+"patron": "consolation, more fruitful prayers, deeper conversion, and for an outpouring of the Holy Spirit"
+},
+{
+"id": "mary-the-virgin-of-revelation",
+"title": "Mary, the Virgin of Revelation Novena",
+"days": 9,
+"words": 425,
+"start": "04-03",
+"feast": "04-12",
+"patron": "Holy Rosary, conversion of sinners, unbelievers, unity of Christians"
+},
+{
+"id": "mary-undoer-of-knots",
+"title": "Mary Undoer of Knots Novena",
+"days": 9,
+"words": 503,
+"start": "02-08",
+"feast": "02-17",
+"patron": "knots, difficult problems"
+},
+{
+"id": "memento-mori",
+"title": "Memento Mori Novena: Meditations on Death",
+"days": 9,
+"words": 612,
+"start": "02-01",
+"feast": "02-10",
+"patron": "a holy and happy death, conversion of life, and the souls in purgatory"
+},
+{
+"id": "memorare",
+"title": "The Memorare Novena (Mother Teresa's Emergency Novena)",
+"days": 10,
+"words": 110,
+"start": "02-15",
+"feast": "02-25",
+"patron": "urgent needs and any special intention"
+},
+{
+"id": "miguel-agustin-pro",
+"title": "Bl Miguel Agustin Pro Novena",
+"days": 9,
+"words": 577,
+"start": "11-14",
+"feast": "11-23",
+"patron": "laborers, the sick, and for those suffering from depression"
+},
+{
+"id": "miraculous-medal",
+"title": "Miraculous Medal Novena",
+"days": 9,
+"words": 655,
+"start": "11-18",
+"feast": "11-27",
+"patron": "special graces, architects, miners, prisoners"
+},
+{
+"id": "most-chaste-heart-of-st-joseph",
+"title": "Most Chaste Heart of St. Joseph Novena",
+"days": 9,
+"words": 455,
+"start": "03-10",
+"feast": "03-19",
+"patron": "fathers and families, chastity and purity of heart, the dying and a happy death, and the Universal Church"
+},
+{
+"id": "mother-thrice-admirable",
+"title": "Mother Thrice Admirable Novena",
+"days": 9,
+"words": 482,
+"start": "10-09",
+"feast": "10-18",
+"patron": "the Schoenstatt Movement, families, youth, and all who seek a covenant of love with Mary"
+},
+{
+"id": "nativity-of-mary",
+"title": "Nativity of Mary Novena",
+"days": 9,
+"words": 314,
+"start": "08-30",
+"feast": "09-08",
+"patron": "Malta, Cuba, Philippines, Kerala India, and for greater devotion to Our Lady"
+},
+{
+"id": "north-american-martyrs",
+"title": "North American Martyrs Novena",
+"days": 9,
+"words": 358,
+"start": "10-10",
+"feast": "10-19",
+"patron": "Canada"
+},
+{
+"id": "novena-for-fertility-to-conceive-a-baby",
+"title": "Novena for Fertility to Conceive a Baby",
+"days": 9,
+"words": 516,
+"start": "03-06",
+"feast": "03-15",
+"patron": "to conceive a baby, to be healed of infertility, and to become pregnant"
+},
+{
+"id": "novena-for-repose-of-the-pope-and-new-pope",
+"title": "Novena for a Deceased Pope and a New Pope",
+"days": 20,
+"words": 470,
+"start": "04-23",
+"feast": "05-13",
+"patron": "the pope"
+},
+{
+"id": "novena-holy-souls-purgatory",
+"title": "Novena for the Holy Souls in Purgatory",
+"days": 9,
+"words": 500,
+"start": "10-24",
+"feast": "11-02",
+"patron": "All Souls in Purgatory"
+},
+{
+"id": "novena-of-gratitude",
+"title": "Novena of Gratitude",
+"days": 9,
+"words": 367,
+"start": "03-16",
+"feast": "03-25",
+"patron": "thanksgiving for answered prayer and for the goodness of God"
+},
+{
+"id": "our-lady-of-akita",
+"title": "Our Lady of Akita Novena",
+"days": 9,
+"words": 519,
+"start": "06-27",
+"feast": "07-06",
+"patron": "Japan, the Pope, bishops and priests, the conversion of sinners, and peace in the world"
+},
+{
+"id": "our-lady-of-altagracia",
+"title": "Our Lady of Altagracia Novena (Our Lady of High Grace)",
+"days": 9,
+"words": 546,
+"start": "01-12",
+"feast": "01-21",
+"patron": "the Dominican Republic and the Dominican people, mothers and families, and all who seek her grace"
+},
+{
+"id": "our-lady-of-champion",
+"title": "Our Lady of Champion Novena",
+"days": 9,
+"words": 326,
+"start": "09-30",
+"feast": "10-09",
+"patron": "Our Lady's help and the conversion of sinners"
+},
+{
+"id": "our-lady-of-charity",
+"title": "Our Lady of Charity Novena",
+"days": 9,
+"words": 318,
+"start": "08-30",
+"feast": "09-08",
+"patron": "Cuba, Cuban peoples, salt and copper miners"
+},
+{
+"id": "our-lady-of-china",
+"title": "Our Lady of China Novena",
+"days": 9,
+"words": 424,
+"start": "04-29",
+"feast": "05-08",
+"patron": "China, the Church in China, Chinese Catholics throughout the world, and Christians persecuted for the faith"
+},
+{
+"id": "our-lady-of-czestochowa",
+"title": "Our Lady of Czestochowa Novena",
+"days": 9,
+"words": 448,
+"start": "08-17",
+"feast": "08-26",
+"patron": "Poland"
+},
+{
+"id": "our-lady-of-divine-providence",
+"title": "Our Lady of Divine Providence Novena",
+"days": 9,
+"words": 455,
+"start": "11-10",
+"feast": "11-19",
+"patron": "Puerto Rico, families, and all who are in material or spiritual need"
+},
+{
+"id": "our-lady-of-fatima",
+"title": "Our Lady of Fatima Novena",
+"days": 9,
+"words": 382,
+"start": "05-04",
+"feast": "05-13",
+"patron": "Diocese of Leiria-Fátima"
+},
+{
+"id": "our-lady-of-good-counsel",
+"title": "Our Lady of Good Counsel Novena",
+"days": 9,
+"words": 398,
+"start": "04-17",
+"feast": "04-26",
+"patron": "Albania, Missionary Sisters of Saint Peter Claver, Augustinian Province of Midwest US, Parañaque City, Philippines"
+},
+{
+"id": "our-lady-of-good-health",
+"title": "Our Lady of Good Health Novena",
+"days": 9,
+"words": 555,
+"start": "08-30",
+"feast": "09-08",
+"patron": "health"
+},
+{
+"id": "our-lady-of-good-remedy",
+"title": "Our Lady of Good Remedy Novena",
+"days": 9,
+"words": 670,
+"start": "09-29",
+"feast": "10-08",
+"patron": "those held captive, impossible causes, financial difficulties, the Trinitarian Order"
+},
+{
+"id": "our-lady-of-good-success",
+"title": "Our Lady of Good Success Novena",
+"days": 9,
+"words": 672,
+"start": "01-24",
+"feast": "02-02",
+"patron": "triumph over evil, against masons, against communists, keeping Sunday holy"
+},
+{
+"id": "our-lady-of-graces",
+"title": "Our Lady of Graces Novena",
+"days": 9,
+"words": 477,
+"start": "01-29",
+"feast": "02-07",
+"patron": "Diocese of Faenza, cities of Minturno, Cautano, Decimoputzu, Nettuno, Ricadi, Sanluri, Toritto, and for graces needed"
+},
+{
+"id": "our-lady-of-guadalupe",
+"title": "Our Lady of Guadalupe Novena",
+"days": 9,
+"words": 397,
+"start": "12-03",
+"feast": "12-12",
+"patron": "Mexico City, Ponce, Puerto Rico, Latin America, Mexico, the Americas, Cebu"
+},
+{
+"id": "our-lady-of-hope",
+"title": "Our Lady of Hope Novena",
+"days": 9,
+"words": 528,
+"start": "01-08",
+"feast": "01-17",
+"patron": "Hope"
+},
+{
+"id": "our-lady-of-knock",
+"title": "Our Lady of Knock Novena",
+"days": 9,
+"words": 502,
+"start": "08-12",
+"feast": "08-21",
+"patron": "Ireland"
+},
+{
+"id": "our-lady-of-la-leche",
+"title": "Our Lady of La Leche Novena",
+"days": 9,
+"words": 664,
+"start": "10-02",
+"feast": "10-11",
+"patron": "to conceive a child and against infertility, for a safe and healthy delivery of your baby, for motherhood, for Florida, and for nursing your baby"
+},
+{
+"id": "our-lady-of-la-vang",
+"title": "Our Lady of La Vang Novena",
+"days": 9,
+"words": 436,
+"start": "08-06",
+"feast": "08-15",
+"patron": "Vietnam and Vietnamese Catholics, persecuted Christians, the sick, and families"
+},
+{
+"id": "our-lady-of-lasalette",
+"title": "Our Lady of La Salette Novena",
+"days": 9,
+"words": 371,
+"start": "09-10",
+"feast": "09-19",
+"patron": "La Salette-Fallavaux, Silang, and Cavite"
+},
+{
+"id": "our-lady-of-loreto",
+"title": "Our Lady of Loreto Novena",
+"days": 9,
+"words": 887,
+"start": "12-01",
+"feast": "12-10",
+"patron": "aviators, finding one's home or house"
+},
+{
+"id": "our-lady-of-lourdes",
+"title": "Our Lady of Lourdes Novena",
+"days": 9,
+"words": 279,
+"start": "02-02",
+"feast": "02-11",
+"patron": "Lourdes, France, Quezon City, Tagaytay, Daegu, South Korea, Tennessee, Diocese of Lancaster, Lourdes School of Mandaluyong, bodily ills, sick people, asthmatics, protection from diseases"
+},
+{
+"id": "our-lady-of-lujan",
+"title": "Our Lady of Luján Novena",
+"days": 9,
+"words": 422,
+"start": "04-29",
+"feast": "05-08",
+"patron": "Argentina, Uruguay and Paraguay, pilgrims, and travelers"
+},
+{
+"id": "our-lady-of-monte-berico",
+"title": "Our Lady of Monte Berico Novena",
+"days": 9,
+"words": 225,
+"start": "08-13",
+"feast": "08-22",
+"patron": "overcoming plagues and pandemics"
+},
+{
+"id": "our-lady-of-mt-carmel",
+"title": "Our Lady of Mt. Carmel Novena",
+"days": 9,
+"words": 370,
+"start": "07-07",
+"feast": "07-16",
+"patron": "Carmelites, Chile, Bolivia, Catemaco, Aylesford, Roraima, Birkirkara, Jaboticabal, Valletta, Pernambuco, Villalba, Hatillo, Higuerote, Carlopoli, Barasoain Church, protection from harm, protection from dangerous situations, deliverance from purgatory"
+},
+{
+"id": "our-lady-of-peace",
+"title": "Our Lady of Peace Novena",
+"days": 9,
+"words": 647,
+"start": "06-30",
+"feast": "07-09",
+"patron": "peace, Congregation of the Sacred Hearts of Jesus and Mary, El Salvador, Maine, Hawaii"
+},
+{
+"id": "our-lady-of-perpetual-help",
+"title": "Our Lady of Perpetual Help Novena",
+"days": 9,
+"words": 1218,
+"start": "06-18",
+"feast": "06-27",
+"patron": "great needs"
+},
+{
+"id": "our-lady-of-pompeii",
+"title": "Our Lady of Pompeii Novena",
+"days": 9,
+"words": 449,
+"start": "04-29",
+"feast": "05-08",
+"patron": "those who pray the Rosary, sinners seeking conversion, orphans and the children of prisoners"
+},
+{
+"id": "our-lady-of-sorrows",
+"title": "Our Lady of Sorrows Novena",
+"days": 9,
+"words": 237,
+"start": "09-06",
+"feast": "09-15",
+"patron": "Slovakia, Hungary, Poland, Capas, Tarlac, Malta, Mississippi, Ronda, Cebu, Tanauan, Batangas, Bustos, Bulacan, Dolores, Quezon, Pakil, Laguna"
+},
+{
+"id": "our-lady-of-the-angels",
+"title": "Our Lady of the Angels Novena",
+"days": 9,
+"words": 381,
+"start": "07-24",
+"feast": "08-02",
+"patron": "the Franciscan Order, Assisi, Los Angeles, Costa Rica, and all who seek pardon and the protection of the holy angels"
+},
+{
+"id": "our-lady-of-the-atonement",
+"title": "Our Lady of the Atonement Novena",
+"days": 9,
+"words": 835,
+"start": "06-30",
+"feast": "07-09",
+"patron": "Christian unity, the conversion of non-believers, the missions, and the Society of the Atonement"
+},
+{
+"id": "our-lady-of-the-forsaken",
+"title": "Our Lady of the Forsaken Novena",
+"days": 9,
+"words": 331,
+"start": "05-01",
+"feast": "05-10",
+"patron": "mental illness, homeless, orphans, Valencia, Manila"
+},
+{
+"id": "our-lady-of-the-fountain",
+"title": "Our Lady of the Fountain Novena",
+"days": 9,
+"words": 427,
+"start": "08-28",
+"feast": "09-06",
+"patron": "Valenciennes, the sick, and protection from plague and epidemics"
+},
+{
+"id": "our-lady-of-the-pillar",
+"title": "Our Lady of the Pillar Novena",
+"days": 9,
+"words": 1656,
+"start": "10-03",
+"feast": "10-12",
+"patron": "Spain and the Hispanic peoples, the city of Zaragoza, the Spanish Civil Guard, missionaries, and all who ask for constancy in the faith"
+},
+{
+"id": "our-lady-of-the-rosary",
+"title": "Our Lady of the Rosary Novena",
+"days": 9,
+"words": 834,
+"start": "09-28",
+"feast": "10-07",
+"patron": "Malaga, Toledo, Rosario, Santa Fe, Cavite, San Nicolás de los Arroyos, Santos, Melilla, Trujillo, Cáceres, Colombia, Manizales, Puyo, Pastaza, North Carolina, Bohol, Guatemala, Surigao del Norte, Manila, Quezon City, West Virginia, Seseña, Ontígola, Olías del Rey, Montearagón, Lagartera, Huerta de Valdecarábanos, Brenes, Palma Cuata, Zacatecas, Lima, Peru"
+},
+{
+"id": "our-lady-of-the-snows",
+"title": "Our Lady of the Snows Novena",
+"days": 9,
+"words": 447,
+"start": "07-27",
+"feast": "08-05",
+"patron": "faith"
+},
+{
+"id": "our-lady-of-walsingham",
+"title": "Our Lady of Walsingham Novena",
+"days": 9,
+"words": 745,
+"start": "09-15",
+"feast": "09-24",
+"patron": "the Ordinariate, England, the protection of families, and the reconversion of England to the Catholic Faith"
+},
+{
+"id": "our-lady-refuge-of-sinners",
+"title": "Our Lady, Refuge of Sinners Novena",
+"days": 9,
+"words": 432,
+"start": "01-07",
+"feast": "01-16",
+"patron": "sinners and the conversion of sinners, those in mortal sin, and all who seek God's mercy"
+},
+{
+"id": "our-lady-seat-of-wisdom",
+"title": "Our Lady Seat of Wisdom Novena",
+"days": 9,
+"words": 574,
+"start": "05-30",
+"feast": "06-08",
+"patron": "students and scholars, those sitting examinations, teachers, Catholic schools and universities, and all who seek true wisdom"
+},
+{
+"id": "our-lady-star-of-the-sea",
+"title": "Our Lady Star of the Sea Novena",
+"days": 9,
+"words": 423,
+"start": "09-18",
+"feast": "09-27",
+"patron": "sailors, coastal communities, those in need of guidance, and travelers"
+},
+{
+"id": "padre-pio",
+"title": "St. Padre Pio Novena",
+"days": 9,
+"words": 235,
+"start": "09-14",
+"feast": "09-23",
+"patron": "Civil defense volunteers, Adolescents, Pietrelcina, Stress relief, January blues"
+},
+{
+"id": "pope-benedict-xvi",
+"title": "Pope Benedict XVI Novena",
+"days": 9,
+"words": 388,
+"start": "12-22",
+"feast": "12-31",
+"patron": "theologians, teachers, priests, those who seek truth, and all who love the Church"
+},
+{
+"id": "pope-pius-ix-christmas",
+"title": "Pope Pius IX Christmas Novena",
+"days": 9,
+"words": 651,
+"start": "12-16",
+"feast": "12-25",
+"patron": "the Christmas season, families, and all who prepare their hearts for the birth of Christ"
+},
+{
+"id": "pope-st-john-paul-ii",
+"title": "Pope St. John Paul II Novena",
+"days": 9,
+"words": 348,
+"start": "10-13",
+"feast": "10-22",
+"patron": "Poland, Archdiocese of Kraków, World Youth Day, Young Catholics, Families, Świdnica, Trecastelli, Borgo Mantovano, Rivignano Teor, Paradahan, Tanza, Cavite"
+},
+{
+"id": "pope-st-john-xxiii",
+"title": "Pope St. John XXIII Novena",
+"days": 9,
+"words": 440,
+"start": "10-02",
+"feast": "10-11",
+"patron": "peace, Christian unity, and papal diplomats"
+},
+{
+"id": "pope-st-leo-the-great",
+"title": "Pope St. Leo the Great Novena",
+"days": 9,
+"words": 636,
+"start": "11-01",
+"feast": "11-10",
+"patron": "popes, learned clergy, Church leaders seeking wisdom and courage, those facing threats to peace"
+},
+{
+"id": "pope-st-pius-x",
+"title": "Pope St. Pius X Novena",
+"days": 9,
+"words": 735,
+"start": "08-12",
+"feast": "08-21",
+"patron": "pilgrims, First Communicants, and frequent reception of the Holy Eucharist"
+},
+{
+"id": "precious-blood",
+"title": "Precious Blood Novena",
+"days": 9,
+"words": 382,
+"start": "06-22",
+"feast": "07-01",
+"patron": "Salvation"
+},
+{
+"id": "presentation-of-the-blessed-virgin-mary",
+"title": "Presentation of the Blessed Virgin Mary Novena",
+"days": 9,
+"words": 359,
+"start": "11-12",
+"feast": "11-21",
+"patron": "consecrating your children to God through Our Lady's intercession"
+},
+{
+"id": "queen-esther",
+"title": "Queen Esther Novena",
+"days": 9,
+"words": 532,
+"start": "06-22",
+"feast": "07-01",
+"patron": "those who need courage, those in danger or suffering persecution, orphans, and all who intercede for others"
+},
+{
+"id": "queenship-of-mary",
+"title": "Queenship of Mary Novena",
+"days": 9,
+"words": 522,
+"start": "08-13",
+"feast": "08-22",
+"patron": "honoring Mary as Queen"
+},
+{
+"id": "release-ancestral-curses",
+"title": "Release from Ancestral Curses Novena",
+"days": 144,
+"words": 285,
+"start": "03-04",
+"feast": "07-26",
+"patron": "ancestral curses, generational spirits"
+},
+{
+"id": "respect-life",
+"title": "Respect Life Novena",
+"days": 9,
+"words": 324,
+"start": "01-20",
+"feast": "01-29",
+"patron": "pro-life, unborn babies, sanctity of human life"
+},
+{
+"id": "rosa-mystica",
+"title": "Rosa Mystica Novena",
+"days": 9,
+"words": 437,
+"start": "07-04",
+"feast": "07-13",
+"patron": "priests and consecrated men and women, vocations, and all who seek a spirit of prayer, sacrifice and penance"
+},
+{
+"id": "sacred-heart",
+"title": "Novena to the Sacred Heart of Jesus",
+"days": 9,
+"words": 722,
+"start": [
+"easter",
+59
+],
+"patron": "the Apostleship of Prayer"
+},
+{
+"id": "servant-of-god-charlene-richard",
+"title": "Servant of God Charlene Richard Novena",
+"days": 9,
+"words": 533,
+"start": "08-02",
+"feast": "08-11",
+"patron": "children and young people with cancer, the terminally ill and those who nurse them, grieving parents, the people of Acadiana, and all who offer their sufferings for others"
+},
+{
+"id": "servant-of-god-dorothy-day",
+"title": "Servant of God Dorothy Day Novena for Her Canonization",
+"days": 9,
+"words": 407,
+"start": "11-20",
+"feast": "11-29",
+"patron": "the poor and homeless, workers, journalists, peacemakers, and those searching for God"
+},
+{
+"id": "servant-of-god-zita-of-austria",
+"title": "Servant of God Empress Zita Novena",
+"days": 9,
+"words": 470,
+"start": "03-05",
+"feast": "03-14",
+"patron": "widows, mothers raising children alone, families in exile and refugees, wives praying for their husbands, and those who have lost everything"
+},
+{
+"id": "seven-sorrows-joys-st-joseph",
+"title": "Seven Sorrows and Joys of St. Joseph Novena",
+"days": 9,
+"words": 1531,
+"start": "03-13",
+"feast": "03-22",
+"patron": "devotion to St. Joseph, our Lady, and Jesus and to overcome all anxiety and fear"
+},
+{
+"id": "solanus-casey",
+"title": "Blessed Solanus Casey Novena",
+"days": 9,
+"words": 268,
+"start": "07-21",
+"feast": "07-30",
+"patron": "setbacks and apparent failures"
+},
+{
+"id": "st-abigail",
+"title": "St. Abigail Novena",
+"days": 9,
+"words": 280,
+"start": "02-02",
+"feast": "02-11",
+"patron": "honeybees, beekeepers, and ironworkers"
+},
+{
+"id": "st-adelaide",
+"title": "St. Adelaide Novena",
+"days": 9,
+"words": 305,
+"start": "12-07",
+"feast": "12-16",
+"patron": "abuse victims, brides, empresses, exiles, in-law problems, parenthood, parents of large families, princesses, prisoners, second marriages, step-parents, and widows"
+},
+{
+"id": "st-agatha",
+"title": "St. Agatha Novena",
+"days": 9,
+"words": 253,
+"start": "01-27",
+"feast": "02-05",
+"patron": "breast cancer, nurses, Sicily, bellfounders, bakers, Catania, against fire, earthquakes, jewelers, martyrs, natural disasters, Palermo, rape victims, San Marino, single laywomen, sterility, torture victims, volcanic eruptions, wet nurses, Zamarramala (Spain)"
+},
+{
+"id": "st-agnes",
+"title": "St. Agnes Novena",
+"days": 9,
+"words": 302,
+"start": "01-12",
+"feast": "01-21",
+"patron": "young girls, purity, rape survivors, and the Children of Mary"
+},
+{
+"id": "st-aidan-of-lindisfarne",
+"title": "St. Aidan of Lindisfarne Novena",
+"days": 9,
+"words": 432,
+"start": "08-22",
+"feast": "08-31",
+"patron": "Northumbria, missionaries, and firefighters"
+},
+{
+"id": "st-albert-the-great",
+"title": "St. Albert the Great Novena",
+"days": 9,
+"words": 372,
+"start": "11-06",
+"feast": "11-15",
+"patron": "Philosophers, Scientists, Students, Natural Sciences, Medical Technologists/Technicians, and the City of Cincinnati Ohio"
+},
+{
+"id": "st-aldo",
+"title": "St. Aldo Novena, Hermit and Charcoal Burner of Pavia",
+"days": 9,
+"words": 425,
+"start": "01-01",
+"feast": "01-10",
+"patron": "hermits, charcoal burners and all who work with their hands"
+},
+{
+"id": "st-alena",
+"title": "St. Alena of Belgium Novena",
+"days": 9,
+"words": 412,
+"start": "06-08",
+"feast": "06-17",
+"patron": "Dilbeek and Forest in Belgium, converts and those whose families do not share their faith, and those who suffer from toothache and diseases of the eyes"
+},
+{
+"id": "st-aloysius-gonzaga",
+"title": "St. Aloysius Gonzaga Novena",
+"days": 9,
+"words": 452,
+"start": "06-12",
+"feast": "06-21",
+"patron": "students, young people, the blind, purity, plague victims, and against epidemics"
+},
+{
+"id": "st-alphonsa",
+"title": "St. Alphonsa Novena",
+"days": 9,
+"words": 530,
+"start": "07-19",
+"feast": "07-28",
+"patron": "the sick and suffering, those in trials and tribulations, and the Syro-Malabar Church"
+},
+{
+"id": "st-alphonsus-christmas",
+"title": "St. Alphonsus Liguori Christmas Novena",
+"days": 9,
+"words": 993,
+"start": "12-16",
+"feast": "12-25",
+"patron": "the Christmas season, families, and all who prepare their hearts for the birth of Christ"
+},
+{
+"id": "st-alphonsus-liguori",
+"title": "St. Alphonsus Liguori Novena",
+"days": 9,
+"words": 350,
+"start": "07-23",
+"feast": "08-01",
+"patron": "arthritis, lawyers, confessors, lay apostolates, and vocations"
+},
+{
+"id": "st-amadeus-of-lausanne",
+"title": "St. Amadeus of Lausanne Novena",
+"days": 9,
+"words": 408,
+"start": "08-18",
+"feast": "08-27",
+"patron": "the Diocese of Lausanne, bishops, Cistercians, and those devoted to the Blessed Virgin Mary"
+},
+{
+"id": "st-ambrose",
+"title": "St. Ambrose Novena",
+"days": 9,
+"words": 570,
+"start": "11-28",
+"feast": "12-07",
+"patron": "beekeepers, beggars, learners, Milan, geese, candlemakers, schoolchildren, and domestic animals"
+},
+{
+"id": "st-anastasia",
+"title": "St. Anastasia of Sirmium Novena",
+"days": 9,
+"words": 385,
+"start": "12-16",
+"feast": "12-25",
+"patron": "weavers, those afflicted by poison, martyrs, and widows"
+},
+{
+"id": "st-andre-bessette",
+"title": "St. Andre Bessette Novena",
+"days": 9,
+"words": 248,
+"start": "12-28",
+"feast": "01-06",
+"patron": "devotion to St Joseph"
+},
+{
+"id": "st-andrew-avellino",
+"title": "St. Andrew Avellino Novena",
+"days": 9,
+"words": 235,
+"start": "11-01",
+"feast": "11-10",
+"patron": "Naples, Sicily, Badolato, invoked against a sudden death, unprovided for death, a happy death"
+},
+{
+"id": "st-andrew-bobola",
+"title": "St. Andrew Bobola Novena",
+"days": 9,
+"words": 809,
+"start": "05-07",
+"feast": "05-16",
+"patron": "Poland, Christian unity, and those who suffer persecution for the faith"
+},
+{
+"id": "st-andrew-christmas",
+"title": "St. Andrew Christmas Novena",
+"days": 26,
+"words": 98,
+"start": "11-30",
+"feast": "12-26",
+"patron": "Fishermen, singers, Scotland, Romania, Russia, Ukraine and Patras"
+},
+{
+"id": "st-andrew-the-apostle",
+"title": "St. Andrew the Apostle Novena",
+"days": 9,
+"words": 446,
+"start": "11-21",
+"feast": "11-30",
+"patron": "Scotland, Barbados, Georgia, Ukraine, Russia, Greece, Cyprus, Constantinople, Romania, Patras, Burgundy, San Andrés (Tenerife), Diocese of Parañaque, Candaba, Masinloc, Telhado, Sarzana, Pienza, Amalfi, Luqa (Malta), Fontana, Gozo (Malta), Manila and Prussia, Diocese of Victoria, Canada, Fishermen, fishmongers, rope-makers, textile workers, singers, miners, pregnant women, butchers, farm workers, Russian Navy, US Army Rangers, protection against sore throats, convulsions, fever and whooping cough"
+},
+{
+"id": "st-angela-merici",
+"title": "St. Angela Merici Novena",
+"days": 9,
+"words": 309,
+"start": "01-18",
+"feast": "01-27",
+"patron": "sickness, handicapped people, loss of parents, courage, strength, and determination"
+},
+{
+"id": "st-anna-schaffer",
+"title": "St. Anna Schaffer Novena",
+"days": 9,
+"words": 434,
+"start": "09-26",
+"feast": "10-05",
+"patron": "the disabled and the bedridden, accident and burn victims, those in financial hardship through disability, needleworkers, and all who suffer long illness"
+},
+{
+"id": "st-anne",
+"title": "St. Anne Novena",
+"days": 9,
+"words": 429,
+"start": "07-17",
+"feast": "07-26",
+"patron": "mothers, grandmothers, unmarried women, housewives, women in labor, women with infertility, miners, and cabinet makers"
+},
+{
+"id": "st-anthony",
+"title": "St. Anthony Novena",
+"days": 9,
+"words": 333,
+"start": "06-04",
+"feast": "06-13",
+"patron": "Custody of the Holy Land, miracles, travelers, finding one's spouse, pregnancy, harvests, animals, lost items, lost people, lost souls, poverty, sterility, the sick, the disabled, the oppressed, the hungry, the elderly, faith in the Blessed Sacrament, sailors, fishermen, watermen, swineherds, mail carriers, counter-revolutionaries, indigenous peoples of the Americas, Tigua, Padua, Lisbon, Portugal, Brazil, Albania, Pila, Laguna, Iriga, Camarines Sur, Camaligan, Camarines Sur, Gubat, Sorsogon, Tuburan, Cebu, Cusco, Peru"
+},
+{
+"id": "st-anthony-mary-claret",
+"title": "St. Anthony Mary Claret Novena",
+"days": 9,
+"words": 293,
+"start": "10-15",
+"feast": "10-24",
+"patron": "textile merchants, weavers, prudentially saving money, Catholic press, Claretians Missionary Sons of the Immaculate Heart of Mary, Diocese of the Canary Islands, Claretian Students, Educators, and Technical and Vocational Educators"
+},
+{
+"id": "st-anthony-the-abbot",
+"title": "St. Anthony the Abbot Novena (St. Anthony of Egypt)",
+"days": 9,
+"words": 1345,
+"start": "01-08",
+"feast": "01-17",
+"patron": "monks and hermits, those tempted by the devil, the sick, especially those with skin diseases and infections, protection against plagues and epidemics, domestic animals and farmers, gravediggers, and basketmakers"
+},
+{
+"id": "st-apollonia",
+"title": "St. Apollonia Novena",
+"days": 9,
+"words": 267,
+"start": "01-31",
+"feast": "02-09",
+"patron": "dentists, dental patients, and those suffering from toothache and diseases of the teeth and jaw"
+},
+{
+"id": "st-athanasius",
+"title": "St. Athanasius Novena",
+"days": 9,
+"words": 423,
+"start": "04-23",
+"feast": "05-02",
+"patron": "theologians and students of sacred doctrine, bishops and pastors, Alexandria and Egypt, and all who must hold to the truth when it is unpopular"
+},
+{
+"id": "st-augustine",
+"title": "St. Augustine Novena",
+"days": 9,
+"words": 229,
+"start": "08-19",
+"feast": "08-28",
+"patron": "brewers, printers, against tired eyes, and theologians"
+},
+{
+"id": "st-barbara",
+"title": "St. Barbara Novena",
+"days": 9,
+"words": 558,
+"start": "11-25",
+"feast": "12-04",
+"patron": "armorers, architects, artillerymen, firemen, firework makers, mathematicians, miners, tunnelers, lightning, chemical engineers, prisoners, Lebanon"
+},
+{
+"id": "st-bartolo-longo",
+"title": "St. Bartolo Longo Novena",
+"days": 9,
+"words": 553,
+"start": "09-26",
+"feast": "10-05",
+"patron": "the Holy Rosary, converts, those ensnared by the occult, orphans and the children of prisoners, and the people of Pompeii"
+},
+{
+"id": "st-basil-the-great",
+"title": "St. Basil the Great Novena",
+"days": 9,
+"words": 629,
+"start": "12-24",
+"feast": "01-02",
+"patron": "monks and the monastic life, hospital administrators and those who care for the sick and the poor, reformers of the Church, Cappadocia and Russia, and all who defend the faith of the Holy Trinity"
+},
+{
+"id": "st-beatrice-of-silva",
+"title": "St. Beatrice of Silva Novena",
+"days": 9,
+"words": 423,
+"start": "08-08",
+"feast": "08-17",
+"patron": "the Conceptionist nuns, and those who suffer envy or injustice"
+},
+{
+"id": "st-benedict",
+"title": "St. Benedict Novena",
+"days": 9,
+"words": 256,
+"start": "07-02",
+"feast": "07-11",
+"patron": "Against poison, Against curses, Agricultural workers, Cavers, Civil engineers, Coppersmiths, Dying people, Erysipelas, Europe, Farmers, Fever, Gall stones, Heerdt, Germany, Heraldry and Officers of arms, the Institute of Christ the King Sovereign Priest, Inflammatory diseases, Italian architects, Kidney disease, Monks, Nettle rash, Norcia, Italy, People in religious orders, San Beda University, Schoolchildren and students, Servants who have broken their master's belongings, Speleologists, Spelunkers, Temptations"
+},
+{
+"id": "st-benedict-joseph-labre",
+"title": "St. Benedict Joseph Labre Novena",
+"days": 9,
+"words": 413,
+"start": "04-07",
+"feast": "04-16",
+"patron": "unmarried men, rejects, mental illness, insanity, beggars, the homeless, bachelors"
+},
+{
+"id": "st-bernadette",
+"title": "St. Bernadette of Lourdes Novena",
+"days": 9,
+"words": 380,
+"start": "04-07",
+"feast": "04-16",
+"patron": "illness, people ridiculed for their piety, poverty, shepherds, shepherdesses, and Lourdes, France"
+},
+{
+"id": "st-bernadine-of-siena",
+"title": "St. Bernardine of Siena Novena",
+"days": 9,
+"words": 352,
+"start": "05-11",
+"feast": "05-20",
+"patron": "advertisers, chest problems, Italy, gambling addicts, for peace and reconciliation, and public relations personnel"
+},
+{
+"id": "st-bernard-of-clairvaux",
+"title": "St. Bernard of Clairvaux Novena",
+"days": 9,
+"words": 438,
+"start": "08-11",
+"feast": "08-20",
+"patron": "Cistercians, Burgundy, beekeepers, candlemakers, Gibraltar, Algeciras, Queens' College Cambridge, Knights Templar"
+},
+{
+"id": "st-bertha-of-kent",
+"title": "St. Bertha of Kent Novena",
+"days": 9,
+"words": 407,
+"start": "04-22",
+"feast": "05-01",
+"patron": "wives who pray for the conversion of their husbands, queens, and the Church in England"
+},
+{
+"id": "st-blaise",
+"title": "St. Blaise Novena",
+"days": 9,
+"words": 503,
+"start": "01-25",
+"feast": "02-03",
+"patron": "throat illnesses, animals, wool combers, and wool trading"
+},
+{
+"id": "st-blandina",
+"title": "St. Blandina Novena",
+"days": 9,
+"words": 409,
+"start": "05-24",
+"feast": "06-02",
+"patron": "young girls, servants, victims of torture, the falsely accused, and the city of Lyon"
+},
+{
+"id": "st-bona-of-pisa",
+"title": "St. Bona of Pisa Novena",
+"days": 9,
+"words": 427,
+"start": "05-20",
+"feast": "05-29",
+"patron": "travelers, pilgrims, guides, flight attendants, and the city of Pisa"
+},
+{
+"id": "st-bonaventure",
+"title": "St. Bonaventure Novena",
+"days": 9,
+"words": 346,
+"start": "07-06",
+"feast": "07-15",
+"patron": "bowel disorders"
+},
+{
+"id": "st-boniface",
+"title": "St. Boniface Novena",
+"days": 9,
+"words": 707,
+"start": "05-27",
+"feast": "06-05",
+"patron": "Germany and the German people, missionaries and those who preach the Gospel, brewers and tailors, and the restoration of the faith where it has been lost"
+},
+{
+"id": "st-brendan",
+"title": "St. Brendan Novena",
+"days": 9,
+"words": 482,
+"start": "05-07",
+"feast": "05-16",
+"patron": "boatmen, divers, mariners, sailors, travellers, whales, portaging canoes, Diocese of Clonfert, Diocese of Kerry"
+},
+{
+"id": "st-bridget-of-sweden",
+"title": "St. Bridget of Sweden Novena",
+"days": 9,
+"words": 3253,
+"start": "07-14",
+"feast": "07-23",
+"patron": "Europe, Sweden, Widows, holy death"
+},
+{
+"id": "st-bridget-of-sweden-one-year",
+"title": "One Year St. Bridget of Sweden Novena",
+"days": 365,
+"words": 3253,
+"start": "07-23",
+"feast": "07-23",
+"patron": "Europe, Sweden, Widows, holy death"
+},
+{
+"id": "st-brigid-of-ireland",
+"title": "St. Brigid of Ireland Novena",
+"days": 9,
+"words": 252,
+"start": "01-23",
+"feast": "02-01",
+"patron": "County Kildare, babies, blacksmiths, boatmen, brewers, cattle, chicken farmers, children whose parents are not married, children with abusive fathers, children born into abusive unions, dairymaids, dairy workers, Florida, fugitives, infants, Ireland, Leinster, mariners, midwives, milk maids, nuns, poets, poor, poultry farmers, poultry raisers, printing presses, sailors, scholars, travellers, and watermen"
+},
+{
+"id": "st-bruno",
+"title": "St. Bruno Novena",
+"days": 9,
+"words": 506,
+"start": "09-27",
+"feast": "10-06",
+"patron": "Carthusians and contemplatives, those called to silence and solitude, teachers and scholars, Germany and Calabria, and those tormented by evil spirits"
+},
+{
+"id": "st-cajetan",
+"title": "St. Cajetan Novena",
+"days": 9,
+"words": 417,
+"start": "07-29",
+"feast": "08-07",
+"patron": "bankers, unemployed people, workers, gamblers, document controllers, job seekers, Albania, Italy, Ħamrun (Malta), Argentina, Brazil, El Salvador, Guatemala, and Labo, Camarines Norte, Philippines"
+},
+{
+"id": "st-camillus-de-lellis",
+"title": "St. Camillus de Lellis Novena",
+"days": 9,
+"words": 727,
+"start": "07-05",
+"feast": "07-14",
+"patron": "the sick, hospitals, nurses, doctors, physicians, addicts, those in financial distress, and the dying"
+},
+{
+"id": "st-casilda",
+"title": "St. Casilda Novena, Patroness of Women Longing for Children",
+"days": 9,
+"words": 413,
+"start": "03-31",
+"feast": "04-09",
+"patron": "women who long for children, the sick, and converts to the faith"
+},
+{
+"id": "st-casimir",
+"title": "St. Casimir Novena, Prince of Poland and Patron of Lithuania",
+"days": 9,
+"words": 553,
+"start": "02-23",
+"feast": "03-04",
+"patron": "Poland and Lithuania, young people, and all who strive to live chastely in the midst of the world"
+},
+{
+"id": "st-catherine-laboure",
+"title": "St. Catherine Laboure Novena",
+"days": 9,
+"words": 709,
+"start": "11-19",
+"feast": "11-28",
+"patron": "the elderly and those who care for them, the Daughters of Charity, those whose work is hidden and unnoticed, and all who wear the Miraculous Medal"
+},
+{
+"id": "st-catherine-of-alexandria",
+"title": "St. Catherine of Alexandria Novena",
+"days": 9,
+"words": 551,
+"start": "11-16",
+"feast": "11-25",
+"patron": "students, unmarried girls, apologists, mechanics, nurses, potters, spinners, archivists, lacemakers, knife sharpeners, philosophers, and librarians"
+},
+{
+"id": "st-catherine-of-bologna",
+"title": "St. Catherine of Bologna Novena",
+"days": 9,
+"words": 441,
+"start": "02-28",
+"feast": "03-09",
+"patron": "artists, those who work in the liberal arts, and against temptation"
+},
+{
+"id": "st-catherine-of-genoa",
+"title": "St. Catherine of Genoa Novena",
+"days": 9,
+"words": 616,
+"start": "09-06",
+"feast": "09-15",
+"patron": "hospitals and those who nurse the sick, brides and troubled marriages, wives wounded by unfaithfulness, the childless, widows, and the holy souls in Purgatory"
+},
+{
+"id": "st-catherine-of-siena",
+"title": "St. Catherine of Siena Novena",
+"days": 9,
+"words": 326,
+"start": "04-20",
+"feast": "04-29",
+"patron": "against fire; bodily ills; Diocese of Allentown, Pennsylvania; Europe; illness; Italy; miscarriages; people ridiculed for their piety; sexual temptation; sick people; sickness; nurses"
+},
+{
+"id": "st-catherine-of-sweden",
+"title": "St. Catherine of Sweden Novena",
+"days": 9,
+"words": 406,
+"start": "03-15",
+"feast": "03-24",
+"patron": "expectant mothers, women in danger of miscarriage, and the Brigittine Order"
+},
+{
+"id": "st-cecilia",
+"title": "St. Cecilia Novena",
+"days": 9,
+"words": 384,
+"start": "11-13",
+"feast": "11-22",
+"patron": "sacred music, organ builders, luthiers, singers, musicians, poets, Archdiocese of Omaha, Albi, Mar del Plata, Argentina"
+},
+{
+"id": "st-charbel",
+"title": "St. Charbel Novena",
+"days": 9,
+"words": 303,
+"start": "07-15",
+"feast": "07-24",
+"patron": "no specific group offically, but miracles and hermits unofficially"
+},
+{
+"id": "st-charles-borromeo",
+"title": "St. Charles Borromeo Novena",
+"days": 9,
+"words": 516,
+"start": "10-26",
+"feast": "11-04",
+"patron": "bishops, catechists, catechumens, seminarians, spiritual directors, apple orchards, and against ulcers, colic, and intestinal disorders"
+},
+{
+"id": "st-charles-lwanga",
+"title": "St. Charles Lwanga and Companions Novena",
+"days": 9,
+"words": 1016,
+"start": "05-25",
+"feast": "06-03",
+"patron": "African youth and Catholic Action, Uganda and the African missions, catechists, converts, and those persecuted for chastity and the faith"
+},
+{
+"id": "st-christina-the-astonishing",
+"title": "St. Christina the Astonishing Novena",
+"days": 9,
+"words": 365,
+"start": "07-15",
+"feast": "07-24",
+"patron": "Mental illness and psychiatric disorders, Mental health workers, therapists, and psychiatrists, Millers and millworkers, Sufferers of mental anguish, insanity, lunacy, Those troubled or possessed by evil spirits, town of Sint-Truiden Saint Trond Belgium"
+},
+{
+"id": "st-christopher",
+"title": "St. Christopher Novena",
+"days": 9,
+"words": 469,
+"start": "07-16",
+"feast": "07-25",
+"patron": "travelers, bachelors, transportation, traveling, storms, epilepsy, gardeners, holy death, and toothache"
+},
+{
+"id": "st-clare-of-assisi",
+"title": "St. Clare of Assisi Novena",
+"days": 9,
+"words": 221,
+"start": "08-02",
+"feast": "08-11",
+"patron": "Eye disease, goldsmiths, laundry, television, bicycle messengers, good weather, needleworkers, Santa Clara, California, Santa Clara Pueblo, New Mexico, Obando, Bulacan, Philippines"
+},
+{
+"id": "st-colette",
+"title": "St. Colette Novena",
+"days": 9,
+"words": 292,
+"start": "02-25",
+"feast": "03-06",
+"patron": "women hoping to conceive, expectant mothers, and sick children"
+},
+{
+"id": "st-columba",
+"title": "St. Columba Novena",
+"days": 9,
+"words": 739,
+"start": "05-31",
+"feast": "06-09",
+"patron": "Ireland and Scotland, the city of Derry, poets, scribes and bookbinders, schools and scholars, and those seeking deliverance from intemperance"
+},
+{
+"id": "st-corona",
+"title": "St. Corona Novena Against Pandemics",
+"days": 9,
+"words": 259,
+"start": "05-05",
+"feast": "05-14",
+"patron": "plagues, pandemics, coronavirus, and gamblers"
+},
+{
+"id": "st-cyril-of-jerusalem",
+"title": "St. Cyril of Jerusalem Novena",
+"days": 9,
+"words": 273,
+"start": "03-09",
+"feast": "03-18",
+"patron": "catechists and catechumens wanting to enter the Church"
+},
+{
+"id": "st-damien-of-molokai",
+"title": "St. Damien of Molokai Novena",
+"days": 9,
+"words": 436,
+"start": "05-01",
+"feast": "05-10",
+"patron": "leprosy, outcasts, HIV/AIDS"
+},
+{
+"id": "st-denis",
+"title": "St. Denis of Paris Novena",
+"days": 9,
+"words": 582,
+"start": "09-30",
+"feast": "10-09",
+"patron": "France, Paris, those suffering from headaches, and those troubled in conscience, strife, or diabolical attack"
+},
+{
+"id": "st-dismas",
+"title": "St. Dismas Novena",
+"days": 9,
+"words": 456,
+"start": "03-16",
+"feast": "03-25",
+"patron": "prisoners and the condemned, the dying, penitent thieves, prison chaplains, funeral directors, and all who repent at the last hour"
+},
+{
+"id": "st-dominic",
+"title": "St. Dominic Novena",
+"days": 9,
+"words": 607,
+"start": "07-30",
+"feast": "08-08",
+"patron": "astronomers, the innocent who are falsely accused of crimes, and the Dominican Republic"
+},
+{
+"id": "st-dominic-savio",
+"title": "St. Dominic Savio Novena",
+"days": 9,
+"words": 232,
+"start": "03-01",
+"feast": "03-10",
+"patron": "choirboys, the falsely accused, and juvenile delinquents"
+},
+{
+"id": "st-drausinus",
+"title": "St. Drausinus Novena",
+"days": 9,
+"words": 404,
+"start": "02-24",
+"feast": "03-05",
+"patron": "those who face enemies and opposition, and the city of Soissons"
+},
+{
+"id": "st-dymphna",
+"title": "St. Dymphna Novena",
+"days": 9,
+"words": 166,
+"start": "05-06",
+"feast": "05-15",
+"patron": "those suffering nervous and mental afflictions as well as victims of incest"
+},
+{
+"id": "st-edith-stein",
+"title": "St. Edith Stein Novena",
+"days": 9,
+"words": 718,
+"start": "07-31",
+"feast": "08-09",
+"patron": "Europe, loss of parents, converted Jews, martyrs, and World Youth Day"
+},
+{
+"id": "st-edmund-campion",
+"title": "St. Edmund Campion Novena",
+"days": 9,
+"words": 345,
+"start": "11-22",
+"feast": "12-01",
+"patron": "United Kingdom, reverts to the Faith"
+},
+{
+"id": "st-edward-the-confessor",
+"title": "St. Edward the Confessor Novena",
+"days": 9,
+"words": 471,
+"start": "10-04",
+"feast": "10-13",
+"patron": "kings and rulers, difficult marriages, separated spouses, and the English royal family"
+},
+{
+"id": "st-elias-of-jerusalem",
+"title": "St. Elias of Jerusalem Novena",
+"days": 9,
+"words": 406,
+"start": "06-25",
+"feast": "07-04",
+"patron": "Jerusalem and the Church in the Holy Land, bishops, monks, exiles, and all who suffer for the true faith"
+},
+{
+"id": "st-eligius",
+"title": "St. Eligius Novena, Patron of Goldsmiths and Metalworkers",
+"days": 9,
+"words": 444,
+"start": "11-22",
+"feast": "12-01",
+"patron": "goldsmiths, metalworkers, blacksmiths, coin makers, craftsmen, and those who care for horses"
+},
+{
+"id": "st-elizabeth",
+"title": "St. Elizabeth Novena",
+"days": 9,
+"words": 267,
+"start": "10-27",
+"feast": "11-05",
+"patron": "pregnant women and to conceive a baby"
+},
+{
+"id": "st-elizabeth-ann-seton",
+"title": "St. Elizabeth Ann Seton Novena",
+"days": 9,
+"words": 215,
+"start": "12-26",
+"feast": "01-04",
+"patron": "in-law problems, against the death of children, widows, death of parents, and opposition of Church authorities"
+},
+{
+"id": "st-elizabeth-of-hungary",
+"title": "St. Elizabeth of Hungary Novena",
+"days": 9,
+"words": 501,
+"start": "11-08",
+"feast": "11-17",
+"patron": "bakers, beggars, brides, charities, death of children, homeless people, hospitals, Sisters of Mercy, and widows"
+},
+{
+"id": "st-elizabeth-of-portugal",
+"title": "St. Elizabeth of Portugal Novena",
+"days": 9,
+"words": 399,
+"start": "06-25",
+"feast": "07-04",
+"patron": "the Third Order of St. Francis and for the Diocese of San Cristóbal de La Laguna"
+},
+{
+"id": "st-elizabeth-of-the-trinity",
+"title": "St. Elizabeth of the Trinity Novena",
+"days": 9,
+"words": 261,
+"start": "10-30",
+"feast": "11-08",
+"patron": "sick people, against bodily ills, against the death of parents, and against illness"
+},
+{
+"id": "st-ephrem-the-syrian",
+"title": "St. Ephrem the Syrian Novena",
+"days": 9,
+"words": 488,
+"start": "05-31",
+"feast": "06-09",
+"patron": "spiritual directors and spiritual leaders, poets and hymn writers, deacons, catechists, and those seeking the gift of repentance"
+},
+{
+"id": "st-erasmus",
+"title": "St. Erasmus (St. Elmo) Novena",
+"days": 9,
+"words": 408,
+"start": "05-24",
+"feast": "06-02",
+"patron": "sailors, those suffering from stomach and abdominal pain, women in labor, and the city of Gaeta"
+},
+{
+"id": "st-etheldreda",
+"title": "St. Etheldreda Novena",
+"days": 9,
+"words": 405,
+"start": "06-14",
+"feast": "06-23",
+"patron": "Ely, widows, those who suffer from diseases of the throat and neck, and all who seek purity of heart"
+},
+{
+"id": "st-eugene-de-mazenod",
+"title": "St. Eugene de Mazenod Novena",
+"days": 9,
+"words": 719,
+"start": "05-12",
+"feast": "05-21",
+"patron": "dysfunctional and broken families, children of separation and divorce, the Missionary Oblates of Mary Immaculate, missionaries to the poor and neglected, and the city of Marseille"
+},
+{
+"id": "st-eulalia",
+"title": "St. Eulalia Novena (of Barcelona and Mérida)",
+"days": 9,
+"words": 437,
+"start": "02-03",
+"feast": "02-12",
+"patron": "Barcelona and Mérida, sailors, young girls, purity, and those who suffer for the faith"
+},
+{
+"id": "st-euphrasia-eluvathingal",
+"title": "St. Euphrasia Eluvathingal Novena",
+"days": 9,
+"words": 417,
+"start": "08-21",
+"feast": "08-30",
+"patron": "those who seek a life of prayer, the sick, and religious sisters"
+},
+{
+"id": "st-expeditus",
+"title": "St. Expeditus Novena",
+"days": 9,
+"words": 363,
+"start": "04-10",
+"feast": "04-19",
+"patron": "urgent causes, emergencies, lawsuits, expeditious solutions, against procrastination, merchants, navigators, sailors, students, programmers, and hackers"
+},
+{
+"id": "st-faustina",
+"title": "St. Faustina Novena",
+"days": 9,
+"words": 240,
+"start": "09-26",
+"feast": "10-05",
+"patron": "Divine Mercy"
+},
+{
+"id": "st-felicitas-of-rome",
+"title": "St. Felicitas of Rome Novena",
+"days": 9,
+"words": 460,
+"start": "11-14",
+"feast": "11-23",
+"patron": "mothers and widows, parents who have lost a child, and those who long for children"
+},
+{
+"id": "st-felix-of-spoleto",
+"title": "St. Felix of Spoleto Novena",
+"days": 9,
+"words": 400,
+"start": "05-09",
+"feast": "05-18",
+"patron": "Spoleto, bishops and pastors, and Christians who suffer persecution"
+},
+{
+"id": "st-fiacre",
+"title": "St. Fiacre Novena, Patron of Gardeners, Hermit of Breuil",
+"days": 9,
+"words": 407,
+"start": "08-21",
+"feast": "08-30",
+"patron": "gardeners, growers of vegetables and medicinal herbs, cab and taxi drivers, and those who suffer from hemorrhoids and other bodily ailments"
+},
+{
+"id": "st-frances-of-rome",
+"title": "St. Frances of Rome Novena",
+"days": 9,
+"words": 473,
+"start": "02-28",
+"feast": "03-09",
+"patron": "widows, automobile drivers, nervous breakdowns, the mentally ill, people who suffer from shyness, and Benedictine oblates"
+},
+{
+"id": "st-frances-xavier-cabrini",
+"title": "St. Frances Xavier Cabrini Novena",
+"days": 9,
+"words": 329,
+"start": "11-04",
+"feast": "11-13",
+"patron": "immigrants and hospital administrators"
+},
+{
+"id": "st-francis-de-sales",
+"title": "St. Francis de Sales Novena",
+"days": 9,
+"words": 217,
+"start": "01-15",
+"feast": "01-24",
+"patron": "Catholic press, Columbus Ohio, confessors, deaf people, educators, writers, and journalists"
+},
+{
+"id": "st-francis-of-assisi",
+"title": "St. Francis of Assisi Novena",
+"days": 9,
+"words": 352,
+"start": "09-25",
+"feast": "10-04",
+"patron": "Franciscan Order, poor people, ecology, animals, stowaways, merchants, Aguada, Naga, Cebu, Balamban, Cebu, Dumanjug, Cebu, General Trias, and Italy"
+},
+{
+"id": "st-francis-xavier",
+"title": "St. Francis Xavier Novena of Grace",
+"days": 9,
+"words": 298,
+"start": "03-03",
+"feast": "03-12",
+"patron": "African missions, Kottar, India, Agartala, Ahmedabad, Alexandria, Louisiana, Apostleship of Prayer, Australia, Bengaluru, Bombay, Borneo, Cape Town, South Africa, China, Dinajpur, Bangladesh, Far East, Fathers of the Precious Blood, foreign missions, Freising, Goa, Fiji, Green Bay, Indianapolis, Indiana, Japan, Key West, Sophia University, Tokyo, University of Saint Francis Xavier, Sucre, Joliet, Kabankalan, Kollam, Nasugbu, Batangas, Abuyog, Leyte, Alegria, Cebu, Palompon, Leyte, Hong Kong, Macau, Diocese of Malindi, Kenya missionaries, Missioners of the Precious Blood, Navarre, navigators, New Zealand, parish missions, plague epidemics, Propagation of the Faith, Zagreb, Croatia, Indonesia, Malacca, Malaysia, Brunei, Pakistan, Singapore, Sri Lanka"
+},
+{
+"id": "st-gabriel-archangel",
+"title": "St. Gabriel the Archangel Novena",
+"days": 9,
+"words": 290,
+"start": "09-20",
+"feast": "09-29",
+"patron": "messengers, telecommunication workers, postal workers, radio Broadcasters, clerics, diplomats, stamp Collectors, Portugal, Santander, Cebu, ambassadors"
+},
+{
+"id": "st-gabriel-of-our-lady-of-sorrows",
+"title": "St. Gabriel of Our Lady of Sorrows Novena",
+"days": 9,
+"words": 343,
+"start": "02-18",
+"feast": "02-27",
+"patron": "young people, priests, students, Catholic Action, those bereaved by suicide, and Abruzzi, Italy"
+},
+{
+"id": "st-gemma",
+"title": "St. Gemma Galgani Novena",
+"days": 9,
+"words": 417,
+"start": "04-02",
+"feast": "04-11",
+"patron": "Students, Pharmacists, Paratroopers and Parachutists, loss of parents, those suffering back injury or back pain, those suffering from headaches/migraines, those struggling with temptations to impurity and those seeking purity of heart"
+},
+{
+"id": "st-genevieve",
+"title": "St. Genevieve Novena",
+"days": 9,
+"words": 671,
+"start": "12-25",
+"feast": "01-03",
+"patron": "Paris, fever, and disasters"
+},
+{
+"id": "st-george",
+"title": "St. George Novena",
+"days": 9,
+"words": 589,
+"start": "04-14",
+"feast": "04-23",
+"patron": "agricultural workers, farmers, field workers, soldiers, archers, armourers, equestrians, cavalry, saddle makers, chivalry, peacekeeping missions, skin diseases, lepers and leprosy, syphilis, sheep, shepherds, scouting, and England"
+},
+{
+"id": "st-gerard-majella",
+"title": "St. Gerard Majella Novena For Expectant Mothers",
+"days": 9,
+"words": 294,
+"start": "10-07",
+"feast": "10-16",
+"patron": "expectant mothers, women in childbirth, children, unborn children, mothers, motherhood, falsely accused people, good confessions, lay brothers and Muro Lucano, Italy"
+},
+{
+"id": "st-germaine-cousin",
+"title": "St. Germaine Cousin Novena",
+"days": 9,
+"words": 270,
+"start": "06-06",
+"feast": "06-15",
+"patron": "abused children, abandoned and disabled people, loss of parents, and the sick"
+},
+{
+"id": "st-gertrude-of-nivelles",
+"title": "St. Gertrude of Nivelles Novena",
+"days": 9,
+"words": 627,
+"start": "03-08",
+"feast": "03-17",
+"patron": "travelers, cats, the recently departed, gardeners, those troubled by mice and rats, and the city of Nivelles"
+},
+{
+"id": "st-gertrude-the-great",
+"title": "St. Gertrude the Great Prayers for the Souls in Purgatory Novena",
+"days": 9,
+"words": 170,
+"start": "11-07",
+"feast": "11-16",
+"patron": "the West Indies"
+},
+{
+"id": "st-gianna-beretta-molla",
+"title": "St. Gianna Beretta Molla Novena",
+"days": 9,
+"words": 640,
+"start": "04-19",
+"feast": "04-28",
+"patron": "mothers, physicians, and unborn children"
+},
+{
+"id": "st-giuseppe-moscati",
+"title": "St. Giuseppe Moscati Novena",
+"days": 9,
+"words": 394,
+"start": "11-07",
+"feast": "11-16",
+"patron": "bachelors, doctors, physicians, people rejected by Religious Orders, and for biochemistry"
+},
+{
+"id": "st-gregory-nazianzen",
+"title": "St. Gregory Nazianzen Novena",
+"days": 9,
+"words": 967,
+"start": "12-24",
+"feast": "01-02",
+"patron": "theologians and students of theology, poets, preachers, those who serve the Church against their own inclination, and all who defend the faith of the Holy Trinity"
+},
+{
+"id": "st-gregory-thaumaturgus",
+"title": "St. Gregory Thaumaturgus Novena",
+"days": 9,
+"words": 403,
+"start": "11-08",
+"feast": "11-17",
+"patron": "desperate, forgotten and impossible causes, and protection against floods and earthquakes"
+},
+{
+"id": "st-gregory-the-great",
+"title": "St. Gregory the Great Novena",
+"days": 9,
+"words": 284,
+"start": "08-25",
+"feast": "09-03",
+"patron": "musicians, singers, students, and teachers"
+},
+{
+"id": "st-helena",
+"title": "St. Helena Novena",
+"days": 9,
+"words": 492,
+"start": "08-09",
+"feast": "08-18",
+"patron": "difficult marriages, divorced men and women, converts, and new discoveries"
+},
+{
+"id": "st-henry-ii",
+"title": "St. Henry II Novena (Holy Roman Emperor)",
+"days": 9,
+"words": 276,
+"start": "07-04",
+"feast": "07-13",
+"patron": "rulers and leaders, the childless, the disabled, those rejected by religious orders, Benedictine oblates, and the city and Archdiocese of Bamberg"
+},
+{
+"id": "st-hildegard-of-bingen",
+"title": "St. Hildegard of Bingen Novena",
+"days": 9,
+"words": 299,
+"start": "09-08",
+"feast": "09-17",
+"patron": "musicians, writers, and ecology"
+},
+{
+"id": "st-homobonus",
+"title": "St. Homobonus Novena",
+"days": 9,
+"words": 294,
+"start": "11-04",
+"feast": "11-13",
+"patron": "business people, entrepreneurship, tailors, shoemakers, and clothworkers, and Cremona Italy"
+},
+{
+"id": "st-hubert",
+"title": "St. Hubert Novena",
+"days": 9,
+"words": 538,
+"start": "10-25",
+"feast": "11-03",
+"patron": "hunters, mathematicians, opticians, and metalworkers; venerated in the Ardennes region of Belgium, Luxembourg, and northern France"
+},
+{
+"id": "st-ignatius-loyola",
+"title": "St. Ignatius Loyola Novena",
+"days": 9,
+"words": 244,
+"start": "07-22",
+"feast": "07-31",
+"patron": "Society of Jesus, Jesuits, soldiers, those contemplating suicide, educators and education"
+},
+{
+"id": "st-ignatius-of-antioch",
+"title": "St. Ignatius of Antioch Novena",
+"days": 9,
+"words": 543,
+"start": "10-08",
+"feast": "10-17",
+"patron": "those suffering from diseases of the throat, the Church of the eastern Mediterranean and North Africa, bishops, the persecuted, and all who long for the unity of the Church"
+},
+{
+"id": "st-isidore-of-seville",
+"title": "St. Isidore of Seville Novena",
+"days": 9,
+"words": 259,
+"start": "03-26",
+"feast": "04-04",
+"patron": "students, computers, computer techs, programmers, and the internet"
+},
+{
+"id": "st-isidore-the-farmer",
+"title": "St. Isidore the Farmer Novena",
+"days": 9,
+"words": 352,
+"start": "05-06",
+"feast": "05-15",
+"patron": "farmers, peasants, day laborers, agriculture, and brick layers"
+},
+{
+"id": "st-ivo-of-kermartin",
+"title": "St. Ivo of Kermartin Novena",
+"days": 9,
+"words": 450,
+"start": "05-10",
+"feast": "05-19",
+"patron": "lawyers, judges and notaries, Brittany, the poor, widows and orphans, and all who seek justice"
+},
+{
+"id": "st-james-the-greater",
+"title": "St. James the Greater Novena",
+"days": 9,
+"words": 257,
+"start": "07-16",
+"feast": "07-25",
+"patron": "Spain, pilgrims"
+},
+{
+"id": "st-jane-frances-de-chantal",
+"title": "St. Jane Frances de Chantal Novena",
+"days": 9,
+"words": 393,
+"start": "08-03",
+"feast": "08-12",
+"patron": "forgotten people, in-law problems, loss of parents, parents separated from children, and widows"
+},
+{
+"id": "st-januarius",
+"title": "St. Januarius (Gennaro) Novena",
+"days": 9,
+"words": 333,
+"start": "09-10",
+"feast": "09-19",
+"patron": "blood banks, blood donors, volcanic eruptions, Naples"
+},
+{
+"id": "st-jerome",
+"title": "St. Jerome Novena",
+"days": 9,
+"words": 344,
+"start": "09-21",
+"feast": "09-30",
+"patron": "archaeologists, archivists, Bible scholars, librarians, libraries, school children, students, translators, Morong Rizal, Dalmatia, against anger"
+},
+{
+"id": "st-joan-of-arc",
+"title": "St. Joan of Arc Novena",
+"days": 9,
+"words": 357,
+"start": "05-21",
+"feast": "05-30",
+"patron": "France, martyrs, captives, military personnel, people ridiculed for their piety, prisoners, soldiers, women who have served in the WAVES (Women Accepted for Volunteer Emergency Service), and Women's Army Corps"
+},
+{
+"id": "st-john-bosco",
+"title": "St. John Bosco Novena",
+"days": 9,
+"words": 254,
+"start": "01-22",
+"feast": "01-31",
+"patron": "apprentices, editors and publishers, schoolchildren, magicians, and juvenile delinquents"
+},
+{
+"id": "st-john-chrysostom",
+"title": "St. John Chrysostom Novena",
+"days": 9,
+"words": 670,
+"start": "09-04",
+"feast": "09-13",
+"patron": "preachers, orators and catechists, and all who suffer for the truth"
+},
+{
+"id": "st-john-climacus",
+"title": "St. John Climacus Novena",
+"days": 9,
+"words": 460,
+"start": "03-21",
+"feast": "03-30",
+"patron": "monks and hermits, all who strive to grow in virtue and overcome their sins, and those who seek the gift of contrite tears"
+},
+{
+"id": "st-john-henry-newman",
+"title": "St. John Henry Newman Novena",
+"days": 9,
+"words": 316,
+"start": "09-30",
+"feast": "10-09",
+"patron": "university students, educators, sepsis"
+},
+{
+"id": "st-john-leonardi",
+"title": "St. John Leonardi Novena",
+"days": 9,
+"words": 554,
+"start": "09-30",
+"feast": "10-09",
+"patron": "pharmacists and chemists, catechists and teachers of the faith, foreign missions, the city of Lucca, and those working for the reform of the Church"
+},
+{
+"id": "st-john-neumann",
+"title": "St. John Neumann Novena",
+"days": 9,
+"words": 674,
+"start": "12-27",
+"feast": "01-05",
+"patron": "Catholic education"
+},
+{
+"id": "st-john-of-damascus",
+"title": "St. John of Damascus Novena",
+"days": 9,
+"words": 682,
+"start": "11-25",
+"feast": "12-04",
+"patron": "pharmacists, icon painters, theology students"
+},
+{
+"id": "st-john-of-god",
+"title": "St. John of God Novena",
+"days": 9,
+"words": 556,
+"start": "02-27",
+"feast": "03-08",
+"patron": "booksellers, printers, heart patients, hospitals, nurses, the sick, the mentally ill, the dying, and firefighters"
+},
+{
+"id": "st-john-of-the-cross",
+"title": "St. John of the Cross Novena",
+"days": 9,
+"words": 430,
+"start": "12-05",
+"feast": "12-14",
+"patron": "mystics, contemplatives, and Spanish poets"
+},
+{
+"id": "st-john-the-apostle",
+"title": "St. John the Apostle Novena",
+"days": 9,
+"words": 272,
+"start": "12-18",
+"feast": "12-27",
+"patron": "love, loyalty, friendships, authors, booksellers, burn-victims, poison-victims, art-dealers, editors, publishers, scribes, examinations, scholars, and theologians"
+},
+{
+"id": "st-john-the-baptist",
+"title": "St. John the Baptist Novena",
+"days": 9,
+"words": 497,
+"start": "06-15",
+"feast": "06-24",
+"patron": "Jordan, Puerto Rico, Knights Hospitaller of Jerusalem, Québec, Newfoundland, Cesena, Florence, Genoa, Monza, Perth Scotland, Porto, San Juan, Turin, Xewkija"
+},
+{
+"id": "st-john-vianney",
+"title": "St. John Vianney Novena",
+"days": 9,
+"words": 280,
+"start": "07-26",
+"feast": "08-04",
+"patron": "Parish priests, confessors, Personal Apostolic Administration of Saint John Mary Vianney, Archdiocese of Dubuque, Archdiocese of Kansas City"
+},
+{
+"id": "st-jose-luis-sanchez-del-rio",
+"title": "St. José Luis Sánchez del Río Novena",
+"days": 9,
+"words": 218,
+"start": "02-01",
+"feast": "02-10",
+"patron": "persecuted Catholics, children, and adolescents"
+},
+{
+"id": "st-josemaria-escriva",
+"title": "St. Josemaria Escriva Novena",
+"days": 9,
+"words": 249,
+"start": "06-17",
+"feast": "06-26",
+"patron": "diabetes"
+},
+{
+"id": "st-joseph",
+"title": "St. Joseph Novena",
+"days": 9,
+"words": 428,
+"start": "03-10",
+"feast": "03-19",
+"patron": "Catholic Church, Universal Church, fathers, workers, married people, persons living in exile, the sick and dying, holy death, happy death, immigrants, travelers, unborn children and babies"
+},
+{
+"id": "st-joseph-calasanz",
+"title": "St. Joseph Calasanz Novena",
+"days": 9,
+"words": 590,
+"start": "08-16",
+"feast": "08-25",
+"patron": "Christian and Catholic schools, students, teachers and educators, and children in need of an education"
+},
+{
+"id": "st-joseph-cupertino",
+"title": "St. Joseph Cupertino Novena",
+"days": 9,
+"words": 283,
+"start": "09-09",
+"feast": "09-18",
+"patron": "Aviators, Flying, Studying, and those suffering mental handicaps"
+},
+{
+"id": "st-joseph-for-a-husband",
+"title": "St. Joseph Novena for Finding a Husband",
+"days": 9,
+"words": 496,
+"start": "01-14",
+"feast": "01-23",
+"patron": "those seeking a good spouse, engaged couples, husbands, and married life"
+},
+{
+"id": "st-joseph-the-worker",
+"title": "St. Joseph the Worker Novena",
+"days": 9,
+"words": 658,
+"start": "04-22",
+"feast": "05-01",
+"patron": "the unemployed, finding a job, underemployment, labor"
+},
+{
+"id": "st-joseph-vaz",
+"title": "St. Joseph Vaz Novena",
+"days": 9,
+"words": 445,
+"start": "01-07",
+"feast": "01-16",
+"patron": "Sri Lanka, missionaries, and Christians who suffer persecution"
+},
+{
+"id": "st-josephine-bakhita",
+"title": "St. Josephine Bakhita Novena",
+"days": 9,
+"words": 267,
+"start": "01-30",
+"feast": "02-08",
+"patron": "Sudan and survivors of human trafficking"
+},
+{
+"id": "st-juan-diego",
+"title": "St. Juan Diego Novena",
+"days": 9,
+"words": 356,
+"start": "11-30",
+"feast": "12-09",
+"patron": "indigenous people of the Americas"
+},
+{
+"id": "st-jude",
+"title": "St. Jude Novena",
+"days": 9,
+"words": 369,
+"start": "10-19",
+"feast": "10-28",
+"patron": "Armenia, lost causes, desperate situations, hospitals, St. Petersburg, Florida, Cotta, the Chicago Police Department, Lucena in Quezon, Sibalom in Antique, Trece Martires in Cavite, and Sinajana, Guam"
+},
+{
+"id": "st-juliana-falconieri",
+"title": "St. Juliana Falconieri Novena",
+"days": 9,
+"words": 366,
+"start": "06-10",
+"feast": "06-19",
+"patron": "stomach ills, the chronically ill, digestive disorders, the Servite Sisters, and eating disorders"
+},
+{
+"id": "st-julie-billiart",
+"title": "St. Julie Billiart Novena",
+"days": 9,
+"words": 430,
+"start": "03-30",
+"feast": "04-08",
+"patron": "the sick and the disabled, teachers and catechists, and the Sisters of Notre Dame de Namur"
+},
+{
+"id": "st-justin-martyr",
+"title": "St. Justin Martyr Novena",
+"days": 9,
+"words": 371,
+"start": "05-23",
+"feast": "06-01",
+"patron": "philosophers and lecturers"
+},
+{
+"id": "st-kateri-tekakwitha",
+"title": "St. Kateri Tekakwitha Novena",
+"days": 9,
+"words": 241,
+"start": "07-05",
+"feast": "07-14",
+"patron": "ecology, Native Americans, the environment, and people in exile"
+},
+{
+"id": "st-katharine-drexel",
+"title": "St. Katharine Drexel Novena",
+"days": 9,
+"words": 297,
+"start": "02-22",
+"feast": "03-03",
+"patron": "peace between all races of people, and of philanthropists"
+},
+{
+"id": "st-kevin",
+"title": "St. Kevin Novena",
+"days": 9,
+"words": 391,
+"start": "05-25",
+"feast": "06-03",
+"patron": "the Archdiocese of Dublin and the valley of Glendalough; invoked by those seeking solitude, contemplation, and harmony with God's creation"
+},
+{
+"id": "st-kieran-of-saighir",
+"title": "St. Kieran of Saighir Novena",
+"days": 9,
+"words": 431,
+"start": "02-24",
+"feast": "03-05",
+"patron": "the Diocese of Ossory, the people of Ireland, hermits and those who seek a life of prayer"
+},
+{
+"id": "st-kuriakose-elias-chavara",
+"title": "St. Kuriakose Elias Chavara Novena",
+"days": 9,
+"words": 439,
+"start": "12-25",
+"feast": "01-03",
+"patron": "Christian families, priests and religious, teachers and students, and the Syro-Malabar Church"
+},
+{
+"id": "st-lawrence",
+"title": "St. Lawrence Novena",
+"days": 9,
+"words": 400,
+"start": "08-01",
+"feast": "08-10",
+"patron": "Rome, students, miners, tanners, chefs, poor, and firefighters"
+},
+{
+"id": "st-leonard-of-port-maurice",
+"title": "St. Leonard of Port Maurice Novena",
+"days": 9,
+"words": 605,
+"start": "11-17",
+"feast": "11-26",
+"patron": "parish missions and those who preach them, and all devoted to the Way of the Cross and the Holy Sacrifice of the Mass"
+},
+{
+"id": "st-leopold-mandic",
+"title": "St. Leopold Mandic Novena",
+"days": 9,
+"words": 410,
+"start": "05-03",
+"feast": "05-12",
+"patron": "confessors and penitents, the sick, especially those with cancer, and Christian unity"
+},
+{
+"id": "st-liborius",
+"title": "St. Liborius Novena",
+"days": 9,
+"words": 394,
+"start": "07-14",
+"feast": "07-23",
+"patron": "Paderborn, and those who suffer from gallstones, kidney stones, colic and fever"
+},
+{
+"id": "st-linus",
+"title": "St. Linus Novena, First Successor of St. Peter",
+"days": 9,
+"words": 419,
+"start": "09-14",
+"feast": "09-23",
+"patron": "the Pope and the bishops of the Church, and all who strive to remain faithful to the teaching of the Apostles"
+},
+{
+"id": "st-lorenzo-ruiz",
+"title": "St. Lorenzo Ruiz Novena",
+"days": 9,
+"words": 332,
+"start": "09-19",
+"feast": "09-28",
+"patron": "the Philippines and the Filipino people, Filipino youth, those working overseas and separated from their families, altar servers, and the falsely accused"
+},
+{
+"id": "st-louis-de-montfort",
+"title": "St. Louis de Montfort Novena",
+"days": 9,
+"words": 781,
+"start": "04-19",
+"feast": "04-28",
+"patron": "Our Lady and various youth schools"
+},
+{
+"id": "st-louis-king-of-france",
+"title": "St. Louis King of France Novena",
+"days": 9,
+"words": 787,
+"start": "08-16",
+"feast": "08-25",
+"patron": "France, the Third Order of St. Francis, barbers, distillers, and soldiers"
+},
+{
+"id": "st-louise-de-marillac",
+"title": "St. Louise de Marillac Novena",
+"days": 9,
+"words": 269,
+"start": "04-30",
+"feast": "05-09",
+"patron": "Christian social workers, and all who serve the poor, the sick, and the forgotten"
+},
+{
+"id": "st-lucy",
+"title": "St. Lucy Novena",
+"days": 9,
+"words": 423,
+"start": "12-04",
+"feast": "12-13",
+"patron": "eye problems, The blind, martyrs, Perugia, Italy, Mtarfa, Malta, epidemics, salesmen, Syracuse, Italy, throat infections, writers, Sasmuan, Pampanga, Philippines"
+},
+{
+"id": "st-luke",
+"title": "St. Luke Novena",
+"days": 9,
+"words": 252,
+"start": "10-09",
+"feast": "10-18",
+"patron": "artists, bachelors, physicians, surgeons, farmers, and rhetoricians"
+},
+{
+"id": "st-lydwine",
+"title": "St. Lydwine Novena",
+"days": 9,
+"words": 304,
+"start": "04-05",
+"feast": "04-14",
+"patron": "sickness, chronic pain sufferers, chronically ill, ice skaters, and the town of Schiedam"
+},
+{
+"id": "st-magnus-of-fussen",
+"title": "St. Magnus of Füssen Novena",
+"days": 9,
+"words": 413,
+"start": "08-28",
+"feast": "09-06",
+"patron": "the Allgäu, Füssen and Kempten, crops and cattle, protection against vermin, pests and snakes, and those with diseases of the eyes"
+},
+{
+"id": "st-margaret-clitherow",
+"title": "St. Margaret Clitherow Novena",
+"days": 9,
+"words": 534,
+"start": "03-17",
+"feast": "03-26",
+"patron": "converts, wives and mothers, those married to unbelievers, businesswomen, and all who shelter and support priests in time of persecution"
+},
+{
+"id": "st-margaret-mary",
+"title": "St. Margaret Mary Alacoque Novena",
+"days": 9,
+"words": 495,
+"start": "10-07",
+"feast": "10-16",
+"patron": "those suffering with polio, devotees of the Sacred Heart, against eating disorders, clean freaks, OCD sufferers, and the loss of parents"
+},
+{
+"id": "st-margaret-of-antioch",
+"title": "St. Margaret of Antioch Novena",
+"days": 9,
+"words": 411,
+"start": "07-11",
+"feast": "07-20",
+"patron": "expectant mothers, women in childbirth, nurses, and those who are dying"
+},
+{
+"id": "st-margaret-of-castello",
+"title": "St. Margaret of Castello Novena",
+"days": 9,
+"words": 338,
+"start": "04-04",
+"feast": "04-13",
+"patron": "the disabled, the blind, and the pro-life movement"
+},
+{
+"id": "st-margaret-of-cortona",
+"title": "St. Margaret of Cortona Novena",
+"days": 9,
+"words": 266,
+"start": "02-13",
+"feast": "02-22",
+"patron": "the falsely accused, hoboes, homeless, insane, orphaned, mentally ill, midwives, penitents, single mothers, reformed prostitutes, stepchildren, and tramps"
+},
+{
+"id": "st-margaret-of-scotland",
+"title": "St. Margaret of Scotland Novena",
+"days": 9,
+"words": 271,
+"start": "11-07",
+"feast": "11-16",
+"patron": "Scotland, mothers, large families, learning, and the poor"
+},
+{
+"id": "st-marguerite-dyouville",
+"title": "St. Marguerite d'Youville Novena",
+"days": 9,
+"words": 434,
+"start": "10-07",
+"feast": "10-16",
+"patron": "difficult marriages, widows, parents who have lost children, the poor and the homeless, and those facing financial hardship"
+},
+{
+"id": "st-maria-goretti",
+"title": "St. Maria Goretti Novena",
+"days": 9,
+"words": 697,
+"start": "06-27",
+"feast": "07-06",
+"patron": "chastity, rape victims, girls, youth, teenage girls, poverty, purity and forgiveness"
+},
+{
+"id": "st-mariam-thresia",
+"title": "St. Mariam Thresia Novena",
+"days": 9,
+"words": 425,
+"start": "05-30",
+"feast": "06-08",
+"patron": "families, the sick and the dying, and all who care for the poor"
+},
+{
+"id": "st-marianne-cope",
+"title": "St. Marianne Cope Novena",
+"days": 9,
+"words": 233,
+"start": "01-14",
+"feast": "01-23",
+"patron": "lepers, outcasts, those with HIV/AIDS, and Hawaii"
+},
+{
+"id": "st-mark-the-evangelist",
+"title": "St. Mark the Evangelist Novena",
+"days": 9,
+"words": 468,
+"start": "04-16",
+"feast": "04-25",
+"patron": "evangelists and preachers, notaries and scribes, those discerning a vocation, the city of Venice, and Egypt and Alexandria"
+},
+{
+"id": "st-mark-xi-tianxiang",
+"title": "St. Mark Xi Tianxiang Novena",
+"days": 9,
+"words": 586,
+"start": "06-28",
+"feast": "07-07",
+"patron": "overcoming drug addiction, alcohol addiction, or habitual sin"
+},
+{
+"id": "st-martha-of-bethany",
+"title": "St. Martha of Bethany Novena",
+"days": 9,
+"words": 285,
+"start": "07-20",
+"feast": "07-29",
+"patron": "servants, domestic workers, cooks, hotel workers, housewives, and laundry workers; patroness of Tarascon, France"
+},
+{
+"id": "st-martin-de-porres",
+"title": "St. Martin de Porres Novena",
+"days": 9,
+"words": 465,
+"start": "10-25",
+"feast": "11-03",
+"patron": "people of mixed race, innkeepers, barbers, public health workers, and those who fight racism"
+},
+{
+"id": "st-martin-of-tours",
+"title": "St. Martin of Tours Novena",
+"days": 9,
+"words": 459,
+"start": "11-02",
+"feast": "11-11",
+"patron": "against poverty, against alcoholism, Baħrija, Malta, beggars, Beli Manastir, Archdiocese of Bratislava, Buenos Aires, Burgenland, cavalry, Dieburg, Edingen equestrians, Erfurt, Foiano della Chiana, France, geese, horses, hotel keepers, innkeepers, Kortrijk, diocese of Mainz, Montemagno, Olpe, Ourense, Pietrasanta, Pontifical Swiss Guards, quartermasters, reformed alcoholics, riders, Taal, Batangas, Touraine, Bocaue, Bulacan, Diocese of Rottenburg-Stuttgart, soldiers, tailors, Utrecht, vintners, Virje, wine growers, wine makers, Wissmannsdorf and Villadoz, Torre di Mosto"
+},
+{
+"id": "st-mary-mackillop",
+"title": "St. Mary MacKillop Novena",
+"days": 9,
+"words": 309,
+"start": "07-30",
+"feast": "08-08",
+"patron": "Australia, Archdiocese of Brisbane, and for the Knights of the Southern Cross"
+},
+{
+"id": "st-mary-magdalene",
+"title": "St. Mary Magdalene Novena",
+"days": 9,
+"words": 321,
+"start": "07-13",
+"feast": "07-22",
+"patron": "contemplative life, converts, glove makers, hairdressers, penitent sinners, people ridiculed for their piety, perfumeries, pharmacists, sexual temptation, tanners, and women"
+},
+{
+"id": "st-mary-magdalene-de-pazzi",
+"title": "St. Mary Magdalene de Pazzi Novena",
+"days": 9,
+"words": 583,
+"start": "05-16",
+"feast": "05-25",
+"patron": "the sick, for overcoming temptation, and to grow in mental prayer"
+},
+{
+"id": "st-mary-mazzarello",
+"title": "St. Mary Mazzarello Novena",
+"days": 9,
+"words": 417,
+"start": "05-04",
+"feast": "05-13",
+"patron": "girls and young women, educators, and the Salesian Sisters"
+},
+{
+"id": "st-mary-of-bethany",
+"title": "St. Mary of Bethany Novena",
+"days": 9,
+"words": 411,
+"start": "07-20",
+"feast": "07-29",
+"patron": "contemplatives, those who pray, and those who grieve"
+},
+{
+"id": "st-mary-of-egypt",
+"title": "St. Mary of Egypt Novena",
+"days": 9,
+"words": 319,
+"start": "03-23",
+"feast": "04-01",
+"patron": "chastity, deliverance from carnal passions, deliverance from demons, fever, skin diseases, temptations of the flesh, and sexual sins"
+},
+{
+"id": "st-matthew",
+"title": "St. Matthew Novena",
+"days": 9,
+"words": 303,
+"start": "09-12",
+"feast": "09-21",
+"patron": "Accountants, Salerno, Italy, bankers, Osorno, Chile, tax collectors, perfumers, civil servants"
+},
+{
+"id": "st-matthias-apostle",
+"title": "St. Matthias Apostle Novena",
+"days": 9,
+"words": 298,
+"start": "05-05",
+"feast": "05-14",
+"patron": "alcoholics, carpenters, tailors, Great Falls-Billings Montana, Trier, smallpox, hope, perseverance"
+},
+{
+"id": "st-maurus",
+"title": "St. Maurus Novena and Litany",
+"days": 9,
+"words": 953,
+"start": "01-06",
+"feast": "01-15",
+"patron": "the sick, especially those suffering from colds, gout and hoarseness, coppersmiths and cobblers, and all who seek the grace of obedience"
+},
+{
+"id": "st-maximilian-kolbe",
+"title": "St. Maximilian Kolbe Novena",
+"days": 9,
+"words": 397,
+"start": "08-05",
+"feast": "08-14",
+"patron": "the pro-life movement, political prisoners, amateur-radio operators, drug addicts, and families"
+},
+{
+"id": "st-medard",
+"title": "St. Medard Novena, Bishop and Patron of Good Weather",
+"days": 9,
+"words": 398,
+"start": "05-30",
+"feast": "06-08",
+"patron": "good weather, farmers, vinegrowers, and those suffering from toothache"
+},
+{
+"id": "st-michael-the-archangel",
+"title": "St. Michael the Archangel Novena",
+"days": 9,
+"words": 316,
+"start": "09-20",
+"feast": "09-29",
+"patron": "grocers, police, soldiers, doctors, mariners, paratroopers, and sickness"
+},
+{
+"id": "st-michaels-lent",
+"title": "St. Michael's Lent Novena",
+"days": 46,
+"words": 984,
+"start": "08-15",
+"feast": "09-30",
+"patron": "growing closer to God, to Our Lady, and to St. Michael"
+},
+{
+"id": "st-monica",
+"title": "St. Monica Novena",
+"days": 9,
+"words": 225,
+"start": "08-18",
+"feast": "08-27",
+"patron": "wives and abuse victims"
+},
+{
+"id": "st-mother-theodore-guerin",
+"title": "St. Mother Theodore Guerin Novena",
+"days": 9,
+"words": 549,
+"start": "09-24",
+"feast": "10-03",
+"patron": "teachers and students, Catholic schools and colleges, immigrants and pioneers, those in poor health, and all who are treated unjustly by those set over them"
+},
+{
+"id": "st-nicholas",
+"title": "St. Nicholas of Myra Novena",
+"days": 9,
+"words": 247,
+"start": "11-27",
+"feast": "12-06",
+"patron": "bakers, children, coopers, sailors, fishermen, merchants, broadcasters, the falsely accused, repentant thieves, brewers, pharmacists, archers, pawnbrokers, Russia, Greece, Moscow, and Amsterdam"
+},
+{
+"id": "st-nicholas-of-tolentino",
+"title": "St. Nicholas of Tolentino Novena for the Holy Souls in Purgatory",
+"days": 9,
+"words": 455,
+"start": "09-01",
+"feast": "09-10",
+"patron": "the Holy Souls in Purgatory, the sick, and mothers and infants"
+},
+{
+"id": "st-nonnus-of-edessa",
+"title": "St. Nonnus of Edessa Novena",
+"days": 9,
+"words": 416,
+"start": "11-23",
+"feast": "12-02",
+"patron": "the conversion of sinners, penitents, and preachers and pastors of souls"
+},
+{
+"id": "st-norbert",
+"title": "St. Norbert Novena",
+"days": 9,
+"words": 444,
+"start": "05-28",
+"feast": "06-06",
+"patron": "Kingdom of Bohemia (now Czech Republic), invoked during childbirth for safe delivery, Magdeburg"
+},
+{
+"id": "st-nunzio-sulprizio",
+"title": "St. Nunzio Sulprizio Novena",
+"days": 9,
+"words": 421,
+"start": "04-26",
+"feast": "05-05",
+"patron": "workers, blacksmiths, the disabled, the sick, young people, and children who suffer abuse"
+},
+{
+"id": "st-odilia",
+"title": "St. Odilia Novena",
+"days": 9,
+"words": 311,
+"start": "07-09",
+"feast": "07-18",
+"patron": "good eyesight"
+},
+{
+"id": "st-oliver-plunkett",
+"title": "St. Oliver Plunkett Novena",
+"days": 9,
+"words": 360,
+"start": "06-22",
+"feast": "07-01",
+"patron": "peace and reconciliation in Ireland, the Catholic Church in Ireland, and those persecuted for the faith"
+},
+{
+"id": "st-paschal-baylon",
+"title": "St. Paschal Baylon Novena",
+"days": 9,
+"words": 445,
+"start": "05-08",
+"feast": "05-17",
+"patron": "Eucharistic congresses and confraternities, adoration of the Blessed Sacrament, shepherds and herdsmen, cooks, and the poor who work with their hands"
+},
+{
+"id": "st-patrick",
+"title": "St. Patrick Novena",
+"days": 9,
+"words": 160,
+"start": "03-08",
+"feast": "03-17",
+"patron": "Ireland, Nigeria, Montserrat, Archdiocese of New York, Archdiocese of Newark, Archdiocese of Los Angeles, Boston, Rolla, Missouri, Loíza, Puerto Rico, Murcia Spain, Clann Giolla Phádraig, engineers, paralegals, Archdiocese of Melbourne, invoked against snakes, sins"
+},
+{
+"id": "st-paul",
+"title": "St. Paul the Apostle Novena",
+"days": 9,
+"words": 400,
+"start": "01-16",
+"feast": "01-25",
+"patron": "missionaries and evangelists, writers, journalists and the Catholic press, theologians, converts, and Malta"
+},
+{
+"id": "st-paul-of-the-cross",
+"title": "St. Paul of the Cross Novena",
+"days": 9,
+"words": 268,
+"start": "10-11",
+"feast": "10-20",
+"patron": "deeper devotion to Christ's Passion"
+},
+{
+"id": "st-paula-of-rome",
+"title": "St. Paula of Rome Novena",
+"days": 9,
+"words": 554,
+"start": "01-17",
+"feast": "01-26",
+"patron": "widows, those who grieve the loss of a spouse or child, mothers, the Hieronymite monks and nuns, and scholars of Scripture"
+},
+{
+"id": "st-pedro-calungsod",
+"title": "St. Pedro Calungsod Novena",
+"days": 9,
+"words": 444,
+"start": "03-24",
+"feast": "04-02",
+"patron": "Filipino youth, catechumens, altar servers, the Philippines, Overseas Filipino Workers, Guam, Cebuanos, Visayans, Archdiocese of Cebu, Pury, San Antonio, Quezon Province"
+},
+{
+"id": "st-pelagia",
+"title": "St. Pelagia the Penitent Novena",
+"days": 9,
+"words": 436,
+"start": "09-29",
+"feast": "10-08",
+"patron": "penitents, actors and actresses, and those seeking conversion"
+},
+{
+"id": "st-peregrine",
+"title": "St. Peregrine Novena",
+"days": 9,
+"words": 314,
+"start": "04-22",
+"feast": "05-01",
+"patron": "cancer patients, AIDS, the sick, incurable illnesses"
+},
+{
+"id": "st-peter",
+"title": "St. Peter Novena",
+"days": 9,
+"words": 818,
+"start": "06-20",
+"feast": "06-29",
+"patron": "fishermen, net makers, ship builders, cobblers, the city of Rome, and the papacy"
+},
+{
+"id": "st-peter-and-paul",
+"title": "St. Peter and Paul Novena",
+"days": 9,
+"words": 444,
+"start": "06-20",
+"feast": "06-29",
+"patron": "Greece, evangelization, the Church"
+},
+{
+"id": "st-peter-chanel",
+"title": "St. Peter Chanel Novena",
+"days": 9,
+"words": 351,
+"start": "04-19",
+"feast": "04-28",
+"patron": "Oceania and for the courage to evangelize"
+},
+{
+"id": "st-peter-claver",
+"title": "St. Peter Claver Novena",
+"days": 9,
+"words": 348,
+"start": "08-31",
+"feast": "09-09",
+"patron": "the enslaved and the trafficked, African missions, Colombia"
+},
+{
+"id": "st-peter-damian",
+"title": "St. Peter Damian Novena",
+"days": 9,
+"words": 537,
+"start": "02-12",
+"feast": "02-21",
+"patron": "reform in the Church, against clerical vice, and for growth in personal prayer"
+},
+{
+"id": "st-peter-julian-eymard",
+"title": "St. Peter Julian Eymard Novena",
+"days": 9,
+"words": 532,
+"start": "07-24",
+"feast": "08-02",
+"patron": "devotion to Christ in the Blessed Sacrament"
+},
+{
+"id": "st-philip-neri",
+"title": "St. Philip Neri Novena",
+"days": 9,
+"words": 281,
+"start": "05-17",
+"feast": "05-26",
+"patron": "Rome, the U.S. Special Forces, humor and joy, the Philippines, comedians, artists, and writers"
+},
+{
+"id": "st-philomena",
+"title": "St. Philomena Novena",
+"days": 9,
+"words": 268,
+"start": "08-02",
+"feast": "08-11",
+"patron": "infants and youth"
+},
+{
+"id": "st-polycarp",
+"title": "St. Polycarp of Smyrna Novena",
+"days": 9,
+"words": 408,
+"start": "02-14",
+"feast": "02-23",
+"patron": "against earaches and dysentery, the city of Smyrna (Izmir), and all who must stand firm in the faith under pressure"
+},
+{
+"id": "st-priscilla",
+"title": "St. Priscilla Novena",
+"days": 9,
+"words": 442,
+"start": "01-07",
+"feast": "01-16",
+"patron": "love and marriage"
+},
+{
+"id": "st-rafqa",
+"title": "St. Rafqa Novena",
+"days": 9,
+"words": 587,
+"start": "03-14",
+"feast": "03-23",
+"patron": "the sick, those who have lost parents, and those who suffer chronic pain or bodily ailments"
+},
+{
+"id": "st-raphael",
+"title": "St. Raphael the Archangel Novena",
+"days": 9,
+"words": 209,
+"start": "09-20",
+"feast": "09-29",
+"patron": "travelers, youth, finding one's spouse, mental health, healing, shepherds, pharmacists, druggists, nurses, physicians, eye afflictions, sick, against nightmares, the blind, and bodily ills"
+},
+{
+"id": "st-raphael-for-singles",
+"title": "St. Raphael Novena for Singles to Find a Spouse",
+"days": 9,
+"words": 576,
+"start": "09-20",
+"feast": "09-29",
+"patron": "single people seeking a spouse, courtship and engaged couples, happy meetings, travellers, and the sick"
+},
+{
+"id": "st-raymond-nonnatus",
+"title": "St. Raymond Nonnatus Novena",
+"days": 9,
+"words": 318,
+"start": "08-22",
+"feast": "08-31",
+"patron": "newborns, midwives, obstetricians, expectant mothers, women in labor, the falsely accused, secrets, and those with fever"
+},
+{
+"id": "st-raymond-of-penafort",
+"title": "St. Raymond of Penafort Novena",
+"days": 9,
+"words": 561,
+"start": "12-29",
+"feast": "01-07",
+"patron": "lawyers and canon lawyers, confessors and all who hear confessions, and captives seeking their ransom"
+},
+{
+"id": "st-richard-of-chichester",
+"title": "St. Richard of Chichester Novena",
+"days": 9,
+"words": 503,
+"start": "03-25",
+"feast": "04-03",
+"patron": "coachmen, the Diocese of Chichester, and Sussex, England"
+},
+{
+"id": "st-rita",
+"title": "St. Rita of Cascia Novena",
+"days": 9,
+"words": 357,
+"start": "05-13",
+"feast": "05-22",
+"patron": "impossible causes, sickness, wounds, marital problems, abuse, and mothers"
+},
+{
+"id": "st-robert-bellarmine",
+"title": "St. Robert Bellarmine Novena",
+"days": 9,
+"words": 357,
+"start": "09-08",
+"feast": "09-17",
+"patron": "canonists, canon lawyers, catechists, catechumens, and the Archdiocese of Cincinnati"
+},
+{
+"id": "st-rocco",
+"title": "St. Rocco Novena Against Plagues",
+"days": 9,
+"words": 131,
+"start": "08-07",
+"feast": "08-16",
+"patron": "epidemics, plagues, skin diseases, dogs, invalids, falsely accused people, bachelors, Sarmato, Altare e Girifalco, Italy, cholera, knee problems, Istanbul (Constantinople), surgeons, pilgrims, apothecaries, and the Roman Catholic Diocese of Kalookan"
+},
+{
+"id": "st-rosalia",
+"title": "St. Rosalia Novena, Patroness of Palermo and Protector Against Plague",
+"days": 9,
+"words": 405,
+"start": "08-26",
+"feast": "09-04",
+"patron": "Palermo, hermits, and protection from plague and epidemics"
+},
+{
+"id": "st-rose-of-lima",
+"title": "St. Rose of Lima Novena",
+"days": 9,
+"words": 333,
+"start": "08-14",
+"feast": "08-23",
+"patron": "chastity, against vanity, for embroiderers, sewing lace, gardeners and florists, Latin America, people ridiculed or misunderstood for their piety, for the resolution of family quarrels, indigenous peoples of the Americas, Peru, Philippines, India, Santa Rosa California, Trinidad and Tobago, and Lima"
+},
+{
+"id": "st-rose-philippine-duchesne",
+"title": "St. Rose Philippine Duchesne Novena",
+"days": 9,
+"words": 288,
+"start": "11-09",
+"feast": "11-18",
+"patron": "perseverance amid adversity and the Diocese of Springfield-Cape Girardeau"
+},
+{
+"id": "st-scholastica",
+"title": "St. Scholastica Novena",
+"days": 9,
+"words": 378,
+"start": "02-01",
+"feast": "02-10",
+"patron": "Benedictine women's communities, schools, tests, books, reading, convulsive children, nuns, invoked against storms and rain"
+},
+{
+"id": "st-sebastian",
+"title": "St. Sebastian Novena",
+"days": 9,
+"words": 216,
+"start": "01-11",
+"feast": "01-20",
+"patron": "soldiers, athletes, difficult trials, and those who desire a holy death"
+},
+{
+"id": "st-senan",
+"title": "St. Senan Novena, Abbot of Scattery Island",
+"days": 9,
+"words": 420,
+"start": "02-27",
+"feast": "03-08",
+"patron": "County Clare, sailors and fishermen, and all who travel by water"
+},
+{
+"id": "st-silvan",
+"title": "St. Silvan Novena, Martyr Honored in Dubrovnik",
+"days": 9,
+"words": 409,
+"start": "07-21",
+"feast": "07-30",
+"patron": "the faithful of Dubrovnik, and Christians who suffer for their faith"
+},
+{
+"id": "st-simeon-of-jerusalem",
+"title": "St. Simeon of Jerusalem Novena",
+"days": 9,
+"words": 377,
+"start": "02-09",
+"feast": "02-18",
+"patron": "the Church in Jerusalem and the Holy Land, bishops, the elderly, and Christians suffering persecution"
+},
+{
+"id": "st-simon-the-zealot",
+"title": "St. Simon the Zealot Novena",
+"days": 9,
+"words": 436,
+"start": "10-19",
+"feast": "10-28",
+"patron": "tanners, sawyers, woodcutters, and those who seek zeal for God"
+},
+{
+"id": "st-sophia-of-rome",
+"title": "St. Sophia of Rome Novena",
+"days": 9,
+"words": 450,
+"start": "09-21",
+"feast": "09-30",
+"patron": "against late frosts; for families, the persecuted, and those grieving the loss of children"
+},
+{
+"id": "st-stephen",
+"title": "St. Stephen Novena",
+"days": 9,
+"words": 309,
+"start": "12-17",
+"feast": "12-26",
+"patron": "Deacons, altar servers, bricklayers, casket makers, and stonemasons"
+},
+{
+"id": "st-tarcisius",
+"title": "St. Tarcisius Novena",
+"days": 9,
+"words": 412,
+"start": "08-06",
+"feast": "08-15",
+"patron": "altar servers, first communicants, and young people"
+},
+{
+"id": "st-teresa-of-avila",
+"title": "St. Teresa of Avila Novena",
+"days": 9,
+"words": 344,
+"start": "10-06",
+"feast": "10-15",
+"patron": "Spain, sick people, people in religious orders, chess, people ridiculed for their piety, lacemakers, Požega, Croatia, Talisay City, Cebu, Philippines, Malalag, Davao del Sur, Philippines"
+},
+{
+"id": "st-teresa-of-calcutta",
+"title": "Mother Teresa of Calcutta Novena",
+"days": 9,
+"words": 325,
+"start": "08-26",
+"feast": "09-04",
+"patron": "World Youth Day, the Missionaries of Charity, and for Calcutta Archdiocese"
+},
+{
+"id": "st-teresa-of-the-andes",
+"title": "St. Teresa of the Andes Novena",
+"days": 9,
+"words": 276,
+"start": "07-04",
+"feast": "07-13",
+"patron": "young people"
+},
+{
+"id": "st-therese-of-lisieux",
+"title": "St. Therese of Lisieux Rose Novena",
+"days": 9,
+"words": 246,
+"start": "09-22",
+"feast": "10-01",
+"patron": "missionaries, France, Russia, HIV/AIDS survivors, florists and gardeners, orphaned children, homeless peoples, and tuberculosis"
+},
+{
+"id": "st-thomas-aquinas",
+"title": "St. Thomas Aquinas Novena",
+"days": 9,
+"words": 362,
+"start": "01-19",
+"feast": "01-28",
+"patron": "students, universities, against storms and lightning, apologists, philosophers, scholars, book sellers, and publishers"
+},
+{
+"id": "st-thomas-becket",
+"title": "St. Thomas Becket Novena",
+"days": 9,
+"words": 309,
+"start": "12-20",
+"feast": "12-29",
+"patron": "Exeter college, Oxford, Portsmouth, Arbroath Abbey, secular clergy, City of London, and Canterbury Cathedral"
+},
+{
+"id": "st-thomas-more",
+"title": "St. Thomas More Novena",
+"days": 9,
+"words": 439,
+"start": "06-13",
+"feast": "06-22",
+"patron": "adopted children, lawyers, civil servants, politicians, and difficult marriages"
+},
+{
+"id": "st-thomas-the-apostle",
+"title": "St. Thomas the Apostle Novena",
+"days": 9,
+"words": 553,
+"start": "06-24",
+"feast": "07-03",
+"patron": "India, architects and builders, and all who struggle with doubt"
+},
+{
+"id": "st-thorlak-of-iceland",
+"title": "St. Thorlak of Iceland Novena",
+"days": 9,
+"words": 505,
+"start": "12-14",
+"feast": "12-23",
+"patron": "Iceland, families and holy matrimony, pastors and confessors"
+},
+{
+"id": "st-timothy",
+"title": "St. Timothy Novena",
+"days": 9,
+"words": 774,
+"start": "01-17",
+"feast": "01-26",
+"patron": "bishops, priests, all who labor in the service of the Church, and those who suffer from stomach ailments"
+},
+{
+"id": "st-ulrich-of-augsburg",
+"title": "St. Ulrich of Augsburg Novena",
+"days": 9,
+"words": 408,
+"start": "06-25",
+"feast": "07-04",
+"patron": "Augsburg, weavers, travelers, a happy death, and protection against mice and rats"
+},
+{
+"id": "st-valentine",
+"title": "St. Valentine Novena",
+"days": 9,
+"words": 328,
+"start": "02-05",
+"feast": "02-14",
+"patron": "courtship, engagement, marriage"
+},
+{
+"id": "st-veronica",
+"title": "St. Veronica Novena",
+"days": 9,
+"words": 506,
+"start": "07-03",
+"feast": "07-12",
+"patron": "photographers, laundry workers, linen weavers, those who comfort the suffering, and all devoted to the Holy Face of Jesus"
+},
+{
+"id": "st-veronica-giuliani",
+"title": "St. Veronica Giuliani Novena",
+"days": 9,
+"words": 416,
+"start": "06-30",
+"feast": "07-09",
+"patron": "photographers, the poor, and the sick"
+},
+{
+"id": "st-victor-of-marseilles",
+"title": "St. Victor of Marseilles Novena",
+"days": 9,
+"words": 422,
+"start": "07-12",
+"feast": "07-21",
+"patron": "soldiers, millers, the city of Marseilles, and Christians who suffer for their faith"
+},
+{
+"id": "st-vincent-de-paul",
+"title": "St. Vincent de Paul Novena",
+"days": 9,
+"words": 275,
+"start": "09-18",
+"feast": "09-27",
+"patron": "charities, horses, hospitals, leprosy, lost articles, prisoners, spiritual help, Saint Vincent de Paul Societies, and volunteers"
+},
+{
+"id": "st-vincent-ferrer",
+"title": "St. Vincent Ferrer Novena",
+"days": 9,
+"words": 191,
+"start": "03-27",
+"feast": "04-05",
+"patron": "Archdiocese of Valencia, Valencia, Catalonia, France, Spain, Cabuyao (Laguna, Philippines), Leganes (Iloilo, Philippines), Builders, Prisoners, Construction workers, Plumbers, Fishermen, Spanish orphanages"
+},
+{
+"id": "st-walburga",
+"title": "St. Walburga Novena",
+"days": 9,
+"words": 394,
+"start": "02-16",
+"feast": "02-25",
+"patron": "the sick, sailors, farmers and good harvests, and protection against storms, famine, plague, coughs and rabies"
+},
+{
+"id": "st-walter-of-pontoise",
+"title": "St. Walter of Pontoise Novena",
+"days": 9,
+"words": 410,
+"start": "03-30",
+"feast": "04-08",
+"patron": "prisoners and prisoners of war, vintners, and those burdened by the stress of their work"
+},
+{
+"id": "st-werburgh",
+"title": "St. Werburgh Novena",
+"days": 9,
+"words": 418,
+"start": "01-25",
+"feast": "02-03",
+"patron": "the city of Chester, nuns and religious women, and those who care for the land"
+},
+{
+"id": "st-willibrord",
+"title": "St. Willibrord Novena",
+"days": 9,
+"words": 431,
+"start": "10-29",
+"feast": "11-07",
+"patron": "the Netherlands, Luxembourg, missionaries, and those who suffer from epilepsy"
+},
+{
+"id": "st-wolfgang",
+"title": "St. Wolfgang of Regensburg Novena",
+"days": 9,
+"words": 456,
+"start": "10-22",
+"feast": "10-31",
+"patron": "carpenters and woodcarvers, the Diocese of Regensburg, and those who suffer from stroke, paralysis, and ailments of the stomach"
+},
+{
+"id": "st-zita",
+"title": "St. Zita Novena",
+"days": 9,
+"words": 270,
+"start": "04-18",
+"feast": "04-27",
+"patron": "domestic servants, homemakers, lost keys, those ridiculed for their piety, single laywomen, waiters and waitresses, and the city of Lucca"
+},
+{
+"id": "sts-cosmas-and-damian",
+"title": "Sts Cosmas and Damian Novena",
+"days": 9,
+"words": 351,
+"start": "09-17",
+"feast": "09-26",
+"patron": "surgeons, physicians, identical twins, twins, dentists, protectors of children, barbers, pharmacists, veterinarians, orphanages, day-care centers, confectioners, against hernia, against the plague"
+},
+{
+"id": "sts-jacinta-francisco-marto-fatima-seers",
+"title": "Saints Jacinta and Francisco Marto Fatima Seers Novena",
+"days": 9,
+"words": 769,
+"start": "02-11",
+"feast": "02-20",
+"patron": "bodily ills, captives, people ridiculed for their piety, prisoners, sick people, against sickness"
+},
+{
+"id": "sts-joachim-and-anne",
+"title": "Sts. Joachim and Anne Novena",
+"days": 9,
+"words": 341,
+"start": "07-17",
+"feast": "07-26",
+"patron": "grandparents"
+},
+{
+"id": "sts-louis-and-zelie-martin",
+"title": "Saints Louis and Zelie Martin Novena",
+"days": 9,
+"words": 302,
+"start": "07-03",
+"feast": "07-12",
+"patron": "illness, mental illness, marriage, parenting, and widowers"
+},
+{
+"id": "sts-perpetua-and-felicity",
+"title": "Sts Perpetua and Felicity Novena",
+"days": 9,
+"words": 302,
+"start": "02-26",
+"feast": "03-07",
+"patron": "mothers, expectant mothers, widows, ranchers and butchers"
+},
+{
+"id": "sts-philip-james",
+"title": "Sts Philip and James Novena",
+"days": 9,
+"words": 460,
+"start": "04-24",
+"feast": "05-03",
+"patron": "Uruguay, pharmacists, hatmakers, pastry chefs, and bakers"
+},
+{
+"id": "sts-timothy-and-maura",
+"title": "Sts. Timothy and Maura Novena",
+"days": 9,
+"words": 571,
+"start": "04-24",
+"feast": "05-03",
+"patron": "Christian married couples, newlyweds, and those who suffer persecution for the faith"
+},
+{
+"id": "surrender",
+"title": "Surrender Novena",
+"days": 9,
+"words": 129,
+"start": "01-02",
+"feast": "01-11",
+"patron": "surrendering to God"
+},
+{
+"id": "three-hail-marys",
+"title": "The Three Hail Marys Novena",
+"days": 9,
+"words": 423,
+"start": "03-20",
+"feast": "03-29",
+"patron": "a holy life, a happy death"
+},
+{
+"id": "venerable-augustus-tolton",
+"title": "Venerable Augustus Tolton Novena",
+"days": 9,
+"words": 428,
+"start": "06-30",
+"feast": "07-09",
+"patron": "racial healing and reconciliation, African American Catholics, priestly vocations, and all who persevere under prejudice and rejection"
+},
+{
+"id": "venerable-mary-of-agreda",
+"title": "Venerable Mary of Agreda Novena",
+"days": 9,
+"words": 1016,
+"start": "05-15",
+"feast": "05-24",
+"patron": "writers and authors, devotion to the Immaculate Conception, contemplative nuns and abbesses, missionaries, and those who counsel people in authority"
+},
+{
+"id": "venerable-patrick-peyton",
+"title": "Venerable Patrick Peyton Novena",
+"days": 9,
+"words": 497,
+"start": "05-25",
+"feast": "06-03",
+"patron": "families and family prayer, devotion to the Holy Rosary, Irish emigrants, and those working in radio, film and media"
+},
+{
+"id": "visitation",
+"title": "Visitation Novena",
+"days": 9,
+"words": 338,
+"start": "05-22",
+"feast": "05-31",
+"patron": "the pro-life cause, babies, to conceive a child, and for infertility"
+}
+]

@@ -1,22 +1,25 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/components/icons/Icon'
+import { SentenceText } from '@/components/speech/SentenceText'
 import { Button } from '@/components/ui/Button'
 import { MAX_WORDS_PER_SEGMENT, type SegmentIssue } from '@/domain/segmenter'
+import { isOwnWords } from '@/domain/text/ownWords'
 import { cn } from '@/lib/cn'
 
 interface SegmentRowProps {
   index: number
   content: string
   issues: SegmentIssue[]
-  isLast: boolean
+  /** The next sentence can be joined to this one: there is one, and neither is a moment for own words. */
+  canMerge: boolean
   onSplit: (wordIndex: number) => void
   onMergeNext: () => void
   onMergePrevious: () => void
   onReplace: (content: string) => void
 }
 
-export function SegmentRow({ index, content, issues, isLast, onSplit, onMergeNext, onMergePrevious, onReplace }: SegmentRowProps) {
+export function SegmentRow({ index, content, issues, canMerge, onSplit, onMergeNext, onMergePrevious, onReplace }: SegmentRowProps) {
   const { t } = useTranslation()
   const [mode, setMode] = useState<'view' | 'split' | 'edit'>('view')
   const [draft, setDraft] = useState(content)
@@ -85,7 +88,7 @@ export function SegmentRow({ index, content, issues, isLast, onSplit, onMergeNex
               </Button>
             </div>
           ) : (
-            <p className="font-serif text-lg leading-snug text-ink">{content}</p>
+            <p className="font-serif text-lg leading-snug text-ink"><SentenceText content={content} /></p>
           )}
 
           {mode === 'view' && issues.length > 0 && (
@@ -123,10 +126,10 @@ export function SegmentRow({ index, content, issues, isLast, onSplit, onMergeNex
 
           {mode === 'view' && (
             <div className="-ml-2.5 mt-2 flex flex-wrap gap-0.5">
-              <Button size="xs" variant="ghost" disabled={words.length < 2} onClick={() => setMode('split')} icon="scissors">
+              <Button size="xs" variant="ghost" disabled={words.length < 2 || isOwnWords(content)} onClick={() => setMode('split')} icon="scissors">
                 {t('editor.splitHere')}
               </Button>
-              <Button size="xs" variant="ghost" disabled={isLast} onClick={onMergeNext} icon="arrows-merge">
+              <Button size="xs" variant="ghost" disabled={!canMerge} onClick={onMergeNext} icon="arrows-merge">
                 {t('editor.mergeNext')}
               </Button>
               <Button

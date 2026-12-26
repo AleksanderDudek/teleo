@@ -33,6 +33,8 @@ export async function keepRecitation(args: {
   const segments = await db.segments.bulkGet(segmentIds)
   const content = new Map(segments.flatMap((segment) => (segment ? [[segment.id, segment.content] as const] : [])))
   const attempts = await db.attempts.where('sessionRunId').equals(run.id).toArray()
+  const sentences = recitedSentences(indices, run.plan, run.entries, (id) => content.get(id), attempts)
+  if (sentences.length === 0) return undefined
   const row: RecitationRow = {
     id: newId(),
     textId: text.id,
@@ -42,7 +44,7 @@ export async function keepRecitation(args: {
     lang: text.lang,
     title: text.title,
     checking,
-    sentences: recitedSentences(indices, run.plan, run.entries, (id) => content.get(id), attempts),
+    sentences,
   }
   await db.recitations.add(row)
   const drop = recitationsToDrop(await db.recitations.where('textId').equals(text.id).toArray())

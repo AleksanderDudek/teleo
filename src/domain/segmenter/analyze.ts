@@ -1,4 +1,5 @@
 import { countWords } from '@/domain/text/countWords'
+import { isOwnWords } from '@/domain/text/ownWords'
 import {
   LONG_SEGMENT_WORDS,
   MAX_SEGMENTS_PER_TEXT,
@@ -95,13 +96,14 @@ export function analyzeSegments(segments: readonly string[]): SegmentIssue[] {
       })
     }
 
-    if (wordCount < SHORT_SEGMENT_WORDS && segments.length > 1) {
-      issues.push({
-        kind: 'short',
-        index,
-        words: wordCount,
-        mergeWith: index === 0 ? 'next' : 'previous',
-      })
+    // A moment for one's own words is not spoken as written: neither its length nor its digits matter, and nothing is
+    // merged into it (DECISIONS #181).
+    if (isOwnWords(segment)) return
+
+    const joinable = (at: number) => segments[at] !== undefined && !isOwnWords(segments[at])
+    const mergeWith = joinable(index - 1) ? 'previous' : joinable(index + 1) ? 'next' : null
+    if (wordCount < SHORT_SEGMENT_WORDS && mergeWith) {
+      issues.push({ kind: 'short', index, words: wordCount, mergeWith })
     }
 
     if (HAS_DIGIT.test(segment)) {

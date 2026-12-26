@@ -67,6 +67,13 @@ npm run typecheck    # tsc -b
   Screens `src/screens/Course/` (`/course`, `/course/:lessonId`, `CourseCard` on Today); summary leads to the next reading.
   Scripture (DECISIONS #164): quotations verbatim from UBG (PL) / WEB (EN), KJV numbering in both; tests check them against
   `src/content/course/scripture.json` — after changing a reference run `npm run course:scripture` (`src/domain/course/scripture.ts`).
+- Own words (DECISIONS #181): a sentence `[… prompt]` (`src/domain/text/ownWords.ts`, `isOwnWords`) stops the microphone and runs a
+  clock, 30–600 s (`src/domain/session/ownWordsTimer.ts`, settings `ownWordsMin`/`ownWordsMax`); player `OwnWordsStage` +
+  `useOwnWordsTimer`; show sentences in lists through `SentenceText`.
+- Novenas (DECISIONS #182): files `public/novenas/{pl,en}/<id>.json` (fetched, SW cache `teleo-novenas`), lazy index
+  `src/content/novenas/{pl,en}.json` (same ids, held by `src/content/novenas.test.ts`). Pure rules `src/domain/novena/` (`progress`,
+  `calendar`), `src/services/novenas.ts` (hidden texts `novena:<lang>.<id>.<textIndex>`, day counted in `finishRun`), table `novenas`
+  (Dexie v13, one row per id for both languages), screens `src/screens/Novenas/` (`NovenaCard` on Today).
 - Prayer library & needs (DECISIONS #125–#126): taxonomy in `src/domain/text/needs.ts` (labels `needs.*` in i18n), library
   filters in the URL (`src/domain/text/libraryFilter.ts`; *Said* / *Not said yet* = `isSaid`, DECISIONS #152); search +
   filter chips are a sticky bar over the app bar (`--sticky-extra` scroll padding, #153). The library prayers are lazy chunks `src/content/prayers/{en,pl}.json` (the Orthodox prayer book in `prayers/orthodox/{en,pl}.json`, DECISIONS #138)

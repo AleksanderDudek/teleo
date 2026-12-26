@@ -1,4 +1,5 @@
 import { DEFAULT_REMINDER_TIMES, normalizeReminderTimes } from '@/domain/reminders/times'
+import { DEFAULT_OWN_WORDS } from '@/domain/session/ownWordsTimer'
 import type { AppSettings, GameState } from './types'
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -22,6 +23,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   sounds: true,
   celebrations: true,
   checking: 'gentle',
+  ownWordsMin: DEFAULT_OWN_WORDS.minSeconds,
+  ownWordsMax: DEFAULT_OWN_WORDS.maxSeconds,
   displayName: '',
 }
 

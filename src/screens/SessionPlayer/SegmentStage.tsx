@@ -4,6 +4,8 @@ import { Icon } from '@/components/icons/Icon'
 import { DiffLegend, DiffWords } from '@/components/speech/DiffView'
 import type { DiffPart } from '@/domain/matcher'
 import { maskWords, type MemoryLevel } from '@/domain/memory/mask'
+import { isOwnWords } from '@/domain/text/ownWords'
+import { SentenceText } from '@/components/speech/SentenceText'
 import { cn } from '@/lib/cn'
 import type { RepetitionLabel } from './repetition'
 
@@ -78,7 +80,7 @@ export function SegmentStage({ previous, previousDone, current, next, covered, d
   // The verdict of the last try stays on the sentence until a word of the next try is heard.
   const showDiff = !!diff && !covered?.some(Boolean)
   const masked = !showDiff && memoryLevel && !reveal ? maskWords(current, memoryLevel, covered) : null
-  const nextText = next && memoryLevel ? maskWords(next, memoryLevel).map((w) => w.text).join(' ') : next
+  const nextText = next && memoryLevel && !isOwnWords(next) ? maskWords(next, memoryLevel).map((w) => w.text).join(' ') : next
   return (
     <div className="relative flex w-full max-w-2xl flex-col items-center gap-5 text-center">
       <div className="flex min-h-9 flex-col items-center justify-center gap-1.5">
@@ -113,7 +115,7 @@ export function SegmentStage({ previous, previousDone, current, next, covered, d
       <p className="flex min-h-12 max-w-xl items-start justify-center gap-2 font-serif text-lg text-ink-soft">
         {previous && <span className="sr-only">{t('player.previous')}: </span>}
         {previous && previousDone && <Icon name="check" size={16} tone="plain" fillOpacity={0.3} className="mt-1 text-ok" />}
-        <span className="line-clamp-2">{previous}</span>
+        <span className="line-clamp-2">{previous && <SentenceText content={previous} />}</span>
       </p>
 
       {repetition && (
@@ -190,7 +192,7 @@ export function SegmentStage({ previous, previousDone, current, next, covered, d
 
       <p className="line-clamp-2 min-h-12 max-w-xl font-serif text-lg text-ink-faint">
         {next && <span className="sr-only">{t('player.next')}: </span>}
-        {nextText}
+        {nextText && <SentenceText content={nextText} />}
       </p>
     </div>
   )

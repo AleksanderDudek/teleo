@@ -8,6 +8,11 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 - **The Jesus Prayer 77, 150 and 333 times**, in English and Polish: the same sentence again and again, counted for you.
   Sessions and texts now hold up to 333 sentences (150 before).
+- **Novenas**: 426 of them, in English and Polish, prayed one day at a time. Teleo remembers which day comes next, forgives
+  a missed one, shows which novenas begin soon, and keeps the one you are praying on Today. Find them in the library.
+- **Time for your own words.** Where a prayer asks you to name your request, the microphone goes off and a clock runs:
+  after 30 seconds you can go on with one tap, after 10 minutes the prayer goes on by itself. Both times can be changed
+  in Settings, and the editor can add such a place to your own prayers.
 - **“Protect your progress!”** A third ribbon, under the support and share ribbons, while your prayers and history live
   only in this browser. One tap opens the one way that protects them on your device — a folder chosen once, a weekly
   copy to Downloads, or a file for Files on an iPhone — and the ribbon goes once copies make themselves. If they stop,

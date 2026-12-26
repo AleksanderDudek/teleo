@@ -37,6 +37,8 @@ export const BASE_GLOBAL_METRICS = [
   'frozenDays',
   'courseLessons',
   'courseWhole',
+  'novenaDays',
+  'novenasFinished',
 ] as const
 
 /** Share of one book read, in whole percent (DECISIONS #165). */
@@ -171,10 +173,12 @@ export function buildGlobalMetrics(input: {
   today: DayKey
   bible?: BibleMetricsLike
   course?: CourseMetricsLike
+  /** Days of novenas prayed and novenas finished (DECISIONS #182). */
+  novenas?: { days: number; finished: number }
   /** Sum of every text's full repetitions (`reps.total.*`). */
   totalRepetitions?: number
 }): Record<GlobalMetric, number> {
-  const { daily, game, ownTexts, level, today, bible, course, totalRepetitions } = input
+  const { daily, game, ownTexts, level, today, bible, course, novenas, totalRepetitions } = input
   const marks = dayMarksFrom(daily)
   const bookPercent = (book: BookCode) => bible?.bookPercent?.[book] ?? 0
   const keyed: Array<[GlobalMetric, number]> = [
@@ -220,6 +224,8 @@ export function buildGlobalMetrics(input: {
     frozenDays: count((day) => day.frozen),
     courseLessons: course?.lessons ?? 0,
     courseWhole: course?.whole ?? 0,
+    novenaDays: novenas?.days ?? 0,
+    novenasFinished: novenas?.finished ?? 0,
     ...(Object.fromEntries(keyed) as Record<BibleBookMetric | BibleGroupMetric | CoursePartMetric, number>),
   }
 }

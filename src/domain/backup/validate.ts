@@ -4,6 +4,7 @@ import type {
   Attempt,
   BibleReadingRow,
   CourseLessonRow,
+  NovenaRow,
   FriendRow,
   DailyStats,
   FavoriteRow,
@@ -41,7 +42,7 @@ export const BACKUP_TABLES = [
 export type BackupTable = (typeof BACKUP_TABLES)[number]
 
 /** Tables added after the first backup format: optional on import (read as empty when missing). */
-export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons'] as const
+export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas'] as const
 export type OptionalBackupTable = (typeof OPTIONAL_BACKUP_TABLES)[number]
 
 export interface BackupData {
@@ -64,6 +65,7 @@ export interface BackupData {
   favorites?: FavoriteRow[]
   savedSentences?: SavedSentenceRow[]
   courseLessons?: CourseLessonRow[]
+  novenas?: NovenaRow[]
 }
 
 export interface BackupFile {
@@ -204,6 +206,9 @@ const appSettings: Checker = objectFields([
   ['sounds', optional(boolean_)],
   // v1.9 (DECISIONS #167); older backups get the pop-ups on.
   ['celebrations', optional(boolean_)],
+  // v1.14 (DECISIONS #181).
+  ['ownWordsMin', optional(nonNegativeInt)],
+  ['ownWordsMax', optional(positiveInt)],
   ['displayName', optional(string_)],
   // v1.8 (DECISIONS #133); older backups get the gentle default.
   ['checking', optional(enumOf(...CHECKINGS))],
@@ -240,7 +245,7 @@ const texts: Checker = objectFields([
   ['lang', enumOf('pl', 'en')],
   // 'dialogue': language dialogues left Teleo (DECISIONS #117), but backups made while they existed must still
   // restore; their rows are dropped before anything is written (`withoutRetiredRows`, #118).
-  ['source', enumOf('builtin', 'user', 'bible', 'course', 'dialogue')],
+  ['source', enumOf('builtin', 'user', 'bible', 'course', 'novena', 'dialogue')],
   ['archived', boolean_],
   ['splitMode', enumOf('sentence', 'line')],
   ['createdAt', finiteNumber],
@@ -281,6 +286,17 @@ const texts: Checker = objectFields([
       objectFields([
         ['lesson', string_],
         ['number', positiveInt],
+        ['of', positiveInt],
+      ]),
+    ),
+  ],
+  // v1.14 (DECISIONS #182).
+  [
+    'novena',
+    optional(
+      objectFields([
+        ['id', string_],
+        ['day', positiveInt],
         ['of', positiveInt],
       ]),
     ),
@@ -511,6 +527,14 @@ const courseLessons: Checker = objectFields([
   ['skipped', nonNegativeInt],
 ])
 
+const novenas: Checker = objectFields([
+  ['novenaId', string_],
+  ['days', arrayOf(dayKey)],
+  ['rounds', nonNegativeInt],
+  ['prayed', nonNegativeInt],
+  ['updatedAt', finiteNumber],
+])
+
 const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   bibleReadings,
   friends,
@@ -520,6 +544,7 @@ const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   favorites,
   savedSentences,
   courseLessons,
+  novenas,
 }
 
 const ROW_CHECKERS: Record<BackupTable, Checker> = {

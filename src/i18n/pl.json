@@ -380,7 +380,9 @@
     "moreMilestones_few": "Po drodze jeszcze {{count, number}} kamienie milowe.",
     "moreMilestones_many": "Po drodze jeszcze {{count, number}} kamieni milowych.",
     "moreMilestones_other": "Po drodze jeszcze {{count, number}} kamienia milowego.",
-    "nextMilestone": "Następny kamień milowy: {{target, number}} zdań"
+    "nextMilestone": "Następny kamień milowy: {{target, number}} zdań",
+    "novenaDay": "Dzień {{day}} z {{total}}",
+    "toNovena": "Do nowenny"
   },
   "progress": {
     "rubric": "Postępy",
@@ -428,7 +430,8 @@
       "text": "Teksty",
       "golden": "Złoty kwadrans",
       "bible": "Biblia",
-      "course": "Kurs"
+      "course": "Kurs",
+      "novena": "Nowenny"
     },
     "textsHeading": "Teksty",
     "colText": "Tekst",
@@ -1570,6 +1573,37 @@
           "1": "Ostatnia księga przeczytana. »Przyjdź, Panie Jezu!« — i ostatnie Amen."
         }
       }
+    },
+    "novena": {
+      "day": {
+        "1": {
+          "name": "Pierwszy z dziewięciu",
+          "desc": "Pierwszy dzień nowenny odmówiony",
+          "quip": "Apostołowie modlili się w Wieczerniku dziewięć dni. Pierwszy wyglądał właśnie tak."
+        }
+      },
+      "finished": {
+        "1": {
+          "name": "Wieczernik",
+          "desc": "Cała nowenna odmówiona do końca",
+          "quip": "W Wieczerniku też trwało to dziewięć dni. A potem zerwał się wiatr."
+        },
+        "3": {
+          "name": "Niebo zna ten głos",
+          "desc": "3 nowenny odmówione do końca",
+          "quip": "Trzy nowenny. Święci zaczynają kiwać głową na powitanie."
+        },
+        "9": {
+          "name": "Nowenna nowenn",
+          "desc": "9 nowenn odmówionych do końca",
+          "quip": "Dziewięć razy do końca. Ktoś musiał to policzyć."
+        },
+        "27": {
+          "name": "W dobrych stosunkach ze świętymi",
+          "desc": "27 nowenn odmówionych do końca",
+          "quip": "Dwadzieścia siedem nowenn. Litania zmienia się w listę kontaktów."
+        }
+      }
     }
   },
   "tiers": {
@@ -2632,5 +2666,76 @@
       "freshHint": "Kopie, które robią się same, zwolnią Cię z pamiętania o tym.",
       "freshHintManual": "Zapisuj kopię raz w tygodniu – przypomnimy."
     }
+  },
+  "ownWords": {
+    "rubric": "Własnymi słowami",
+    "time": "Czas na własne słowa",
+    "upTo": "Nie spiesz się. Po {{time}} modlitwa ruszy dalej sama.",
+    "private": "Mikrofon jest wyłączony. Tego, co mówisz, aplikacja nie słyszy, nie sprawdza i nie zapisuje.",
+    "finish": "Skończone, dalej",
+    "ready": "Przejdź dalej, kiedy zechcesz.",
+    "opensIn": "Dalej możesz przejść za {{time}}",
+    "insert": "Dodaj miejsce na własne słowa",
+    "insertHint": "Modlitwa się tam zatrzyma, mikrofon się wyłączy, a Ty masz czas mówić swobodnie.",
+    "defaultPrompt": "powiedz, o co prosisz",
+    "settingsTitle": "Czas na własne słowa",
+    "settingsHint": "Niektóre modlitwy zostawiają miejsce na to, co chcesz powiedzieć od siebie. Zamiast mikrofonu biegnie wtedy zegar.",
+    "settingsMin": "Co najmniej",
+    "settingsMax": "Najwyżej",
+    "none": "Bez minimum"
+  },
+  "novena": {
+    "rubric": "Dzień po dniu",
+    "title": "Nowenny",
+    "libraryTitle": "Nowenny",
+    "lead": "Modlitwa odmawiana przez kilka dni z rzędu, zwykle dziewięć, w jednej intencji.",
+    "loadError": "Nie udało się wczytać nowenny. Otwórz ją raz z internetem, potem działa też bez sieci.",
+    "startError": "Nie udało się rozpocząć modlitwy. Spróbuj ponownie.",
+    "search": "Szukaj nowenny",
+    "searchPlaceholder": "Szukaj: święty, zdrowie, praca…",
+    "activeHeading": "W trakcie",
+    "soonHeading": "Wkrótce się zaczynają",
+    "soonHint": "Te prowadzą do święta, ale każdą nowennę można zacząć w dowolnym dniu.",
+    "allHeading": "Wszystkie nowenny",
+    "foundHeading": "Znalezione",
+    "noneFound": "Nic nie pasuje. Spróbuj imienia świętego albo jednego słowa o swojej potrzebie.",
+    "showMore": "Pokaż więcej",
+    "startsToday": "Zaczyna się dziś",
+    "startsIn_one": "Zaczyna się jutro",
+    "startsIn_few": "Zaczyna się za {{count}} dni",
+    "startsIn_many": "Zaczyna się za {{count}} dni",
+    "startsIn_other": "Zaczyna się za {{count}} dnia",
+    "todayHeading": "Twoja nowenna",
+    "dayOf": "Dzień {{day}} z {{total}}",
+    "prayedToday": "Dzień {{day}} z {{total}} odmówiony dzisiaj",
+    "progress": "Odmówione dni: {{done}} z {{total}}",
+    "dayTitle": "{{title}} · dzień {{day}}",
+    "day": "Dzień",
+    "ofDays": "z {{total}}",
+    "lengthRubric_one": "Nowenna · {{count}} dzień",
+    "lengthRubric_few": "Nowenna · {{count}} dni",
+    "lengthRubric_many": "Nowenna · {{count}} dni",
+    "lengthRubric_other": "Nowenna · {{count}} dnia",
+    "minutes": "Około {{minutes}} min na głos",
+    "minutesAndOwn": "Około {{minutes}} min na głos i czas na własne słowa",
+    "begin": "Rozpocznij nowennę",
+    "pray": "Odmów dzień {{day}}",
+    "prayAgain": "Odmów dzisiejszy dzień jeszcze raz",
+    "doneToday": "Dzisiejszy dzień odmówiony. Następny czeka na jutro.",
+    "finished": "Cała nowenna odmówiona.",
+    "missed": "Była przerwa. Nic nie szkodzi, idź dalej od tego miejsca.",
+    "usualStart": "Zwykle zaczyna się {{date}}",
+    "feast": "Święto: {{date}}",
+    "patron": "Patronat: {{list}}",
+    "rounds_one": "Odmówiona do końca {{count}} raz",
+    "rounds_few": "Odmówiona do końca {{count}} razy",
+    "rounds_many": "Odmówiona do końca {{count}} razy",
+    "rounds_other": "Odmówiona do końca {{count}} raza",
+    "words": "Słowa na dzień {{day}}",
+    "setAside": "Odłóż nowennę",
+    "setAsideTitle": "Odłożyć tę nowennę?",
+    "setAsideBody": "Następnym razem zacznie się od pierwszego dnia. Odmówione dni zostają w historii i statystykach.",
+    "notFound": "Nie ma takiej nowenny",
+    "backToList": "Do wszystkich nowenn"
   }
 }

@@ -14,6 +14,7 @@ describe('tabOf', () => {
     expect(tabOf('/bible')).toBe('library')
     expect(tabOf('/bible/pbg/GEN')).toBe('library')
     expect(tabOf('/course')).toBe('library')
+    expect(tabOf('/novenas/st-jude')).toBe('library')
     expect(tabOf('/course/new-birth')).toBe('library')
   })
 

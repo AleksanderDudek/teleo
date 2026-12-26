@@ -1,4 +1,5 @@
 import { countWords } from '@/domain/text/countWords'
+import { isOwnWords, splitAtOwnWords } from '@/domain/text/ownWords'
 import type { Lang, SplitMode } from '@/domain/types'
 import { ABBREVIATION_DOT_PLACEHOLDER, LIST_MARKER, PROTECTED_ABBREVIATIONS } from './constants'
 
@@ -116,7 +117,8 @@ function splitSentenceMode(body: string, lang: Lang): string[] {
   for (const paragraph of paragraphs) {
     const collapsed = paragraph.replace(/\s+/g, ' ').trim()
     if (collapsed.length === 0) continue
-    segments.push(...sentencesInParagraph(collapsed, lang))
+    // A moment for one's own words is a sentence of its own, wherever it stands (DECISIONS #181).
+    for (const part of splitAtOwnWords(collapsed)) segments.push(...(isOwnWords(part) ? [part] : sentencesInParagraph(part, lang)))
   }
   return segments
 }
@@ -130,7 +132,7 @@ function splitLineMode(body: string): string[] {
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line.length > 0)
-    .map((line) => line.replace(LIST_MARKER, '').replace(/\s+/g, ' ').trim())
+    .flatMap((line) => splitAtOwnWords(line.replace(LIST_MARKER, '').replace(/\s+/g, ' ')))
     .filter((line) => line.length > 0)
 }
 

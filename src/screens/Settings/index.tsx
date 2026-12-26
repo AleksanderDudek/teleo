@@ -15,6 +15,7 @@ import { Stepper } from '@/components/ui/Stepper'
 import { Switch } from '@/components/ui/Switch'
 import type { AppSettings, FontSize, ThemePreference } from '@/db/types'
 import { isInstallable } from '@/domain/install/platform'
+import { clockLabel, OWN_WORDS_MAX_CHOICES, OWN_WORDS_MIN_CHOICES } from '@/domain/session/ownWordsTimer'
 import type { Checking, ContentFocus, GrammaticalForm, Lang } from '@/domain/types'
 import { useInstallPlatform } from '@/lib/install'
 import { readProtection } from '@/services/protection'
@@ -178,6 +179,24 @@ export default function Settings() {
             label={t('settings.celebrations')}
             description={t('settings.celebrationsHint')}
           />
+          <div className="space-y-4">
+            <div>
+              <p className="font-medium">{t('ownWords.settingsTitle')}</p>
+              <p className="mt-1 text-sm text-ink-soft">{t('ownWords.settingsHint')}</p>
+            </div>
+            <Segmented<string>
+              label={t('ownWords.settingsMin')}
+              value={String(app.ownWordsMin)}
+              options={OWN_WORDS_MIN_CHOICES.map((seconds) => ({ value: String(seconds), label: seconds === 0 ? t('ownWords.none') : clockLabel(seconds) }))}
+              onChange={(value) => set({ ownWordsMin: Number(value) })}
+            />
+            <Segmented<string>
+              label={t('ownWords.settingsMax')}
+              value={String(app.ownWordsMax)}
+              options={OWN_WORDS_MAX_CHOICES.map((seconds) => ({ value: String(seconds), label: clockLabel(seconds) }))}
+              onChange={(value) => set({ ownWordsMax: Number(value) })}
+            />
+          </div>
         </Section>
 
         <Section id="reminders" title={t('settings.sectionReminders')}>

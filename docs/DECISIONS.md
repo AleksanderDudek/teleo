@@ -1717,10 +1717,32 @@ an independent critic before it was built; its findings decided the points marke
     it and its Polish twin `public/og.jpg`, kept for posts shared earlier. The preview makes no claim about where the
     voice is processed. The page title, description and the app itself are unchanged: the interface still follows its own language.
 
+## Novenas, and time for one's own words (owner request, 2026-12-26)
+
+181. **A place for one's own words is a sentence of the shape `[… name your request]`** (`src/domain/text/ownWords.ts`). The
+    shape is the only marker: no new field, so own prayers, copies, share links and backups carry it. `[…]` stays an elision
+    and `[name]` a fill-in. In the player the microphone is off for the whole moment — private words are not heard,
+    transcribed, checked or stored, and the screen says so — and a clock counts up. The button *I have finished* opens after
+    **30 seconds** and at **600 seconds** the prayer goes on by itself (`src/domain/session/ownWordsTimer.ts`; settings
+    `ownWordsMin` 0/15/30/60 and `ownWordsMax` 120/300/600). Time is read from the clock, not counted in ticks, and waits
+    under a celebration or a question. Afterwards the microphone returns to what it was, never in a hidden page. A finished
+    moment counts as a sentence said; it is not in the prayer review, the recogniser's hints or the read-aloud voice.
+    The splitter keeps a moment as its own sentence and the editor inserts one.
+182. **Novenas** (`/novenas`): 426 novenas in Polish and English, all of the owner's list but one. Words are static files
+    `public/novenas/<lang>/<id>.json` (≈ 6 MB in all, fetched when opened, cached as `teleo-novenas`, never precached); the
+    index is a lazy chunk `src/content/novenas/<lang>.json`. Ids are the same in both languages and progress (table `novenas`,
+    Dexie v13) is kept under them, so changing the language keeps the day. One calendar day prayed is one novena day; a missed
+    day is forgiven and the next one follows; the round is counted after the last day (`src/domain/novena/progress.ts`). A
+    day is a hidden text (`source: 'novena'`) said as an ordinary session. *Beginning soon* is computed, Easter and Advent
+    included (`calendar.ts`). Content rules: repeated prayers are written out, references and rubrics removed, places for
+    own words and for silence became moments (#181), Polish first-person sentences have gendered forms; the saints'
+    biographies are not copied. The Litany of Trust novena is left out: it is a living author's text. The Hail Mary, retired
+    as a library prayer (#135), is said inside novenas that contain it and is still not a library text.
+
 ## The Jesus Prayer in counts (owner request, 2026-12-26)
 
 183. **`*.orthodox-jesus-prayer-77`, `-150` and `-333`**: the one sentence of `*.orthodox-jesus-prayer`, that many times,
-    as texts of their own in both languages. (#181–#182 belong to the novenas, on their own branch.)
+    as texts of their own in both languages.
     - **Each repetition is a sentence**, not a session item with a repeat count: the player counts it, a stopped session
       resumes at it, and the whole prayer is one repetition of the text. The JSON holds the sentence once with
       `repeat: n`; `expandLibraryText` writes it out. `SEED_VERSION` 25.

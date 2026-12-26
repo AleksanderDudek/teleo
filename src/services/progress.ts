@@ -13,6 +13,7 @@ import {
 import { bibleMetrics } from '@/domain/bible/progress'
 import { celebrationQueue } from '@/domain/feedback/celebration'
 import { courseMetrics } from '@/domain/course/progress'
+import { novenaMetrics } from '@/domain/novena/progress'
 import { dayKeyFor } from '@/domain/time/dayKey'
 import type { DayKey } from '@/domain/types'
 import { celebrate } from '@/stores/celebrations'
@@ -20,7 +21,7 @@ import { useSettingsStore } from '@/stores/settings'
 import { readSettings } from './settings'
 
 /** Tables an achievement evaluation reads or writes — include them in the caller's transaction. */
-export const PROGRESS_TABLES = [db.achievements, db.xpLedger, db.dailyStats, db.textStats, db.texts, db.segments, db.settings, db.bibleReadings, db.courseLessons] as const
+export const PROGRESS_TABLES = [db.achievements, db.xpLedger, db.dailyStats, db.textStats, db.texts, db.segments, db.settings, db.bibleReadings, db.courseLessons, db.novenas] as const
 
 export interface UnlockedAchievement {
   key: string
@@ -69,6 +70,7 @@ export async function unlockAchievements(input: {
   const ownTexts = await db.texts.where('source').equals('user').count()
   const bible = bibleMetrics(await db.bibleReadings.toArray())
   const course = courseMetrics(await db.courseLessons.toArray())
+  const novenas = novenaMetrics(await db.novenas.toArray())
   // Full repetitions of every text, for `reps.total.*` (per-text stats do not change while this runs).
   const totalRepetitions = (await db.textStats.toArray()).reduce((sum, stats) => sum + stats.repetitions, 0)
   const texts: Array<{ textId: string; metrics: Record<TextMetric, number> }> = []
@@ -82,7 +84,7 @@ export async function unlockAchievements(input: {
   const all: UnlockedAchievement[] = []
   for (let round = 0; round < 5; round++) {
     const daily = await db.dailyStats.toArray()
-    const global = buildGlobalMetrics({ daily, game, ownTexts, level: levelInfo(game.totalXp).level, today: dayKey, bible, course, totalRepetitions })
+    const global = buildGlobalMetrics({ daily, game, ownTexts, level: levelInfo(game.totalXp).level, today: dayKey, bible, course, novenas, totalRepetitions })
     const fresh = evaluateAchievements({ rules: ACHIEVEMENT_RULES, global, texts, unlocked: unlockedKeys })
     if (fresh.length === 0) break
 

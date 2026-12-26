@@ -1,0 +1,3854 @@
+[
+{
+"id": "30-day-to-st-joseph",
+"title": "Trzydziestodniowa nowenna do św. Józefa",
+"days": 30,
+"words": 498,
+"start": "02-17",
+"feast": "03-19",
+"patron": "mężowie i ojcowie, Kościół powszechny, dzieci nienarodzone, imigranci, robotnicy, zatrudnienie, odkrywcy, pielgrzymi, podróżni, cieśle, pośrednicy nieruchomości, przeciw wątpliwościom i wahaniom oraz dobra śmierć"
+},
+{
+"id": "54-day-rosary",
+"title": "Nowenna pompejańska: 54-dniowa nowenna różańcowa",
+"days": 54,
+"words": 750,
+"start": "03-20",
+"feast": "05-13",
+"patron": "każda szczególna intencja"
+},
+{
+"id": "all-saints",
+"title": "Nowenna do Wszystkich Świętych",
+"days": 9,
+"words": 342,
+"start": "10-23",
+"feast": "11-01",
+"patron": "zbawienie i wstawiennictwo świętych"
+},
+{
+"id": "angelic-warfare-confraternity",
+"title": "Nowenna Anielskiej Milicji o czystość",
+"days": 9,
+"words": 731,
+"start": "01-19",
+"feast": "01-28",
+"patron": "czystość, cnota czystości, członkowie Anielskiej Milicji"
+},
+{
+"id": "annunciation",
+"title": "Nowenna Zwiastowania Pańskiego",
+"days": 9,
+"words": 255,
+"start": "03-16",
+"feast": "03-25",
+"patron": "wierność, pokora"
+},
+{
+"id": "annunciation-9-month-impossible-requests",
+"title": "Dziewięciomiesięczna Nowenna Zwiastowania w sprawach niemożliwych",
+"days": 275,
+"words": 494,
+"start": "03-25",
+"feast": "12-25",
+"patron": "sprawy niemożliwe"
+},
+{
+"id": "ascension",
+"title": "Nowenna przed Wniebowstąpieniem",
+"days": 9,
+"words": 343,
+"start": [
+"easter",
+30
+],
+"patron": "wszystkich, którzy dążą do nieba, misjonarzy i tych, którzy dają świadectwo o Chrystusie, oraz wszystkich, którzy pragną nadziei"
+},
+{
+"id": "assumption",
+"title": "Nowenna przed uroczystością Wniebowzięcia NMP",
+"days": 9,
+"words": 305,
+"start": "08-06",
+"feast": "08-15",
+"patron": "zbawienie, łaska szczęśliwej śmierci"
+},
+{
+"id": "black-nazarene",
+"title": "Nowenna do Czarnego Nazarejczyka",
+"days": 9,
+"words": 608,
+"start": "12-31",
+"feast": "01-09",
+"patron": "Filipiny, ubodzy i cierpiący oraz wszyscy, którzy dźwigają ciężkie krzyże"
+},
+{
+"id": "blessed-alberto-marvelli",
+"title": "Nowenna do bł. Alberta Marvellego",
+"days": 9,
+"words": 436,
+"start": "09-26",
+"feast": "10-05",
+"patron": "inżynierowie i młodzi profesjonaliści, Akcja Katolicka i apostolstwo świeckich, działający w polityce i służbie publicznej, bezdomni oraz rowerzyści"
+},
+{
+"id": "blessed-anna-maria-taigi",
+"title": "Nowenna do bł. Anny Marii Taigi",
+"days": 9,
+"words": 345,
+"start": "05-31",
+"feast": "06-09",
+"patron": "matki, gospodynie domowe, rodziny, trudne małżeństwa i ofiary przemocy słownej"
+},
+{
+"id": "blessed-anne-catherine-emmerich",
+"title": "Nowenna do bł. Anny Katarzyny Emmerich",
+"days": 9,
+"words": 451,
+"start": "01-31",
+"feast": "02-09",
+"patron": "chorzy i przykuci do łóżka, cierpiący na długie lub przewlekłe choroby, niewychodzący z domu, którzy nie mogą przyjść na Mszę, kontemplatycy oraz dusze w czyśćcu"
+},
+{
+"id": "blessed-anuarite-nengapeta",
+"title": "Nowenna do bł. Anuarite Nengapety",
+"days": 9,
+"words": 346,
+"start": "11-22",
+"feast": "12-01",
+"patron": "wegetarianie, dobry humor i radość, przebaczenie nieprzyjaciołom, ofiary przemocy seksualnej, młodzież, nauczyciele, przeciw kłótniom rodzinnym oraz uciekinierzy z domu"
+},
+{
+"id": "blessed-benedict-daswa",
+"title": "Nowenna do bł. Benedykta Daswy (przeciw czarom)",
+"days": 9,
+"words": 349,
+"start": "01-23",
+"feast": "02-01",
+"patron": "ochrony przed czarami i okultyzmem, prześladowanych chrześcijan, nauczycieli i dyrektorów szkół, ojców i rodzin oraz Republiki Południowej Afryki"
+},
+{
+"id": "blessed-carlo-acutis",
+"title": "Nowenna do św. Karola Acutis",
+"days": 9,
+"words": 272,
+"start": "10-03",
+"feast": "10-12",
+"patron": "komputery, programiści, gracze komputerowi, młodzież, internet"
+},
+{
+"id": "blessed-chiara-badano",
+"title": "Nowenna do bł. Chiary Luce Badano",
+"days": 9,
+"words": 233,
+"start": "10-20",
+"feast": "10-29",
+"patron": "młodzież, chorzy na raka, nieuleczalnie chorzy i ich opiekunowie oraz wszyscy, którzy muszą przyjąć to, czego sami nie wybrali"
+},
+{
+"id": "blessed-daudi-okello-and-jildo-irwa",
+"title": "Nowenna do bł. Daudiego Okello i Jildo Irwy (męczenników z Paimol)",
+"days": 9,
+"words": 308,
+"start": "10-11",
+"feast": "10-20",
+"patron": "katechiści, młodzież, lud Aczoli i północna Uganda oraz wszyscy, którzy nauczają wiary"
+},
+{
+"id": "blessed-francis-xavier-seelos",
+"title": "Nowenna do bł. Franciszka Ksawerego Seelosa",
+"days": 9,
+"words": 332,
+"start": "09-26",
+"feast": "10-05",
+"patron": "ubodzy, uzdrowienie, rozeznanie woli Bożej w swoim życiu"
+},
+{
+"id": "blessed-giuseppe-ambrosoli",
+"title": "Nowenna do bł. Giuseppe Ambrosoliego (lekarza z Kalongo)",
+"days": 9,
+"words": 177,
+"start": "07-19",
+"feast": "07-28",
+"patron": "chorzy i cierpiący, lekarze, pielęgniarki i położne, mieszkańcy północnej Ugandy oraz misjonarze"
+},
+{
+"id": "blessed-jerzy-popieluszko",
+"title": "Nowenna do bł. ks. Jerzego Popiełuszki",
+"days": 9,
+"words": 278,
+"start": "10-10",
+"feast": "10-19",
+"patron": "robotnicy, prześladowani za wiarę oraz wszyscy, którzy bronią prawdy, wolności i godności osoby ludzkiej"
+},
+{
+"id": "blessed-joseph-gerard",
+"title": "Nowenna do bł. Józefa Gerarda",
+"days": 9,
+"words": 342,
+"start": "05-20",
+"feast": "05-29",
+"patron": "Lesotho, misjonarze oraz wszyscy, którzy wytrwale trwają mimo zniechęcenia"
+},
+{
+"id": "blessed-karl-of-austria",
+"title": "Nowenna do bł. Karola Austriackiego",
+"days": 9,
+"words": 450,
+"start": "10-12",
+"feast": "10-21",
+"patron": "pokój między narodami, rodziny i ojcowie, mężowie stanu i sprawujący władzę, wygnani i wywłaszczeni oraz cierpiący z powodu zniechęcenia i depresji"
+},
+{
+"id": "blessed-karolina-gerhardinger",
+"title": "Nowenna do bł. Karoliny Gerhardinger",
+"days": 9,
+"words": 469,
+"start": "04-30",
+"feast": "05-09",
+"patron": "nauczycieli i uczniów, szkół katolickich, wychowania dziewcząt i młodych kobiet, Ubogich Sióstr Szkolnych de Notre Dame oraz imigrantów"
+},
+{
+"id": "blessed-maria-gabriella-sagheddu",
+"title": "Nowenna do bł. Marii Gabrieli Sagheddu",
+"days": 9,
+"words": 338,
+"start": "04-13",
+"feast": "04-22",
+"patron": "jedność chrześcijan i ekumenizm oraz wszyscy, którzy modlą się i składają ofiary w intencji jedności Kościoła"
+},
+{
+"id": "blessed-maria-maddalena-martinengo",
+"title": "Nowenna do bł. Marii Magdaleny Martinengo",
+"days": 9,
+"words": 332,
+"start": "07-18",
+"feast": "07-27",
+"patron": "klaryski kapucynki, osoby zakonne życia kontemplacyjnego i Brescia"
+},
+{
+"id": "blessed-michael-sopocko",
+"title": "Nowenna do bł. ks. Michała Sopoćki (Apostoła Miłosierdzia Bożego)",
+"days": 9,
+"words": 257,
+"start": "02-06",
+"feast": "02-15",
+"patron": "apostołowie Miłosierdzia Bożego, kapłani, spowiednicy i kierownicy duchowi oraz wszyscy, którzy przechodzą doświadczenia"
+},
+{
+"id": "blessed-pier-giorgio-frassati",
+"title": "Nowenna do św. Piera Giorgia Frassatiego",
+"days": 9,
+"words": 234,
+"start": "06-25",
+"feast": "07-04",
+"patron": "studenci, młodzi katolicy, alpiniści, grupy młodzieżowe, Akcja Katolicka, tercjarze dominikańscy, Światowe Dni Młodzieży"
+},
+{
+"id": "blessed-rolando-rivi",
+"title": "Nowenna do bł. Rolanda Riviego",
+"days": 9,
+"words": 344,
+"start": "04-04",
+"feast": "04-13",
+"patron": "klerycy, ministranci i młodzież"
+},
+{
+"id": "blessed-stanley-rother",
+"title": "Nowenna do błogosławionego Stanleya Rothera",
+"days": 9,
+"words": 243,
+"start": "07-19",
+"feast": "07-28",
+"patron": "Ludy tubylcze"
+},
+{
+"id": "blessed-theodore-romzha",
+"title": "Nowenna do bł. Teodora Romży",
+"days": 9,
+"words": 356,
+"start": "10-22",
+"feast": "10-31",
+"patron": "prześladowanych chrześcijan, Kościoła greckokatolickiego oraz w obronie przed szkodliwym lub eksperymentalnym leczeniem"
+},
+{
+"id": "blessed-thevarparampil-kunjachan",
+"title": "Nowenna do bł. Kunjachana Thevarparampila",
+"days": 9,
+"words": 346,
+"start": "10-07",
+"feast": "10-16",
+"patron": "dalici, ubodzy i wykluczeni oraz wszyscy, którzy cierpią z powodu dyskryminacji"
+},
+{
+"id": "blessed-ulma-family",
+"title": "Nowenna do bł. Rodziny Ulmów",
+"days": 9,
+"words": 349,
+"start": "06-28",
+"feast": "07-07",
+"patron": "rodzin, małżeństw, dzieci nienarodzonych oraz tych, którzy narażają życie, aby ratować innych"
+},
+{
+"id": "cardinal-burke-our-lady-of-guadalupe",
+"title": "Dziewięciomiesięczna nowenna do Matki Bożej z Guadalupe",
+"days": 275,
+"words": 398,
+"start": "03-12",
+"feast": "12-12",
+"patron": "obie Ameryki, obrona życia, nawrócenie, powrót do Matki Bożej"
+},
+{
+"id": "christ-the-king",
+"title": "Nowenna do Chrystusa Króla",
+"days": 9,
+"words": 300,
+"start": [
+"advent",
+-16
+],
+"patron": "Królestwo Jezusa"
+},
+{
+"id": "consecration-of-the-election-to-the-blessed-virgin-mary",
+"title": "54-dniowa nowenna zawierzenia wyborów Najświętszej Maryi Pannie",
+"days": 54,
+"words": 210,
+"start": "09-12",
+"feast": "11-05",
+"patron": "wybory w Stanach Zjednoczonych"
+},
+{
+"id": "corpus-christi",
+"title": "Nowenna przed uroczystością Bożego Ciała",
+"days": 9,
+"words": 438,
+"start": [
+"easter",
+51
+],
+"patron": "Najświętszy Sakrament, Eucharystia, rzeczywista obecność Chrystusa"
+},
+{
+"id": "divine-infant-king",
+"title": "Nowenna do Boskiego Dzieciątka Króla",
+"days": 9,
+"words": 156,
+"start": "03-17",
+"feast": "03-26",
+"patron": "Instytut Chrystusa Króla Najwyższego Kapłana (ICKSP), pokora, niewinność, łagodność, radość, posłuszeństwo"
+},
+{
+"id": "divine-mercy",
+"title": "Nowenna do Bożego Miłosierdzia",
+"days": 9,
+"words": 716,
+"start": [
+"easter",
+-2
+],
+"patron": "Miłosierdzie (Św. Faustyna)"
+},
+{
+"id": "election",
+"title": "Nowenna przed wyborami",
+"days": 9,
+"words": 187,
+"start": "10-27",
+"feast": "11-05",
+"patron": "wybory"
+},
+{
+"id": "english-martyrs",
+"title": "Nowenna do świętych męczenników angielskich",
+"days": 9,
+"words": 267,
+"start": "04-25",
+"feast": "05-04",
+"patron": "wytrwałość pośród prześladowań"
+},
+{
+"id": "epiphany-holy-magi",
+"title": "Nowenna do Mędrców ze Wschodu przed Objawieniem Pańskim",
+"days": 9,
+"words": 346,
+"start": "12-28",
+"feast": "01-06",
+"patron": "Objawienie Pańskie"
+},
+{
+"id": "fourteen-holy-helpers",
+"title": "Nowenna do Czternastu Świętych Wspomożycieli",
+"days": 9,
+"words": 214,
+"start": "07-30",
+"feast": "08-08",
+"patron": "przeciw zarazie, bóle głowy, choroby gardła, choroby brzucha, gorączka, padaczka, lekarze, pokusy na łożu śmierci, ochrona przed nagłą i niespodziewaną śmiercią, dobra spowiedź, kłopoty rodzinne, zwierzęta domowe, szczęśliwy poród"
+},
+{
+"id": "fr-michael-mcgivney",
+"title": "Nowenna do bł. ks. Michaela McGivneya",
+"days": 9,
+"words": 297,
+"start": "08-04",
+"feast": "08-13",
+"patron": "Rycerze Kolumba"
+},
+{
+"id": "fr-vincent-capodanno",
+"title": "Nowenna o kanonizację o. Vincenta Capodanno",
+"days": 9,
+"words": 424,
+"start": "08-26",
+"feast": "09-04",
+"patron": "żołnierze piechoty morskiej, marynarka wojenna"
+},
+{
+"id": "fulton-sheen",
+"title": "Nowenna do błogosławionego Fultona Sheena",
+"days": 9,
+"words": 273,
+"start": "11-30",
+"feast": "12-09",
+"patron": "jego kanonizacja"
+},
+{
+"id": "guardian-angel",
+"title": "Nowenna do Anioła Stróża",
+"days": 9,
+"words": 352,
+"start": "09-23",
+"feast": "10-02",
+"patron": "każdy człowiek"
+},
+{
+"id": "holy-cloak-of-st-joseph-30-days",
+"title": "Nowenna Świętego Płaszcza św. Józefa (30 dni)",
+"days": 30,
+"words": 2560,
+"start": "04-01",
+"feast": "05-01",
+"patron": "mężowie i ojcowie, Kościół powszechny, dzieci nienarodzone, imigranci, pracownicy, zatrudnienie, odkrywcy, pielgrzymi, podróżni, cieśle, pośrednicy nieruchomości, w obronie przed zwątpieniem i niezdecydowaniem oraz o szczęśliwą śmierć"
+},
+{
+"id": "holy-cross",
+"title": "Nowenna do Krzyża Świętego",
+"days": 9,
+"words": 241,
+"start": "09-05",
+"feast": "09-14",
+"patron": "Krzyż"
+},
+{
+"id": "holy-face",
+"title": "Nowenna do Najświętszego Oblicza Jezusa",
+"days": 9,
+"words": 530,
+"start": [
+"easter",
+-56
+],
+"patron": "wynagrodzenie za grzechy, ostateczne wytrwanie"
+},
+{
+"id": "holy-family",
+"title": "Nowenna do Świętej Rodziny",
+"days": 9,
+"words": 399,
+"start": "12-18",
+"patron": "święte rodziny"
+},
+{
+"id": "holy-innocents",
+"title": "Nowenna do Świętych Młodzianków Męczenników",
+"days": 9,
+"words": 322,
+"start": "12-19",
+"feast": "12-28",
+"patron": "porzucone dzieci, niemowlęta i chóry dziecięce"
+},
+{
+"id": "holy-name-of-jesus",
+"title": "Nowenna do Najświętszego Imienia Jezus",
+"days": 9,
+"words": 677,
+"start": "12-25",
+"feast": "01-03",
+"patron": "Najświętsze Imię Jezus"
+},
+{
+"id": "holy-orders",
+"title": "Nowenna przed święceniami kapłańskimi",
+"days": 9,
+"words": 395,
+"start": "03-16",
+"feast": "03-25",
+"patron": "mężczyzn przygotowujących się do święceń, kleryków, diakonów, kapłanów i biskupów oraz powołań kapłańskich"
+},
+{
+"id": "holy-spirit",
+"title": "Nowenna do Ducha Świętego",
+"days": 9,
+"words": 500,
+"start": [
+"easter",
+40
+],
+"patron": "miłość, panowanie nad sobą"
+},
+{
+"id": "holy-trinity",
+"title": "Nowenna do Trójcy Świętej",
+"days": 9,
+"words": 355,
+"start": [
+"easter",
+47
+],
+"patron": "wszystkich wiernych, rodzin i wszystkich, którzy pragną wzrastać w wierze, nadziei i miłości"
+},
+{
+"id": "humility",
+"title": "Nowenna o pokorę z Litanią pokory kardynała Merry del Vala",
+"days": 9,
+"words": 413,
+"start": "03-16",
+"feast": "03-25",
+"patron": "wzrastanie w pokorze, uwolnienie od pychy, próżności i lęku przed opinią innych oraz miłość bliźniego"
+},
+{
+"id": "immaculate-conception",
+"title": "Nowenna do Niepokalanego Poczęcia",
+"days": 9,
+"words": 231,
+"start": "11-29",
+"feast": "12-08",
+"patron": "Stany Zjednoczone"
+},
+{
+"id": "immaculate-heart-of-mary",
+"title": "Nowenna do Niepokalanego Serca Maryi",
+"days": 9,
+"words": 221,
+"start": [
+"easter",
+61
+],
+"patron": "Apostolstwo Modlitwy, diecezja Ratnapura, Przymierze Najświętszych Serc, ziemie rosyjskie, Szkocja, Afryka Środkowa, Republika Konga, Angola, Ekwador, Panama, Minglanilla (Cebu, Filipiny) i Gruzja"
+},
+{
+"id": "infant-christmas",
+"title": "Nowenna do Dzieciątka Jezus przed Bożym Narodzeniem (16-24 grudnia)",
+"days": 9,
+"words": 1046,
+"start": "12-16",
+"feast": "12-25",
+"patron": "Narodzenie Pańskie, okres Adwentu i serca przygotowujące się do Bożego Narodzenia"
+},
+{
+"id": "infant-of-prague",
+"title": "Nowenna do Dzieciątka Jezus Praskiego",
+"days": 9,
+"words": 190,
+"start": "01-05",
+"feast": "01-14",
+"patron": "wyjście z długów, finanse, błogosławieństwa"
+},
+{
+"id": "lapsed-catholics",
+"title": "Nowenna za katolików",
+"days": 9,
+"words": 229,
+"start": "08-18",
+"feast": "08-27",
+"patron": "ci, którzy odeszli od praktykowania wiary katolickiej, oraz wszyscy, którzy modlą się o ich powrót do sakramentów"
+},
+{
+"id": "lord-of-miracles",
+"title": "Nowenna do Pana Cudów",
+"days": 9,
+"words": 719,
+"start": "10-19",
+"feast": "10-28",
+"patron": "Lima i Peru, Peruwiańczycy na całym świecie oraz ochrona przed trzęsieniami ziemi i klęskami żywiołowymi"
+},
+{
+"id": "marriage",
+"title": "Nowenna za małżeństwo",
+"days": 9,
+"words": 368,
+"start": "03-06",
+"feast": "03-15",
+"patron": "małżonków, mężów i żon oraz rodzin"
+},
+{
+"id": "mary-help-of-christians",
+"title": "Nowenna do Maryi Wspomożycielki Wiernych",
+"days": 9,
+"words": 351,
+"start": "05-15",
+"feast": "05-24",
+"patron": "walka z grzechem i złem"
+},
+{
+"id": "mary-queen-of-the-apostles",
+"title": "Nowenna do Maryi, Królowej Apostołów",
+"days": 9,
+"words": 243,
+"start": [
+"easter",
+32
+],
+"patron": "pocieszenie, owocniejsza modlitwa, głębsze nawrócenie i wylanie Ducha Świętego"
+},
+{
+"id": "mary-the-virgin-of-revelation",
+"title": "Nowenna do Maryi, Dziewicy Objawienia",
+"days": 9,
+"words": 336,
+"start": "04-03",
+"feast": "04-12",
+"patron": "Różaniec Święty, nawrócenie grzeszników, niewierzący, jedność chrześcijan"
+},
+{
+"id": "mary-undoer-of-knots",
+"title": "Nowenna do Maryi Rozwiązującej Węzły",
+"days": 9,
+"words": 408,
+"start": "02-08",
+"feast": "02-17",
+"patron": "węzły, trudne problemy"
+},
+{
+"id": "memento-mori",
+"title": "Nowenna Memento mori: rozważania o śmierci",
+"days": 9,
+"words": 480,
+"start": "02-01",
+"feast": "02-10",
+"patron": "dobra i szczęśliwa śmierć, nawrócenie życia oraz dusze czyśćcowe"
+},
+{
+"id": "memorare",
+"title": "Nowenna Pomnij (Memorare)",
+"days": 10,
+"words": 83,
+"start": "02-15",
+"feast": "02-25",
+"patron": "pilne potrzeby i każda szczególna intencja"
+},
+{
+"id": "miguel-agustin-pro",
+"title": "Nowenna do bł. Miguela Agustína Pro",
+"days": 9,
+"words": 508,
+"start": "11-14",
+"feast": "11-23",
+"patron": "robotnicy, chorzy i cierpiący na depresję"
+},
+{
+"id": "miraculous-medal",
+"title": "Nowenna do Cudownego Medalika",
+"days": 9,
+"words": 535,
+"start": "11-18",
+"feast": "11-27",
+"patron": "szczególne łaski, architekci, górnicy, więźniowie"
+},
+{
+"id": "most-chaste-heart-of-st-joseph",
+"title": "Nowenna do Najczystszego Serca św. Józefa",
+"days": 9,
+"words": 373,
+"start": "03-10",
+"feast": "03-19",
+"patron": "ojcowie i rodziny, czystość obyczajów i czystość serca, umierający i szczęśliwa śmierć oraz Kościół powszechny"
+},
+{
+"id": "mother-thrice-admirable",
+"title": "Nowenna do Matki Trzykroć Przedziwnej",
+"days": 9,
+"words": 397,
+"start": "10-09",
+"feast": "10-18",
+"patron": "Ruchu Szensztackiego, rodzin, młodzieży i wszystkich, którzy pragną zawrzeć Przymierze Miłości z Maryją"
+},
+{
+"id": "nativity-of-mary",
+"title": "Nowenna na Narodzenie Najświętszej Maryi Panny",
+"days": 9,
+"words": 233,
+"start": "08-30",
+"feast": "09-08",
+"patron": "Malta, Kuba, Filipiny, Kerala w Indiach oraz większe nabożeństwo do Matki Bożej"
+},
+{
+"id": "north-american-martyrs",
+"title": "Nowenna do Męczenników Północnoamerykańskich",
+"days": 9,
+"words": 299,
+"start": "10-10",
+"feast": "10-19",
+"patron": "Kanada"
+},
+{
+"id": "novena-for-fertility-to-conceive-a-baby",
+"title": "Nowenna o dar płodności i poczęcie dziecka",
+"days": 9,
+"words": 407,
+"start": "03-06",
+"feast": "03-15",
+"patron": "poczęcie dziecka, uzdrowienie z niepłodności i zajście w ciążę"
+},
+{
+"id": "novena-for-repose-of-the-pope-and-new-pope",
+"title": "Nowenna za zmarłego papieża i o nowego papieża",
+"days": 20,
+"words": 365,
+"start": "04-23",
+"feast": "05-13"
+},
+{
+"id": "novena-holy-souls-purgatory",
+"title": "Nowenna za dusze w czyśćcu cierpiące",
+"days": 9,
+"words": 393,
+"start": "10-24",
+"feast": "11-02",
+"patron": "wszystkie dusze w czyśćcu cierpiące"
+},
+{
+"id": "novena-of-gratitude",
+"title": "Nowenna dziękczynna za wysłuchane modlitwy",
+"days": 9,
+"words": 296,
+"start": "03-16",
+"feast": "03-25",
+"patron": "dziękczynienie za wysłuchane modlitwy i za dobroć Boga"
+},
+{
+"id": "our-lady-of-akita",
+"title": "Nowenna do Matki Bożej z Akita",
+"days": 9,
+"words": 417,
+"start": "06-27",
+"feast": "07-06",
+"patron": "Japonia, papież, biskupi i kapłani, nawrócenie grzeszników oraz pokój na świecie"
+},
+{
+"id": "our-lady-of-altagracia",
+"title": "Nowenna do Matki Bożej z Altagracia (Matki Bożej Najwyższej Łaski)",
+"days": 9,
+"words": 433,
+"start": "01-12",
+"feast": "01-21",
+"patron": "Dominikany i narodu dominikańskiego, matek i rodzin oraz wszystkich, którzy szukają Jej łaski"
+},
+{
+"id": "our-lady-of-champion",
+"title": "Nowenna do Matki Bożej z Champion",
+"days": 9,
+"words": 257,
+"start": "09-30",
+"feast": "10-09",
+"patron": "pomoc Matki Bożej i nawrócenie grzeszników"
+},
+{
+"id": "our-lady-of-charity",
+"title": "Nowenna do Matki Bożej Miłosierdzia z El Cobre",
+"days": 9,
+"words": 261,
+"start": "08-30",
+"feast": "09-08",
+"patron": "Kuba, naród kubański, górnicy soli i miedzi"
+},
+{
+"id": "our-lady-of-china",
+"title": "Nowenna do Matki Bożej Chińskiej",
+"days": 9,
+"words": 344,
+"start": "04-29",
+"feast": "05-08",
+"patron": "Chiny, Kościół w Chinach, katolicy chińscy na całym świecie oraz chrześcijanie prześladowani za wiarę"
+},
+{
+"id": "our-lady-of-czestochowa",
+"title": "Nowenna do Matki Bożej Częstochowskiej",
+"days": 9,
+"words": 358,
+"start": "08-17",
+"feast": "08-26",
+"patron": "Polska"
+},
+{
+"id": "our-lady-of-divine-providence",
+"title": "Nowenna do Matki Bożej Opatrzności",
+"days": 9,
+"words": 356,
+"start": "11-10",
+"feast": "11-19",
+"patron": "Portoryko, rodziny i wszyscy, którzy znajdują się w potrzebie materialnej lub duchowej"
+},
+{
+"id": "our-lady-of-fatima",
+"title": "Nowenna do Matki Bożej Fatimskiej",
+"days": 9,
+"words": 295,
+"start": "05-04",
+"feast": "05-13",
+"patron": "diecezja Leiria-Fátima"
+},
+{
+"id": "our-lady-of-good-counsel",
+"title": "Nowenna do Matki Bożej Dobrej Rady",
+"days": 9,
+"words": 301,
+"start": "04-17",
+"feast": "04-26",
+"patron": "Albania, Siostry Misjonarki św. Piotra Klawera, augustiańska Prowincja Środkowego Zachodu USA, miasto Parañaque na Filipinach"
+},
+{
+"id": "our-lady-of-good-health",
+"title": "Nowenna do Matki Bożej Dobrego Zdrowia z Velankanni",
+"days": 9,
+"words": 426,
+"start": "08-30",
+"feast": "09-08",
+"patron": "zdrowie"
+},
+{
+"id": "our-lady-of-good-remedy",
+"title": "Nowenna do Matki Bożej Dobrego Lekarstwa",
+"days": 9,
+"words": 516,
+"start": "09-29",
+"feast": "10-08",
+"patron": "uwięzieni, sprawy beznadziejne, trudności finansowe, Zakon Trójcy Przenajświętszej (trynitarze)"
+},
+{
+"id": "our-lady-of-good-success",
+"title": "Nowenna do Matki Bożej Dobrego Zdarzenia (Quito)",
+"days": 9,
+"words": 533,
+"start": "01-24",
+"feast": "02-02",
+"patron": "zwycięstwo nad złem, przeciw masonerii, przeciw komunizmowi, święcenie niedzieli"
+},
+{
+"id": "our-lady-of-graces",
+"title": "Nowenna do Matki Bożej Łaskawej",
+"days": 9,
+"words": 359,
+"start": "01-29",
+"feast": "02-07",
+"patron": "diecezja Faenza, miasta Minturno, Cautano, Decimoputzu, Nettuno, Ricadi, Sanluri, Toritto oraz potrzebne łaski"
+},
+{
+"id": "our-lady-of-guadalupe",
+"title": "Nowenna do Matki Bożej z Guadalupe",
+"days": 9,
+"words": 344,
+"start": "12-03",
+"feast": "12-12",
+"patron": "Meksyk (miasto), Ponce (Portoryko), Ameryka Łacińska, Meksyk, obie Ameryki, Cebu"
+},
+{
+"id": "our-lady-of-hope",
+"title": "Nowenna do Matki Bożej Nadziei (Pontmain)",
+"days": 9,
+"words": 414,
+"start": "01-08",
+"feast": "01-17",
+"patron": "nadzieja"
+},
+{
+"id": "our-lady-of-knock",
+"title": "Nowenna do Matki Bożej z Knock",
+"days": 9,
+"words": 390,
+"start": "08-12",
+"feast": "08-21",
+"patron": "Irlandia"
+},
+{
+"id": "our-lady-of-la-leche",
+"title": "Nowenna do Matki Bożej Karmiącej (Nuestra Señora de La Leche)",
+"days": 9,
+"words": 537,
+"start": "10-02",
+"feast": "10-11",
+"patron": "poczęcie dziecka i niepłodność, bezpieczny i szczęśliwy poród, macierzyństwo, Floryda i karmienie dziecka piersią"
+},
+{
+"id": "our-lady-of-la-vang",
+"title": "Nowenna do Matki Bożej z La Vang",
+"days": 9,
+"words": 359,
+"start": "08-06",
+"feast": "08-15",
+"patron": "Wietnam i wietnamscy katolicy, prześladowani chrześcijanie, chorzy oraz rodziny"
+},
+{
+"id": "our-lady-of-lasalette",
+"title": "Nowenna do Matki Bożej z La Salette",
+"days": 9,
+"words": 299,
+"start": "09-10",
+"feast": "09-19",
+"patron": "La Salette-Fallavaux, Silang i Cavite"
+},
+{
+"id": "our-lady-of-loreto",
+"title": "Nowenna do Matki Bożej Loretańskiej o znalezienie domu",
+"days": 9,
+"words": 738,
+"start": "12-01",
+"feast": "12-10",
+"patron": "lotnicy, znalezienie domu lub mieszkania"
+},
+{
+"id": "our-lady-of-lourdes",
+"title": "Nowenna do Matki Bożej z Lourdes",
+"days": 9,
+"words": 223,
+"start": "02-02",
+"feast": "02-11",
+"patron": "Lourdes (Francja), Quezon City, Tagaytay, Daegu (Korea Południowa), Tennessee, diecezja Lancaster, Lourdes School of Mandaluyong, dolegliwości ciała, chorzy, chorzy na astmę, ochrona przed chorobami"
+},
+{
+"id": "our-lady-of-lujan",
+"title": "Nowenna do Matki Bożej z Luján",
+"days": 9,
+"words": 338,
+"start": "04-29",
+"feast": "05-08",
+"patron": "Argentyna, Urugwaj i Paragwaj, pielgrzymi oraz podróżni"
+},
+{
+"id": "our-lady-of-monte-berico",
+"title": "Nowenna do Matki Bożej z Monte Berico",
+"days": 9,
+"words": 204,
+"start": "08-13",
+"feast": "08-22",
+"patron": "przezwyciężanie zaraz i pandemii"
+},
+{
+"id": "our-lady-of-mt-carmel",
+"title": "Nowenna do Matki Bożej z Góry Karmel (Szkaplerznej)",
+"days": 9,
+"words": 297,
+"start": "07-07",
+"feast": "07-16",
+"patron": "karmelici, Chile, Boliwia, Catemaco, Aylesford, Roraima, Birkirkara, Jaboticabal, Valletta, Pernambuco, Villalba, Hatillo, Higuerote, Carlopoli, kościół Barasoain, ochrona przed krzywdą, ochrona w niebezpiecznych sytuacjach, wybawienie z czyśćca"
+},
+{
+"id": "our-lady-of-peace",
+"title": "Nowenna do Matki Bożej Królowej Pokoju",
+"days": 9,
+"words": 556,
+"start": "06-30",
+"feast": "07-09",
+"patron": "pokój, Zgromadzenie Najświętszych Serc Jezusa i Maryi, Salwador, Maine, Hawaje"
+},
+{
+"id": "our-lady-of-perpetual-help",
+"title": "Nowenna do Matki Bożej Nieustającej Pomocy",
+"days": 9,
+"words": 249,
+"start": "06-18",
+"feast": "06-27",
+"patron": "wielkie potrzeby"
+},
+{
+"id": "our-lady-of-pompeii",
+"title": "Nowenna do Matki Bożej Pompejańskiej",
+"days": 9,
+"words": 350,
+"start": "04-29",
+"feast": "05-08",
+"patron": "odmawiających Różaniec, grzeszników szukających nawrócenia, sierot i dzieci więźniów"
+},
+{
+"id": "our-lady-of-sorrows",
+"title": "Nowenna do Matki Bożej Bolesnej",
+"days": 9,
+"words": 195,
+"start": "09-06",
+"feast": "09-15",
+"patron": "Słowacja, Węgry, Polska, Capas (Tarlac), Malta, Missisipi, Ronda (Cebu), Tanauan (Batangas), Bustos (Bulacan), Dolores (Quezon), Pakil (Laguna)"
+},
+{
+"id": "our-lady-of-the-angels",
+"title": "Nowenna do Matki Bożej Anielskiej",
+"days": 9,
+"words": 306,
+"start": "07-24",
+"feast": "08-02",
+"patron": "zakon franciszkański, Asyż, Los Angeles, Kostaryka oraz wszyscy, którzy szukają przebaczenia i opieki świętych aniołów"
+},
+{
+"id": "our-lady-of-the-atonement",
+"title": "Nowenna do Matki Bożej Pojednania",
+"days": 9,
+"words": 650,
+"start": "06-30",
+"feast": "07-09",
+"patron": "Jedność chrześcijan, nawrócenie niewierzących, misje i Wspólnota Pojednania"
+},
+{
+"id": "our-lady-of-the-forsaken",
+"title": "Nowenna do Matki Bożej Opuszczonych",
+"days": 9,
+"words": 261,
+"start": "05-01",
+"feast": "05-10",
+"patron": "chorzy psychicznie, bezdomni, sieroty, Walencja, Manila"
+},
+{
+"id": "our-lady-of-the-fountain",
+"title": "Nowenna do Matki Bożej od Źródła",
+"days": 9,
+"words": 343,
+"start": "08-28",
+"feast": "09-06",
+"patron": "Valenciennes, chorych oraz ochrony przed zarazą i epidemiami"
+},
+{
+"id": "our-lady-of-the-pillar",
+"title": "Nowenna do Matki Bożej z Pilar (Matki Bożej na Kolumnie)",
+"days": 9,
+"words": 1335,
+"start": "10-03",
+"feast": "10-12",
+"patron": "Hiszpania i ludy hiszpańskojęzyczne, miasto Saragossa, hiszpańska Gwardia Cywilna, misjonarze i wszyscy, którzy proszą o stałość w wierze"
+},
+{
+"id": "our-lady-of-the-rosary",
+"title": "Nowenna do Matki Bożej Różańcowej",
+"days": 9,
+"words": 650,
+"start": "09-28",
+"feast": "10-07",
+"patron": "Malaga, Toledo, Rosario, Santa Fe, Cavite, San Nicolás de los Arroyos, Santos, Melilla, Trujillo, Cáceres, Kolumbia, Manizales, Puyo, Pastaza, Karolina Północna, Bohol, Gwatemala, Surigao del Norte, Manila, Quezon City, Wirginia Zachodnia, Seseña, Ontígola, Olías del Rey, Montearagón, Lagartera, Huerta de Valdecarábanos, Brenes, Palma Cuata, Zacatecas, Lima (Peru)"
+},
+{
+"id": "our-lady-of-the-snows",
+"title": "Nowenna do Matki Bożej Śnieżnej",
+"days": 9,
+"words": 360,
+"start": "07-27",
+"feast": "08-05",
+"patron": "wiara"
+},
+{
+"id": "our-lady-of-walsingham",
+"title": "Nowenna do Matki Bożej z Walsingham",
+"days": 9,
+"words": 637,
+"start": "09-15",
+"feast": "09-24",
+"patron": "Ordynariat, Anglia, ochrona rodzin oraz powrót Anglii do wiary katolickiej"
+},
+{
+"id": "our-lady-refuge-of-sinners",
+"title": "Nowenna do Matki Bożej Ucieczki Grzesznych",
+"days": 9,
+"words": 335,
+"start": "01-07",
+"feast": "01-16",
+"patron": "grzeszników i ich nawrócenia, osób w stanie grzechu śmiertelnego oraz wszystkich, którzy szukają Bożego miłosierdzia"
+},
+{
+"id": "our-lady-seat-of-wisdom",
+"title": "Nowenna do Matki Bożej",
+"days": 9,
+"words": 458,
+"start": "05-30",
+"feast": "06-08",
+"patron": "uczniowie, studenci i uczeni, zdający egzaminy, nauczyciele, szkoły i uniwersytety katolickie oraz wszyscy, którzy szukają prawdziwej mądrości"
+},
+{
+"id": "our-lady-star-of-the-sea",
+"title": "Nowenna do Matki Bożej Gwiazdy Morza",
+"days": 9,
+"words": 345,
+"start": "09-18",
+"feast": "09-27",
+"patron": "marynarze, społeczności nadmorskie, potrzebujący przewodnictwa i podróżni"
+},
+{
+"id": "padre-pio",
+"title": "Nowenna do Ojca Pio",
+"days": 9,
+"words": 159,
+"start": "09-14",
+"feast": "09-23",
+"patron": "wolontariusze obrony cywilnej, młodzież, Pietrelcina, ulga w stresie"
+},
+{
+"id": "pope-benedict-xvi",
+"title": "Nowenna do papieża Benedykta XVI",
+"days": 9,
+"words": 315,
+"start": "12-22",
+"feast": "12-31",
+"patron": "teologów, nauczycieli, kapłanów, poszukujących prawdy i wszystkich, którzy kochają Kościół"
+},
+{
+"id": "pope-pius-ix-christmas",
+"title": "Bożonarodzeniowa nowenna Piusa IX",
+"days": 9,
+"words": 496,
+"start": "12-16",
+"feast": "12-25",
+"patron": "okres Bożego Narodzenia, rodziny i wszyscy, którzy przygotowują swoje serca na narodziny Chrystusa"
+},
+{
+"id": "pope-st-john-paul-ii",
+"title": "Nowenna do św. Jana Pawła II",
+"days": 9,
+"words": 273,
+"start": "10-13",
+"feast": "10-22",
+"patron": "Polska, Archidiecezja Krakowska, Światowe Dni Młodzieży, młodzi katolicy, rodziny"
+},
+{
+"id": "pope-st-john-xxiii",
+"title": "Nowenna do św. Jana XXIII",
+"days": 9,
+"words": 345,
+"start": "10-02",
+"feast": "10-11",
+"patron": "pokoju, jedności chrześcijan i dyplomatów papieskich"
+},
+{
+"id": "pope-st-leo-the-great",
+"title": "Nowenna do papieża św. Leona Wielkiego",
+"days": 9,
+"words": 521,
+"start": "11-01",
+"feast": "11-10",
+"patron": "papieże, uczeni duchowni, pasterze Kościoła szukający mądrości i odwagi, ci, którym zagraża utrata pokoju"
+},
+{
+"id": "pope-st-pius-x",
+"title": "Nowenna do świętego papieża Piusa X",
+"days": 9,
+"words": 294,
+"start": "08-12",
+"feast": "08-21",
+"patron": "Pielgrzymi, dzieci pierwszokomunijne i częste przyjmowanie Najświętszej Eucharystii"
+},
+{
+"id": "precious-blood",
+"title": "Nowenna do Najdroższej Krwi Pana Jezusa",
+"days": 9,
+"words": 304,
+"start": "06-22",
+"feast": "07-01",
+"patron": "zbawienie"
+},
+{
+"id": "presentation-of-the-blessed-virgin-mary",
+"title": "Nowenna na Ofiarowanie Najświętszej Maryi Panny",
+"days": 9,
+"words": 367,
+"start": "11-12",
+"feast": "11-21",
+"patron": "poświęcenie swoich dzieci Bogu przez wstawiennictwo Matki Bożej"
+},
+{
+"id": "queen-esther",
+"title": "Nowenna do królowej Estery",
+"days": 9,
+"words": 424,
+"start": "06-22",
+"feast": "07-01",
+"patron": "potrzebujący odwagi, ludzie w niebezpieczeństwie lub cierpiący prześladowania, sieroty oraz wszyscy, którzy wstawiają się za innymi"
+},
+{
+"id": "queenship-of-mary",
+"title": "Nowenna do Najświętszej Maryi Panny Królowej",
+"days": 9,
+"words": 421,
+"start": "08-13",
+"feast": "08-22",
+"patron": "cześć Maryi jako Królowej"
+},
+{
+"id": "release-ancestral-curses",
+"title": "Nowenna o uwolnienie od przekleństw przodków",
+"days": 144,
+"words": 226,
+"start": "03-04",
+"feast": "07-26",
+"patron": "przekleństwa przodków, duchy pokoleniowe"
+},
+{
+"id": "respect-life",
+"title": "Nowenna w obronie życia",
+"days": 9,
+"words": 261,
+"start": "01-20",
+"feast": "01-29",
+"patron": "obrona życia, dzieci nienarodzone, świętość ludzkiego życia"
+},
+{
+"id": "rosa-mystica",
+"title": "Nowenna do Róży Duchownej (Rosa Mystica)",
+"days": 9,
+"words": 355,
+"start": "07-04",
+"feast": "07-13",
+"patron": "kapłanów oraz konsekrowanych mężczyzn i kobiet, powołań i wszystkich, którzy pragną ducha modlitwy, ofiary i pokuty"
+},
+{
+"id": "sacred-heart",
+"title": "Nowenna do Najświętszego Serca Jezusa",
+"days": 9,
+"words": 552,
+"start": [
+"easter",
+59
+],
+"patron": "Apostolstwo Modlitwy"
+},
+{
+"id": "servant-of-god-charlene-richard",
+"title": "Nowenna do Sługi Bożej Charlene Richard",
+"days": 9,
+"words": 448,
+"start": "08-02",
+"feast": "08-11",
+"patron": "dzieci i młodzież chorzy na raka, nieuleczalnie chorzy i ci, którzy się nimi opiekują, rodzice w żałobie, mieszkańcy Akadiany oraz wszyscy, którzy ofiarują swoje cierpienia za innych"
+},
+{
+"id": "servant-of-god-dorothy-day",
+"title": "Nowenna do Służebnicy Bożej Dorothy Day o jej kanonizację",
+"days": 9,
+"words": 322,
+"start": "11-20",
+"feast": "11-29",
+"patron": "ubogich i bezdomnych, robotników, dziennikarzy, budowniczych pokoju i tych, którzy szukają Boga"
+},
+{
+"id": "servant-of-god-zita-of-austria",
+"title": "Nowenna do Sługi Bożej cesarzowej Zyty",
+"days": 9,
+"words": 382,
+"start": "03-05",
+"feast": "03-14",
+"patron": "wdów, matek samotnie wychowujących dzieci, rodzin na wygnaniu i uchodźców, żon modlących się za mężów oraz tych, którzy stracili wszystko"
+},
+{
+"id": "seven-sorrows-joys-st-joseph",
+"title": "Nowenna siedmiu boleści i radości św. Józefa",
+"days": 9,
+"words": 1205,
+"start": "03-13",
+"feast": "03-22",
+"patron": "nabożeństwo do św. Józefa, Matki Bożej i Jezusa oraz przezwyciężenie wszelkiego niepokoju i lęku"
+},
+{
+"id": "solanus-casey",
+"title": "Nowenna do bł. Solanusa Caseya",
+"days": 9,
+"words": 218,
+"start": "07-21",
+"feast": "07-30",
+"patron": "niepowodzenia i pozorne porażki"
+},
+{
+"id": "st-abigail",
+"title": "Nowenna do św. Abigail",
+"days": 9,
+"words": 229,
+"start": "02-02",
+"feast": "02-11",
+"patron": "pszczoły miodne, pszczelarze i kowale"
+},
+{
+"id": "st-adelaide",
+"title": "Nowenna do św. Adelajdy",
+"days": 9,
+"words": 243,
+"start": "12-07",
+"feast": "12-16",
+"patron": "ofiary przemocy, panny młode, cesarzowe, wygnańcy, problemy z teściami, rodzicielstwo, rodzice wielodzietni, księżniczki, więźniowie, powtórne małżeństwa, ojczymowie i macochy oraz wdowy"
+},
+{
+"id": "st-agatha",
+"title": "Nowenna do św. Agaty",
+"days": 9,
+"words": 208,
+"start": "01-27",
+"feast": "02-05",
+"patron": "rak piersi, pielęgniarki, Sycylia, ludwisarze, piekarze, Katania (Sycylia), przeciw pożarom, trzęsienia ziemi, jubilerzy, męczennicy, klęski żywiołowe, Palermo (Sycylia), ofiary gwałtu, San Marino, samotne kobiety świeckie, bezpłodność, ofiary tortur, wybuchy wulkanów, mamki, Zamarramala (Hiszpania)"
+},
+{
+"id": "st-agnes",
+"title": "Nowenna do św. Agnieszki",
+"days": 9,
+"words": 225,
+"start": "01-12",
+"feast": "01-21",
+"patron": "młode dziewczęta, czystość, ofiary gwałtu, Dzieci Maryi"
+},
+{
+"id": "st-aidan-of-lindisfarne",
+"title": "Nowenna do św. Aidana z Lindisfarne",
+"days": 9,
+"words": 346,
+"start": "08-22",
+"feast": "08-31",
+"patron": "Northumbrii, misjonarzy i strażaków"
+},
+{
+"id": "st-albert-the-great",
+"title": "Nowenna do św. Alberta Wielkiego",
+"days": 9,
+"words": 299,
+"start": "11-06",
+"feast": "11-15",
+"patron": "filozofowie, naukowcy, studenci, nauki przyrodnicze, technicy medyczni oraz miasto Cincinnati w stanie Ohio"
+},
+{
+"id": "st-aldo",
+"title": "Nowenna do św. Aldo",
+"days": 9,
+"words": 336,
+"start": "01-01",
+"feast": "01-10",
+"patron": "pustelnicy, węglarze i wszyscy, którzy pracują własnymi rękami"
+},
+{
+"id": "st-alena",
+"title": "Nowenna do św. Aleny z Belgii",
+"days": 9,
+"words": 349,
+"start": "06-08",
+"feast": "06-17",
+"patron": "Dilbeek i Forest w Belgii, nawróceni oraz ci, których rodziny nie podzielają ich wiary, a także cierpiący na bóle zębów i choroby oczu"
+},
+{
+"id": "st-aloysius-gonzaga",
+"title": "Nowenna do św. Alojzego Gonzagi",
+"days": 9,
+"words": 359,
+"start": "06-12",
+"feast": "06-21",
+"patron": "studenci, młodzież, niewidomi, czystość, ofiary zarazy oraz obrona przed epidemiami"
+},
+{
+"id": "st-alphonsa",
+"title": "Nowenna do św. Alfonsy",
+"days": 9,
+"words": 440,
+"start": "07-19",
+"feast": "07-28",
+"patron": "chorzy i cierpiący, ci, którzy przechodzą próby i udręki, oraz Kościół syromalabarski"
+},
+{
+"id": "st-alphonsus-christmas",
+"title": "Nowenna Bożonarodzeniowa św. Alfonsa Liguoriego",
+"days": 9,
+"words": 824,
+"start": "12-16",
+"feast": "12-25",
+"patron": "okres Bożego Narodzenia, rodziny i wszyscy, którzy przygotowują swoje serca na narodzenie Chrystusa"
+},
+{
+"id": "st-alphonsus-liguori",
+"title": "Nowenna do św. Alfonsa Liguoriego",
+"days": 9,
+"words": 284,
+"start": "07-23",
+"feast": "08-01",
+"patron": "chorzy na artretyzm, prawnicy, spowiednicy, apostolaty świeckich i powołania"
+},
+{
+"id": "st-amadeus-of-lausanne",
+"title": "Nowenna do św. Amadeusza z Lozanny",
+"days": 9,
+"words": 340,
+"start": "08-18",
+"feast": "08-27",
+"patron": "diecezji Lozanny, biskupów, cystersów i czcicieli Najświętszej Maryi Panny"
+},
+{
+"id": "st-ambrose",
+"title": "Nowenna do św. Ambrożego",
+"days": 9,
+"words": 441,
+"start": "11-28",
+"feast": "12-07",
+"patron": "Pszczelarze, żebracy, uczący się, Mediolan, gęsi, wytwórcy świec, dzieci w wieku szkolnym i zwierzęta domowe"
+},
+{
+"id": "st-anastasia",
+"title": "Nowenna do św. Anastazji z Sirmium",
+"days": 9,
+"words": 317,
+"start": "12-16",
+"feast": "12-25",
+"patron": "tkacze, otruci, męczennicy i wdowy"
+},
+{
+"id": "st-andre-bessette",
+"title": "Nowenna do św. Andrzeja Bessette",
+"days": 9,
+"words": 198,
+"start": "12-28",
+"feast": "01-06",
+"patron": "nabożeństwo do św. Józefa"
+},
+{
+"id": "st-andrew-avellino",
+"title": "Nowenna do św. Andrzeja Awellina",
+"days": 9,
+"words": 180,
+"start": "11-01",
+"feast": "11-10",
+"patron": "Neapol, Sycylia, Badolato, wzywany w obronie przed nagłą i niespodziewaną śmiercią oraz o szczęśliwą śmierć"
+},
+{
+"id": "st-andrew-bobola",
+"title": "Nowenna do św. Andrzeja Boboli",
+"days": 9,
+"words": 698,
+"start": "05-07",
+"feast": "05-16",
+"patron": "Polski, jedności chrześcijan oraz tych, którzy cierpią prześladowania za wiarę"
+},
+{
+"id": "st-andrew-christmas",
+"title": "Nowenna Bożonarodzeniowa św. Andrzeja",
+"days": 26,
+"words": 73,
+"start": "11-30",
+"feast": "12-26",
+"patron": "rybacy, śpiewacy, Szkocja, Rumunia, Rosja, Ukraina i Patras"
+},
+{
+"id": "st-andrew-the-apostle",
+"title": "Nowenna do św. Andrzeja Apostoła",
+"days": 9,
+"words": 364,
+"start": "11-21",
+"feast": "11-30",
+"patron": "Szkocja, Barbados, Gruzja, Ukraina, Rosja, Grecja, Cypr, Konstantynopol, Rumunia, Patras, Burgundia, San Andrés (Teneryfa), diecezja Parañaque, Candaba, Masinloc, Telhado, Sarzana, Pienza, Amalfi, Luqa (Malta), Fontana, Gozo (Malta), Manila i Prusy, diecezja Victoria w Kanadzie, rybacy, handlarze rybami, powroźnicy, pracownicy przemysłu włókienniczego, śpiewacy, górnicy, kobiety w ciąży, rzeźnicy, robotnicy rolni, rosyjska marynarka wojenna, US Army Rangers, ochrona przed bólem gardła, drgawkami, gorączką i kokluszem"
+},
+{
+"id": "st-angela-merici",
+"title": "Nowenna do św. Anieli Merici",
+"days": 9,
+"words": 251,
+"start": "01-18",
+"feast": "01-27",
+"patron": "chorzy, osoby z niepełnosprawnością, osieroceni po stracie rodziców, odwaga, siła i wytrwałość"
+},
+{
+"id": "st-anna-schaffer",
+"title": "Nowenna do św. Anny Schäffer",
+"days": 9,
+"words": 371,
+"start": "09-26",
+"feast": "10-05",
+"patron": "niepełnosprawni i obłożnie chorzy, ofiary wypadków i poparzeń, żyjący w trudnościach finansowych z powodu niepełnosprawności, osoby zajmujące się robótkami ręcznymi oraz wszyscy cierpiący na długotrwałe choroby"
+},
+{
+"id": "st-anne",
+"title": "Nowenna do św. Anny o dobrego męża",
+"days": 9,
+"words": 359,
+"start": "07-17",
+"feast": "07-26",
+"patron": "matki, babcie, kobiety niezamężne, gospodynie domowe, kobiety rodzące, kobiety zmagające się z niepłodnością, górnicy i stolarze meblowi"
+},
+{
+"id": "st-anthony",
+"title": "Nowenna do św. Antoniego",
+"days": 9,
+"words": 265,
+"start": "06-04",
+"feast": "06-13",
+"patron": "zagubione rzeczy, zagubieni ludzie, zagubione dusze, ubóstwo, chorzy, niepełnosprawni, uciśnieni, głodujący"
+},
+{
+"id": "st-anthony-mary-claret",
+"title": "Nowenna do św. Antoniego Marii Clareta",
+"days": 9,
+"words": 234,
+"start": "10-15",
+"feast": "10-24",
+"patron": "kupcy tekstylni, tkacze, roztropne oszczędzanie pieniędzy, prasa katolicka, klaretyni, czyli Misjonarze Synowie Niepokalanego Serca Maryi, diecezja Wysp Kanaryjskich, studenci klaretyńscy, wychowawcy oraz nauczyciele szkół technicznych i zawodowych"
+},
+{
+"id": "st-anthony-the-abbot",
+"title": "Nowenna do św. Antoniego Opata (św. Antoniego Pustelnika)",
+"days": 9,
+"words": 1133,
+"start": "01-08",
+"feast": "01-17",
+"patron": "mnichów i pustelników, kuszonych przez diabła, chorych, zwłaszcza cierpiących na choroby i zakażenia skóry, ochrony przed zarazami i epidemiami, zwierząt domowych i rolników, grabarzy oraz koszykarzy"
+},
+{
+"id": "st-apollonia",
+"title": "Nowenna do św. Apolonii",
+"days": 9,
+"words": 220,
+"start": "01-31",
+"feast": "02-09",
+"patron": "dentyści, pacjenci stomatologiczni oraz cierpiący na ból zębów i choroby zębów i szczęki"
+},
+{
+"id": "st-athanasius",
+"title": "Nowenna do św. Atanazego Wielkiego",
+"days": 9,
+"words": 337,
+"start": "04-23",
+"feast": "05-02",
+"patron": "teologowie i studenci nauk świętych, biskupi i duszpasterze, Aleksandria i Egipt oraz wszyscy, którzy muszą trwać przy prawdzie, gdy jest niepopularna"
+},
+{
+"id": "st-augustine",
+"title": "Nowenna do św. Augustyna",
+"days": 9,
+"words": 179,
+"start": "08-19",
+"feast": "08-28",
+"patron": "piwowarzy, drukarze, przeciw zmęczeniu oczu, teolodzy"
+},
+{
+"id": "st-barbara",
+"title": "Nowenna do św. Barbary",
+"days": 9,
+"words": 453,
+"start": "11-25",
+"feast": "12-04",
+"patron": "płatnerze, architekci, artylerzyści, strażacy, pirotechnicy, matematycy, górnicy, tunelarze, ochrona przed piorunami, inżynierowie chemicy, więźniowie, Liban"
+},
+{
+"id": "st-bartolo-longo",
+"title": "Nowenna do św. Bartola Longo",
+"days": 9,
+"words": 418,
+"start": "09-26",
+"feast": "10-05",
+"patron": "różaniec święty, nawróceni, uwikłani w okultyzm, sieroty i dzieci więźniów oraz mieszkańcy Pompejów"
+},
+{
+"id": "st-basil-the-great",
+"title": "Nowenna do św. Bazylego Wielkiego",
+"days": 9,
+"words": 478,
+"start": "12-24",
+"feast": "01-02",
+"patron": "mnisi i życie monastyczne, zarządcy szpitali i ci, którzy troszczą się o chorych i ubogich, reformatorzy Kościoła, Kapadocja i Rosja oraz wszyscy, którzy bronią wiary w Trójcę Świętą"
+},
+{
+"id": "st-beatrice-of-silva",
+"title": "Nowenna do św. Beatrycze da Silva",
+"days": 9,
+"words": 336,
+"start": "08-08",
+"feast": "08-17",
+"patron": "sióstr koncepcjonistek oraz tych, którzy cierpią z powodu zazdrości lub niesprawiedliwości"
+},
+{
+"id": "st-benedict",
+"title": "Nowenna do św. Benedykta",
+"days": 9,
+"words": 208,
+"start": "07-02",
+"feast": "07-11",
+"patron": "przeciw truciznom, przeciw przekleństwom, robotnicy rolni, grotołazi, inżynierowie budownictwa, kotlarze, umierający, róża (choroba), Europa, rolnicy, gorączka, kamienie żółciowe, Heerdt (Niemcy), heraldyka i heroldowie, Instytut Chrystusa Króla Najwyższego Kapłana, choroby zapalne, włoscy architekci, choroby nerek, mnisi, pokrzywka, Norcia (Włochy), osoby zakonne, Uniwersytet San Beda, uczniowie i studenci, służący, którzy zniszczyli rzeczy swojego pana, speleolodzy, pokusy"
+},
+{
+"id": "st-benedict-joseph-labre",
+"title": "Nowenna do św. Benedykta Józefa Labre",
+"days": 9,
+"words": 339,
+"start": "04-07",
+"feast": "04-16",
+"patron": "Mężczyźni stanu wolnego, odrzuceni, chorzy psychicznie, cierpiący na obłęd, żebracy, bezdomni, kawalerowie"
+},
+{
+"id": "st-bernadette",
+"title": "Nowenna do św. Bernadety z Lourdes",
+"days": 9,
+"words": 304,
+"start": "04-07",
+"feast": "04-16",
+"patron": "choroba, ludzie wyśmiewani za pobożność, ubóstwo, pasterze, pasterki i Lourdes (Francja)"
+},
+{
+"id": "st-bernadine-of-siena",
+"title": "Nowenna do św. Bernardyna ze Sieny",
+"days": 9,
+"words": 270,
+"start": "05-11",
+"feast": "05-20",
+"patron": "pracownicy reklamy, chorzy na klatkę piersiową, Włochy, uzależnieni od hazardu, pokój i pojednanie, specjaliści od public relations"
+},
+{
+"id": "st-bernard-of-clairvaux",
+"title": "Nowenna do św. Bernarda z Clairvaux",
+"days": 9,
+"words": 355,
+"start": "08-11",
+"feast": "08-20",
+"patron": "Cystersi, Burgundia, pszczelarze, wytwórcy świec, Gibraltar, Algeciras, Queens' College w Cambridge, templariusze"
+},
+{
+"id": "st-bertha-of-kent",
+"title": "Nowenna do św. Berty z Kentu",
+"days": 9,
+"words": 325,
+"start": "04-22",
+"feast": "05-01",
+"patron": "żony modlące się o nawrócenie mężów, królowe oraz Kościół w Anglii"
+},
+{
+"id": "st-blaise",
+"title": "Nowenna do św. Błażeja",
+"days": 9,
+"words": 404,
+"start": "01-25",
+"feast": "02-03",
+"patron": "chorzy na gardło, zwierzęta, gręplarze wełny i handel wełną"
+},
+{
+"id": "st-blandina",
+"title": "Nowenna do św. Blandyny",
+"days": 9,
+"words": 335,
+"start": "05-24",
+"feast": "06-02",
+"patron": "młode dziewczęta, służący, ofiary tortur, fałszywie oskarżeni oraz miasto Lyon"
+},
+{
+"id": "st-bona-of-pisa",
+"title": "Nowenna do św. Bony z Pizy",
+"days": 9,
+"words": 346,
+"start": "05-20",
+"feast": "05-29",
+"patron": "podróżni, pielgrzymi, przewodnicy, stewardesy oraz miasto Piza"
+},
+{
+"id": "st-bonaventure",
+"title": "Nowenna do świętego Bonawentury",
+"days": 9,
+"words": 277,
+"start": "07-06",
+"feast": "07-15",
+"patron": "Cierpiący na choroby jelit"
+},
+{
+"id": "st-boniface",
+"title": "Nowenna do św. Bonifacego",
+"days": 9,
+"words": 591,
+"start": "05-27",
+"feast": "06-05",
+"patron": "Niemiec i narodu niemieckiego, misjonarzy i głosicieli Ewangelii, piwowarów i krawców oraz odnowy wiary tam, gdzie została utracona"
+},
+{
+"id": "st-brendan",
+"title": "Nowenna do św. Brendana",
+"days": 9,
+"words": 396,
+"start": "05-07",
+"feast": "05-16",
+"patron": "Przewoźnicy, nurkowie, marynarze, żeglarze, podróżni, wieloryby, przenoszenie kajaków lądem, diecezja Clonfert, diecezja Kerry"
+},
+{
+"id": "st-bridget-of-sweden",
+"title": "Nowenna do św. Brygidy Szwedzkiej",
+"days": 9,
+"words": 1941,
+"start": "07-14",
+"feast": "07-23",
+"patron": "Europa, Szwecja, wdowy, dobra śmierć"
+},
+{
+"id": "st-bridget-of-sweden-one-year",
+"title": "Roczna nowenna do św. Brygidy Szwedzkiej",
+"days": 365,
+"words": 1941,
+"start": "07-23",
+"feast": "07-23",
+"patron": "Europa, Szwecja, wdowy, dobra śmierć"
+},
+{
+"id": "st-brigid-of-ireland",
+"title": "Nowenna do św. Brygidy Irlandzkiej",
+"days": 9,
+"words": 210,
+"start": "01-23",
+"feast": "02-01",
+"patron": "hrabstwo Kildare, niemowlęta, kowale, łodziarze, piwowarzy, bydło, hodowcy kur, dzieci, których rodzice nie są małżeństwem, dzieci ojców stosujących przemoc, dzieci urodzone w związkach naznaczonych przemocą, dojarki, pracownicy mleczarscy, Floryda, zbiegowie, małe dzieci, Irlandia, Leinster, marynarze, położne, mleczarki, zakonnice, poeci, ubodzy, hodowcy drobiu, chowający drób, drukarnie, żeglarze, uczeni, podróżni i przewoźnicy"
+},
+{
+"id": "st-bruno",
+"title": "Nowenna do św. Brunona",
+"days": 9,
+"words": 423,
+"start": "09-27",
+"feast": "10-06",
+"patron": "kartuzi i kontemplacyjni, powołani do milczenia i samotności, nauczyciele i uczeni, Niemcy i Kalabria oraz dręczeni przez złe duchy"
+},
+{
+"id": "st-cajetan",
+"title": "Nowenna do św. Kajetana o pracę",
+"days": 9,
+"words": 321,
+"start": "07-29",
+"feast": "08-07",
+"patron": "bankowcy, bezrobotni, robotnicy, hazardziści, archiwiści, poszukujący pracy, Albania, Włochy, Ħamrun (Malta), Argentyna, Brazylia, Salwador, Gwatemala i Labo (Camarines Norte, Filipiny)"
+},
+{
+"id": "st-camillus-de-lellis",
+"title": "Nowenna do św. Kamila de Lellis",
+"days": 9,
+"words": 566,
+"start": "07-05",
+"feast": "07-14",
+"patron": "chorzy, szpitale, pielęgniarki, lekarze, medycy, uzależnieni, ludzie w trudnościach finansowych i umierający"
+},
+{
+"id": "st-casilda",
+"title": "Nowenna do św. Kasyldy",
+"days": 9,
+"words": 335,
+"start": "03-31",
+"feast": "04-09",
+"patron": "kobiety pragnące dziecka, chorzy oraz nawróceni na wiarę"
+},
+{
+"id": "st-casimir",
+"title": "Nowenna do św. Kazimierza Królewicza",
+"days": 9,
+"words": 447,
+"start": "02-23",
+"feast": "03-04",
+"patron": "Polska i Litwa, młodzież oraz wszyscy, którzy starają się żyć w czystości pośród świata"
+},
+{
+"id": "st-catherine-laboure",
+"title": "Nowenna do św. Katarzyny Labouré",
+"days": 9,
+"words": 580,
+"start": "11-19",
+"feast": "11-28",
+"patron": "osoby starsze i ci, którzy się nimi opiekują, Siostry Miłosierdzia, ci, których praca jest ukryta i niezauważona, oraz wszyscy noszący Cudowny Medalik"
+},
+{
+"id": "st-catherine-of-alexandria",
+"title": "Nowenna do św. Katarzyny Aleksandryjskiej",
+"days": 9,
+"words": 435,
+"start": "11-16",
+"feast": "11-25",
+"patron": "studenci, niezamężne dziewczęta, apologeci, mechanicy, pielęgniarki, garncarze, prządki, archiwiści, koronczarki, szlifierze noży, filozofowie, bibliotekarze"
+},
+{
+"id": "st-catherine-of-bologna",
+"title": "Nowenna do św. Katarzyny z Bolonii",
+"days": 9,
+"words": 362,
+"start": "02-28",
+"feast": "03-09",
+"patron": "artyści, ci, którzy zajmują się sztukami wyzwolonymi, oraz w pokusach"
+},
+{
+"id": "st-catherine-of-genoa",
+"title": "Nowenna do św. Katarzyny Genueńskiej",
+"days": 9,
+"words": 505,
+"start": "09-06",
+"feast": "09-15",
+"patron": "Szpitale i ci, którzy pielęgnują chorych, panny młode i małżeństwa przeżywające trudności, żony zranione niewiernością, bezdzietni, wdowy i dusze w czyśćcu cierpiące"
+},
+{
+"id": "st-catherine-of-siena",
+"title": "Nowenna do św. Katarzyny Sieneńskiej",
+"days": 9,
+"words": 257,
+"start": "04-20",
+"feast": "04-29",
+"patron": "obrona przed pożarem; dolegliwości cielesne; diecezja Allentown w Pensylwanii; Europa; choroby; Włochy; poronienia; ludzie wyśmiewani za swoją pobożność; pokusy przeciw czystości; chorzy; choroba; pielęgniarki"
+},
+{
+"id": "st-catherine-of-sweden",
+"title": "Nowenna do św. Katarzyny Szwedzkiej",
+"days": 9,
+"words": 326,
+"start": "03-15",
+"feast": "03-24",
+"patron": "matki oczekujące dziecka, kobiety zagrożone poronieniem oraz zakon brygidek"
+},
+{
+"id": "st-cecilia",
+"title": "Nowenna do św. Cecylii",
+"days": 9,
+"words": 295,
+"start": "11-13",
+"feast": "11-22",
+"patron": "muzyka sakralna, organmistrzowie, lutnicy, śpiewacy, muzycy, poeci, archidiecezja Omaha, Albi, Mar del Plata (Argentyna)"
+},
+{
+"id": "st-charbel",
+"title": "Nowenna do św. Szarbela Makhlufa",
+"days": 9,
+"words": 236,
+"start": "07-15",
+"feast": "07-24",
+"patron": "oficjalnie żadna konkretna grupa, nieoficjalnie cuda i pustelnicy"
+},
+{
+"id": "st-charles-borromeo",
+"title": "Nowenna do św. Karola Boromeusza",
+"days": 9,
+"words": 397,
+"start": "10-26",
+"feast": "11-04",
+"patron": "biskupi, katecheci, katechumeni, seminarzyści, kierownicy duchowi, sady jabłoniowe oraz chorzy na wrzody, kolkę i zaburzenia jelitowe"
+},
+{
+"id": "st-charles-lwanga",
+"title": "Nowenna do św. Karola Lwangi i Towarzyszy",
+"days": 9,
+"words": 810,
+"start": "05-25",
+"feast": "06-03",
+"patron": "młodzieży afrykańskiej i Akcji Katolickiej, Ugandy i misji afrykańskich, katechetów, konwertytów oraz prześladowanych za czystość i wiarę"
+},
+{
+"id": "st-christina-the-astonishing",
+"title": "Nowenna do św. Krystyny Przedziwnej",
+"days": 9,
+"words": 282,
+"start": "07-15",
+"feast": "07-24",
+"patron": "chorzy psychicznie i cierpiący na zaburzenia psychiczne, pracownicy służby zdrowia psychicznego, terapeuci i psychiatrzy, młynarze i pracownicy młynów, cierpiący udręki psychiczne, obłęd i szaleństwo, dręczeni lub opętani przez złe duchy, miasto Sint-Truiden (Saint-Trond) w Belgii"
+},
+{
+"id": "st-christopher",
+"title": "Nowenna do św. Krzysztofa w intencji bezpiecznych podróży",
+"days": 9,
+"words": 379,
+"start": "07-16",
+"feast": "07-25",
+"patron": "podróżni, kawalerowie, transport, podróżowanie, burze, padaczka, ogrodnicy, dobra śmierć i ból zębów"
+},
+{
+"id": "st-clare-of-assisi",
+"title": "Nowenna do św. Klary z Asyżu",
+"days": 9,
+"words": 181,
+"start": "08-02",
+"feast": "08-11",
+"patron": "choroby oczu, złotnicy, pralnie, telewizja, kurierzy rowerowi, dobra pogoda, hafciarki, Santa Clara (Kalifornia), Santa Clara Pueblo (Nowy Meksyk), Obando (Bulacan, Filipiny)"
+},
+{
+"id": "st-colette",
+"title": "Nowenna do św. Kolety",
+"days": 9,
+"words": 237,
+"start": "02-25",
+"feast": "03-06",
+"patron": "Kobiety pragnące poczęcia dziecka, kobiety w stanie błogosławionym i chore dzieci"
+},
+{
+"id": "st-columba",
+"title": "Nowenna do św. Kolumby z Iony",
+"days": 9,
+"words": 633,
+"start": "05-31",
+"feast": "06-09",
+"patron": "Irlandii i Szkocji, miasta Derry, poetów, skrybów i introligatorów, szkół i uczonych oraz tych, którzy szukają wyzwolenia od nieumiarkowania"
+},
+{
+"id": "st-corona",
+"title": "Nowenna do św. Korony w czasie pandemii",
+"days": 9,
+"words": 214,
+"start": "05-05",
+"feast": "05-14",
+"patron": "zarazy, pandemie, koronawirus i gracze"
+},
+{
+"id": "st-cyril-of-jerusalem",
+"title": "Nowenna do św. Cyryla Jerozolimskiego",
+"days": 9,
+"words": 217,
+"start": "03-09",
+"feast": "03-18",
+"patron": "katecheci i katechumeni pragnący wstąpić do Kościoła"
+},
+{
+"id": "st-damien-of-molokai",
+"title": "Nowenna do św. Damiana z Molokai",
+"days": 9,
+"words": 356,
+"start": "05-01",
+"feast": "05-10",
+"patron": "chorzy na trąd, ludzie wykluczeni, chorzy na HIV/AIDS"
+},
+{
+"id": "st-denis",
+"title": "Nowenna do św. Dionizego z Paryża",
+"days": 9,
+"words": 463,
+"start": "09-30",
+"feast": "10-09",
+"patron": "Francja, Paryż, cierpiący na bóle głowy oraz ci, których dręczą niepokoje sumienia, kłótnie lub ataki złego ducha"
+},
+{
+"id": "st-dismas",
+"title": "Nowenna do św. Dyzmy",
+"days": 9,
+"words": 367,
+"start": "03-16",
+"feast": "03-25",
+"patron": "więźniowie i skazani, umierający, skruszeni złodzieje, kapelani więzienni, przedsiębiorcy pogrzebowi oraz wszyscy, którzy nawracają się w ostatniej godzinie"
+},
+{
+"id": "st-dominic",
+"title": "Nowenna do św. Dominika",
+"days": 9,
+"words": 485,
+"start": "07-30",
+"feast": "08-08",
+"patron": "astronomowie, niewinni fałszywie oskarżeni o przestępstwa oraz Dominikana"
+},
+{
+"id": "st-dominic-savio",
+"title": "Nowenna do św. Dominika Savio",
+"days": 9,
+"words": 193,
+"start": "03-01",
+"feast": "03-10",
+"patron": "chłopcy śpiewający w chórze, niesłusznie oskarżeni oraz młodociani przestępcy"
+},
+{
+"id": "st-drausinus",
+"title": "Nowenna do św. Drauzyna",
+"days": 9,
+"words": 332,
+"start": "02-24",
+"feast": "03-05",
+"patron": "ci, którzy zmagają się z nieprzyjaciółmi i sprzeciwem, oraz miasto Soissons"
+},
+{
+"id": "st-dymphna",
+"title": "Nowenna do św. Dymfny w chorobach psychicznych",
+"days": 9,
+"words": 136,
+"start": "05-06",
+"feast": "05-15",
+"patron": "cierpiący na zaburzenia nerwowe i psychiczne oraz ofiary kazirodztwa"
+},
+{
+"id": "st-edith-stein",
+"title": "Nowenna do św. Edyty Stein (Teresy Benedykty od Krzyża)",
+"days": 9,
+"words": 579,
+"start": "07-31",
+"feast": "08-09",
+"patron": "Europa, osoby, które straciły rodziców, nawróceni Żydzi, męczennicy i Światowe Dni Młodzieży"
+},
+{
+"id": "st-edmund-campion",
+"title": "Nowenna do św. Edmunda Campiona",
+"days": 9,
+"words": 276,
+"start": "11-22",
+"feast": "12-01",
+"patron": "Zjednoczone Królestwo, osoby powracające do wiary"
+},
+{
+"id": "st-edward-the-confessor",
+"title": "Nowenna do św. Edwarda Wyznawcy",
+"days": 9,
+"words": 366,
+"start": "10-04",
+"feast": "10-13",
+"patron": "królowie i władcy, trudne małżeństwa, małżonkowie żyjący w separacji oraz angielska rodzina królewska"
+},
+{
+"id": "st-elias-of-jerusalem",
+"title": "Nowenna do św. Eliasza Jerozolimskiego",
+"days": 9,
+"words": 332,
+"start": "06-25",
+"feast": "07-04",
+"patron": "Jerozolima i Kościół w Ziemi Świętej, biskupi, mnisi, wygnańcy oraz wszyscy, którzy cierpią za prawdziwą wiarę"
+},
+{
+"id": "st-eligius",
+"title": "Nowenna do św. Eligiusza",
+"days": 9,
+"words": 347,
+"start": "11-22",
+"feast": "12-01",
+"patron": "złotników, metalowców, kowali, mincerzy, rzemieślników oraz tych, którzy opiekują się końmi"
+},
+{
+"id": "st-elizabeth",
+"title": "Nowenna do św. Elżbiety",
+"days": 9,
+"words": 214,
+"start": "10-27",
+"feast": "11-05",
+"patron": "kobiety w ciąży oraz prośby o poczęcie dziecka"
+},
+{
+"id": "st-elizabeth-ann-seton",
+"title": "Nowenna do św. Elżbiety Anny Seton",
+"days": 9,
+"words": 172,
+"start": "12-26",
+"feast": "01-04",
+"patron": "trudności z teściami, obrona przed śmiercią dzieci, wdowy, śmierć rodziców oraz sprzeciw władz kościelnych"
+},
+{
+"id": "st-elizabeth-of-hungary",
+"title": "Nowenna do św. Elżbiety Węgierskiej",
+"days": 9,
+"words": 369,
+"start": "11-08",
+"feast": "11-17",
+"patron": "piekarze, żebracy, panny młode, dzieła miłosierdzia, śmierć dzieci, bezdomni, szpitale, Siostry Miłosierdzia i wdowy"
+},
+{
+"id": "st-elizabeth-of-portugal",
+"title": "Nowenna do św. Elżbiety Portugalskiej",
+"days": 9,
+"words": 322,
+"start": "06-25",
+"feast": "07-04",
+"patron": "Trzeci Zakon św. Franciszka oraz diecezja San Cristóbal de La Laguna"
+},
+{
+"id": "st-elizabeth-of-the-trinity",
+"title": "Nowenna do św. Elżbiety od Trójcy Świętej",
+"days": 9,
+"words": 208,
+"start": "10-30",
+"feast": "11-08",
+"patron": "chorzy, dolegliwości cielesne, obrona przed śmiercią rodziców oraz choroby"
+},
+{
+"id": "st-ephrem-the-syrian",
+"title": "Nowenna do św. Efrema Syryjczyka",
+"days": 9,
+"words": 388,
+"start": "05-31",
+"feast": "06-09",
+"patron": "kierowników duchowych i przywódców duchowych, poetów i autorów hymnów, diakonów, katechetów oraz tych, którzy pragną daru skruchy"
+},
+{
+"id": "st-erasmus",
+"title": "Nowenna do św. Erazma (św. Elma)",
+"days": 9,
+"words": 339,
+"start": "05-24",
+"feast": "06-02",
+"patron": "żeglarze, cierpiący na bóle żołądka i brzucha, kobiety rodzące oraz miasto Gaeta"
+},
+{
+"id": "st-etheldreda",
+"title": "Nowenna do św. Etheldredy",
+"days": 9,
+"words": 338,
+"start": "06-14",
+"feast": "06-23",
+"patron": "Ely, wdowy, cierpiący na choroby gardła i szyi oraz wszyscy, którzy pragną czystości serca"
+},
+{
+"id": "st-eugene-de-mazenod",
+"title": "Nowenna do św. Eugeniusza de Mazenod",
+"days": 9,
+"words": 591,
+"start": "05-12",
+"feast": "05-21",
+"patron": "rodzin dysfunkcyjnych i rozbitych, dzieci z rodzin rozwiedzionych i żyjących w separacji, Misjonarzy Oblatów Maryi Niepokalanej, misjonarzy wśród ubogich i opuszczonych oraz miasta Marsylii"
+},
+{
+"id": "st-eulalia",
+"title": "Nowenna do św. Eulalii (z Barcelony i Méridy)",
+"days": 9,
+"words": 348,
+"start": "02-03",
+"feast": "02-12",
+"patron": "Barcelona i Mérida, żeglarze, młode dziewczęta, czystość oraz ci, którzy cierpią za wiarę"
+},
+{
+"id": "st-euphrasia-eluvathingal",
+"title": "Nowenna do św. Eufrazji Eluvathingal",
+"days": 9,
+"words": 340,
+"start": "08-21",
+"feast": "08-30",
+"patron": "ci, którzy pragną życia modlitwy, chorzy oraz siostry zakonne"
+},
+{
+"id": "st-expeditus",
+"title": "Nowenna do św. Ekspedyta",
+"days": 9,
+"words": 312,
+"start": "04-10",
+"feast": "04-19",
+"patron": "sprawy pilne, sytuacje nagłe, procesy sądowe, szybkie rozwiązania, przeciw zwlekaniu, kupcy, nawigatorzy, marynarze, studenci, programiści i hakerzy"
+},
+{
+"id": "st-faustina",
+"title": "Nowenna do św. Faustyny",
+"days": 9,
+"words": 194,
+"start": "09-26",
+"feast": "10-05",
+"patron": "Boże Miłosierdzie"
+},
+{
+"id": "st-felicitas-of-rome",
+"title": "Nowenna do św. Felicyty Rzymskiej",
+"days": 9,
+"words": 378,
+"start": "11-14",
+"feast": "11-23",
+"patron": "matki i wdowy, rodzice, którzy stracili dziecko, oraz ci, którzy pragną mieć dzieci"
+},
+{
+"id": "st-felix-of-spoleto",
+"title": "Nowenna do św. Feliksa ze Spoleto",
+"days": 9,
+"words": 323,
+"start": "05-09",
+"feast": "05-18",
+"patron": "Spoleto, biskupi i pasterze oraz chrześcijanie cierpiący prześladowania"
+},
+{
+"id": "st-fiacre",
+"title": "Nowenna do św. Fiakra",
+"days": 9,
+"words": 340,
+"start": "08-21",
+"feast": "08-30",
+"patron": "ogrodnicy, uprawiający warzywa i zioła lecznicze, dorożkarze i taksówkarze oraz cierpiący na hemoroidy i inne dolegliwości ciała"
+},
+{
+"id": "st-frances-of-rome",
+"title": "Nowenna do św. Franciszki Rzymianki",
+"days": 9,
+"words": 372,
+"start": "02-28",
+"feast": "03-09",
+"patron": "wdowy, kierowcy, osoby w załamaniu nerwowym, chorzy psychicznie, osoby cierpiące z powodu nieśmiałości i oblaci benedyktyńscy"
+},
+{
+"id": "st-frances-xavier-cabrini",
+"title": "Nowenna do św. Franciszki Ksawery Cabrini",
+"days": 9,
+"words": 260,
+"start": "11-04",
+"feast": "11-13",
+"patron": "imigranci i administratorzy szpitali"
+},
+{
+"id": "st-francis-de-sales",
+"title": "Nowenna do św. Franciszka Salezego",
+"days": 9,
+"words": 167,
+"start": "01-15",
+"feast": "01-24",
+"patron": "prasa katolicka, Columbus (Ohio), spowiednicy, osoby głuche, wychowawcy, pisarze i dziennikarze"
+},
+{
+"id": "st-francis-of-assisi",
+"title": "Nowenna do św. Franciszka z Asyżu",
+"days": 9,
+"words": 262,
+"start": "09-25",
+"feast": "10-04",
+"patron": "zakon franciszkański, ubodzy, ekologia, zwierzęta, pasażerowie na gapę, kupcy, Aguada, Naga (Cebu), Balamban (Cebu), Dumanjug (Cebu), General Trias i Włochy"
+},
+{
+"id": "st-francis-xavier",
+"title": "Nowenna Łaski do św. Franciszka Ksawerego",
+"days": 9,
+"words": 225,
+"start": "03-03",
+"feast": "03-12",
+"patron": "misje afrykańskie, Kottar (Indie), Agartala, Ahmadabad, Alexandria (Luizjana), Apostolstwo Modlitwy, Australia, Bengaluru, Bombaj, Borneo, Kapsztad (RPA), Chiny, Dinajpur (Bangladesz), Daleki Wschód, Misjonarze Krwi Chrystusa, misje zagraniczne, Fryzynga, Goa, Fidżi, Green Bay, Indianapolis (Indiana), Japonia, Key West, Uniwersytet Sophia w Tokio, Uniwersytet św. Franciszka Ksawerego w Sucre, Joliet, Kabankalan, Kollam, Nasugbu (Batangas), Abuyog (Leyte), Alegria (Cebu), Palompon (Leyte), Hongkong, Makau, diecezja Malindi, misjonarze w Kenii, Nawarra, żeglarze, Nowa Zelandia, misje parafialne, epidemie dżumy, Rozkrzewianie Wiary, Zagrzeb (Chorwacja), Indonezja, Malakka, Malezja, Brunei, Pakistan, Singapur, Sri Lanka"
+},
+{
+"id": "st-gabriel-archangel",
+"title": "Nowenna do św. Gabriela Archanioła",
+"days": 9,
+"words": 223,
+"start": "09-20",
+"feast": "09-29",
+"patron": "posłańcy, pracownicy telekomunikacji, pracownicy poczty, radiowcy, duchowni, dyplomaci, filateliści, Portugalia, Santander, Cebu, ambasadorowie"
+},
+{
+"id": "st-gabriel-of-our-lady-of-sorrows",
+"title": "Nowenna do św. Gabriela od Matki Bożej Bolesnej",
+"days": 9,
+"words": 273,
+"start": "02-18",
+"feast": "02-27",
+"patron": "młodzież, kapłani, uczniowie i studenci, Akcja Katolicka, osieroceni przez samobójstwo bliskich i Abruzja (Włochy)"
+},
+{
+"id": "st-gemma",
+"title": "Nowenna do św. Gemmy Galgani",
+"days": 9,
+"words": 338,
+"start": "04-02",
+"feast": "04-11",
+"patron": "studenci, farmaceuci, spadochroniarze, osoby po stracie rodziców, cierpiący na urazy lub bóle pleców, cierpiący na bóle głowy i migreny, zmagający się z pokusami przeciw czystości oraz ci, którzy szukają czystości serca"
+},
+{
+"id": "st-genevieve",
+"title": "Nowenna do św. Genowefy",
+"days": 9,
+"words": 591,
+"start": "12-25",
+"feast": "01-03",
+"patron": "Paryż, chorzy na gorączkę, ofiary klęsk"
+},
+{
+"id": "st-george",
+"title": "Nowenna do św. Jerzego",
+"days": 9,
+"words": 477,
+"start": "04-14",
+"feast": "04-23",
+"patron": "robotnicy rolni, rolnicy, pracownicy polowi, żołnierze, łucznicy, płatnerze, jeźdźcy, kawaleria, rymarze, rycerstwo, misje pokojowe, choroby skóry, trędowaci i trąd, kiła, owce, pasterze, skauting i Anglia"
+},
+{
+"id": "st-gerard-majella",
+"title": "Nowenna do św. Gerarda Majelli w intencji matek oczekujących dziecka",
+"days": 9,
+"words": 226,
+"start": "10-07",
+"feast": "10-16",
+"patron": "matki oczekujące dziecka, kobiety rodzące, dzieci, dzieci nienarodzone, matki, macierzyństwo, fałszywie oskarżeni, dobra spowiedź, bracia zakonni i Muro Lucano (Włochy)"
+},
+{
+"id": "st-germaine-cousin",
+"title": "Nowenna do św. Germany Cousin",
+"days": 9,
+"words": 223,
+"start": "06-06",
+"feast": "06-15",
+"patron": "krzywdzone dzieci, osoby opuszczone i niepełnosprawne, osoby, które straciły rodziców, oraz chorzy"
+},
+{
+"id": "st-gertrude-of-nivelles",
+"title": "Nowenna do św. Gertrudy z Nivelles",
+"days": 9,
+"words": 500,
+"start": "03-08",
+"feast": "03-17",
+"patron": "podróżni, koty, niedawno zmarli, ogrodnicy, ci, którym dokuczają myszy i szczury, oraz miasto Nivelles"
+},
+{
+"id": "st-gertrude-the-great",
+"title": "Nowenna do św. Gertrudy Wielkiej za dusze w czyśćcu",
+"days": 9,
+"words": 135,
+"start": "11-07",
+"feast": "11-16",
+"patron": "Indie Zachodnie"
+},
+{
+"id": "st-gianna-beretta-molla",
+"title": "Nowenna do św. Joanny Beretty Molli",
+"days": 9,
+"words": 411,
+"start": "04-19",
+"feast": "04-28",
+"patron": "matki, lekarze i dzieci nienarodzone"
+},
+{
+"id": "st-giuseppe-moscati",
+"title": "Nowenna do św. Józefa Moscatiego",
+"days": 9,
+"words": 315,
+"start": "11-07",
+"feast": "11-16",
+"patron": "kawalerowie, lekarze, medycy, osoby odrzucone przez zakony, biochemia"
+},
+{
+"id": "st-gregory-nazianzen",
+"title": "Nowenna do św. Grzegorza z Nazjanzu",
+"days": 9,
+"words": 813,
+"start": "12-24",
+"feast": "01-02",
+"patron": "teologów i studentów teologii, poetów, kaznodziejów, tych, którzy służą Kościołowi wbrew własnym skłonnościom, oraz wszystkich, którzy bronią wiary w Trójcę Przenajświętszą"
+},
+{
+"id": "st-gregory-thaumaturgus",
+"title": "Nowenna do św. Grzegorza Cudotwórcy (Taumaturga)",
+"days": 9,
+"words": 338,
+"start": "11-08",
+"feast": "11-17",
+"patron": "sprawy beznadziejne, zapomniane i niemożliwe oraz ochrona przed powodziami i trzęsieniami ziemi"
+},
+{
+"id": "st-gregory-the-great",
+"title": "Nowenna do św. Grzegorza Wielkiego",
+"days": 9,
+"words": 228,
+"start": "08-25",
+"feast": "09-03",
+"patron": "muzycy, śpiewacy, uczniowie i nauczyciele"
+},
+{
+"id": "st-helena",
+"title": "Nowenna do św. Heleny",
+"days": 9,
+"words": 386,
+"start": "08-09",
+"feast": "08-18",
+"patron": "trudne małżeństwa, rozwiedzeni mężczyźni i kobiety, nawróceni oraz nowe odkrycia"
+},
+{
+"id": "st-henry-ii",
+"title": "Nowenna do św. Henryka II, cesarza",
+"days": 9,
+"words": 219,
+"start": "07-04",
+"feast": "07-13",
+"patron": "władcy i rządzący, bezdzietni, osoby z niepełnosprawnością, odrzuceni przez zakony, oblaci benedyktyńscy oraz miasto i archidiecezja Bamberg"
+},
+{
+"id": "st-hildegard-of-bingen",
+"title": "Nowenna do św. Hildegardy z Bingen",
+"days": 9,
+"words": 244,
+"start": "09-08",
+"feast": "09-17",
+"patron": "muzycy, pisarze i ekologia"
+},
+{
+"id": "st-homobonus",
+"title": "Nowenna do św. Homobona",
+"days": 9,
+"words": 236,
+"start": "11-04",
+"feast": "11-13",
+"patron": "ludzie biznesu, przedsiębiorczość, krawcy, szewcy, sukiennicy oraz Cremona we Włoszech"
+},
+{
+"id": "st-hubert",
+"title": "Nowenna do św. Huberta",
+"days": 9,
+"words": 465,
+"start": "10-25",
+"feast": "11-03",
+"patron": "myśliwi, matematycy, optycy i metalowcy; czczony w regionie Ardenów w Belgii, Luksemburgu i północnej Francji"
+},
+{
+"id": "st-ignatius-loyola",
+"title": "Nowenna do św. Ignacego Loyoli",
+"days": 9,
+"words": 203,
+"start": "07-22",
+"feast": "07-31",
+"patron": "Towarzystwo Jezusowe, jezuici, żołnierze, osoby myślące o samobójstwie, wychowawcy i edukacja"
+},
+{
+"id": "st-ignatius-of-antioch",
+"title": "Nowenna do św. Ignacego Antiocheńskiego",
+"days": 9,
+"words": 434,
+"start": "10-08",
+"feast": "10-17",
+"patron": "cierpiący na choroby gardła, Kościół wschodniego basenu Morza Śródziemnego i Afryki Północnej, biskupi, prześladowani oraz wszyscy, którzy pragną jedności Kościoła"
+},
+{
+"id": "st-isidore-of-seville",
+"title": "Nowenna do św. Izydora z Sewilli",
+"days": 9,
+"words": 211,
+"start": "03-26",
+"feast": "04-04",
+"patron": "uczniowie i studenci, komputery, informatycy, programiści i internet"
+},
+{
+"id": "st-isidore-the-farmer",
+"title": "Nowenna do św. Izydora Oracza",
+"days": 9,
+"words": 297,
+"start": "05-06",
+"feast": "05-15",
+"patron": "rolnicy, chłopi, robotnicy dniówkowi, rolnictwo i murarze"
+},
+{
+"id": "st-ivo-of-kermartin",
+"title": "Nowenna do św. Iwona z Kermartin",
+"days": 9,
+"words": 357,
+"start": "05-10",
+"feast": "05-19",
+"patron": "prawnicy, sędziowie i notariusze, Bretania, ubodzy, wdowy i sieroty oraz wszyscy, którzy szukają sprawiedliwości"
+},
+{
+"id": "st-james-the-greater",
+"title": "Nowenna do św. Jakuba Starszego",
+"days": 9,
+"words": 211,
+"start": "07-16",
+"feast": "07-25",
+"patron": "Hiszpania, pielgrzymi"
+},
+{
+"id": "st-jane-frances-de-chantal",
+"title": "Nowenna do św. Joanny Franciszki de Chantal",
+"days": 9,
+"words": 317,
+"start": "08-03",
+"feast": "08-12",
+"patron": "ludzie zapomniani, problemy z teściami, utrata rodziców, rodzice rozdzieleni z dziećmi i wdowy"
+},
+{
+"id": "st-januarius",
+"title": "Nowenna do św. Januarego (San Gennaro)",
+"days": 9,
+"words": 261,
+"start": "09-10",
+"feast": "09-19",
+"patron": "banki krwi, krwiodawcy, wybuchy wulkanów, Neapol"
+},
+{
+"id": "st-jerome",
+"title": "Nowenna do świętego Hieronima",
+"days": 9,
+"words": 285,
+"start": "09-21",
+"feast": "09-30",
+"patron": "Archeolodzy, archiwiści, bibliści, bibliotekarze, biblioteki, dzieci w wieku szkolnym, uczniowie i studenci, tłumacze, Morong (Rizal), Dalmacja, przeciw gniewowi"
+},
+{
+"id": "st-joan-of-arc",
+"title": "Nowenna do św. Joanny d'Arc",
+"days": 9,
+"words": 287,
+"start": "05-21",
+"feast": "05-30",
+"patron": "Francja, męczennicy, uwięzieni, personel wojskowy, ludzie wyśmiewani z powodu pobożności, więźniowie, żołnierze, kobiety, które służyły w WAVES (Women Accepted for Volunteer Emergency Service) oraz w Women's Army Corps"
+},
+{
+"id": "st-john-bosco",
+"title": "Nowenna do św. Jana Bosko",
+"days": 9,
+"words": 203,
+"start": "01-22",
+"feast": "01-31",
+"patron": "uczniowie rzemiosła, redaktorzy i wydawcy, dzieci w wieku szkolnym, iluzjoniści i młodociani przestępcy"
+},
+{
+"id": "st-john-chrysostom",
+"title": "Nowenna do św. Jana Chryzostoma",
+"days": 9,
+"words": 524,
+"start": "09-04",
+"feast": "09-13",
+"patron": "kaznodzieje, mówcy i katecheci oraz wszyscy, którzy cierpią za prawdę"
+},
+{
+"id": "st-john-climacus",
+"title": "Nowenna do św. Jana Klimaka",
+"days": 9,
+"words": 369,
+"start": "03-21",
+"feast": "03-30",
+"patron": "mnisi i pustelnicy, wszyscy, którzy starają się wzrastać w cnocie i przezwyciężać swoje grzechy, oraz ci, którzy proszą o dar łez skruchy"
+},
+{
+"id": "st-john-henry-newman",
+"title": "Nowenna do św. Johna Henry'ego Newmana",
+"days": 9,
+"words": 248,
+"start": "09-30",
+"feast": "10-09",
+"patron": "studenci, wychowawcy, chorzy na sepsę"
+},
+{
+"id": "st-john-leonardi",
+"title": "Nowenna do św. Jana Leonardiego",
+"days": 9,
+"words": 452,
+"start": "09-30",
+"feast": "10-09",
+"patron": "farmaceuci i chemicy, katecheci i nauczyciele wiary, misje zagraniczne, miasto Lukka oraz pracujący nad reformą Kościoła"
+},
+{
+"id": "st-john-neumann",
+"title": "Nowenna do św. Jana Nepomucena Neumanna",
+"days": 9,
+"words": 561,
+"start": "12-27",
+"feast": "01-05",
+"patron": "edukacja katolicka"
+},
+{
+"id": "st-john-of-damascus",
+"title": "Nowenna do św. Jana Damasceńskiego",
+"days": 9,
+"words": 543,
+"start": "11-25",
+"feast": "12-04",
+"patron": "Farmaceuci, ikonopisarze, studenci teologii"
+},
+{
+"id": "st-john-of-god",
+"title": "Nowenna do św. Jana Bożego",
+"days": 9,
+"words": 449,
+"start": "02-27",
+"feast": "03-08",
+"patron": "księgarze, drukarze, chorzy na serce, szpitale, pielęgniarki, chorzy, chorzy psychicznie, umierający i strażacy"
+},
+{
+"id": "st-john-of-the-cross",
+"title": "Nowenna do św. Jana od Krzyża",
+"days": 9,
+"words": 350,
+"start": "12-05",
+"feast": "12-14",
+"patron": "mistycy, kontemplatycy i poeci hiszpańscy"
+},
+{
+"id": "st-john-the-apostle",
+"title": "Nowenna do św. Jana Apostoła",
+"days": 9,
+"words": 217,
+"start": "12-18",
+"feast": "12-27",
+"patron": "miłość, wierność, przyjaźń, pisarze, księgarze, poparzeni, otruci, handlarze dziełami sztuki, redaktorzy, wydawcy, skrybowie, egzaminy, uczeni i teolodzy"
+},
+{
+"id": "st-john-the-baptist",
+"title": "Nowenna do św. Jana Chrzciciela",
+"days": 9,
+"words": 367,
+"start": "06-15",
+"feast": "06-24",
+"patron": "Jordania, Portoryko, Zakon Szpitalników św. Jana z Jerozolimy, Quebec, Nowa Fundlandia, Cesena, Florencja, Genua, Monza, Perth (Szkocja), Porto, San Juan, Turyn, Xewkija"
+},
+{
+"id": "st-john-vianney",
+"title": "Nowenna do św. Jana Marii Vianneya",
+"days": 9,
+"words": 224,
+"start": "07-26",
+"feast": "08-04",
+"patron": "proboszczowie, spowiednicy, Personalna Administratura Apostolska św. Jana Marii Vianneya, archidiecezja Dubuque, archidiecezja Kansas City"
+},
+{
+"id": "st-jose-luis-sanchez-del-rio",
+"title": "Nowenna do św. José Luisa Sáncheza del Río",
+"days": 9,
+"words": 174,
+"start": "02-01",
+"feast": "02-10",
+"patron": "prześladowani katolicy, dzieci i młodzież"
+},
+{
+"id": "st-josemaria-escriva",
+"title": "Nowenna do św. Josemaríi Escrivy",
+"days": 9,
+"words": 193,
+"start": "06-17",
+"feast": "06-26",
+"patron": "cukrzyca"
+},
+{
+"id": "st-joseph",
+"title": "Nowenna do św. Józefa",
+"days": 9,
+"words": 360,
+"start": "03-10",
+"feast": "03-19",
+"patron": "Kościół katolicki, Kościół powszechny, ojcowie, robotnicy, osoby zamężne, wygnańcy, chorzy i umierający, święta śmierć, szczęśliwa śmierć, imigranci, podróżni, dzieci nienarodzone"
+},
+{
+"id": "st-joseph-calasanz",
+"title": "Nowenna do św. Józefa Kalasancjusza",
+"days": 9,
+"words": 477,
+"start": "08-16",
+"feast": "08-25",
+"patron": "szkoły chrześcijańskie i katolickie, uczniowie, nauczyciele i wychowawcy oraz dzieci potrzebujące wykształcenia"
+},
+{
+"id": "st-joseph-cupertino",
+"title": "Nowenna do św. Józefa z Kupertynu przed egzaminami",
+"days": 9,
+"words": 233,
+"start": "09-09",
+"feast": "09-18",
+"patron": "lotnicy, latanie, nauka i osoby z niepełnosprawnością intelektualną"
+},
+{
+"id": "st-joseph-for-a-husband",
+"title": "Nowenna do św. Józefa o znalezienie męża",
+"days": 9,
+"words": 434,
+"start": "01-14",
+"feast": "01-23",
+"patron": "osoby szukające dobrego współmałżonka, narzeczeni, mężowie i życie małżeńskie"
+},
+{
+"id": "st-joseph-the-worker",
+"title": "Nowenna do św. Józefa Robotnika",
+"days": 9,
+"words": 503,
+"start": "04-22",
+"feast": "05-01",
+"patron": "bezrobotni, znalezienie pracy, niepełne zatrudnienie, praca"
+},
+{
+"id": "st-joseph-vaz",
+"title": "Nowenna do św. Józefa Vaza",
+"days": 9,
+"words": 361,
+"start": "01-07",
+"feast": "01-16",
+"patron": "Sri Lanka, misjonarze i chrześcijanie cierpiący prześladowania"
+},
+{
+"id": "st-josephine-bakhita",
+"title": "Nowenna do św. Józefiny Bakhity",
+"days": 9,
+"words": 214,
+"start": "01-30",
+"feast": "02-08",
+"patron": "Sudan i ocaleni z handlu ludźmi"
+},
+{
+"id": "st-juan-diego",
+"title": "Nowenna do św. Juana Diego",
+"days": 9,
+"words": 307,
+"start": "11-30",
+"feast": "12-09",
+"patron": "rdzenne ludy obu Ameryk"
+},
+{
+"id": "st-jude",
+"title": "Nowenna do św. Judy Tadeusza",
+"days": 9,
+"words": 309,
+"start": "10-19",
+"feast": "10-28",
+"patron": "sprawy beznadziejne, desperackie sytuacje, szpitale"
+},
+{
+"id": "st-juliana-falconieri",
+"title": "Nowenna do św. Julianny Falconieri",
+"days": 9,
+"words": 296,
+"start": "06-10",
+"feast": "06-19",
+"patron": "chorzy na żołądek, przewlekle chorzy, cierpiący na zaburzenia trawienia, Siostry Serwitki i osoby z zaburzeniami odżywiania"
+},
+{
+"id": "st-julie-billiart",
+"title": "Nowenna do św. Julii Billiart",
+"days": 9,
+"words": 344,
+"start": "03-30",
+"feast": "04-08",
+"patron": "chorych i niepełnosprawnych, nauczycieli i katechetów oraz Sióstr Notre Dame de Namur"
+},
+{
+"id": "st-justin-martyr",
+"title": "Nowenna do św. Justyna Męczennika",
+"days": 9,
+"words": 296,
+"start": "05-23",
+"feast": "06-01",
+"patron": "filozofowie i wykładowcy"
+},
+{
+"id": "st-kateri-tekakwitha",
+"title": "Nowenna do św. Kateri Tekakwitha",
+"days": 9,
+"words": 189,
+"start": "07-05",
+"feast": "07-14",
+"patron": "ekologia, rdzenni Amerykanie, środowisko naturalne i ludzie na wygnaniu"
+},
+{
+"id": "st-katharine-drexel",
+"title": "Nowenna do św. Katarzyny Drexel",
+"days": 9,
+"words": 234,
+"start": "02-22",
+"feast": "03-03",
+"patron": "pokój między wszystkimi rasami ludzi oraz filantropi"
+},
+{
+"id": "st-kevin",
+"title": "Nowenna do św. Kevina z Glendalough",
+"days": 9,
+"words": 318,
+"start": "05-25",
+"feast": "06-03",
+"patron": "archidiecezja dublińska i dolina Glendalough; wzywany przez szukających samotności, kontemplacji i harmonii z Bożym stworzeniem"
+},
+{
+"id": "st-kieran-of-saighir",
+"title": "Nowenna do św. Kierana z Saighir",
+"days": 9,
+"words": 342,
+"start": "02-24",
+"feast": "03-05",
+"patron": "diecezja Ossory, lud Irlandii, pustelnicy i ci, którzy szukają życia modlitwy"
+},
+{
+"id": "st-kuriakose-elias-chavara",
+"title": "Nowenna do św. Kuriakose Eliasza Chavary",
+"days": 9,
+"words": 352,
+"start": "12-25",
+"feast": "01-03",
+"patron": "rodziny chrześcijańskie, kapłani i osoby zakonne, nauczyciele i uczniowie oraz Kościół syromalabarski"
+},
+{
+"id": "st-lawrence",
+"title": "Nowenna do św. Wawrzyńca",
+"days": 9,
+"words": 319,
+"start": "08-01",
+"feast": "08-10",
+"patron": "Rzym, studenci, górnicy, garbarze, kucharze, ubodzy i strażacy"
+},
+{
+"id": "st-leonard-of-port-maurice",
+"title": "Nowenna do św. Leonarda z Porto Maurizio",
+"days": 9,
+"words": 489,
+"start": "11-17",
+"feast": "11-26",
+"patron": "misje parafialne i ci, którzy je głoszą, oraz wszyscy oddani Drodze Krzyżowej i Najświętszej Ofierze Mszy Świętej"
+},
+{
+"id": "st-leopold-mandic",
+"title": "Nowenna do św. Leopolda Mandicia",
+"days": 9,
+"words": 329,
+"start": "05-03",
+"feast": "05-12",
+"patron": "spowiedników i penitentów, chorych, zwłaszcza na raka, oraz jedności chrześcijan"
+},
+{
+"id": "st-liborius",
+"title": "Nowenna do św. Liboriusza",
+"days": 9,
+"words": 333,
+"start": "07-14",
+"feast": "07-23",
+"patron": "Paderborn oraz osób cierpiących na kamicę żółciową, kamicę nerkową, kolkę i gorączkę"
+},
+{
+"id": "st-linus",
+"title": "Nowenna do św. Linusa",
+"days": 9,
+"words": 322,
+"start": "09-14",
+"feast": "09-23",
+"patron": "papież i biskupi Kościoła oraz wszyscy, którzy starają się pozostać wierni nauczaniu Apostołów"
+},
+{
+"id": "st-lorenzo-ruiz",
+"title": "Nowenna do św. Wawrzyńca Ruiza",
+"days": 9,
+"words": 267,
+"start": "09-19",
+"feast": "09-28",
+"patron": "Filipiny i naród filipiński, filipińska młodzież, pracujący za granicą i rozłączeni z rodzinami, ministranci oraz fałszywie oskarżeni"
+},
+{
+"id": "st-louis-de-montfort",
+"title": "Nowenna do św. Ludwika Marii Grignion de Montfort",
+"days": 9,
+"words": 624,
+"start": "04-19",
+"feast": "04-28",
+"patron": "Matka Boża i różne szkoły dla młodzieży"
+},
+{
+"id": "st-louis-king-of-france",
+"title": "Nowenna do św. Ludwika",
+"days": 9,
+"words": 733,
+"start": "08-16",
+"feast": "08-25",
+"patron": "Francja, Trzeci Zakon św. Franciszka, fryzjerzy, gorzelnicy i żołnierze"
+},
+{
+"id": "st-louise-de-marillac",
+"title": "Nowenna do św. Ludwiki de Marillac",
+"days": 9,
+"words": 221,
+"start": "04-30",
+"feast": "05-09",
+"patron": "chrześcijańscy pracownicy socjalni oraz wszyscy, którzy służą ubogim, chorym i zapomnianym"
+},
+{
+"id": "st-lucy",
+"title": "Nowenna do św. Łucji",
+"days": 9,
+"words": 331,
+"start": "12-04",
+"feast": "12-13",
+"patron": "problemy z oczami, niewidomi, męczennicy, Perugia we Włoszech, Mtarfa na Malcie, epidemie, sprzedawcy, Syrakuzy we Włoszech, infekcje gardła, pisarze, Sasmuan w prowincji Pampanga na Filipinach"
+},
+{
+"id": "st-luke",
+"title": "Nowenna do św. Łukasza Ewangelisty",
+"days": 9,
+"words": 205,
+"start": "10-09",
+"feast": "10-18",
+"patron": "artyści, kawalerowie, lekarze, chirurdzy, rolnicy i retorzy"
+},
+{
+"id": "st-lydwine",
+"title": "Nowenna do św. Lidwiny z Schiedam",
+"days": 9,
+"words": 249,
+"start": "04-05",
+"feast": "04-14",
+"patron": "chorzy, cierpiący na przewlekły ból, przewlekle chorzy, łyżwiarze oraz miasto Schiedam"
+},
+{
+"id": "st-magnus-of-fussen",
+"title": "Nowenna do św. Magnusa z Füssen",
+"days": 9,
+"words": 335,
+"start": "08-28",
+"feast": "09-06",
+"patron": "Allgäu, Füssen i Kempten, plonów i bydła, w ochronie przed robactwem, szkodnikami i wężami oraz osób cierpiących na choroby oczu"
+},
+{
+"id": "st-margaret-clitherow",
+"title": "Nowenna do św. Małgorzaty Clitherow",
+"days": 9,
+"words": 438,
+"start": "03-17",
+"feast": "03-26",
+"patron": "konwertyci, żony i matki, osoby poślubione niewierzącym, kobiety prowadzące interesy oraz wszyscy, którzy w czasach prześladowań ukrywają i wspierają kapłanów"
+},
+{
+"id": "st-margaret-mary",
+"title": "Nowenna do św. Małgorzaty Marii Alacoque",
+"days": 9,
+"words": 415,
+"start": "10-07",
+"feast": "10-16",
+"patron": "chorzy na polio, czciciele Najświętszego Serca, cierpiący na zaburzenia odżywiania, osoby przesadnie dbające o czystość, cierpiący na zaburzenia obsesyjno-kompulsywne oraz osoby po stracie rodziców"
+},
+{
+"id": "st-margaret-of-antioch",
+"title": "Nowenna do św. Małgorzaty Antiocheńskiej",
+"days": 9,
+"words": 320,
+"start": "07-11",
+"feast": "07-20",
+"patron": "matki oczekujące dziecka, kobiety rodzące, pielęgniarki i umierający"
+},
+{
+"id": "st-margaret-of-castello",
+"title": "Nowenna do św. Małgorzaty z Castello",
+"days": 9,
+"words": 269,
+"start": "04-04",
+"feast": "04-13",
+"patron": "osoby z niepełnosprawnością, niewidomi i ruch obrony życia"
+},
+{
+"id": "st-margaret-of-cortona",
+"title": "Nowenna do św. Małgorzaty z Kortony",
+"days": 9,
+"words": 216,
+"start": "02-13",
+"feast": "02-22",
+"patron": "fałszywie oskarżeni, włóczędzy, bezdomni, obłąkani, sieroty, chorzy psychicznie, położne, pokutnicy, samotne matki, nawrócone prostytutki, pasierbowie i tułacze"
+},
+{
+"id": "st-margaret-of-scotland",
+"title": "Nowenna do św. Małgorzaty Szkockiej",
+"days": 9,
+"words": 223,
+"start": "11-07",
+"feast": "11-16",
+"patron": "Szkocja, matki, rodziny wielodzietne, nauka i ubodzy"
+},
+{
+"id": "st-marguerite-dyouville",
+"title": "Nowenna do św. Małgorzaty d'Youville",
+"days": 9,
+"words": 344,
+"start": "10-07",
+"feast": "10-16",
+"patron": "trudne małżeństwa, wdowy, rodzice, którzy stracili dzieci, ubodzy i bezdomni oraz ci, którzy zmagają się z trudnościami finansowymi"
+},
+{
+"id": "st-maria-goretti",
+"title": "Nowenna do św. Marii Goretti",
+"days": 9,
+"words": 614,
+"start": "06-27",
+"feast": "07-06",
+"patron": "czystość, ofiary gwałtu, dziewczęta, młodzież, nastolatki, ubóstwo, czystość serca i przebaczenie"
+},
+{
+"id": "st-mariam-thresia",
+"title": "Nowenna do św. Mariam Thresii",
+"days": 9,
+"words": 345,
+"start": "05-30",
+"feast": "06-08",
+"patron": "rodziny, chorzy i umierający oraz wszyscy, którzy troszczą się o ubogich"
+},
+{
+"id": "st-marianne-cope",
+"title": "Nowenna do św. Marianny Cope",
+"days": 9,
+"words": 188,
+"start": "01-14",
+"feast": "01-23",
+"patron": "trędowaci, wykluczeni, chorzy na HIV/AIDS oraz Hawaje"
+},
+{
+"id": "st-mark-the-evangelist",
+"title": "Nowenna do św. Marka Ewangelisty",
+"days": 9,
+"words": 369,
+"start": "04-16",
+"feast": "04-25",
+"patron": "ewangeliści i kaznodzieje, notariusze i pisarze, rozeznający swoje powołanie, miasto Wenecja oraz Egipt i Aleksandria"
+},
+{
+"id": "st-mark-xi-tianxiang",
+"title": "Nowenna do św. Marka Ji Tianxianga",
+"days": 9,
+"words": 454,
+"start": "06-28",
+"feast": "07-07",
+"patron": "przezwyciężenie uzależnienia od narkotyków, uzależnienia od alkoholu lub nałogowego grzechu"
+},
+{
+"id": "st-martha-of-bethany",
+"title": "Nowenna do świętej Marty z Betanii",
+"days": 9,
+"words": 233,
+"start": "07-20",
+"feast": "07-29",
+"patron": "Służba, pracownicy domowi, kucharze, pracownicy hoteli, gospodynie domowe i praczki; patronka Tarascon we Francji"
+},
+{
+"id": "st-martin-de-porres",
+"title": "Nowenna do św. Marcina de Porres",
+"days": 9,
+"words": 360,
+"start": "10-25",
+"feast": "11-03",
+"patron": "ludzie mieszanego pochodzenia, karczmarze, fryzjerzy, pracownicy służby zdrowia publicznego oraz ci, którzy walczą z rasizmem"
+},
+{
+"id": "st-martin-of-tours",
+"title": "Nowenna do św. Marcina z Tours",
+"days": 9,
+"words": 374,
+"start": "11-02",
+"feast": "11-11",
+"patron": "przeciw ubóstwu, przeciw alkoholizmowi, Baħrija (Malta), żebracy, Beli Manastir, archidiecezja bratysławska, Buenos Aires, Burgenland, kawaleria, Dieburg, Edingen, jeźdźcy, Erfurt, Foiano della Chiana, Francja, gęsi, konie, hotelarze, karczmarze, Kortrijk, diecezja moguncka, Montemagno, Olpe, Ourense, Pietrasanta, Papieska Gwardia Szwajcarska, kwatermistrzowie, trzeźwiejący alkoholicy, jeźdźcy konni, Taal (Batangas), Turenia, Bocaue (Bulacan), diecezja Rottenburg-Stuttgart, żołnierze, krawcy, Utrecht, winiarze, Virje, plantatorzy winorośli, producenci wina, Wissmannsdorf i Villadoz, Torre di Mosto"
+},
+{
+"id": "st-mary-mackillop",
+"title": "Nowenna do św. Marii MacKillop (Marii od Krzyża)",
+"days": 9,
+"words": 252,
+"start": "07-30",
+"feast": "08-08",
+"patron": "Australia, archidiecezja Brisbane, Rycerze Krzyża Południa"
+},
+{
+"id": "st-mary-magdalene",
+"title": "Nowenna do św. Marii Magdaleny",
+"days": 9,
+"words": 268,
+"start": "07-13",
+"feast": "07-22",
+"patron": "życie kontemplacyjne, nawróceni, rękawicznicy, fryzjerzy, skruszeni grzesznicy, ludzie wyśmiewani za pobożność, perfumiarze, farmaceuci, pokusy cielesne, garbarze i kobiety"
+},
+{
+"id": "st-mary-magdalene-de-pazzi",
+"title": "Nowenna do św. Marii Magdaleny de Pazzi",
+"days": 9,
+"words": 455,
+"start": "05-16",
+"feast": "05-25",
+"patron": "chorzy, przezwyciężanie pokus i wzrost w modlitwie myślnej"
+},
+{
+"id": "st-mary-mazzarello",
+"title": "Nowenna do św. Marii Mazzarello",
+"days": 9,
+"words": 332,
+"start": "05-04",
+"feast": "05-13",
+"patron": "dziewcząt i młodych kobiet, wychowawców oraz sióstr salezjanek"
+},
+{
+"id": "st-mary-of-bethany",
+"title": "Nowenna do św. Marii z Betanii",
+"days": 9,
+"words": 331,
+"start": "07-20",
+"feast": "07-29",
+"patron": "osoby życia kontemplacyjnego, ludzie modlitwy i osoby w żałobie"
+},
+{
+"id": "st-mary-of-egypt",
+"title": "Nowenna do św. Marii Egipcjanki",
+"days": 9,
+"words": 255,
+"start": "03-23",
+"feast": "04-01",
+"patron": "czystość, wyzwolenie z namiętności cielesnych, uwolnienie od złych duchów, gorączka, choroby skóry, pokusy ciała i grzechy seksualne"
+},
+{
+"id": "st-matthew",
+"title": "Nowenna do św. Mateusza Apostoła",
+"days": 9,
+"words": 244,
+"start": "09-12",
+"feast": "09-21",
+"patron": "księgowi, Salerno (Włochy), bankowcy, Osorno (Chile), poborcy podatkowi, perfumiarze, urzędnicy"
+},
+{
+"id": "st-matthias-apostle",
+"title": "Nowenna do św. Macieja Apostoła",
+"days": 9,
+"words": 238,
+"start": "05-05",
+"feast": "05-14",
+"patron": "Alkoholicy, cieśle, krawcy, diecezja Great Falls-Billings w Montanie, Trewir, chorzy na ospę, nadzieja, wytrwałość"
+},
+{
+"id": "st-maurus",
+"title": "Nowenna i litania do św. Maura",
+"days": 9,
+"words": 782,
+"start": "01-06",
+"feast": "01-15",
+"patron": "chorzy, zwłaszcza cierpiący na przeziębienia, podagrę i chrypkę, kotlarze i szewcy oraz wszyscy, którzy szukają łaski posłuszeństwa"
+},
+{
+"id": "st-maximilian-kolbe",
+"title": "Nowenna do św. Maksymiliana Kolbego",
+"days": 9,
+"words": 247,
+"start": "08-05",
+"feast": "08-14",
+"patron": "ruch pro-life, więźniowie polityczni, radioamatorzy, uzależnieni od narkotyków i rodziny"
+},
+{
+"id": "st-medard",
+"title": "Nowenna do św. Medarda",
+"days": 9,
+"words": 320,
+"start": "05-30",
+"feast": "06-08",
+"patron": "dobra pogoda, rolnicy, winogrodnicy oraz cierpiący na ból zębów"
+},
+{
+"id": "st-michael-the-archangel",
+"title": "Nowenna do św. Michała Archanioła",
+"days": 9,
+"words": 253,
+"start": "09-20",
+"feast": "09-29",
+"patron": "sprzedawcy, policjanci, żołnierze, lekarze, marynarze, spadochroniarze, chorzy"
+},
+{
+"id": "st-michaels-lent",
+"title": "Post św. Michała Archanioła (15 sierpnia",
+"days": 46,
+"words": 798,
+"start": "08-15",
+"feast": "09-30",
+"patron": "zbliżenie się do Boga, do Matki Bożej i do św. Michała"
+},
+{
+"id": "st-monica",
+"title": "Nowenna do św. Moniki",
+"days": 9,
+"words": 188,
+"start": "08-18",
+"feast": "08-27",
+"patron": "żony i ofiary przemocy"
+},
+{
+"id": "st-mother-theodore-guerin",
+"title": "Nowenna do św. Matki Teodory Guérin",
+"days": 9,
+"words": 455,
+"start": "09-24",
+"feast": "10-03",
+"patron": "nauczyciele i uczniowie, katolickie szkoły i uczelnie, imigranci i pionierzy, ludzie słabego zdrowia oraz wszyscy niesprawiedliwie traktowani przez tych, którzy nad nimi sprawują władzę"
+},
+{
+"id": "st-nicholas",
+"title": "Nowenna do św. Mikołaja z Miry",
+"days": 9,
+"words": 202,
+"start": "11-27",
+"feast": "12-06",
+"patron": "piekarze, dzieci, bednarze, marynarze, rybacy, kupcy, nadawcy radiowi i telewizyjni, fałszywie oskarżeni, skruszeni złodzieje, piwowarzy, farmaceuci, łucznicy, lombardziści, Rosja, Grecja, Moskwa i Amsterdam"
+},
+{
+"id": "st-nicholas-of-tolentino",
+"title": "Nowenna do św. Mikołaja z Tolentino za dusze czyśćcowe",
+"days": 9,
+"words": 358,
+"start": "09-01",
+"feast": "09-10",
+"patron": "dusz czyśćcowych, chorych oraz matek i niemowląt"
+},
+{
+"id": "st-nonnus-of-edessa",
+"title": "Nowenna do św. Nonnusa z Edessy",
+"days": 9,
+"words": 354,
+"start": "11-23",
+"feast": "12-02",
+"patron": "nawrócenia grzeszników, pokutników oraz kaznodziejów i pasterzy dusz"
+},
+{
+"id": "st-norbert",
+"title": "Nowenna do św. Norberta z Xanten",
+"days": 9,
+"words": 363,
+"start": "05-28",
+"feast": "06-06",
+"patron": "Królestwo Czech (dziś Republika Czeska), wzywany przy porodzie o szczęśliwe rozwiązanie, Magdeburg"
+},
+{
+"id": "st-nunzio-sulprizio",
+"title": "Nowenna do św. Nunzia Sulprizia",
+"days": 9,
+"words": 343,
+"start": "04-26",
+"feast": "05-05",
+"patron": "robotnicy, kowale, osoby niepełnosprawne, chorzy, młodzież oraz dzieci, które doznają krzywdy"
+},
+{
+"id": "st-odilia",
+"title": "Nowenna do św. Odylii",
+"days": 9,
+"words": 242,
+"start": "07-09",
+"feast": "07-18",
+"patron": "dobry wzrok"
+},
+{
+"id": "st-oliver-plunkett",
+"title": "Nowenna do św. Olivera Plunketta",
+"days": 9,
+"words": 296,
+"start": "06-22",
+"feast": "07-01",
+"patron": "pokój i pojednanie w Irlandii, Kościół katolicki w Irlandii oraz prześladowani za wiarę"
+},
+{
+"id": "st-paschal-baylon",
+"title": "Nowenna do św. Paschalisa Baylona",
+"days": 9,
+"words": 368,
+"start": "05-08",
+"feast": "05-17",
+"patron": "kongresów i bractw eucharystycznych, adoracji Najświętszego Sakramentu, pasterzy i pastuchów, kucharzy oraz ubogich pracujących własnymi rękami"
+},
+{
+"id": "st-patrick",
+"title": "Nowenna do św. Patryka",
+"days": 9,
+"words": 115,
+"start": "03-08",
+"feast": "03-17",
+"patron": "Irlandia, Nigeria, Montserrat, archidiecezja nowojorska, archidiecezja Newark, archidiecezja Los Angeles, Boston, Rolla (Missouri), Loíza (Portoryko), Murcja (Hiszpania), klan Giolla Phádraig, inżynierowie, asystenci prawni, archidiecezja Melbourne, wzywany przeciw wężom i grzechom"
+},
+{
+"id": "st-paul",
+"title": "Nowenna do św. Pawła Apostoła",
+"days": 9,
+"words": 319,
+"start": "01-16",
+"feast": "01-25",
+"patron": "misjonarze i ewangelizatorzy, pisarze, dziennikarze i prasa katolicka, teologowie, konwertyci oraz Malta"
+},
+{
+"id": "st-paul-of-the-cross",
+"title": "Nowenna do św. Pawła od Krzyża",
+"days": 9,
+"words": 215,
+"start": "10-11",
+"feast": "10-20",
+"patron": "Głębsze nabożeństwo do Męki Chrystusa"
+},
+{
+"id": "st-paula-of-rome",
+"title": "Nowenna do św. Pauli Rzymianki",
+"days": 9,
+"words": 446,
+"start": "01-17",
+"feast": "01-26",
+"patron": "wdów, tych, którzy opłakują utratę małżonka lub dziecka, matek, mnichów i mniszek hieronimitów oraz badaczy Pisma Świętego"
+},
+{
+"id": "st-pedro-calungsod",
+"title": "Nowenna do św. Piotra Calungsoda",
+"days": 9,
+"words": 348,
+"start": "03-24",
+"feast": "04-02",
+"patron": "młodzież filipińska, katechumeni, ministranci, Filipiny, Filipińczycy pracujący za granicą, Guam, mieszkańcy Cebu, Wisajowie, archidiecezja Cebu, Pury, San Antonio, prowincja Quezon"
+},
+{
+"id": "st-pelagia",
+"title": "Nowenna do św. Pelagii Pokutnicy",
+"days": 9,
+"words": 347,
+"start": "09-29",
+"feast": "10-08",
+"patron": "pokutników, aktorów i aktorek oraz tych, którzy szukają nawrócenia"
+},
+{
+"id": "st-peregrine",
+"title": "Nowenna do św. Peregryna",
+"days": 9,
+"words": 254,
+"start": "04-22",
+"feast": "05-01",
+"patron": "chorzy na raka, chorzy na AIDS, chorzy, nieuleczalne choroby"
+},
+{
+"id": "st-peter",
+"title": "Nowenna do św. Piotra Apostoła",
+"days": 9,
+"words": 673,
+"start": "06-20",
+"feast": "06-29",
+"patron": "rybacy, wytwórcy sieci, budowniczowie statków, szewcy, miasto Rzym i papiestwo"
+},
+{
+"id": "st-peter-and-paul",
+"title": "Nowenna do św. Piotra i Pawła",
+"days": 9,
+"words": 344,
+"start": "06-20",
+"feast": "06-29",
+"patron": "Grecja, ewangelizacja, Kościół"
+},
+{
+"id": "st-peter-chanel",
+"title": "Nowenna do św. Piotra Chanel",
+"days": 9,
+"words": 272,
+"start": "04-19",
+"feast": "04-28",
+"patron": "Oceania, odwaga do ewangelizacji"
+},
+{
+"id": "st-peter-claver",
+"title": "Nowenna do św. Piotra Klawera",
+"days": 9,
+"words": 287,
+"start": "08-31",
+"feast": "09-09",
+"patron": "zniewoleni i ofiary handlu ludźmi, misje w Afryce, Kolumbia"
+},
+{
+"id": "st-peter-damian",
+"title": "Nowenna do świętego Piotra Damianiego",
+"days": 9,
+"words": 446,
+"start": "02-12",
+"feast": "02-21",
+"patron": "Odnowa Kościoła, walka z występkami duchownych i wzrost w osobistej modlitwie"
+},
+{
+"id": "st-peter-julian-eymard",
+"title": "Nowenna do św. Piotra Juliana Eymarda",
+"days": 9,
+"words": 428,
+"start": "07-24",
+"feast": "08-02",
+"patron": "nabożeństwo do Chrystusa w Najświętszym Sakramencie"
+},
+{
+"id": "st-philip-neri",
+"title": "Nowenna do św. Filipa Nereusza",
+"days": 9,
+"words": 234,
+"start": "05-17",
+"feast": "05-26",
+"patron": "Rzym, amerykańskie siły specjalne, humor i radość, Filipiny, komicy, artyści i pisarze"
+},
+{
+"id": "st-philomena",
+"title": "Nowenna do św. Filomeny",
+"days": 9,
+"words": 215,
+"start": "08-02",
+"feast": "08-11",
+"patron": "niemowlęta i młodzież"
+},
+{
+"id": "st-polycarp",
+"title": "Nowenna do św. Polikarpa ze Smyrny",
+"days": 9,
+"words": 331,
+"start": "02-14",
+"feast": "02-23",
+"patron": "cierpiący na bóle uszu i czerwonkę, miasto Smyrna (Izmir) oraz wszyscy, którzy pod presją muszą trwać mocno w wierze"
+},
+{
+"id": "st-priscilla",
+"title": "Nowenna do św. Pryscylli",
+"days": 9,
+"words": 348,
+"start": "01-07",
+"feast": "01-16",
+"patron": "miłość i małżeństwo"
+},
+{
+"id": "st-rafqa",
+"title": "Nowenna do św. Rafki (Rebeki)",
+"days": 9,
+"words": 496,
+"start": "03-14",
+"feast": "03-23",
+"patron": "chorzy, ci, którzy stracili rodziców, oraz cierpiący na przewlekły ból lub dolegliwości cielesne"
+},
+{
+"id": "st-raphael",
+"title": "Nowenna do św. Rafała Archanioła o uzdrowienie i znalezienie współmałżonka",
+"days": 9,
+"words": 153,
+"start": "09-20",
+"feast": "09-29",
+"patron": "podróżni, młodzież, znalezienie współmałżonka, zdrowie psychiczne, uzdrowienie, pasterze, farmaceuci, aptekarze, pielęgniarki, lekarze, choroby oczu, chorzy, przeciw koszmarom sennym, niewidomi i dolegliwości ciała"
+},
+{
+"id": "st-raphael-for-singles",
+"title": "Nowenna do św. Rafała dla samotnych o dobrego współmałżonka",
+"days": 9,
+"words": 472,
+"start": "09-20",
+"feast": "09-29",
+"patron": "osoby samotne szukające współmałżonka, narzeczeni i pary w okresie narzeczeństwa, szczęśliwe spotkania, podróżni, chorzy"
+},
+{
+"id": "st-raymond-nonnatus",
+"title": "Nowenna do świętego Rajmunda Nonnata",
+"days": 9,
+"words": 273,
+"start": "08-22",
+"feast": "08-31",
+"patron": "Noworodki, położne, położnicy, kobiety w ciąży, rodzące kobiety, fałszywie oskarżeni, tajemnice i chorzy na gorączkę"
+},
+{
+"id": "st-raymond-of-penafort",
+"title": "Nowenna do św. Rajmunda z Penyafort",
+"days": 9,
+"words": 454,
+"start": "12-29",
+"feast": "01-07",
+"patron": "prawników i kanonistów, spowiedników i wszystkich, którzy słuchają spowiedzi, oraz jeńców oczekujących na wykup"
+},
+{
+"id": "st-richard-of-chichester",
+"title": "Nowenna do św. Ryszarda z Chichester",
+"days": 9,
+"words": 392,
+"start": "03-25",
+"feast": "04-03",
+"patron": "woźniców, diecezji Chichester oraz hrabstwa Sussex w Anglii"
+},
+{
+"id": "st-rita",
+"title": "Nowenna do św. Rity",
+"days": 9,
+"words": 291,
+"start": "05-13",
+"feast": "05-22",
+"patron": "sprawy beznadziejne, choroba, rany, problemy małżeńskie, przemoc i matki"
+},
+{
+"id": "st-robert-bellarmine",
+"title": "Nowenna do św. Roberta Bellarmina",
+"days": 9,
+"words": 286,
+"start": "09-08",
+"feast": "09-17",
+"patron": "kanoniści, prawnicy kościelni, katecheci, katechumeni oraz archidiecezja Cincinnati"
+},
+{
+"id": "st-rocco",
+"title": "Nowenna do św. Rocha w czasie zarazy",
+"days": 9,
+"words": 106,
+"start": "08-07",
+"feast": "08-16",
+"patron": "epidemie, zarazy, choroby skóry, psy, inwalidzi, fałszywie oskarżeni, kawalerowie, Sarmato, Altare i Girifalco (Włochy), cholera, dolegliwości kolan, Stambuł (Konstantynopol), chirurdzy, pielgrzymi, aptekarze i diecezja Kalookan"
+},
+{
+"id": "st-rosalia",
+"title": "Nowenna do św. Rozalii",
+"days": 9,
+"words": 317,
+"start": "08-26",
+"feast": "09-04",
+"patron": "Palermo, pustelników oraz ochrony przed zarazą i epidemiami"
+},
+{
+"id": "st-rose-of-lima",
+"title": "Nowenna do św. Róży z Limy",
+"days": 9,
+"words": 256,
+"start": "08-14",
+"feast": "08-23",
+"patron": "czystość, przeciw próżności, hafciarki, koronczarki, ogrodnicy i kwiaciarze, Ameryka Łacińska, ludzie wyśmiewani lub niezrozumiani z powodu pobożności, rozwiązywanie sporów rodzinnych, ludy rdzenne obu Ameryk, Peru, Filipiny, Indie, Santa Rosa w Kalifornii, Trynidad i Tobago oraz Lima"
+},
+{
+"id": "st-rose-philippine-duchesne",
+"title": "Nowenna do św. Róży Filipiny Duchesne",
+"days": 9,
+"words": 251,
+"start": "11-09",
+"feast": "11-18",
+"patron": "wytrwałość pośród przeciwności i diecezja Springfield-Cape Girardeau"
+},
+{
+"id": "st-scholastica",
+"title": "Nowenna do św. Scholastyki",
+"days": 9,
+"words": 304,
+"start": "02-01",
+"feast": "02-10",
+"patron": "żeńskie wspólnoty benedyktyńskie, szkoły, egzaminy, książki, czytanie, dzieci cierpiące na drgawki, mniszki, wzywana w obronie przed burzami i ulewami"
+},
+{
+"id": "st-sebastian",
+"title": "Nowenna do św. Sebastiana",
+"days": 9,
+"words": 177,
+"start": "01-11",
+"feast": "01-20",
+"patron": "żołnierze, sportowcy, trudne próby oraz ci, którzy pragną świętej śmierci"
+},
+{
+"id": "st-senan",
+"title": "Nowenna do św. Senana",
+"days": 9,
+"words": 337,
+"start": "02-27",
+"feast": "03-08",
+"patron": "hrabstwo Clare, żeglarze i rybacy oraz wszyscy podróżujący po wodzie"
+},
+{
+"id": "st-silvan",
+"title": "Nowenna do św. Sylwana",
+"days": 9,
+"words": 328,
+"start": "07-21",
+"feast": "07-30",
+"patron": "wierni Dubrownika i chrześcijanie cierpiący za wiarę"
+},
+{
+"id": "st-simeon-of-jerusalem",
+"title": "Nowenna do św. Symeona Jerozolimskiego",
+"days": 9,
+"words": 297,
+"start": "02-09",
+"feast": "02-18",
+"patron": "Kościoła w Jerozolimie i w Ziemi Świętej, biskupów, ludzi starszych oraz chrześcijan cierpiących prześladowania"
+},
+{
+"id": "st-simon-the-zealot",
+"title": "Nowenna do św. Szymona Gorliwego",
+"days": 9,
+"words": 352,
+"start": "10-19",
+"feast": "10-28",
+"patron": "garbarzy, tracharzy, drwali oraz tych, którzy pragną gorliwości dla Boga"
+},
+{
+"id": "st-sophia-of-rome",
+"title": "Nowenna do św. Zofii Rzymskiej",
+"days": 9,
+"words": 372,
+"start": "09-21",
+"feast": "09-30",
+"patron": "przeciw późnym przymrozkom; za rodziny, prześladowanych i opłakujących utratę dzieci"
+},
+{
+"id": "st-stephen",
+"title": "Nowenna do św. Szczepana",
+"days": 9,
+"words": 256,
+"start": "12-17",
+"feast": "12-26",
+"patron": "diakoni, ministranci, murarze, trumniarze i kamieniarze"
+},
+{
+"id": "st-tarcisius",
+"title": "Nowenna do św. Tarsycjusza",
+"days": 9,
+"words": 332,
+"start": "08-06",
+"feast": "08-15",
+"patron": "ministranci, dzieci pierwszokomunijne i młodzież"
+},
+{
+"id": "st-teresa-of-avila",
+"title": "Nowenna do św. Teresy z Ávili",
+"days": 9,
+"words": 259,
+"start": "10-06",
+"feast": "10-15",
+"patron": "Hiszpania, chorzy, osoby zakonne, szachy, ludzie wyśmiewani za pobożność, koronczarki, Požega (Chorwacja), Talisay City (Cebu, Filipiny), Malalag (Davao del Sur, Filipiny)"
+},
+{
+"id": "st-teresa-of-calcutta",
+"title": "Nowenna do św. Matki Teresy z Kalkuty",
+"days": 9,
+"words": 266,
+"start": "08-26",
+"feast": "09-04",
+"patron": "Światowe Dni Młodzieży, Misjonarki Miłości i archidiecezja kalkucka"
+},
+{
+"id": "st-teresa-of-the-andes",
+"title": "Nowenna do św. Teresy z Andów",
+"days": 9,
+"words": 215,
+"start": "07-04",
+"feast": "07-13",
+"patron": "młodzież"
+},
+{
+"id": "st-therese-of-lisieux",
+"title": "Nowenna do św. Teresy od Dzieciątka Jezus",
+"days": 9,
+"words": 205,
+"start": "09-22",
+"feast": "10-01",
+"patron": "misjonarze, Francja, Rosja, osoby żyjące z HIV/AIDS, kwiaciarze i ogrodnicy, sieroty, bezdomni, gruźlica"
+},
+{
+"id": "st-thomas-aquinas",
+"title": "Nowenna do św. Tomasza z Akwinu",
+"days": 9,
+"words": 293,
+"start": "01-19",
+"feast": "01-28",
+"patron": "studenci, uniwersytety, przeciw burzom i piorunom, apologeci, filozofowie, uczeni, księgarze i wydawcy"
+},
+{
+"id": "st-thomas-becket",
+"title": "Nowenna do św. Tomasza Becketa",
+"days": 9,
+"words": 255,
+"start": "12-20",
+"feast": "12-29",
+"patron": "Exeter College w Oksfordzie, Portsmouth, opactwo Arbroath, duchowieństwo diecezjalne, City of London i katedra w Canterbury"
+},
+{
+"id": "st-thomas-more",
+"title": "Nowenna do św. Tomasza More'a",
+"days": 9,
+"words": 378,
+"start": "06-13",
+"feast": "06-22",
+"patron": "dzieci adoptowane, prawnicy, urzędnicy państwowi, politycy i trudne małżeństwa"
+},
+{
+"id": "st-thomas-the-apostle",
+"title": "Nowenna do św. Tomasza Apostoła",
+"days": 9,
+"words": 464,
+"start": "06-24",
+"feast": "07-03",
+"patron": "Indii, architektów i budowniczych oraz wszystkich, którzy zmagają się z wątpliwościami"
+},
+{
+"id": "st-thorlak-of-iceland",
+"title": "Nowenna do św. Thorlaka z Islandii",
+"days": 9,
+"words": 446,
+"start": "12-14",
+"feast": "12-23",
+"patron": "Islandia, rodziny i święte małżeństwo, pasterze i spowiednicy"
+},
+{
+"id": "st-timothy",
+"title": "Nowenna do św. Tymoteusza",
+"days": 9,
+"words": 616,
+"start": "01-17",
+"feast": "01-26",
+"patron": "biskupi, kapłani, wszyscy, którzy trudzą się w służbie Kościoła, oraz cierpiący na dolegliwości żołądka"
+},
+{
+"id": "st-ulrich-of-augsburg",
+"title": "Nowenna do św. Ulryka z Augsburga",
+"days": 9,
+"words": 326,
+"start": "06-25",
+"feast": "07-04",
+"patron": "Augsburg, tkacze, podróżni, szczęśliwa śmierć oraz ochrona przed myszami i szczurami"
+},
+{
+"id": "st-valentine",
+"title": "Nowenna do św. Walentego",
+"days": 9,
+"words": 266,
+"start": "02-05",
+"feast": "02-14",
+"patron": "zalecanie się, narzeczeństwo, małżeństwo"
+},
+{
+"id": "st-veronica",
+"title": "Nowenna do św. Weroniki",
+"days": 9,
+"words": 405,
+"start": "07-03",
+"feast": "07-12",
+"patron": "fotografów, praczek, tkaczy płótna, tych, którzy pocieszają cierpiących, oraz wszystkich czcicieli Najświętszego Oblicza Jezusa"
+},
+{
+"id": "st-veronica-giuliani",
+"title": "Nowenna do św. Weroniki Giuliani",
+"days": 9,
+"words": 340,
+"start": "06-30",
+"feast": "07-09",
+"patron": "fotografowie, ubodzy i chorzy"
+},
+{
+"id": "st-victor-of-marseilles",
+"title": "Nowenna do św. Wiktora z Marsylii",
+"days": 9,
+"words": 332,
+"start": "07-12",
+"feast": "07-21",
+"patron": "żołnierze, młynarze, miasto Marsylia oraz chrześcijanie cierpiący za wiarę"
+},
+{
+"id": "st-vincent-de-paul",
+"title": "Nowenna do św. Wincentego a Paulo",
+"days": 9,
+"words": 219,
+"start": "09-18",
+"feast": "09-27",
+"patron": "dzieła miłosierdzia, konie, szpitale, trąd, zgubione przedmioty, więźniowie, pomoc duchowa, Stowarzyszenia św. Wincentego a Paulo i wolontariusze"
+},
+{
+"id": "st-vincent-ferrer",
+"title": "Nowenna do św. Wincentego Ferreriusza",
+"days": 9,
+"words": 154,
+"start": "03-27",
+"feast": "04-05",
+"patron": "archidiecezja walencka, Walencja, Katalonia, Francja, Hiszpania, Cabuyao (Laguna, Filipiny), Leganes (Iloilo, Filipiny), budowniczowie, więźniowie, robotnicy budowlani, hydraulicy, rybacy, hiszpańskie sierocińce"
+},
+{
+"id": "st-walburga",
+"title": "Nowenna do św. Walburgi",
+"days": 9,
+"words": 325,
+"start": "02-16",
+"feast": "02-25",
+"patron": "chorych, żeglarzy, rolników i dobrych zbiorów oraz orędowniczka chroniąca od burz, głodu, zarazy, kaszlu i wścieklizny"
+},
+{
+"id": "st-walter-of-pontoise",
+"title": "Nowenna do św. Waltera z Pontoise",
+"days": 9,
+"words": 336,
+"start": "03-30",
+"feast": "04-08",
+"patron": "więźniowie i jeńcy wojenni, winiarze oraz osoby przytłoczone stresem w pracy"
+},
+{
+"id": "st-werburgh",
+"title": "Nowenna do św. Werburgi",
+"days": 9,
+"words": 325,
+"start": "01-25",
+"feast": "02-03",
+"patron": "miasto Chester, mniszki i kobiety konsekrowane oraz ci, którzy troszczą się o ziemię"
+},
+{
+"id": "st-willibrord",
+"title": "Nowenna do św. Willibrorda",
+"days": 9,
+"words": 357,
+"start": "10-29",
+"feast": "11-07",
+"patron": "Holandii, Luksemburga, misjonarzy oraz cierpiących na padaczkę"
+},
+{
+"id": "st-wolfgang",
+"title": "Nowenna do św. Wolfganga z Ratyzbony",
+"days": 9,
+"words": 352,
+"start": "10-22",
+"feast": "10-31",
+"patron": "cieśli i snycerzy, diecezji ratyzbońskiej oraz cierpiących na udar, paraliż i dolegliwości żołądka"
+},
+{
+"id": "st-zita",
+"title": "Nowenna do św. Zyty z Lukki",
+"days": 9,
+"words": 216,
+"start": "04-18",
+"feast": "04-27",
+"patron": "służba domowa, gospodynie domowe, zgubione klucze, wyśmiewani za swoją pobożność, samotne kobiety świeckie, kelnerzy i kelnerki oraz miasto Lukka"
+},
+{
+"id": "sts-cosmas-and-damian",
+"title": "Nowenna do świętych Kosmy i Damiana",
+"days": 9,
+"words": 296,
+"start": "09-17",
+"feast": "09-26",
+"patron": "chirurdzy, lekarze, bliźnięta jednojajowe, bliźnięta, dentyści, opiekunowie dzieci, cyrulicy, farmaceuci, weterynarze, sierocińce, żłobki i przedszkola, cukiernicy, chorzy na przepuklinę, ochrona przed zarazą"
+},
+{
+"id": "sts-jacinta-francisco-marto-fatima-seers",
+"title": "Nowenna do świętych Franciszka i Hiacynty Marto",
+"days": 9,
+"words": 649,
+"start": "02-11",
+"feast": "02-20",
+"patron": "choroby ciała, jeńcy, ludzie wyśmiewani z powodu pobożności, więźniowie, chorzy, ochrona przed chorobami"
+},
+{
+"id": "sts-joachim-and-anne",
+"title": "Nowenna do św. Joachima i Anny",
+"days": 9,
+"words": 274,
+"start": "07-17",
+"feast": "07-26",
+"patron": "dziadkowie"
+},
+{
+"id": "sts-louis-and-zelie-martin",
+"title": "Nowenna do świętych Ludwika i Zelii Martin",
+"days": 9,
+"words": 252,
+"start": "07-03",
+"feast": "07-12",
+"patron": "chorzy, chorzy psychicznie, małżeństwa, rodzicielstwo i wdowcy"
+},
+{
+"id": "sts-perpetua-and-felicity",
+"title": "Nowenna do św. Perpetuy i Felicyty",
+"days": 9,
+"words": 232,
+"start": "02-26",
+"feast": "03-07",
+"patron": "matki, kobiety oczekujące dziecka, wdowy, hodowcy bydła i rzeźnicy"
+},
+{
+"id": "sts-philip-james",
+"title": "Nowenna do świętych Apostołów Filipa i Jakuba",
+"days": 9,
+"words": 378,
+"start": "04-24",
+"feast": "05-03",
+"patron": "Urugwaj, farmaceuci, kapelusznicy, cukiernicy, piekarze"
+},
+{
+"id": "sts-timothy-and-maura",
+"title": "Nowenna do świętych Tymoteusza i Maury",
+"days": 9,
+"words": 454,
+"start": "04-24",
+"feast": "05-03",
+"patron": "chrześcijańskie małżeństwa, nowożeńcy oraz ci, którzy cierpią prześladowanie za wiarę"
+},
+{
+"id": "surrender",
+"title": "Nowenna Zawierzenia",
+"days": 9,
+"words": 97,
+"start": "01-02",
+"feast": "01-11",
+"patron": "zawierzenie Bogu"
+},
+{
+"id": "three-hail-marys",
+"title": "Nowenna Trzech Zdrowaś Maryjo",
+"days": 9,
+"words": 345,
+"start": "03-20",
+"feast": "03-29",
+"patron": "święte życie, szczęśliwa śmierć"
+},
+{
+"id": "venerable-augustus-tolton",
+"title": "Nowenna do Czcigodnego Augustusa Toltona",
+"days": 9,
+"words": 354,
+"start": "06-30",
+"feast": "07-09",
+"patron": "uzdrowienia i pojednania między rasami, katolików afroamerykańskich, powołań kapłańskich oraz wszystkich, którzy wytrwale znoszą uprzedzenia i odrzucenie"
+},
+{
+"id": "venerable-mary-of-agreda",
+"title": "Nowenna do Czcigodnej Marii od Jezusa z Agredy",
+"days": 9,
+"words": 787,
+"start": "05-15",
+"feast": "05-24",
+"patron": "pisarzy i autorów, nabożeństwa do Niepokalanego Poczęcia, mniszek kontemplacyjnych i ksień, misjonarzy oraz tych, którzy doradzają sprawującym władzę"
+},
+{
+"id": "venerable-patrick-peyton",
+"title": "Nowenna do Czcigodnego Patricka Peytona",
+"days": 9,
+"words": 400,
+"start": "05-25",
+"feast": "06-03",
+"patron": "rodzin i modlitwy rodzinnej, nabożeństwa do Różańca Świętego, irlandzkich emigrantów oraz pracowników radia, filmu i mediów"
+},
+{
+"id": "visitation",
+"title": "Nowenna na święto Nawiedzenia Najświętszej Maryi Panny",
+"days": 9,
+"words": 276,
+"start": "05-22",
+"feast": "05-31",
+"patron": "obrona życia, dzieci, poczęcie dziecka i niepłodność"
+}
+]

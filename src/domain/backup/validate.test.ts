@@ -143,6 +143,7 @@ function realisticData(): BackupData {
     favorites: [{ textId: 't1', createdAt: 1000 }],
     savedSentences: [SAVED],
     courseLessons: [{ id: 'en.new-birth', lang: 'en', lessonId: 'new-birth', completedAt: 1000, dayKey: '2026-12-13', skipped: 0 }],
+    novenas: [{ novenaId: 'st-jude', days: ['2026-12-26'], rounds: 0, prayed: 1, updatedAt: 1000 }],
   }
 }
 
@@ -206,6 +207,13 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(result.ok && result.backup.data.favorites).toEqual([])
     expect(result.ok && result.backup.data.savedSentences).toEqual([])
     expect(result.ok && result.backup.data.courseLessons).toEqual([])
+    expect(result.ok && result.backup.data.novenas).toEqual([])
+  })
+
+  it('accepts novenas and rejects malformed ones with a precise path (DECISIONS #182)', () => {
+    const row = { novenaId: 'st-jude', days: ['2026-12-26'], rounds: 0, prayed: 1, updatedAt: 1 }
+    expect(validateBackup(backupWith({ ...emptyData(), novenas: [row] })).ok).toBe(true)
+    expect(validateBackup(backupWith({ ...emptyData(), novenas: [{ ...row, days: ['soon'] }] }))).toMatchObject({ ok: false, path: 'data.novenas[0].days[0]' })
   })
 
   it('accepts favourites and saved sentences and rejects malformed ones with a precise path (DECISIONS #154)', () => {
@@ -392,6 +400,8 @@ describe('validateBackup: acceptance', () => {
           character: 'michal',
           sounds: true,
           celebrations: true,
+          ownWordsMin: 30,
+          ownWordsMax: 600,
           displayName: '',
           checking: 'gentle',
         },
@@ -634,6 +644,8 @@ describe('validateBackup: per-table field rejection', () => {
             character: 'zeus' as never,
             sounds: true,
             celebrations: true,
+            ownWordsMin: 30,
+            ownWordsMax: 600,
             displayName: '',
             checking: 'gentle',
           },
@@ -666,6 +678,8 @@ describe('validateBackup: per-table field rejection', () => {
             character: 'anna',
             sounds: true,
             celebrations: true,
+            ownWordsMin: 30,
+            ownWordsMax: 600,
             displayName: '',
             checking: 'gentle',
           },
