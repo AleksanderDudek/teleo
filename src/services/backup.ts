@@ -91,6 +91,7 @@ export async function hasOwnData(): Promise<boolean> {
     db.tasks.count(),
     db.bibleReadings.count(),
     db.courseLessons.count(),
+    db.novenas.count(),
   ])
   return counts.some((count) => count > 0)
 }
@@ -113,7 +114,7 @@ export async function changedSince(since = 0): Promise<boolean> {
   ])
   if (counts.some((count) => count > 0)) return true
   // Readings and lessons are finished by saying them, so they only matter for a device that never made a copy.
-  return since === 0 && (await db.bibleReadings.count()) + (await db.courseLessons.count()) > 0
+  return since === 0 && (await db.bibleReadings.count()) + (await db.courseLessons.count()) + (await db.novenas.count()) > 0
 }
 
 /** What is on this device now, in the terms of a backup summary. */

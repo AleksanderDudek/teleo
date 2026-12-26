@@ -65,6 +65,8 @@ export default function SessionSummary() {
     // A lesson's prayer leads on to the next lesson's reading (DECISIONS #163).
     const course = said?.course
     const lessonDone = said && course ? (await db.courseLessons.get(`${said.lang}.${course.lesson}`)) !== undefined : false
+    // A day of a novena leads back to it (DECISIONS #182).
+    const novena = said?.novena
     // The daily tasks this run advanced, with where they stand now.
     const advanced = new Set((await db.taskLog.where('runId').equals(run.id).toArray()).map((row) => row.taskId))
     const tasks = advanced.size > 0 ? (await taskViews(now)).filter((view) => advanced.has(view.task.id)) : []
@@ -81,6 +83,7 @@ export default function SessionSummary() {
       set,
       nextPart,
       course,
+      novena,
       courseLang: said?.lang,
       lessonDone,
       // A session of one prayer: that prayer can be passed on from here (DECISIONS #149).
@@ -103,7 +106,7 @@ export default function SessionSummary() {
     )
   }
 
-  const { run, daily, achievements, titles, today, bible, set, nextPart, course, lessonDone, shareable, tasks, justEnded, recitations } = data
+  const { run, daily, achievements, titles, today, bible, set, nextPart, course, novena, lessonDone, shareable, tasks, justEnded, recitations } = data
   // Reviews are what was said: without transcripts there are none to show, and the summary says how to get them.
   const reviewsOff = !app.saveTranscripts && !bible && run.plan.some((entry) => entry.fullText)
   const summary = summarizeRun(run.plan, run.entries)
@@ -149,6 +152,12 @@ export default function SessionSummary() {
           <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-ink">
             <Icon name="book-open-text" size={16} />
             {t('summary.lessonDone', { number: course.number, total: course.of })}
+          </p>
+        )}
+        {novena && (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-ink">
+            <Icon name="church" size={16} />
+            {t('summary.novenaDay', { day: novena.day, total: novena.of })}
           </p>
         )}
         {summary.skipped > 0 && <p className="mt-2 text-ink-soft">{t('summary.skipped', { count: summary.skipped })}</p>}
@@ -310,7 +319,8 @@ export default function SessionSummary() {
           </>
         ) : (
           <>
-            {again && (
+            {/* A novena is prayed once a day: again is on its own screen. */}
+            {again && !novena && (
               <button
                 type="button"
                 aria-label={t('summary.again')}
@@ -357,6 +367,15 @@ export default function SessionSummary() {
                     : nextLesson?.id === course.lesson
                       ? t('summary.backToLesson')
                       : t('summary.nextLesson')}
+                </ButtonLink>
+              </>
+            ) : novena ? (
+              <>
+                <Link to="/" aria-label={t('summary.home')} title={t('summary.home')} className={buttonClasses({ variant: 'secondary', size: 'lg', className: 'w-14 shrink-0 px-0' })}>
+                  <Icon name="house-simple" size={22} />
+                </Link>
+                <ButtonLink to={`/novenas/${novena.id}`} size="lg" icon="church" className="flex-1">
+                  {t('summary.toNovena')}
                 </ButtonLink>
               </>
             ) : (

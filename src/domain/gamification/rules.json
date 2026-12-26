@@ -149,5 +149,10 @@
   { "id": "course.part.love", "scope": "global", "metric": "coursePart.love", "threshold": 13, "tier": "silver", "category": "course" },
   { "id": "course.part.identity", "scope": "global", "metric": "coursePart.identity", "threshold": 13, "tier": "silver", "category": "course" },
   { "id": "course.part.grace", "scope": "global", "metric": "coursePart.grace", "threshold": 9, "tier": "gold", "category": "course" },
-  { "id": "course.whole", "scope": "global", "metric": "courseWhole", "threshold": 1, "tier": "platinum", "category": "course" }
+  { "id": "course.whole", "scope": "global", "metric": "courseWhole", "threshold": 1, "tier": "platinum", "category": "course" },
+  { "id": "novena.day.1", "scope": "global", "metric": "novenaDays", "threshold": 1, "tier": "bronze", "category": "novena" },
+  { "id": "novena.finished.1", "scope": "global", "metric": "novenasFinished", "threshold": 1, "tier": "silver", "category": "novena" },
+  { "id": "novena.finished.3", "scope": "global", "metric": "novenasFinished", "threshold": 3, "tier": "silver", "category": "novena" },
+  { "id": "novena.finished.9", "scope": "global", "metric": "novenasFinished", "threshold": 9, "tier": "gold", "category": "novena" },
+  { "id": "novena.finished.27", "scope": "global", "metric": "novenasFinished", "threshold": 27, "tier": "platinum", "category": "novena" }
 ]

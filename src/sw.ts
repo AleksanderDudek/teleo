@@ -41,6 +41,9 @@ registerRoute(under('ort'), new CacheFirst({ cacheName: ORT_CACHE, plugins: [new
 // Stale-while-revalidate picks up a regenerated file on a later visit.
 registerRoute(under('bible'), new StaleWhileRevalidate({ cacheName: 'teleo-bible', plugins: [new CacheableResponsePlugin({ statuses: [200] })] }))
 
+// Novenas (≈ 6 MB in all) likewise: each is fetched when opened and can then be prayed offline (DECISIONS #182).
+registerRoute(under('novenas'), new StaleWhileRevalidate({ cacheName: 'teleo-novenas', plugins: [new CacheableResponsePlugin({ statuses: [200] })] }))
+
 // Updates are never applied on their own (DECISIONS #8): the page asks once the user agrees to reload.
 self.addEventListener('message', (event) => {
   if ((event.data as { type?: unknown } | null)?.type === 'SKIP_WAITING') void self.skipWaiting()

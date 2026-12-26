@@ -350,7 +350,9 @@
     "courseDone": "Course complete",
     "moreMilestones_one": "And {{count, number}} more milestone on the way.",
     "moreMilestones_other": "And {{count, number}} more milestones on the way.",
-    "nextMilestone": "Next milestone: {{target, number}} sentences"
+    "nextMilestone": "Next milestone: {{target, number}} sentences",
+    "novenaDay": "Day {{day}} of {{total}}",
+    "toNovena": "To the novena"
   },
   "progress": {
     "rubric": "Progress",
@@ -398,7 +400,8 @@
       "text": "Texts",
       "golden": "Golden quarter-hour",
       "bible": "Bible",
-      "course": "Course"
+      "course": "Course",
+      "novena": "Novenas"
     },
     "textsHeading": "Texts",
     "colText": "Text",
@@ -1526,6 +1529,37 @@
           "1": "The last book, read. 'Come, Lord Jesus!' And the final Amen."
         }
       }
+    },
+    "novena": {
+      "day": {
+        "1": {
+          "name": "Day One of Nine",
+          "desc": "Your first day of a novena prayed",
+          "quip": "The apostles prayed nine days in the upper room. Day one looked just like this."
+        }
+      },
+      "finished": {
+        "1": {
+          "name": "Upper Room",
+          "desc": "A whole novena prayed to the end",
+          "quip": "The upper room took nine days as well. Then came the wind."
+        },
+        "3": {
+          "name": "Heaven Knows This Voice",
+          "desc": "3 novenas prayed to the end",
+          "quip": "Three novenas. The saints begin to nod in recognition."
+        },
+        "9": {
+          "name": "A Novena of Novenas",
+          "desc": "9 novenas prayed to the end",
+          "quip": "Nine times through. Somebody had to do the maths."
+        },
+        "27": {
+          "name": "Friend of the Saints",
+          "desc": "27 novenas prayed to the end",
+          "quip": "Twenty-seven novenas. The litany is turning into a contact list."
+        }
+      }
     }
   },
   "tiers": {
@@ -2557,5 +2591,53 @@
     "settingsMin": "At least",
     "settingsMax": "At most",
     "none": "No minimum"
+  },
+  "novena": {
+    "rubric": "Day by day",
+    "title": "Novenas",
+    "libraryTitle": "Novenas",
+    "lead": "A prayer said over several days in a row, usually nine, for one intention.",
+    "loadError": "The novena could not be loaded. Open it once with internet; after that it works offline.",
+    "startError": "The prayer could not be started. Try again.",
+    "search": "Search novenas",
+    "searchPlaceholder": "Search: a saint, health, work…",
+    "activeHeading": "Under way",
+    "soonHeading": "Beginning soon",
+    "soonHint": "These lead up to a feast, but any novena can begin on any day.",
+    "allHeading": "All novenas",
+    "foundHeading": "Found",
+    "noneFound": "No novena matches. Try a saint’s name or one word for your need.",
+    "showMore": "Show more",
+    "startsToday": "Begins today",
+    "startsIn_one": "Begins tomorrow",
+    "startsIn_other": "Begins in {{count}} days",
+    "todayHeading": "Your novena",
+    "dayOf": "Day {{day}} of {{total}}",
+    "prayedToday": "Day {{day}} of {{total}} prayed today",
+    "progress": "{{done}} of {{total}} days prayed",
+    "dayTitle": "{{title}} · day {{day}}",
+    "day": "Day",
+    "ofDays": "of {{total}}",
+    "lengthRubric_one": "Novena · {{count}} day",
+    "lengthRubric_other": "Novena · {{count}} days",
+    "minutes": "About {{minutes}} min aloud",
+    "minutesAndOwn": "About {{minutes}} min aloud, and time for your own words",
+    "begin": "Begin the novena",
+    "pray": "Pray day {{day}}",
+    "prayAgain": "Pray today’s day again",
+    "doneToday": "Today’s day is prayed. The next one waits for tomorrow.",
+    "finished": "The whole novena is prayed.",
+    "missed": "There was a break. That is all right: carry on from here.",
+    "usualStart": "Usually begins on {{date}}",
+    "feast": "Feast: {{date}}",
+    "patron": "Prayed for: {{list}}",
+    "rounds_one": "Prayed to the end {{count}} time",
+    "rounds_other": "Prayed to the end {{count}} times",
+    "words": "The words of day {{day}}",
+    "setAside": "Set the novena aside",
+    "setAsideTitle": "Set this novena aside?",
+    "setAsideBody": "Next time it begins again from day 1. The days you prayed stay in your history and statistics.",
+    "notFound": "There is no such novena",
+    "backToList": "To all novenas"
   }
 }

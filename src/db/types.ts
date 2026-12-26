@@ -1,3 +1,4 @@
+import type { NovenaProgress } from '@/domain/novena/progress'
 import type { BackupFile, BackupKey, BackupSummary } from '@/domain/backup'
 import type { BibleTranslation } from '@/domain/bible/types'
 import type { InstallOffer } from '@/domain/install/offer'
@@ -31,8 +32,9 @@ export interface TextItem {
   /**
    * `bible`: a Bible-challenge reading, materialised when started; hidden from the library and pickers.
    * `course`: the prayer of a course lesson (DECISIONS #163), materialised the same way.
+   * `novena`: a day of a novena (DECISIONS #182), likewise.
    */
-  source: 'builtin' | 'user' | 'bible' | 'course'
+  source: 'builtin' | 'user' | 'bible' | 'course' | 'novena'
   tags: string[]
   /**
    * What it is prayed for: need ids of `src/domain/text/needs.ts`, main need first (DECISIONS #125). Not indexed;
@@ -57,6 +59,8 @@ export interface TextItem {
   set?: TextSet
   /** The course lesson whose prayer this is (DECISIONS #163): its id, its place and how many lessons there are. */
   course?: { lesson: string; number: number; of: number }
+  /** The novena this is a day of (DECISIONS #182): its id, the day it was last started for and how many there are. */
+  novena?: { id: string; day: number; of: number }
 }
 
 export interface Segment {
@@ -214,6 +218,9 @@ export interface CourseLessonRow {
   /** Sentences skipped after three failed tries. */
   skipped: number
 }
+
+/** Where someone stands in a novena (DECISIONS #182); shared by both languages. */
+export type NovenaRow = NovenaProgress
 
 /**
  * The other version of the data, kept on this device (DECISIONS #113): what the latest restore replaced

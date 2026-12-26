@@ -21,6 +21,7 @@ import { dayKeyFor } from '@/domain/time/dayKey'
 import type { DayKey, EngineId } from '@/domain/types'
 import { newId } from '@/lib/id'
 import { useSettingsStore } from '@/stores/settings'
+import { countNovenaDay } from './novenas'
 import { emptyDailyStats, PROGRESS_TABLES, unlockAchievements, type UnlockedAchievement } from './progress'
 import { keepRecitation, keepsRecitations, RECITATION_TABLES } from './recitations'
 import { readSettings } from './settings'
@@ -84,6 +85,8 @@ export interface FinishOutcome extends ProgressOutcome {
   bibleReading?: { readingId: string; first: boolean }
   /** Set when the run finished a course lesson's prayer (`first`: counted now, not finished before). */
   courseLesson?: { lessonId: string; first: boolean }
+  /** Set when the run went through a day of a novena (`counted`: it moved the novena on; `finished`: to its end). */
+  novenaDay?: { counted: boolean; finished: boolean }
 }
 
 export type PracticeErrorCode = 'runNotFound' | 'notRunning' | 'outOfOrder' | 'segmentMissing'
@@ -328,9 +331,9 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
     if (result.goalReached) result.goalDays = await db.dailyStats.filter((d) => d.goalReached).count()
     await db.textStats.put(textStats)
 
-    // Bible readings and lesson prayers are not texts one repeats: no per-text achievements for them (they would flood
+    // Bible readings, lesson prayers and days of a novena are not texts one repeats: no per-text achievements for them (they would flood
     // the gallery).
-    const perText = text.source !== 'bible' && text.source !== 'course' && !isRetiredText(text)
+    const perText = text.source !== 'bible' && text.source !== 'course' && text.source !== 'novena' && !isRetiredText(text)
     const unlocked = await unlockAchievements({ game, dayKey, now, textIds: perText ? [text.id] : [] })
     const achievementXp = unlocked.reduce((sum, u) => sum + u.xp, 0)
     run.xpEarned += achievementXp
@@ -443,6 +446,10 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       courseLesson = { lessonId, first }
     }
 
+    // A day of a novena, too: once a calendar day (DECISIONS #182).
+    const novenaDay =
+      text?.novena && accepted > 0 && run.entries.every((e) => e.status !== 'pending') ? await countNovenaDay(text.novena, dayKey, now) : undefined
+
     if (clean && !alreadyCompleted) {
       await db.xpLedger.add({ timestamp: now, dayKey, reason: 'sessionComplete', amount: XP_RULES.sessionComplete, refId: run.id })
       gained = XP_RULES.sessionComplete
@@ -453,7 +460,7 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       if (run.plan.length >= 150) game.fullSessions += 1
       await db.dailyStats.put(daily)
       unlocked = await unlockAchievements({ game, dayKey, now, textIds: [] })
-    } else if (bibleReading?.first || courseLesson?.first) {
+    } else if (bibleReading?.first || courseLesson?.first || novenaDay?.counted) {
       unlocked = await unlockAchievements({ game, dayKey, now, textIds: [] })
     }
     const achievementXp = unlocked.reduce((sum, u) => sum + u.xp, 0)
@@ -467,6 +474,7 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       clean,
       bibleReading,
       courseLesson,
+      novenaDay,
       xpGained: gained + achievementXp,
       unlocked,
       levelUp: levelAfter > levelBefore ? { from: levelBefore, to: levelAfter } : undefined,

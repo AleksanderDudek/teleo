@@ -13,7 +13,7 @@ import type { Lang } from '@/domain/types'
  * tab still running an older version could write after the upgrade.
  */
 export function isListedText(text: { source: string; lang: Lang }, lang: Lang): boolean {
-  return text.source !== 'bible' && text.source !== 'course' && !isRetiredText(text) && text.lang === lang
+  return text.source !== 'bible' && text.source !== 'course' && text.source !== 'novena' && !isRetiredText(text) && text.lang === lang
 }
 
 /**

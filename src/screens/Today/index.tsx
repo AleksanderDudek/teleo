@@ -31,6 +31,7 @@ import { cn } from '@/lib/cn'
 import { BackupNotice } from './BackupNotice'
 import { BibleCard } from '@/screens/Bible/BibleCard'
 import { CourseCard } from '@/screens/Course/CourseCard'
+import { NovenaCard } from '@/screens/Novenas/NovenaCard'
 import { useBibleShare } from '@/screens/Bible/useBible'
 
 function greetingKey(hour: number) {
@@ -253,6 +254,9 @@ export default function Today() {
           </Link>
         </section>
       )}
+
+      {/* A novena under way waits for its day (DECISIONS #182). */}
+      <NovenaCard className="mt-8" />
 
       {/* The course: its next lesson, read and then prayed (DECISIONS #163). */}
       <CourseCard className="mt-8" />

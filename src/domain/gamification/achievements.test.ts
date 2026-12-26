@@ -205,6 +205,15 @@ const MORE_GOALS_RULES: SpecRow<GlobalMetric>[] = [
   ['course.part.grace', 'coursePart.grace', 9, 'gold', 'course'],
 ]
 
+/** Novenas (DECISIONS #182). */
+const NOVENA_RULES: SpecRow<GlobalMetric>[] = [
+  ['novena.day.1', 'novenaDays', 1, 'bronze', 'novena'],
+  ['novena.finished.1', 'novenasFinished', 1, 'silver', 'novena'],
+  ['novena.finished.3', 'novenasFinished', 3, 'silver', 'novena'],
+  ['novena.finished.9', 'novenasFinished', 9, 'gold', 'novena'],
+  ['novena.finished.27', 'novenasFinished', 27, 'platinum', 'novena'],
+]
+
 const SPEC_HIDDEN = ['comeback', 'freeze.1', 'text.day.25', 'time.evening.7', 'time.morning.7']
 
 function specRule(scope: 'global' | 'text') {
@@ -249,12 +258,13 @@ describe('ACHIEVEMENT_RULES', () => {
       ...FREQUENCY_GLOBAL_RULES.map(specRule('global')),
       ...COURSE_RULES.map(specRule('global')),
       ...MORE_GOALS_RULES.map(specRule('global')),
+      ...NOVENA_RULES.map(specRule('global')),
     ]
     const handcrafted = ACHIEVEMENT_RULES.filter((r) => r.family === undefined)
-    expect(handcrafted).toHaveLength(141)
+    expect(handcrafted).toHaveLength(146)
     expect([...handcrafted].sort(byId)).toEqual(expected.sort(byId))
     // Generated: a sentence milestone for every rung without a rule of its own, and one per book of the Bible.
-    expect(ACHIEVEMENT_RULES).toHaveLength(141 + SENTENCE_MILESTONES.length - 6 + 66)
+    expect(ACHIEVEMENT_RULES).toHaveLength(146 + SENTENCE_MILESTONES.length - 6 + 66)
   })
 
   it('lists each family of achievements in rising thresholds, as the gallery shows them', () => {
@@ -304,6 +314,7 @@ describe('ACHIEVEMENT_RULES', () => {
       'golden',
       'bible',
       'course',
+      'novena',
     ])
   })
 })

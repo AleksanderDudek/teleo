@@ -18,6 +18,7 @@ export const ACHIEVEMENT_CATEGORIES = [
   'golden',
   'bible',
   'course',
+  'novena',
 ] as const
 export type AchievementCategory = (typeof ACHIEVEMENT_CATEGORIES)[number]
 

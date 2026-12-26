@@ -58,6 +58,7 @@ test('backup → delete everything → restore brings the history back, after sh
   expect(saved.data.savedSentences).toMatchObject([{ textId: 'builtin:pl.chwala-ojcu', order: 0 }])
   // The course's finished lessons travel with it too (DECISIONS #163); none yet on this device.
   expect(saved.data.courseLessons).toEqual([])
+  expect(saved.data.novenas).toEqual([])
 
   await page.getByRole('button', { name: 'Usuń wszystkie dane' }).click()
   await page.getByRole('dialog').getByRole('textbox').fill('USUŃ')

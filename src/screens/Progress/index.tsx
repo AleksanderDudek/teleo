@@ -37,6 +37,7 @@ export default function Progress() {
     today: data.today,
     bible: data.bible,
     course: data.course,
+    novenas: data.novenas,
     totalRepetitions: data.totalRepetitions,
   })
   const percent = (value: number | null) => (value === null ? t('progress.noValue') : `${Math.round(value * 100)}%`)

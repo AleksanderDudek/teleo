@@ -584,10 +584,11 @@ function Player({ data }: { data: PlayerData }) {
             </p>
           </div>
         </div>
-        {(engine?.id === 'webspeech' || memoryBadge) && (
+        {((engine?.id === 'webspeech' && ownWords === null) || memoryBadge) && (
           <div className="mx-auto mt-2 flex max-w-2xl items-center justify-between gap-2">
             <span className="text-xs font-semibold text-gold-ink">{memoryBadge}</span>
-            {engine?.id === 'webspeech' && (
+            {/* Not during own words: the switch would say it listens. */}
+            {engine?.id === 'webspeech' && ownWords === null && (
             <button
               type="button"
               role="switch"
