@@ -6,6 +6,10 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **Healing the Wounds of the Heart**, in English and Polish: sixty emotions given to God one by one, with healing taken in
+  exchange. Eleven prayers for emotions that come together, and one long prayer with all of them.
+- **Find any psalm or chapter**: a Bible book's page leads straight to it, and each reading names the psalms or chapters
+  it holds. The whole Bible was checked verse by verse in both languages: nothing is missing.
 - **The Jesus Prayer 77, 150 and 333 times**, in English and Polish: the same sentence again and again, counted for you.
   Sessions and texts now hold up to 333 sentences (150 before).
 - **Novenas**: 426 of them, in English and Polish, prayed one day at a time. Teleo remembers which day comes next, forgives

@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { isBookCode } from '@/domain/bible/books'
+import { chapterStarts } from '@/domain/bible/chapters'
 import { rangeLabel } from '@/domain/bible/label'
 import { BIBLE_TRANSLATIONS, type BibleTranslation } from '@/domain/bible/types'
 import { cn } from '@/lib/cn'
@@ -24,6 +25,17 @@ export default function BibleBook() {
   const next = index.data && rows ? bibleSummary(index.data, rows).next : null
   const read = new Set((rows ?? []).filter((row) => row.book === code).map((row) => row.index))
 
+  const psalms = code === 'PSA'
+  const starts = book.data ? chapterStarts(book.data.r) : []
+
+  /** Readings are a long list: brings the one where the chapter begins into view and puts the focus on it. */
+  const goTo = (chapter: number) => {
+    const reading = starts.find((start) => start.chapter === chapter)?.reading
+    const button = document.getElementById(`reading-${reading}`)
+    button?.scrollIntoView({ block: 'center' })
+    button?.focus({ preventScroll: true })
+  }
+
   const begin = async (reading: number) => {
     setStarting(reading)
     try {
@@ -40,6 +52,21 @@ export default function BibleBook() {
     <>
       <PageHeader backTo="/bible" rubric={t('bible.readings')} title={bookName(t, code)} />
       {book.error && <p className="rounded-2xl bg-bad-soft px-4 py-3 text-bad">{t('bible.loadError')}</p>}
+      {book.data && starts.length > 1 && (
+        <label className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="text-sm text-ink-soft">{t(psalms ? 'bible.allPsalms' : 'bible.allChapters', { total: starts.length })}</span>
+          <select className="min-h-11 rounded-2xl border border-line bg-surface px-4 text-ink" defaultValue="" onChange={(event) => goTo(Number(event.target.value))}>
+            <option value="" disabled>
+              {t(psalms ? 'bible.goToPsalm' : 'bible.goToChapter')}
+            </option>
+            {starts.map(({ chapter }) => (
+              <option key={chapter} value={chapter}>
+                {t(psalms ? 'bible.psalm' : 'bible.chapter', { range: chapter })}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {book.data && (
         <ol className="grid gap-2">
           {book.data.r.map(([fc, fv, tc, tv], i) => {
@@ -49,6 +76,7 @@ export default function BibleBook() {
             return (
               <li key={i}>
                 <button
+                  id={`reading-${i}`}
                   type="button"
                   disabled={starting !== null}
                   onClick={() => void begin(i)}
@@ -60,6 +88,10 @@ export default function BibleBook() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-serif text-lg font-semibold tabular">{rangeLabel([fc, fv], [tc, tv], lastVerse)}</span>
                     <span className="block text-xs text-ink-soft">
+                      {fc === tc
+                        ? t(psalms ? 'bible.psalm' : 'bible.chapter', { range: fc })
+                        : t(psalms ? 'bible.psalmSpan' : 'bible.chapterSpan', { range: `${fc}–${tc}` })}
+                      {' · '}
                       {t('bible.minutes', { minutes: readingMinutes(book.data!, i, index.data?.wordsPerMinute ?? 140) })}
                     </span>
                   </span>

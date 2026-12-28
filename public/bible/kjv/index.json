@@ -6,7 +6,7 @@
  "source": "https://github.com/scrollmapper/bible_databases",
  "wordsPerMinute": 140,
  "readings": 5079,
- "words": 790889,
+ "words": 790887,
  "books": [
   {
    "b": "GEN",
@@ -401,7 +401,7 @@
   {
    "b": "REV",
    "chapters": 22,
-   "words": 11997,
+   "words": 11995,
    "readings": 78
   }
  ]
