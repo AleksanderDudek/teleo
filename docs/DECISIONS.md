@@ -1750,3 +1750,21 @@ an independent critic before it was built; its findings decided the points marke
       sentences per text (an own copy of the prayer must be possible) and sentences in a shared link. The achievement
       `session.long` still asks for 150.
     - The content test that refuses texts sharing half their sentences lets these four pass, by key.
+
+## The whole Bible, checked, and the wounds of the heart (owner request, 2026-12-28)
+
+184. **The shipped Bible is complete; the list of readings now shows it.** Both translations hold 66 books, 1,189 chapters
+    and every verse. The Polish edition has 29 verse numbers fewer than the KJV (Job 38-41, Jonah 1-2, Numbers 12-13…): it
+    divides chapters differently and joins some verses. Each of the 31,102 verses was matched by its words against a second
+    Polish translation, and the doubtful ones were read: no content is missing. `src/content/bible.test.ts` holds the counts.
+    - What looked like a gap was the labels: a short psalm often begins inside a reading (*2:11–3:7*). A book's page
+      now says how many chapters or psalms it has, leads to any of them (`src/domain/bible/chapters.ts`), and names the
+      ones each reading touches. **The plan of readings is unchanged**: finished readings are stored by number.
+    - The printer's *THE END.* after Revelation 22:21 (KJV) is no longer part of the verse.
+    - The canon stays at 66 books (#82); the deuterocanonical books are not included.
+185. **Healing the Wounds of the Heart / Uzdrowienie ran serca** (`*.heart-wounds-*`): sixty emotions, each in two sentences
+    in the owner's pattern: it is given to God with its pain and its wound, and healing is taken in exchange. Every sentence
+    calls on the Father, Jesus Christ and the Holy Spirit; the second also names a gift that answers the emotion. Eleven
+    parts (a set, #144) group emotions that come together; `*.heart-wounds-all` says all sixty (122 sentences), so the
+    duplicate test lets it share sentences with its parts. The notes name no method or author (#134) and carry the
+    crisis lines where they belong. `SEED_VERSION` 26.

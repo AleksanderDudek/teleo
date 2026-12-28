@@ -40,9 +40,9 @@ async function source(file: string): Promise<SourceFile> {
   }
 }
 
-/** Pilcrows and the odd editorial bracket are not spoken; whitespace is normalised. */
+/** Pilcrows, the odd editorial bracket and the printer's closing "THE END." are not spoken; whitespace is normalised. */
 function clean(text: string): string {
-  return text.replaceAll('¶', '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim()
+  return text.replaceAll('¶', '').replace(/\s*THE END\.\s*$/, '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim()
 }
 
 /** Divine names that are printed in capitals throughout, not only at a chapter start. */

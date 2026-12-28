@@ -21,3 +21,20 @@ test('a Bible reading is said to the end, counts for the challenge and leads to 
   await expect(page).toHaveURL(/#\/play\/[^/]+$/)
   await expect(page.getByTestId('segment-text')).toBeVisible()
 })
+
+test('the page of Psalms shows all hundred and fifty and leads to one that begins inside a reading', async ({ page }) => {
+  await installFakeSpeech(page)
+  await finishOnboarding(page)
+  await page.goto('./#/bible/pbg/PSA')
+  const picker = page.getByRole('combobox')
+  await expect(picker.locator('option')).toHaveCount(151)
+  await expect(page.getByText(/^(Psalmy|Psalms): 150,/)).toBeVisible()
+  await picker.selectOption('3') // begins inside 2:11–3:7
+  const reading = page.locator('#reading-2')
+  await expect(reading).toBeFocused()
+  await expect(reading).toBeInViewport()
+  await expect(reading).toContainText('2:11–3:7')
+  await expect(reading).toContainText('2–3')
+  await picker.selectOption('150')
+  await expect(page.locator('ol > li button').last()).toBeInViewport()
+})

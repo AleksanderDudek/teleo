@@ -137,6 +137,20 @@ describe('builtin content', () => {
     expect(series.filter((def) => /catholic answers|derek prince|unbound|neil anderson|modlitwa7|szum z nieba/i.test(JSON.stringify(def))).map((def) => def.key)).toEqual([])
   })
 
+  it('gives God sixty emotions in eleven parts, and all of them in the full prayer (DECISIONS #185)', () => {
+    for (const lang of ['en', 'pl']) {
+      const parts = BUILTIN_TEXTS.filter((def) => def.lang === lang && def.set?.key === 'heart-wounds')
+      expect(parts).toHaveLength(11)
+      const said = (def: (typeof parts)[number]) => builtinSegments(def, 'n').slice(1, -1)
+      const all = said(BUILTIN_TEXTS.find((def) => def.key === `${lang}.heart-wounds-all`)!)
+      expect(all).toEqual(parts.flatMap(said))
+      expect(new Set(all).size).toBe(120)
+      // Given to God first, healing taken in exchange right after.
+      const [give, take] = lang === 'en' ? ['I give You all my ', 'in exchange I take healing and '] : ['oddaję Ci ', 'w zamian biorę uzdrowienie i ']
+      expect(all.filter((sentence, i) => !sentence.includes(i % 2 === 0 ? give : take))).toEqual([])
+    }
+  })
+
   it('numbers the parts of every set 1 to n under one name, the same in both languages (DECISIONS #144)', () => {
     const problems: string[] = []
     const sets = new Map<string, LibraryTextDef['set'][]>()
@@ -153,7 +167,7 @@ describe('builtin content', () => {
       if (parts.length < 2 || parts.some((set) => set?.parts !== parts.length || set.title !== parts[0]?.title)) problems.push(`${key}: count or name`)
     }
     expect(problems).toEqual([])
-    expect(sets.size).toBe(48)
+    expect(sets.size).toBe(50)
   })
 
   it('holds no duplicates: one title per language, and no two texts sharing half their sentences (DECISIONS #130)', () => {
@@ -169,8 +183,11 @@ describe('builtin content', () => {
           const b = sentences[j] as Set<string>
           const shared = [...a].filter((sentence) => b.has(sentence)).length
           if (shared / Math.min(a.size, b.size) < 0.5) continue
-          // The Jesus Prayer comes once and in counts, on purpose (DECISIONS #183).
-          if (![i, j].every((at) => texts[at]?.key.includes('.orthodox-jesus-prayer'))) problems.push(`${texts[i]?.key} ~ ${texts[j]?.key}`)
+          // On purpose: the Jesus Prayer comes once and in counts (#183), the wounds of the heart in parts and in full (#185).
+          const keys = [texts[i]?.key ?? '', texts[j]?.key ?? '']
+          if (keys.every((key) => key.includes('.orthodox-jesus-prayer'))) continue
+          if (keys.every((key) => key.includes('.heart-wounds-')) && keys.some((key) => key.endsWith('-all'))) continue
+          problems.push(`${texts[i]?.key} ~ ${texts[j]?.key}`)
         }
       }
     }

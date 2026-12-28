@@ -16341,5 +16341,551 @@
       "Pan będzie cię strzegł od wszelkiego zła; on będzie strzegł twojej duszy.",
       "Pan będzie strzegł twego wyjścia i przyjścia, odtąd aż na wieki."
     ]
+  },
+  {
+    "key": "pl.heart-wounds-abandonment",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: opuszczenie i odrzucenie",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "healing",
+      "sadness",
+      "closeness"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 1,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe opuszczenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją obecność, która nigdy mnie nie zostawia.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe odrzucenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje przyjęcie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe osamotnienie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją bliskość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą nieodwzajemnioną miłość, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją niezawodną miłość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały brak wsparcia, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje mocne ramię, na którym mogę się oprzeć.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-betrayal",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: zdrada i złamane serce",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "healing",
+      "forgiveness",
+      "sadness"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 2,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą doznaną zdradę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją wierność.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe złamane serce, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nowe serce.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą bezbronność, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją ochronę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały niezauważony trud, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją nagrodę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały brak wdzięczności ze strony innych, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i wartość, którą mam w Twoich oczach.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-sadness",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: smutek i żałoba",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "sadness",
+      "grief",
+      "healing"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nJeśli masz myśli o skrzywdzeniu siebie albo odebraniu sobie życia, zadzwoń teraz pod numer alarmowy 112. Możesz też zadzwonić pod 116 123 (całą dobę).\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 3,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały smutek, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją radość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały żal, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje pocieszenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą żałobę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nadzieję życia wiecznego.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały płacz i niewypłakane łzy, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją dłoń, która ociera każdą łzę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą depresję, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje światło.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe zniechęcenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nową odwagę.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-fear",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: lęk i strach",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "anxiety",
+      "peace",
+      "healing"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 4,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały lęk, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twój pokój.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe zamartwianie się, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i ufność w Twoją opiekę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą nerwowość, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje ukojenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały strach, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją doskonałą miłość, która usuwa strach.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą trwogę przed tym, co nadejdzie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i dobrą przyszłość w Twoich rękach.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały brak poczucia bezpieczeństwa, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i bezpieczeństwo w Tobie.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-shock",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: przerażenie i wstrząs",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "healing",
+      "anxiety",
+      "peace"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nJeśli wspomnienia wracają zbyt mocno, przerwij, rozejrzyj się po pokoju i oddychaj powoli. Do tej modlitwy możesz wrócić innego dnia; po traumie dobrze jest modlić się nią z kimś zaufanym i mieć pomoc terapeuty.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 5,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe przerażenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje schronienie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą grozę tego, co widzę we wspomnieniach, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje światło, którego ciemność nie ogarnia.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą panikę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twój spokojny oddech we mnie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały szok, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i mocny grunt pod nogami.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały wstręt, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją czystość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe przytłoczenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje odpocznienie.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-anger",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: gniew i gorycz",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "forgiveness",
+      "healing",
+      "peace"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nOddać Bogu gniew nie znaczy uznać, że krzywdy nie było, ani wracać do kogoś, kto cię rani.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 6,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały gniew, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją łagodność.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą gorycz, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i słodycz Twojej dobroci.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą nienawiść, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją miłość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą urazę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i siłę, by przebaczyć.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe rozdrażnienie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją cierpliwość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą frustrację, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i ufność w Twój czas.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-shame",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: wstyd i poczucie winy",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "shame",
+      "healing",
+      "forgiveness"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nJeśli masz myśli o skrzywdzeniu siebie albo odebraniu sobie życia, zadzwoń teraz pod numer alarmowy 112. Możesz też zadzwonić pod 116 123 (całą dobę).\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 7,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały wstyd, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i godność dziecka Bożego.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie winy, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje przebaczenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe upokorzenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i cześć, którą Ty mnie obdarzasz.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe krzywdzenie siebie myślą, słowem i czynem, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją czułość wobec mnie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie niegodności, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją łaskę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie bezwartościowości, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i cenę, którą za mnie zapłaciłeś.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą niską samoocenę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i prawdę o tym, kim jestem w Tobie.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-despair",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: rozpacz i bezradność",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "sadness",
+      "healing",
+      "strength"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nJeśli masz myśli o skrzywdzeniu siebie albo odebraniu sobie życia, zadzwoń teraz pod numer alarmowy 112. Możesz też zadzwonić pod 116 123 (całą dobę).\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 8,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą rozpacz, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją pociechę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą beznadzieję, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i żywą nadzieję.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą bezradność, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją moc.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą utratę kontroli, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i pewność, że Ty trzymasz wszystko.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie porażki, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nowy początek.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-confusion",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: zamęt i wewnętrzny konflikt",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "peace",
+      "wisdom",
+      "healing"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 9,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały zamęt, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twój ład.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe zagubienie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje prowadzenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe niezdecydowanie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją mądrość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą chwiejność, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i serce niezachwiane.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały konflikt we mnie i wokół mnie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje pojednanie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą niepewność w tym, co tworzę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i śmiałość, by tworzyć z Tobą.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-pride",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: pycha i mur wokół serca",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "holiness",
+      "healing",
+      "forgiveness"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 10,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą pychę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją pokorę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały upór, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i serce, które Cię słucha.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą postawę obronną, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i wolność, by się otworzyć.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe obwinianie siebie i innych, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje miłosierdzie.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-longing",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie ran serca: tęsknota i niespełnione pragnienia",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "healing",
+      "holiness",
+      "peace"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "set": {
+      "key": "heart-wounds",
+      "title": "Uzdrowienie ran serca",
+      "part": 11,
+      "parts": 11
+    },
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą tęsknotę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i pełnię, która jest w Tobie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą zazdrość, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i wdzięczność za to, co mam od Ciebie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe pożądanie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i czyste serce.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe oszołomienie nadmierną radością, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją cichą radość.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
+  },
+  {
+    "key": "pl.heart-wounds-all",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Uzdrowienie wszystkich ran serca (pełna modlitwa)",
+    "splitMode": "sentence",
+    "tags": [
+      "Rany serca"
+    ],
+    "needs": [
+      "healing",
+      "sadness",
+      "peace"
+    ],
+    "note": "„Który uzdrawia skruszonych na sercu, a zawiązuje boleści ich.” — Ps 147,3 (Biblia Gdańska)\n\nPełna modlitwa: wszystkie sześćdziesiąt emocji z jedenastu części, jedna po drugiej. Jest długa; możesz przerwać na dowolnym zdaniu i do niej wrócić albo modlić się jedną częścią dziennie.\n\nNa każdą emocję są dwa zdania: w pierwszym oddajesz ją Bogu, w drugim bierzesz w zamian uzdrowienie. Po pierwszym możesz się zatrzymać i pozwolić, by przyszło ci na myśl wspomnienie albo osoba.\n\nJeśli wspomnienia wracają zbyt mocno, przerwij, rozejrzyj się po pokoju i oddychaj powoli. Do tej modlitwy możesz wrócić innego dnia; po traumie dobrze jest modlić się nią z kimś zaufanym i mieć pomoc terapeuty.\n\nJeśli masz myśli o skrzywdzeniu siebie albo odebraniu sobie życia, zadzwoń teraz pod numer alarmowy 112. Możesz też zadzwonić pod 116 123 (całą dobę).\n\nMódl się tą modlitwą obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "segments": [
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, przychodzę do Ciebie z ranami mojego serca.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe opuszczenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją obecność, która nigdy mnie nie zostawia.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe odrzucenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje przyjęcie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe osamotnienie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją bliskość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą nieodwzajemnioną miłość, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją niezawodną miłość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały brak wsparcia, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje mocne ramię, na którym mogę się oprzeć.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą doznaną zdradę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją wierność.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe złamane serce, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nowe serce.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą bezbronność, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją ochronę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały niezauważony trud, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją nagrodę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały brak wdzięczności ze strony innych, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i wartość, którą mam w Twoich oczach.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały smutek, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją radość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały żal, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje pocieszenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą żałobę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nadzieję życia wiecznego.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały płacz i niewypłakane łzy, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją dłoń, która ociera każdą łzę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą depresję, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje światło.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe zniechęcenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nową odwagę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały lęk, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twój pokój.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe zamartwianie się, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i ufność w Twoją opiekę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą nerwowość, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje ukojenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały strach, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją doskonałą miłość, która usuwa strach.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą trwogę przed tym, co nadejdzie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i dobrą przyszłość w Twoich rękach.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały brak poczucia bezpieczeństwa, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i bezpieczeństwo w Tobie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe przerażenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje schronienie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą grozę tego, co widzę we wspomnieniach, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje światło, którego ciemność nie ogarnia.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą panikę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twój spokojny oddech we mnie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały szok, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i mocny grunt pod nogami.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały wstręt, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją czystość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe przytłoczenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje odpocznienie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały gniew, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją łagodność.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą gorycz, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i słodycz Twojej dobroci.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą nienawiść, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją miłość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą urazę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i siłę, by przebaczyć.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe rozdrażnienie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją cierpliwość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą frustrację, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i ufność w Twój czas.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały wstyd, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i godność dziecka Bożego.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie winy, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje przebaczenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe upokorzenie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i cześć, którą Ty mnie obdarzasz.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe krzywdzenie siebie myślą, słowem i czynem, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją czułość wobec mnie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie niegodności, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją łaskę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie bezwartościowości, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i cenę, którą za mnie zapłaciłeś.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą niską samoocenę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i prawdę o tym, kim jestem w Tobie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą rozpacz, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją pociechę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą beznadzieję, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i żywą nadzieję.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą bezradność, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją moc.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą utratę kontroli, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i pewność, że Ty trzymasz wszystko.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe poczucie porażki, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i nowy początek.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały zamęt, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twój ład.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe zagubienie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje prowadzenie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe niezdecydowanie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją mądrość.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą chwiejność, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i serce niezachwiane.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały konflikt we mnie i wokół mnie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje pojednanie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą niepewność w tym, co tworzę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i śmiałość, by tworzyć z Tobą.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą pychę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją pokorę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci cały upór, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i serce, które Cię słucha.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą postawę obronną, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i wolność, by się otworzyć.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe obwinianie siebie i innych, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoje miłosierdzie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą tęsknotę, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i pełnię, która jest w Tobie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całą zazdrość, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i wdzięczność za to, co mam od Ciebie.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe pożądanie, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i czyste serce.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, oddaję Ci całe oszołomienie nadmierną radością, ból i powiązaną z nimi ranę.",
+      "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją cichą radość.",
+      "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
+    ]
   }
 ]
