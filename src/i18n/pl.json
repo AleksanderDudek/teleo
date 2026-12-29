@@ -1283,6 +1283,11 @@
           "name": "Listy powszechne",
           "desc": "List do Hebrajczyków i wszystkie listy powszechne przeczytane na głos",
           "quip": "Hebrajczycy, Jakub, Piotr, Jan i Juda. Poczta apostolska doręczona w całości."
+        },
+        "deuterocanon": {
+          "name": "Siedem ksiąg więcej",
+          "desc": "Wszystkie księgi deuterokanoniczne z dodatkami do Estery i Daniela przeczytane na głos",
+          "quip": "Od Tobiasza po Machabeuszy. Kto lubi więcej, ten ma więcej."
         }
       }
     },
@@ -1571,6 +1576,11 @@
         },
         "prophecy": {
           "1": "Ostatnia księga przeczytana. »Przyjdź, Panie Jezu!« — i ostatnie Amen."
+        },
+        "deuterocanon": {
+          "1": "Księga z drugiej półki, a słucha się jej jak z pierwszej.",
+          "2": "Tobiasz miał w drodze anioła. Tu wystarczył głos.",
+          "3": "Oliwy starczyło w świątyni na osiem dni. Głosu — na całą księgę."
         }
       }
     },
@@ -1856,6 +1866,8 @@
     "allDone": "Wszystkie czytania za Tobą – całe Pismo, na głos.",
     "ot": "Stary Testament",
     "nt": "Nowy Testament",
+    "deuterocanon": "Księgi deuterokanoniczne",
+    "deuterocanonLead": "W Biblii katolickiej i prawosławnej należą do Starego Testamentu, w protestanckiej są apokryfami. Mają własny postęp i nie zmieniają procentu całej Biblii.",
     "bookProgress": "{{done}}/{{total}}",
     "bookDone": "Przeczytana do końca",
     "readings": "Czytania",
@@ -1864,6 +1876,7 @@
     "minutes": "około {{minutes}} min",
     "allPsalms": "Psalmy: {{total}}, wszystkie w całości",
     "allChapters": "Rozdziały: {{total}}, wszystkie w całości",
+    "additions": "Fragmenty, których nie ma w tekście hebrajskim; rozdziały i wersety jak w Wulgacie.",
     "goToPsalm": "Przejdź do psalmu",
     "goToChapter": "Przejdź do rozdziału",
     "psalm": "Psalm {{range}}",
@@ -1944,7 +1957,16 @@
       "2JN": "2 List Jana",
       "3JN": "3 List Jana",
       "JUD": "List Judy",
-      "REV": "Apokalipsa"
+      "REV": "Apokalipsa",
+      "TOB": "Księga Tobiasza",
+      "JDT": "Księga Judyty",
+      "ESG": "Księga Estery – dodatki greckie",
+      "WIS": "Księga Mądrości",
+      "SIR": "Mądrość Syracha",
+      "BAR": "Księga Barucha",
+      "DAG": "Księga Daniela – dodatki greckie",
+      "1MA": "1 Księga Machabejska",
+      "2MA": "2 Księga Machabejska"
     },
     "sections": {
       "law": "Prawo",
@@ -1956,7 +1978,8 @@
       "acts": "Dzieje Apostolskie",
       "paul": "Listy Pawła",
       "general": "Listy powszechne",
-      "prophecy": "Objawienie"
+      "prophecy": "Objawienie",
+      "deuterocanon": "Księgi deuterokanoniczne"
     }
   },
   "course": {

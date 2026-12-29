@@ -129,6 +129,7 @@
   { "id": "bible.group.gospels", "scope": "global", "metric": "bibleGroup.gospels", "threshold": 4, "tier": "gold", "category": "bible" },
   { "id": "bible.group.paul", "scope": "global", "metric": "bibleGroup.paul", "threshold": 13, "tier": "gold", "category": "bible" },
   { "id": "bible.group.general", "scope": "global", "metric": "bibleGroup.general", "threshold": 8, "tier": "gold", "category": "bible" },
+  { "id": "bible.group.deuterocanon", "scope": "global", "metric": "bibleGroup.deuterocanon", "threshold": 9, "tier": "gold", "category": "bible" },
   { "id": "bible.nt", "scope": "global", "metric": "bibleNewTestament", "threshold": 1, "tier": "platinum", "category": "bible" },
   { "id": "bible.ot", "scope": "global", "metric": "bibleOldTestament", "threshold": 1, "tier": "platinum", "category": "bible" },
   { "id": "bible.whole", "scope": "global", "metric": "bibleWhole", "threshold": 1, "tier": "diamond", "category": "bible" },

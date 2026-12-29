@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { isBookCode } from '@/domain/bible/books'
+import { isAdditions, isBookCode, isDeuterocanonical } from '@/domain/bible/books'
 import { chapterStarts } from '@/domain/bible/chapters'
 import { rangeLabel } from '@/domain/bible/label'
 import { BIBLE_TRANSLATIONS, type BibleTranslation } from '@/domain/bible/types'
@@ -54,7 +54,7 @@ export default function BibleBook() {
       {book.error && <p className="rounded-2xl bg-bad-soft px-4 py-3 text-bad">{t('bible.loadError')}</p>}
       {book.data && starts.length > 1 && (
         <label className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-sm text-ink-soft">{t(psalms ? 'bible.allPsalms' : 'bible.allChapters', { total: starts.length })}</span>
+          <span className="text-sm text-ink-soft">{isAdditions(code) ? t('bible.additions') : t(psalms ? 'bible.allPsalms' : 'bible.allChapters', { total: starts.length })}</span>
           <select className="min-h-11 rounded-2xl border border-line bg-surface px-4 text-ink" defaultValue="" onChange={(event) => goTo(Number(event.target.value))}>
             <option value="" disabled>
               {t(psalms ? 'bible.goToPsalm' : 'bible.goToChapter')}
@@ -103,6 +103,9 @@ export default function BibleBook() {
             )
           })}
         </ol>
+      )}
+      {isDeuterocanonical(code) && index.data?.deuterocanon && (
+        <p className="mt-8 text-center text-xs text-ink-faint">{t('bible.sourceNote', { name: index.data.deuterocanon.name })}</p>
       )}
     </>
   )

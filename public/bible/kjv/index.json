@@ -404,5 +404,68 @@
    "words": 11995,
    "readings": 78
   }
- ]
+ ],
+ "deuterocanon": {
+  "name": "King James Version, Apocrypha",
+  "license": "Public domain",
+  "source": "https://ebible.org/Scriptures/eng-kjv_usfm.zip",
+  "readings": 687,
+  "words": 108026,
+  "books": [
+   {
+    "b": "TOB",
+    "chapters": 14,
+    "words": 6964,
+    "readings": 44
+   },
+   {
+    "b": "JDT",
+    "chapters": 16,
+    "words": 11061,
+    "readings": 69
+   },
+   {
+    "b": "ESG",
+    "chapters": 7,
+    "words": 2706,
+    "readings": 17
+   },
+   {
+    "b": "WIS",
+    "chapters": 19,
+    "words": 10603,
+    "readings": 68
+   },
+   {
+    "b": "SIR",
+    "chapters": 51,
+    "words": 28258,
+    "readings": 188
+   },
+   {
+    "b": "BAR",
+    "chapters": 6,
+    "words": 5053,
+    "readings": 33
+   },
+   {
+    "b": "DAG",
+    "chapters": 3,
+    "words": 3925,
+    "readings": 25
+   },
+   {
+    "b": "1MA",
+    "chapters": 16,
+    "words": 23127,
+    "readings": 144
+   },
+   {
+    "b": "2MA",
+    "chapters": 15,
+    "words": 16329,
+    "readings": 99
+   }
+  ]
+ }
 }

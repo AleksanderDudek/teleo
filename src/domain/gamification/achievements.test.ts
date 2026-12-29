@@ -190,6 +190,7 @@ const MORE_GOALS_RULES: SpecRow<GlobalMetric>[] = [
   ['bible.group.gospels', 'bibleGroup.gospels', 4, 'gold', 'bible'],
   ['bible.group.paul', 'bibleGroup.paul', 13, 'gold', 'bible'],
   ['bible.group.general', 'bibleGroup.general', 8, 'gold', 'bible'],
+  ['bible.group.deuterocanon', 'bibleGroup.deuterocanon', 9, 'gold', 'bible'],
   ['course.lessons.3', 'courseLessons', 3, 'bronze', 'course'],
   ['course.lessons.14', 'courseLessons', 14, 'bronze', 'course'],
   ['course.lessons.30', 'courseLessons', 30, 'silver', 'course'],
@@ -261,10 +262,10 @@ describe('ACHIEVEMENT_RULES', () => {
       ...NOVENA_RULES.map(specRule('global')),
     ]
     const handcrafted = ACHIEVEMENT_RULES.filter((r) => r.family === undefined)
-    expect(handcrafted).toHaveLength(146)
+    expect(handcrafted).toHaveLength(147)
     expect([...handcrafted].sort(byId)).toEqual(expected.sort(byId))
     // Generated: a sentence milestone for every rung without a rule of its own, and one per book of the Bible.
-    expect(ACHIEVEMENT_RULES).toHaveLength(146 + SENTENCE_MILESTONES.length - 6 + 66)
+    expect(ACHIEVEMENT_RULES).toHaveLength(147 + SENTENCE_MILESTONES.length - 6 + 75)
   })
 
   it('lists each family of achievements in rising thresholds, as the gallery shows them', () => {
@@ -620,7 +621,7 @@ describe('sentence milestones (DECISIONS #165)', () => {
 describe('Bible book achievements (DECISIONS #165)', () => {
   it('has one per book, read to the end, sized by the book', () => {
     const books = ACHIEVEMENT_RULES.filter((r) => r.family === 'bibleBook')
-    expect(books).toHaveLength(66)
+    expect(books).toHaveLength(75)
     expect(achievementRule('bible.book.GEN')).toEqual({
       id: 'bible.book.GEN',
       scope: 'global',

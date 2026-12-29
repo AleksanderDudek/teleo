@@ -1,4 +1,4 @@
-import { BIBLE_BOOKS, BOOK_CHAPTERS, isBookCode, sectionOf, type BibleSectionId, type BookCode } from '@/domain/bible/books'
+import { ALL_BOOKS, BOOK_CHAPTERS, isBookCode, sectionOf, type BibleSectionId, type BookCode } from '@/domain/bible/books'
 import type { Tier } from '@/domain/types'
 import type { GlobalMetric, TextMetric } from './metrics'
 import { bibleBookMetric, isGlobalMetric, isTextMetric } from './metrics'
@@ -156,7 +156,7 @@ function withGeneratedRules(handcrafted: readonly AchievementRule[]): Achievemen
     (count): AchievementRule =>
       named.get(count) ?? { id: `sentences.${count}`, scope: 'global', metric: MILESTONE_METRIC, threshold: count, tier: milestoneTier(count), category: 'volume', family: 'milestone' },
   )
-  const books = BIBLE_BOOKS.map(
+  const books = ALL_BOOKS.map(
     (book): AchievementRule => ({
       id: `bible.book.${book}`,
       scope: 'global',

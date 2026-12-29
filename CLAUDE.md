@@ -61,6 +61,8 @@ npm run typecheck    # tsc -b
   tested planner in `src/domain/bible/readings.ts` — keep that file import-free). Readings are materialised as hidden
   texts (`source: 'bible'`, filter lists with `isListedText`); finished readings live in `bibleReadings` by number, so never
   re-plan them. Completeness is held by `src/content/bible.test.ts`; chapter navigation: `src/domain/bible/chapters.ts` (#184).
+  Deuterocanonical books (#186): `DEUTEROCANON_BOOKS` beside the 66 (`ALL_BOOKS` = both), apart in `index.json` (`deuterocanon`), never part of the
+  whole Bible's share; `continueReading` in `progress.ts`; Polish misprints in `scripts/deuterocanon-corrections.mts`.
 - Course *Biblical Truths of God* (DECISIONS #163): 85 lessons (reading + prayer) in lazy chunks `src/content/course/{pl,en}.json`
   (`loadCourse`, same ids/order in both languages, held by `src/content/course.test.ts`; lesson 1 = the library sinner's prayer).
   Pure rules in `src/domain/course/` (`progress.ts`, `markup.ts`); a lesson's prayer is a hidden text (`source: 'course'`,

@@ -115,6 +115,7 @@ contemporary spoken prayers (each in English and Polish, one of the two a transl
 Orthodox prayer book (Polish liturgical wording and translations, English translated for this project). Fonts:
 Alegreya, Alegreya SC and Instrument Sans (SIL Open Font License). Icons: Phosphor Icons (MIT) and
 custom Teleo Glyphs; the illustrated figures are drawn in code for this project. Bible texts: King James Version (Pure
-Cambridge Edition) and Biblia Gdańska (1881), public domain, via scrollmapper/bible_databases.
+Cambridge Edition) and Biblia Gdańska (1881), public domain, via scrollmapper/bible_databases; deuterocanonical books: the KJV Apocrypha (public
+domain, eBible.org) and the Wujek Bible, 1911 printing (Emendatio transcription, CC0).
 
 Teleo is free, with no ads and no tracking. If it helps you: [buy the author a coffee](https://buymeacoffee.com/atd_uriel) (in Poland: [buycoffee.to](https://buycoffee.to/uriel)).

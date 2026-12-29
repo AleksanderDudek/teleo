@@ -1241,6 +1241,11 @@
           "name": "The General Letters",
           "desc": "Hebrews and all the general letters read aloud",
           "quip": "Hebrews, James, Peter, John and Jude. The apostolic post, delivered in full."
+        },
+        "deuterocanon": {
+          "name": "Seven Books More",
+          "desc": "Every deuterocanonical book, with the additions to Esther and Daniel, read aloud",
+          "quip": "From Tobit to the Maccabees. For those who like more, there was more."
         }
       }
     },
@@ -1527,6 +1532,11 @@
         },
         "prophecy": {
           "1": "The last book, read. 'Come, Lord Jesus!' And the final Amen."
+        },
+        "deuterocanon": {
+          "1": "A book from the second shelf, read like one from the first.",
+          "2": "Tobias had an angel for the road. Here a voice was enough.",
+          "3": "The oil in the temple lasted eight days. Your voice lasted the whole book."
         }
       }
     },
@@ -1794,6 +1804,8 @@
     "allDone": "Every reading is done — the whole Bible, aloud.",
     "ot": "Old Testament",
     "nt": "New Testament",
+    "deuterocanon": "Deuterocanonical books",
+    "deuterocanonLead": "Part of the Old Testament in Catholic and Orthodox Bibles, apocrypha in Protestant ones. They have their own progress and do not change your share of the whole Bible.",
     "bookProgress": "{{done}}/{{total}}",
     "bookDone": "Read to the end",
     "readings": "Readings",
@@ -1802,6 +1814,7 @@
     "minutes": "about {{minutes}} min",
     "allPsalms": "Psalms: {{total}}, all complete",
     "allChapters": "Chapters: {{total}}, all complete",
+    "additions": "The parts the Hebrew text does not have; chapters and verses as in the Vulgate.",
     "goToPsalm": "Go to a psalm",
     "goToChapter": "Go to a chapter",
     "psalm": "Psalm {{range}}",
@@ -1882,7 +1895,16 @@
       "2JN": "2 John",
       "3JN": "3 John",
       "JUD": "Jude",
-      "REV": "Revelation"
+      "REV": "Revelation",
+      "TOB": "Tobit",
+      "JDT": "Judith",
+      "ESG": "Esther — Greek additions",
+      "WIS": "Wisdom",
+      "SIR": "Sirach",
+      "BAR": "Baruch",
+      "DAG": "Daniel — Greek additions",
+      "1MA": "1 Maccabees",
+      "2MA": "2 Maccabees"
     },
     "sections": {
       "law": "The Law",
@@ -1894,7 +1916,8 @@
       "acts": "Acts",
       "paul": "Letters of Paul",
       "general": "General letters",
-      "prophecy": "Prophecy"
+      "prophecy": "Prophecy",
+      "deuterocanon": "Deuterocanonical books"
     }
   },
   "course": {

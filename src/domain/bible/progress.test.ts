@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { BIBLE_BOOKS } from './books'
-import { bibleMetrics, nextReading, type BibleReadingLike } from './progress'
+import { BIBLE_BOOKS, DEUTEROCANON_BOOKS } from './books'
+import { bibleMetrics, continueReading, nextReading, type BibleReadingLike } from './progress'
 
 const done = (book: string, index: number, ofBook: number, translation = 'kjv'): BibleReadingLike => ({ readingId: `${translation}.${book}.${index}`, translation, book, ofBook })
 
@@ -52,5 +52,30 @@ describe('nextReading', () => {
   it('wraps around to readings left behind, and is null when everything is read', () => {
     expect(nextReading(books, new Set(['EXO.0', 'EXO.1', 'GEN.1']), { book: 'EXO', index: 1 })).toEqual({ book: 'GEN', index: 0 })
     expect(nextReading(books, new Set(['GEN.0', 'GEN.1', 'GEN.2', 'EXO.0', 'EXO.1']), { book: 'EXO', index: 1 })).toBeNull()
+  })
+})
+
+describe('the deuterocanonical books beside the 66 (DECISIONS #186)', () => {
+  const canon = [{ code: 'GEN', readings: 2 }, { code: 'EXO', readings: 1 }]
+  const deuterocanon = [{ code: 'TOB', readings: 2 }, { code: 'JDT', readings: 1 }]
+  const at = (book: string, index: number) => ({ book, index })
+
+  it('neither completes nor holds back the whole Bible', () => {
+    const extra = DEUTEROCANON_BOOKS.map((book) => done(book, 0, 1))
+    expect(bibleMetrics(extra)).toMatchObject({ readings: 9, books: 9, oldTestament: 0, whole: 0, bookPercent: { TOB: 100, DAG: 100 } })
+    expect(bibleMetrics(BIBLE_BOOKS.map((book) => done(book, 0, 1)))).toMatchObject({ oldTestament: 1, whole: 1 })
+  })
+
+  it('reads on where the reader is: through them, or through the 66', () => {
+    expect(continueReading(canon, deuterocanon, [])).toEqual(at('GEN', 0))
+    expect(continueReading(canon, deuterocanon, [at('TOB', 0), at('GEN', 0)])).toEqual(at('TOB', 1))
+    expect(continueReading(canon, deuterocanon, [at('TOB', 1), at('TOB', 0)])).toEqual(at('JDT', 0))
+    expect(continueReading(canon, deuterocanon, [at('GEN', 0), at('TOB', 0)])).toEqual(at('GEN', 1))
+  })
+
+  it('returns to the 66 where they were left once these are read, and never starts them by itself', () => {
+    const all = [at('JDT', 0), at('TOB', 1), at('TOB', 0)]
+    expect(continueReading(canon, deuterocanon, [...all, at('GEN', 0)])).toEqual(at('GEN', 1))
+    expect(continueReading(canon, deuterocanon, [at('EXO', 0), at('GEN', 1), at('GEN', 0)])).toBeNull()
   })
 })

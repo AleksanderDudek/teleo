@@ -116,7 +116,7 @@ describe('metric names', () => {
   })
 
   it('adds a metric per book, per division of the canon and per part of the course (DECISIONS #165)', () => {
-    expect(GLOBAL_METRICS).toHaveLength(BASE_GLOBAL_METRICS.length + 66 + 8 + 9)
+    expect(GLOBAL_METRICS).toHaveLength(BASE_GLOBAL_METRICS.length + 75 + 9 + 9)
     expect(new Set(GLOBAL_METRICS).size).toBe(GLOBAL_METRICS.length)
     expect(GLOBAL_METRICS).toEqual(expect.arrayContaining(['bibleBook.GEN', 'bibleBook.REV', 'bibleGroup.gospels', 'coursePart.grace']))
     expectTypeOf<'bibleBook.1JN'>().toExtend<GlobalMetric>()
