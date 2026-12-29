@@ -44,6 +44,20 @@ export function bibleMetrics(rows: readonly BibleReadingLike[]): BibleMetricsLik
   }
 }
 
+type BookReadings = ReadonlyArray<{ code: string; readings: number }>
+
+/**
+ * Where *Read next* leads with the deuterocanonical books beside the 66 (DECISIONS #186): on through them while the
+ * reading finished last was one of theirs and any is left, otherwise on through the 66 from where those were left.
+ * `finished`: the readings finished in one translation, latest first.
+ */
+export function continueReading(canon: BookReadings, deuterocanon: BookReadings, finished: readonly ReadingPosition[]): ReadingPosition | null {
+  const read = new Set(finished.map(({ book, index }) => `${book}.${index}`))
+  const among = (books: BookReadings) => finished.find(({ book }) => books.some(({ code }) => code === book))
+  const last = among(deuterocanon)
+  return (last && last === finished[0] ? nextReading(deuterocanon, read, last) : null) ?? nextReading(canon, read, among(canon))
+}
+
 export interface ReadingPosition {
   book: string
   index: number

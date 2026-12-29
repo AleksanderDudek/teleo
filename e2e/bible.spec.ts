@@ -38,3 +38,22 @@ test('the page of Psalms shows all hundred and fifty and leads to one that begin
   await picker.selectOption('150')
   await expect(page.locator('ol > li button').last()).toBeInViewport()
 })
+
+test('the deuterocanonical books have a section of their own, and reading on stays in them', async ({ page }) => {
+  test.setTimeout(120_000)
+  await installFakeSpeech(page, { live: true, wordDelayMs: 5 })
+  await finishOnboarding(page)
+  await page.goto('./#/bible')
+  const section = page.getByRole('region', { name: /Księgi deuterokanoniczne|Deuterocanonical books/ })
+  await expect(section.getByRole('link')).toHaveCount(9)
+  await section.getByRole('link', { name: /dodatki greckie|Greek additions/ }).last().click()
+  await expect(page.getByRole('combobox').locator('option')).toHaveCount(4) // the prompt, then chapters 3, 13 and 14
+  await expect(page.locator('#reading-0')).toContainText('3:24')
+
+  await page.goto('./#/bible/pbg/TOB')
+  await page.locator('#reading-0').click()
+  await page.getByRole('button', { name: /^(Mów|Speak)$/ }).click()
+  await page.getByRole('button', { name: /Rozumiem – dalej|I understand — continue/ }).click()
+  await page.waitForURL(/summary$/, { timeout: 90_000 })
+  await expect(page.getByText(/Biblii przeczytane na głos|of the Bible read aloud/)).toHaveCount(0)
+})

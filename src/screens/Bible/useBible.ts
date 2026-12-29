@@ -3,8 +3,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { db } from '@/db/schema'
 import type { BibleReadingRow, SessionRun } from '@/db/types'
+import { isDeuterocanonical } from '@/domain/bible/books'
 import { rangeLabel } from '@/domain/bible/label'
-import { nextReading, type ReadingPosition } from '@/domain/bible/progress'
+import { continueReading, type ReadingPosition } from '@/domain/bible/progress'
 import { LANG_TRANSLATION, type BibleTranslation } from '@/domain/bible/types'
 import { loadBibleBook, loadBibleIndex, startBibleReading, type BibleBook, type BibleIndex } from '@/services/bible'
 import { useSettingsStore } from '@/stores/settings'
@@ -51,26 +52,24 @@ export interface BibleSummary {
   next: ReadingPosition | null
   /** Days left at 15 minutes a day. */
   daysLeft: number
-  read: ReadonlySet<string>
 }
 
+/** Progress through the 66 books; `next` may lead on through the deuterocanonical ones (DECISIONS #186). */
 export function bibleSummary(index: BibleIndex, rows: readonly BibleReadingRow[]): BibleSummary {
-  const read = new Set(rows.map((row) => `${row.book}.${row.index}`))
-  const last = [...rows].sort((a, b) => b.completedAt - a.completedAt)[0]
-  const done = read.size
+  const readings = (books: BibleIndex['books']) => books.map((b) => ({ code: b.b, readings: b.readings }))
+  const done = new Set(rows.filter((row) => !isDeuterocanonical(row.book)).map((row) => `${row.book}.${row.index}`)).size
   const share = index.readings ? done / index.readings : 0
   const remainingWords = index.words * (1 - share)
   return {
     done,
     total: index.readings,
     share,
-    next: nextReading(
-      index.books.map((b) => ({ code: b.b, readings: b.readings })),
-      read,
-      last ? { book: last.book, index: last.index } : undefined,
+    next: continueReading(
+      readings(index.books),
+      readings(index.deuterocanon?.books ?? []),
+      [...rows].sort((a, b) => b.completedAt - a.completedAt),
     ),
     daysLeft: Math.ceil(remainingWords / (index.wordsPerMinute * 15)),
-    read,
   }
 }
 
@@ -104,11 +103,12 @@ export async function startNextReading(t: TFunction, translation: BibleTranslati
   return next ? startReading(t, translation, next.book, next.index) : null
 }
 
-/** Share of the whole Bible read aloud in the current translation; `undefined` before the first reading. */
+/** Share of the whole Bible (the 66 books) read aloud in the current translation; `undefined` before the first reading. */
 export function useBibleShare(): number | undefined {
   const translation = useBibleTranslation()
   const rows = useBibleReadings(translation)
   const index = useBibleIndex(translation)
-  if (!rows?.length || !index.data) return undefined
-  return bibleSummary(index.data, rows).share
+  if (!rows || !index.data) return undefined
+  const { done, share } = bibleSummary(index.data, rows)
+  return done > 0 ? share : undefined
 }

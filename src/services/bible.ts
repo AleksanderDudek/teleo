@@ -16,7 +16,16 @@ export interface BibleIndex {
   wordsPerMinute: number
   readings: number
   words: number
-  books: Array<{ b: string; chapters: number; words: number; readings: number }>
+  books: BibleIndexBook[]
+  /** The deuterocanonical books (DECISIONS #186), from an edition of their own; missing in an index cached before them. */
+  deuterocanon?: { name: string; license: string; source: string; readings: number; words: number; books: BibleIndexBook[] }
+}
+
+export interface BibleIndexBook {
+  b: string
+  chapters: number
+  words: number
+  readings: number
 }
 
 /** `public/bible/<translation>/<BOOK>.json`: verses `[chapter, verse, text]`, readings `[fromC, fromV, toC, toV, words]`. */

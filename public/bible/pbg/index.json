@@ -404,5 +404,68 @@
    "words": 9094,
    "readings": 73
   }
- ]
+ ],
+ "deuterocanon": {
+  "name": "Biblia Jakuba Wujka (wyd. 1911)",
+  "license": "Public domain",
+  "source": "https://emendatio.reverdin.eu/scarica/pl-wujek-1911.json",
+  "readings": 670,
+  "words": 80177,
+  "books": [
+   {
+    "b": "TOB",
+    "chapters": 14,
+    "words": 5389,
+    "readings": 46
+   },
+   {
+    "b": "JDT",
+    "chapters": 16,
+    "words": 7028,
+    "readings": 58
+   },
+   {
+    "b": "ESG",
+    "chapters": 7,
+    "words": 2125,
+    "readings": 17
+   },
+   {
+    "b": "WIS",
+    "chapters": 19,
+    "words": 7776,
+    "readings": 66
+   },
+   {
+    "b": "SIR",
+    "chapters": 51,
+    "words": 21925,
+    "readings": 188
+   },
+   {
+    "b": "BAR",
+    "chapters": 6,
+    "words": 3792,
+    "readings": 31
+   },
+   {
+    "b": "DAG",
+    "chapters": 3,
+    "words": 2880,
+    "readings": 24
+   },
+   {
+    "b": "1MA",
+    "chapters": 16,
+    "words": 17482,
+    "readings": 144
+   },
+   {
+    "b": "2MA",
+    "chapters": 15,
+    "words": 11780,
+    "readings": 96
+   }
+  ]
+ }
 }

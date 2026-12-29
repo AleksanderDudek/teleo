@@ -6,6 +6,9 @@ All notable changes to Teleo. Dates are in the Europe/Warsaw timezone.
 
 ### Added
 
+- **The deuterocanonical books**, in English and Polish: Tobit, Judith, Wisdom, Sirach, Baruch, 1 and 2 Maccabees, and the
+  Greek additions to Esther and Daniel. They have a section, progress and achievements of their own; your share of the
+  whole Bible stays as it was.
 - **Healing the Wounds of the Heart**, in English and Polish: sixty emotions given to God one by one, with healing taken in
   exchange. Eleven prayers for emotions that come together, and one long prayer with all of them.
 - **Find any psalm or chapter**: a Bible book's page leads straight to it, and each reading names the psalms or chapters

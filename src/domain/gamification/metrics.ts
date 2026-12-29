@@ -1,4 +1,4 @@
-import { BIBLE_BOOKS, BIBLE_GROUPS, BIBLE_SECTIONS, type BibleGroupId, type BookCode } from '@/domain/bible/books'
+import { ALL_BOOKS, BIBLE_GROUPS, BIBLE_SECTIONS, type BibleGroupId, type BookCode } from '@/domain/bible/books'
 import { COURSE_PART_IDS, type CoursePartId } from '@/domain/course/parts'
 import type { DayKey, Lang } from '@/domain/types'
 import type { DayMarks } from './streaks'
@@ -57,7 +57,7 @@ export const coursePartMetric = (part: CoursePartId): CoursePartMetric => `cours
 /** Every global metric: the base ones, then one per book, per division of the canon and per part of the course. */
 export const GLOBAL_METRICS: readonly GlobalMetric[] = [
   ...BASE_GLOBAL_METRICS,
-  ...BIBLE_BOOKS.map(bibleBookMetric),
+  ...ALL_BOOKS.map(bibleBookMetric),
   ...BIBLE_GROUPS.map(bibleGroupMetric),
   ...COURSE_PART_IDS.map(coursePartMetric),
 ]
@@ -182,7 +182,7 @@ export function buildGlobalMetrics(input: {
   const marks = dayMarksFrom(daily)
   const bookPercent = (book: BookCode) => bible?.bookPercent?.[book] ?? 0
   const keyed: Array<[GlobalMetric, number]> = [
-    ...BIBLE_BOOKS.map((book): [GlobalMetric, number] => [bibleBookMetric(book), bookPercent(book)]),
+    ...ALL_BOOKS.map((book): [GlobalMetric, number] => [bibleBookMetric(book), bookPercent(book)]),
     ...BIBLE_GROUPS.map((group): [GlobalMetric, number] => {
       const books = BIBLE_SECTIONS.find((section) => section.id === group)!.books as readonly BookCode[]
       return [bibleGroupMetric(group), books.filter((book) => bookPercent(book) >= 100).length]

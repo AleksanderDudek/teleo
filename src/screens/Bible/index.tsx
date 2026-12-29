@@ -7,7 +7,7 @@ import { ArchFrame } from '@/components/ui/ArchFrame'
 import { Button } from '@/components/ui/Button'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar, ProgressRing } from '@/components/ui/Progress'
-import { BIBLE_BOOKS, OLD_TESTAMENT_BOOKS } from '@/domain/bible/books'
+import { BIBLE_BOOKS, DEUTEROCANON_BOOKS, OLD_TESTAMENT_BOOKS } from '@/domain/bible/books'
 import { cn } from '@/lib/cn'
 import { toast } from '@/stores/ui'
 import { bibleSummary, bookName, readingMinutes, readingTitle, startReading, useBibleBook, useBibleIndex, useBibleReadings, useBibleTranslation } from './useBible'
@@ -35,6 +35,7 @@ export default function Bible() {
     }
   }
 
+  const books = [...(index.data?.books ?? []), ...(index.data?.deuterocanon?.books ?? [])]
   const number = new Intl.NumberFormat(i18n.language)
   const perBook = new Map<string, number>()
   for (const row of rows ?? []) perBook.set(row.book, (perBook.get(row.book) ?? 0) + 1)
@@ -82,14 +83,16 @@ export default function Bible() {
         ([
           ['ot', BIBLE_BOOKS.slice(0, OLD_TESTAMENT_BOOKS)],
           ['nt', BIBLE_BOOKS.slice(OLD_TESTAMENT_BOOKS)],
+          ...(index.data.deuterocanon ? ([['deuterocanon', DEUTEROCANON_BOOKS]] as const) : []),
         ] as const).map(([testament, codes]) => (
           <section key={testament} className="mt-8" aria-labelledby={`bible-${testament}`}>
             <h2 id={`bible-${testament}`} className="mb-3 text-2xl font-semibold">
-              {t(testament === 'ot' ? 'bible.ot' : 'bible.nt')}
+              {t(`bible.${testament}`)}
             </h2>
+            {testament === 'deuterocanon' && <p className="-mt-1 mb-3 text-sm text-ink-soft">{t('bible.deuterocanonLead')}</p>}
             <ul className="grid gap-2 sm:grid-cols-2">
               {codes.map((code) => {
-                const total = index.data?.books.find((b) => b.b === code)?.readings ?? 0
+                const total = books.find((b) => b.b === code)?.readings ?? 0
                 const done = perBook.get(code) ?? 0
                 const complete = total > 0 && done >= total
                 return (
@@ -115,7 +118,11 @@ export default function Bible() {
           </section>
         ))}
 
-      {index.data && <p className="mt-8 text-center text-xs text-ink-faint">{t('bible.sourceNote', { name: index.data.name })}</p>}
+      {index.data && (
+        <p className="mt-8 text-center text-xs text-ink-faint">
+          {t('bible.sourceNote', { name: [index.data.name, index.data.deuterocanon?.name].filter(Boolean).join(' · ') })}
+        </p>
+      )}
     </>
   )
 }

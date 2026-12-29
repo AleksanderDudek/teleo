@@ -28,6 +28,7 @@ import { achievementDescription, achievementName, achievementQuip, levelName } f
 import { startRun, type StartRunInput } from '@/services/sessions'
 import { taskViews } from '@/services/tasks'
 import { useAppSettings, useGameState } from '@/stores/settings'
+import { isDeuterocanonical } from '@/domain/bible/books'
 import { startNextReading, useBibleShare } from '@/screens/Bible/useBible'
 import { useNextLesson } from '@/screens/Course/useCourse'
 import { toast, useUiStore } from '@/stores/ui'
@@ -167,7 +168,7 @@ export default function SessionSummary() {
           </p>
         )}
 
-        {bible && bibleShare !== undefined && (
+        {bible && !isDeuterocanonical(bible.book) && bibleShare !== undefined && (
           <p className="mt-3 font-semibold text-primary">{t('summary.biblePercent', { percent: formatShare(bibleShare, i18n.language) })}</p>
         )}
 
@@ -274,7 +275,7 @@ export default function SessionSummary() {
               firstTryRate: summary.firstTryRate,
               xp: run.xpEarned,
               streak,
-              bibleShare: bible ? bibleShare : undefined,
+              bibleShare: bible && !isDeuterocanonical(bible.book) ? bibleShare : undefined,
             }}
           />
           {shareable && (

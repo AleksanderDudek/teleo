@@ -1761,10 +1761,28 @@ an independent critic before it was built; its findings decided the points marke
       now says how many chapters or psalms it has, leads to any of them (`src/domain/bible/chapters.ts`), and names the
       ones each reading touches. **The plan of readings is unchanged**: finished readings are stored by number.
     - The printer's *THE END.* after Revelation 22:21 (KJV) is no longer part of the verse.
-    - The canon stays at 66 books (#82); the deuterocanonical books are not included.
+    - The canon stays at 66 books (#82); the deuterocanonical books stand beside it since #186.
 185. **Healing the Wounds of the Heart / Uzdrowienie ran serca** (`*.heart-wounds-*`): sixty emotions, each in two sentences
     in the owner's pattern: it is given to God with its pain and its wound, and healing is taken in exchange. Every sentence
     calls on the Father, Jesus Christ and the Holy Spirit; the second also names a gift that answers the emotion. Eleven
     parts (a set, #144) group emotions that come together; `*.heart-wounds-all` says all sixty (122 sentences), so the
     duplicate test lets it share sentences with its parts. The notes name no method or author (#134) and carry the
     crisis lines where they belong. `SEED_VERSION` 26.
+186. **The deuterocanonical books stand beside the 66** (owner request, 2026-12-29: "yes, add them, I prefer more"): Tobit,
+    Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah), 1–2 Maccabees, and the Greek additions to Esther (`ESG`,
+    10:4–16:24) and Daniel (`DAG`: 3:24–90, 13, 14), in both languages (`DEUTEROCANON_BOOKS`).
+    - **They never touch the whole Bible.** `index.json` holds them apart (`deuterocanon`, optional: a service worker may
+      still serve an older index once). The 66 books, their plan of readings, the percentage and the achievements *Old
+      Testament* and *Whole Bible* are unchanged, so nobody's finished challenge reopens. They count as readings and
+      books, and have achievements of their own (one per book, and `bible.group.deuterocanon`).
+    - **Read next** goes on through them only while the last reading was one of theirs (`continueReading`); otherwise it
+      goes on through the 66 from where those were left.
+    - **Texts.** English: the KJV Apocrypha (eBible.org, public domain), verse for verse the same as a second edition.
+      Polish: the Wujek Bible, 1911 printing (Emendatio transcription, CC0), as the Gdańsk edition used here has none of
+      these books; the page names it. Rows keep the translation id `pbg`. The KJV follows the Greek and Wujek the Latin,
+      so chapters and verses differ between the languages, most of all in Tobit, Judith and Sirach.
+    - **The Polish text was compared word by word with a second Wujek edition.** Lines that had slipped into another verse
+      (Tobit 6, Daniel 13), a missing verse (Sirach 21:13) and evident misprints are put right in
+      `scripts/deuterocanon-corrections.mts`, which fails the build if the source changes under it.
+    - Not included: 1–2 Esdras and the Prayer of Manasseh (outside the Catholic canon) and the prologues of Sirach (not in
+      the Polish edition).
