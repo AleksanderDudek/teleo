@@ -64,6 +64,14 @@ export function inAppBrowser(userAgent: string): InAppBrowser | undefined {
   return IN_APP.find(([pattern]) => pattern.test(userAgent))?.[1]
 }
 
+/**
+ * A browser inside another app on Android: a WebView. It has the speech constructor and no speech service, and asking
+ * it about speech closes the app around it (DECISIONS #187).
+ */
+export function isAndroidInAppBrowser(userAgent: string): boolean {
+  return isAndroid(userAgent) && inAppBrowser(userAgent) !== undefined
+}
+
 const OTHER_IOS_BROWSER = /FxiOS|EdgiOS|OPiOS|OPT\/|Ddg\/|YaBrowser/
 
 export function detectInstallPlatform(env: InstallEnv): InstallPlatform {

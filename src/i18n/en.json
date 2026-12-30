@@ -585,6 +585,8 @@
     "micPhrase": "Good morning",
     "micOk": "I heard you — everything works.",
     "micRetry": "Not quite — try once more, or skip this step.",
+    "micElsewhereTitle": "The microphone waits in {{browser}}",
+    "micElsewhereBody": "The browser built into this app can’t recognise speech. Open Teleo in {{browser}} — praying aloud works there.",
     "goalTitle": "How many sentences a day?",
     "goalBody": "A small daily goal keeps the habit alive. You can change it any time.",
     "goalSentences_one": "{{count}} sentence",

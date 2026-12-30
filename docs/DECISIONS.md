@@ -1786,3 +1786,19 @@ an independent critic before it was built; its findings decided the points marke
       `scripts/deuterocanon-corrections.mts`, which fails the build if the source changes under it.
     - Not included: 1–2 Esdras and the Prayer of Manasseh (outside the Catholic canon) and the prologues of Sirach (not in
       the Polish edition).
+187. **An Android in-app browser is never asked about speech** (owner's recording, 2026-12-29: the set-up opened from a
+    Messenger link closed Messenger on *Next* after the third step). The fourth step mounts the speech engine, which asked
+    `SpeechRecognition.available()` whether recognition runs on the device. An Android WebView has the constructor and
+    no speech service, and the question ends the process: in a WebView that is the app around it, and no `catch` sees
+    it. The same call ends Playwright's headless shell, where the crash was reproduced with Messenger's user agent.
+    - **One gate.** `WebSpeechEngine` reads every use of the recogniser through `#ctor()`; for
+      `isAndroidInAppBrowser(userAgent)` (`src/domain/install/platform.ts`: Android and any in-app browser, `; wv)`
+      included) it has none, so the engine is unsupported there and nothing is constructed or asked. Chrome on the same
+      phone and the iPhone in-app browsers are as before. The player and the microphone test were one tap away from the
+      same crash and are covered by the same gate.
+    - **The microphone step says where it works.** In an in-app browser without an engine the step is *The microphone
+      waits in Chrome / Safari* with *Open in Chrome* (the `intent://` link of #140, a secondary button: *Next* stays
+      the lit one, #161); the set-up can still be finished there.
+    - **The set-up's buttons stay in sight** (a sticky foot, as on the summary): on a short screen the third step with
+      the grammatical form under its four choices pushed *Next* under the fold.
+    - The microphone step stays in the set-up: it was where the crash showed, not its cause.

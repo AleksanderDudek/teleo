@@ -1,3 +1,4 @@
+import { isAndroidInAppBrowser } from '@/domain/install/platform'
 import type { SpeechLang } from '@/domain/types'
 import { SpeechError, type SpeechEngine, type SpeechErrorCode, type SpeechResult, type SpeechStartOptions } from './SpeechEngine'
 import { bestTranscript, collapseCumulative, showsGrowth, transcriptAlternatives, type ResultSnapshot } from './transcript'
@@ -78,6 +79,8 @@ export class WebSpeechEngine implements SpeechEngine {
   readonly #scope: object
   /** The recogniser reports each utterance cumulatively (known from the user agent, or learnt from its results). */
   #cumulative: boolean
+  /** An Android in-app browser: the recogniser is never touched. */
+  readonly #blocked: boolean
   readonly #onDevice = new Map<SpeechLang, boolean>()
   #session: Session | null = null
   /** Identifies the `start()` call that is still checking on-device support. */
@@ -88,11 +91,17 @@ export class WebSpeechEngine implements SpeechEngine {
   constructor(options: { timings?: Partial<WebSpeechTimings>; scope?: object; userAgent?: string } = {}) {
     this.#timings = { ...DEFAULT_TIMINGS, ...options.timings }
     this.#scope = options.scope ?? globalThis
-    this.#cumulative = reportsCumulativeResults(options.userAgent ?? globalThis.navigator?.userAgent ?? '')
+    const userAgent = options.userAgent ?? globalThis.navigator?.userAgent ?? ''
+    this.#cumulative = reportsCumulativeResults(userAgent)
+    this.#blocked = isAndroidInAppBrowser(userAgent)
   }
 
+  /**
+   * Every use of the recogniser goes through here. In an Android in-app browser there is none to use: its
+   * constructor exists, but `available()` takes the whole app down, no `catch` can help (DECISIONS #187).
+   */
   #ctor(): RecognitionCtorLike | undefined {
-    return getRecognitionCtor(this.#scope)
+    return this.#blocked ? undefined : getRecognitionCtor(this.#scope)
   }
 
   async isSupported(): Promise<boolean> {
