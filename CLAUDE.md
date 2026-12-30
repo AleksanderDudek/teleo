@@ -151,6 +151,9 @@ npm run typecheck    # tsc -b
   `offer` — when the sheet opens by itself), `src/lib/install.ts` (captured `beforeinstallprompt`, `useInstallPlatform`),
   `src/components/install/` (`InstallGuide` — steps per platform; `InstallOffer` on the summary and, for in-app browsers,
   Today; `InstallChip` in Today's header). e2e `declineTour` switches the offer off.
+- Android in-app browsers (Messenger, Facebook, any WebView; DECISIONS #187): `SpeechRecognition.available()` closes the host app
+  there, so `WebSpeechEngine` reaches the recogniser only through `#ctor()`, which `isAndroidInAppBrowser` blocks — never touch
+  the constructor any other way. The onboarding microphone step shows the way to Chrome instead (`MicElsewhere`).
 - Service worker is our own `src/sw.ts` (vite-plugin-pwa `injectManifest`): precache, navigation fallback, `ort/` and
   `bible/` caches, `SKIP_WAITING`, `periodicsync` + `notificationclick`. It opens the database in Dexie dynamic mode
   through `src/db/name.ts` — never import `@/db/schema` (or anything that instantiates `db`) there.

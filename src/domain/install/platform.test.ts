@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chromeIntentUrl, detectInstallPlatform, inAppBrowser, isInstallable, isIosDevice, isMobileDevice, type InstallEnv } from './platform'
+import { chromeIntentUrl, detectInstallPlatform, inAppBrowser, isAndroidInAppBrowser, isInstallable, isIosDevice, isMobileDevice, type InstallEnv } from './platform'
 
 const UA = {
   safari26: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
@@ -84,6 +84,11 @@ describe('install platform', () => {
     expect(inAppBrowser(UA.googleAppIos)).toBe('other')
     expect(inAppBrowser(UA.webviewAndroid)).toBe('other')
     for (const ua of [UA.safari26, UA.chromeIos, UA.firefoxIos, UA.chromeAndroid, UA.firefoxAndroid]) expect(inAppBrowser(ua)).toBeUndefined()
+  })
+
+  it('knows an Android in-app browser (a WebView) from Chrome and from the iPhone ones', () => {
+    for (const ua of [UA.messengerAndroid, UA.facebookAndroid, UA.tiktokAndroid, UA.webviewAndroid]) expect(isAndroidInAppBrowser(ua)).toBe(true)
+    for (const ua of [UA.chromeAndroid, UA.firefoxAndroid, UA.messengerIos, UA.instagramIos, UA.desktopChrome]) expect(isAndroidInAppBrowser(ua)).toBe(false)
   })
 
   it('sends in-app browsers to the real browser, even when one claims it could install', () => {

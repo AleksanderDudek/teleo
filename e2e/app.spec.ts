@@ -160,3 +160,46 @@ test.describe('one language at a time', () => {
     await expect(page.getByText(/Morning affirmations · 10 sentences/)).toBeVisible()
   })
 })
+
+test.describe('onboarding in an app’s built-in browser on Android (DECISIONS #187)', () => {
+  test.use({
+    locale: 'pl-PL',
+    // A phone screen with the app's own bar over the page.
+    viewport: { width: 393, height: 700 },
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 14; 2201116PG Build/UKQ1.230917.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36 [FB_IAB/Orca-Android;FBAV/480.0.0.0;]',
+  })
+
+  test('the buttons stay in sight, and the microphone step leads to Chrome without asking the browser about speech', async ({ page }) => {
+    // The WebView's recogniser: there, and fatal to ask. Here it only counts how often it was touched.
+    await page.addInitScript(() => {
+      const touched = { count: 0 }
+      ;(window as unknown as { __speechTouched: typeof touched }).__speechTouched = touched
+      class WebViewRecognition {
+        constructor() {
+          touched.count++
+        }
+        static async available() {
+          touched.count++
+          return 'unavailable'
+        }
+      }
+      Object.assign(window, { SpeechRecognition: WebViewRecognition, webkitSpeechRecognition: WebViewRecognition })
+    })
+    await page.goto('./')
+    await page.getByRole('button', { name: 'Zaczynamy' }).click()
+    await page.getByRole('button', { name: 'Dalej' }).click()
+    // The tallest step: four choices and the grammatical form under them.
+    await page.getByRole('radio', { name: /^Jedno i drugie/ }).click()
+    await expect(page.getByText('Polskie afirmacje mają rodzaj')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Dalej' })).toBeInViewport({ ratio: 1 })
+    await page.getByRole('button', { name: 'Dalej' }).click()
+
+    await expect(page.getByRole('heading', { name: 'Mikrofon czeka w Chrome' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Otwórz w Chrome' })).toHaveAttribute('href', /^intent:\/\/localhost.*package=com\.android\.chrome/)
+    expect(await page.evaluate(() => (window as unknown as { __speechTouched: { count: number } }).__speechTouched.count)).toBe(0)
+    // Nothing forces the way out: the set-up can still be finished here.
+    await page.getByRole('button', { name: 'Dalej' }).click()
+    await expect(page.getByRole('heading', { name: 'Ile zdań dziennie?' })).toBeVisible()
+  })
+})

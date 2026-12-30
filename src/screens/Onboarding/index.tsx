@@ -10,15 +10,18 @@ import { MicButton } from '@/components/speech/MicButton'
 import { speechVendor } from '@/components/speech/vendor'
 import { ArchFrame } from '@/components/ui/ArchFrame'
 import { Button } from '@/components/ui/Button'
+import { buttonClasses } from '@/components/ui/buttonClasses'
 import { Chip } from '@/components/ui/Chip'
 import { IconHalo } from '@/components/ui/IconHalo'
 import { Segmented } from '@/components/ui/Segmented'
+import { chromeIntentUrl } from '@/domain/install/platform'
 import { browserLang, deviceHints } from '@/domain/language/detect'
 import { COVERAGE_LADDER, evaluate } from '@/domain/matcher'
 import { SPEECH_LANG, type ContentFocus, type GrammaticalForm, type Lang } from '@/domain/types'
 import { useSpeechEngine } from '@/hooks/useSpeechEngine'
 import { useTapCapture } from '@/hooks/useTapCapture'
 import { cn } from '@/lib/cn'
+import { startPageUrl, useInstallPlatform } from '@/lib/install'
 import { requestPersistentStorage } from '@/services/backup'
 import { takeReturn } from '@/lib/returnTo'
 import { applyContentPreferences, applyGrammaticalForm } from '@/services/seed'
@@ -47,6 +50,32 @@ function Lead({ figure, title, body }: { figure: ReactNode; title: string; body?
   )
 }
 
+/**
+ * The microphone step in an app's built-in browser, which has no speech recognition (DECISIONS #187): the way to the
+ * real browser instead of a microphone that cannot work. *Next* still goes on with the set-up here.
+ */
+function MicElsewhere({ os }: { os: 'ios' | 'android' }) {
+  const { t } = useTranslation()
+  const browser = os === 'ios' ? 'Safari' : 'Chrome'
+  return (
+    <div className="flex flex-col items-center text-center">
+      <Lead
+        figure={<Guardian mood="point" size={180} decorative />}
+        title={t('onboarding.micElsewhereTitle', { browser })}
+        body={t('onboarding.micElsewhereBody', { browser })}
+      />
+      {os === 'android' && (
+        // A link, not a script: the in-app browser hands `intent://` over to Android, which opens Chrome.
+        <a href={chromeIntentUrl(startPageUrl())} className={buttonClasses({ variant: 'secondary', block: true, className: 'mt-5' })}>
+          <Icon name="arrow-square-out" size={18} tone="plain" />
+          {t('install.openInChrome')}
+        </a>
+      )}
+      <p className="mt-3 text-sm text-ink-soft">{os === 'ios' ? t('install.inAppIosHint') : t('install.inAppAndroidHint')}</p>
+    </div>
+  )
+}
+
 function MicStep({ lang, onHeard }: { lang: Lang; onHeard: () => void }) {
   const { t } = useTranslation()
   const engineState = useSpeechEngine(SPEECH_LANG[lang])
@@ -63,6 +92,8 @@ function MicStep({ lang, onHeard }: { lang: Lang; onHeard: () => void }) {
       if (ok) onHeard()
     },
   })
+  const { platform } = useInstallPlatform()
+  if (engineState.status === 'unsupported' && platform.kind === 'in-app') return <MicElsewhere os={platform.os} />
   const vendor = t(`speech.privacy.vendor${speechVendor()}`)
   const mood: GuardianMood = verdict === 'ok' ? 'celebrate' : verdict === 'retry' ? 'encourage' : 'listen'
   return (
@@ -253,7 +284,7 @@ export default function Onboarding() {
   const last = step === STEPS - 1
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)]">
+    <main className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pt-[max(env(safe-area-inset-top),1.25rem)]">
       <div className="flex items-center justify-between">
         <p className="rubric">{t('onboarding.step', { current: step + 1, total: STEPS })}</p>
         <Button variant="ghost" size="sm" onClick={() => void finish()} disabled={busy}>
@@ -265,7 +296,8 @@ export default function Onboarding() {
         {steps[step]}
       </section>
 
-      <div className="mt-6 flex flex-col items-center gap-3.5">
+      {/* Always in sight: on a short screen the tallest step pushed *Next* under the fold (DECISIONS #187). */}
+      <div className="sticky bottom-0 z-10 -mx-5 mt-2 flex flex-col items-center gap-3.5 bg-gradient-to-t from-paper via-paper/95 to-transparent px-5 pt-5 pb-[max(env(safe-area-inset-bottom),1.5rem)]">
         <div className="flex gap-2" aria-hidden>
           {steps.map((_, i) => (
             <span

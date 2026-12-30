@@ -10,6 +10,10 @@ const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 
 /** Chrome on Android with "Desktop site" on: nothing in the user agent says Android. */
 const ANDROID_DESKTOP_SITE_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36'
 
+/** Messenger's built-in browser on Android: a WebView (`; wv)`) that has the constructor and no speech service. */
+const MESSENGER_ANDROID_UA =
+  'Mozilla/5.0 (Linux; Android 14; 2201116PG Build/UKQ1.230917.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36 [FB_IAB/Orca-Android;FBAV/480.0.0.0;]'
+
 const engine = (userAgent = CHROME_UA) =>
   new WebSpeechEngine({ scope: { SpeechRecognition: FakeRecognition }, userAgent })
 const last = () => FakeRecognition.instances.at(-1)!
@@ -103,6 +107,19 @@ describe('WebSpeechEngine', () => {
     const unsupported = new WebSpeechEngine({ scope: {} })
     expect(await unsupported.isSupported()).toBe(false)
     await expect(unsupported.start({ lang: 'pl-PL' })).rejects.toMatchObject({ code: 'not-supported' })
+  })
+
+  it('never touches the recogniser of an Android in-app browser: asking it about speech closes the whole app (DECISIONS #187)', async () => {
+    const available = vi.spyOn(FakeRecognition, 'available')
+    const inApp = engine(MESSENGER_ANDROID_UA)
+    expect(await inApp.isSupported()).toBe(false)
+    expect(await inApp.onDeviceStatus('pl-PL')).toBeUndefined()
+    expect(await inApp.installOnDevice('pl-PL')).toBe(false)
+    await expect(inApp.start({ lang: 'pl-PL' })).rejects.toMatchObject({ code: 'not-supported' })
+    expect(available).not.toHaveBeenCalled()
+    expect(FakeRecognition.instances).toHaveLength(0)
+    // Chrome itself on the same phone is left as it was.
+    expect(await engine(ANDROID_UA).isSupported()).toBe(true)
   })
 
   it('configures continuous recognition with interim results and 5 alternatives (DECISIONS #147)', async () => {

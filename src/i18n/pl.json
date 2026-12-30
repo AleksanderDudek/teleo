@@ -617,6 +617,8 @@
     "micPhrase": "Dzień dobry",
     "micOk": "Słyszę Cię – wszystko działa.",
     "micRetry": "Jeszcze nie – spróbuj ponownie albo pomiń ten krok.",
+    "micElsewhereTitle": "Mikrofon czeka w {{browser}}",
+    "micElsewhereBody": "Przeglądarka wbudowana w tę aplikację nie rozpoznaje mowy. Otwórz Teleo w {{browser}} – tam modlitwa na głos działa.",
     "goalTitle": "Ile zdań dziennie?",
     "goalBody": "Mały cel dzienny podtrzymuje nawyk. Zmienisz go w każdej chwili.",
     "goalSentences_one": "{{count}} zdanie",
