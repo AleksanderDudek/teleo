@@ -22,8 +22,10 @@ export interface Experiment {
   lang: Lang
   /** The prayer's title when the experiment began: shown even when the prayer is gone. */
   title: string
-  /** What is asked of God; may be empty. */
+  /** What is asked of God, in a line (the title of the gallery's intention when there is one); may be empty. */
   intention: string
+  /** The intention of the dream gallery this experiment prays for (DECISIONS #189): its words and photographs. */
+  intentionId?: string
   prayer: ExperimentPrayer
   startDay: DayKey
   days: number

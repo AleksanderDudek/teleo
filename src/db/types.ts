@@ -1,4 +1,5 @@
 import type { Experiment } from '@/domain/experiment/rules'
+import type { Intention, IntentionPhoto } from '@/domain/intention/rules'
 import type { NovenaProgress } from '@/domain/novena/progress'
 import type { BackupFile, BackupKey, BackupSummary } from '@/domain/backup'
 import type { BibleTranslation } from '@/domain/bible/types'
@@ -228,6 +229,10 @@ export type NovenaRow = NovenaProgress
 
 /** A prayer experiment (DECISIONS #188). */
 export type ExperimentRow = Experiment
+
+/** An intention of the dream gallery and its photographs (DECISIONS #189). */
+export type IntentionRow = Intention
+export type IntentionPhotoRow = IntentionPhoto
 
 /**
  * The other version of the data, kept on this device (DECISIONS #113): what the latest restore replaced

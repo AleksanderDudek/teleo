@@ -13,11 +13,13 @@ import {
   type ExperimentPrayer,
 } from '@/domain/experiment/rules'
 import { daySentences, novenaDays, textIndexOf } from '@/domain/novena/progress'
+import { cleanBody, intentionTitle } from '@/domain/intention/rules'
 import type { NovenaFile } from '@/domain/novena/types'
 import type { TemplateItem } from '@/domain/session/types'
 import { dayKeyFor } from '@/domain/time/dayKey'
 import type { DayKey, Lang } from '@/domain/types'
 import { newId } from '@/lib/id'
+import { createIntention } from './intentions'
 import { startRun } from './sessions'
 import { readSettings } from './settings'
 import { getActiveSegments, newSegment, replaceSegments } from './texts'
@@ -27,7 +29,7 @@ import { getActiveSegments, newSegment, replaceSegments } from './texts'
  * `src/domain/experiment/rules.ts`.
  */
 
-export type ExperimentErrorCode = 'noPrayer' | 'notFound' | 'ended'
+export type ExperimentErrorCode = 'noPrayer' | 'notFound' | 'ended' | 'noIntention'
 
 export class ExperimentError extends Error {
   readonly code: ExperimentErrorCode
@@ -38,14 +40,16 @@ export class ExperimentError extends Error {
   }
 }
 
-const cleanIntention = (intention: string): string => intention.replace(/\s+/g, ' ').trim().slice(0, INTENTION_MAX)
 
 export interface ExperimentInput {
   prayer: ExperimentPrayer
   /** The prayer's title, kept in the row. */
   title: string
   days: number
+  /** Words written in the form: kept as a new intention of the dream gallery (DECISIONS #189). */
   intention: string
+  /** An intention of the gallery instead. */
+  intentionId?: string
 }
 
 export async function createExperiment(input: ExperimentInput, now = Date.now()): Promise<ExperimentRow> {
@@ -58,21 +62,27 @@ export async function createExperiment(input: ExperimentInput, now = Date.now())
   } else if (!input.prayer.novenaId) {
     throw new ExperimentError('noPrayer')
   }
-  const row: ExperimentRow = {
-    id: newId(),
-    lang,
-    title: input.title,
-    intention: cleanIntention(input.intention),
-    prayer: input.prayer,
-    startDay: dayKeyFor(now, app.dayStartHour),
-    days: clampDays(input.days),
-    prayed: [],
-    notes: {},
-    createdAt: now,
-    updatedAt: now,
-  }
-  await db.experiments.add(row)
-  return row
+  return db.transaction('rw', [db.experiments, db.intentions, db.intentionPhotos], async () => {
+    let intention = input.intentionId ? await db.intentions.get(input.intentionId) : undefined
+    if (input.intentionId && !intention) throw new ExperimentError('noIntention')
+    if (!intention && cleanBody(input.intention)) intention = await createIntention({ title: '', body: input.intention, photos: [] }, now)
+    const row: ExperimentRow = {
+      id: newId(),
+      lang,
+      title: input.title,
+      intention: intention ? intentionTitle(intention).slice(0, INTENTION_MAX) : '',
+      ...(intention ? { intentionId: intention.id } : {}),
+      prayer: input.prayer,
+      startDay: dayKeyFor(now, app.dayStartHour),
+      days: clampDays(input.days),
+      prayed: [],
+      notes: {},
+      createdAt: now,
+      updatedAt: now,
+    }
+    await db.experiments.add(row)
+    return row
+  })
 }
 
 const hiddenPrefix = (id: string) => `experiment:${id}.`
@@ -169,8 +179,14 @@ export async function saveExperimentNote(id: string, day: DayKey, text: string, 
   await change(id, (row) => withNote(row, day, text, today, now))
 }
 
-export const updateIntention = (id: string, intention: string, now = Date.now()): Promise<void> =>
-  change(id, (row) => ({ ...row, intention: cleanIntention(intention), updatedAt: now }))
+/** Gives the experiment an intention of the dream gallery (DECISIONS #189). */
+export async function setExperimentIntention(id: string, intentionId: string, now = Date.now()): Promise<void> {
+  await db.transaction('rw', [db.experiments, db.intentions], async () => {
+    const intention = await db.intentions.get(intentionId)
+    if (!intention) throw new ExperimentError('noIntention')
+    await change(id, (row) => ({ ...row, intention: intentionTitle(intention).slice(0, INTENTION_MAX), intentionId, updatedAt: now }))
+  })
+}
 
 /** Ends an experiment early: what was prayed and written stays. */
 export async function stopExperiment(id: string, now = Date.now()): Promise<void> {

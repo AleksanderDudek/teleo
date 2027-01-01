@@ -11,6 +11,8 @@ import type {
   DeviceBackupRow,
   ExperimentRow,
   FriendRow,
+  IntentionPhotoRow,
+  IntentionRow,
   NovenaRow,
   DailyStats,
   FavoriteRow,
@@ -29,10 +31,10 @@ import type {
 } from './types'
 
 export { DB_NAME } from './name'
-export const SCHEMA_VERSION = 14
+export const SCHEMA_VERSION = 15
 
 /** Tables added after version 6, whose upgrade walks every table there was then. */
-const LATER_THAN_V6: ReadonlySet<string> = new Set(['recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas', 'experiments'])
+const LATER_THAN_V6: ReadonlySet<string> = new Set(['recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas', 'experiments', 'intentions', 'intentionPhotos'])
 
 /**
  * IndexedDB schema (spec §10). Boolean fields (`archived`, `pinned`, `accepted`)
@@ -62,6 +64,8 @@ export class TeleoDB extends Dexie {
   declare courseLessons: EntityTable<CourseLessonRow, 'id'>
   declare novenas: EntityTable<NovenaRow, 'novenaId'>
   declare experiments: EntityTable<ExperimentRow, 'id'>
+  declare intentions: EntityTable<IntentionRow, 'id'>
+  declare intentionPhotos: EntityTable<IntentionPhotoRow, 'id'>
 
   constructor(name = DB_NAME) {
     super(name)
@@ -178,6 +182,11 @@ export class TeleoDB extends Dexie {
     this.version(14).stores({
       experiments: 'id',
     })
+    // v1.16: the dream gallery — intentions and their photographs (DECISIONS #189; new tables only).
+    this.version(15).stores({
+      intentions: 'id',
+      intentionPhotos: 'id, intentionId',
+    })
   }
 }
 
@@ -205,4 +214,6 @@ export const ALL_TABLES = [
   'courseLessons',
   'novenas',
   'experiments',
+  'intentions',
+  'intentionPhotos',
 ] as const

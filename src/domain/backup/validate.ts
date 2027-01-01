@@ -1,4 +1,5 @@
 import { EXPERIMENT_DAYS, NOTE_MAX } from '@/domain/experiment/rules'
+import { INTENTION_BODY_MAX, INTENTION_PHOTOS_MAX, INTENTION_TITLE_MAX, isPhotoData } from '@/domain/intention/rules'
 import { TASK_LIMITS } from '@/domain/tasks'
 import type {
   AchievementRow,
@@ -6,6 +7,8 @@ import type {
   BibleReadingRow,
   CourseLessonRow,
   ExperimentRow,
+  IntentionPhotoRow,
+  IntentionRow,
   NovenaRow,
   FriendRow,
   DailyStats,
@@ -44,7 +47,7 @@ export const BACKUP_TABLES = [
 export type BackupTable = (typeof BACKUP_TABLES)[number]
 
 /** Tables added after the first backup format: optional on import (read as empty when missing). */
-export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas', 'experiments'] as const
+export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas', 'experiments', 'intentions', 'intentionPhotos'] as const
 export type OptionalBackupTable = (typeof OPTIONAL_BACKUP_TABLES)[number]
 
 export interface BackupData {
@@ -69,6 +72,8 @@ export interface BackupData {
   courseLessons?: CourseLessonRow[]
   novenas?: NovenaRow[]
   experiments?: ExperimentRow[]
+  intentions?: IntentionRow[]
+  intentionPhotos?: IntentionPhotoRow[]
 }
 
 export interface BackupFile {
@@ -558,6 +563,7 @@ const experiments: Checker = objectFields([
   ['lang', enumOf('pl', 'en')],
   ['title', string_],
   ['intention', string_],
+  ['intentionId', optional(string_)],
   ['prayer', experimentPrayer],
   ['startDay', dayKey],
   ['days', leaf((v) => isInt(v) && v >= EXPERIMENT_DAYS.min && v <= EXPERIMENT_DAYS.max)],
@@ -566,6 +572,31 @@ const experiments: Checker = objectFields([
   ['stoppedDay', optional(dayKey)],
   ['createdAt', finiteNumber],
   ['updatedAt', finiteNumber],
+])
+
+const photoData: Checker = leaf(isPhotoData)
+
+/** The dream gallery (DECISIONS #189). A picture is only ever a WebP or JPEG data URL: the file is not trusted. */
+const intentions: Checker = objectFields([
+  ['id', string_],
+  ['title', leaf((v) => typeof v === 'string' && v.length <= INTENTION_TITLE_MAX)],
+  ['body', leaf((v) => typeof v === 'string' && v.length <= INTENTION_BODY_MAX)],
+  ['cover', optional(photoData)],
+  ['photoCount', leaf((v) => isInt(v) && v >= 0 && v <= INTENTION_PHOTOS_MAX)],
+  ['answeredAt', optional(finiteNumber)],
+  ['createdAt', finiteNumber],
+  ['updatedAt', finiteNumber],
+])
+
+const intentionPhotos: Checker = objectFields([
+  ['id', string_],
+  ['intentionId', string_],
+  ['order', nonNegativeInt],
+  ['data', photoData],
+  ['thumb', photoData],
+  ['width', nonNegativeInt],
+  ['height', nonNegativeInt],
+  ['createdAt', finiteNumber],
 ])
 
 const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
@@ -579,6 +610,8 @@ const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   courseLessons,
   novenas,
   experiments,
+  intentions,
+  intentionPhotos,
 }
 
 const ROW_CHECKERS: Record<BackupTable, Checker> = {

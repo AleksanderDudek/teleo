@@ -4,7 +4,8 @@ import type { SessionRun } from '@/db/types'
 import type { NovenaFile } from '@/domain/novena/types'
 import { resetDb } from '@/test/db'
 import { hasOwnData } from './backup'
-import { createExperiment, deleteExperiment, ExperimentError, saveExperimentNote, startExperimentDay, stopExperiment, updateIntention } from './experiments'
+import { createExperiment, deleteExperiment, ExperimentError, saveExperimentNote, startExperimentDay, stopExperiment } from './experiments'
+import { saveIntention } from './intentions'
 import { finishRun, recordAttempt, type Evaluation } from './practice'
 import { startRun } from './sessions'
 import { updateAppSettings } from './settings'
@@ -78,7 +79,7 @@ describe('prayer experiments (DECISIONS #188)', () => {
   it('rewrites the moment when the intention changes, keeping one sentence', async () => {
     const { e } = await begin('peace')
     await start(e.id, on(1))
-    await updateIntention(e.id, 'healing', on(1, 1))
+    await saveIntention(e.intentionId!, { title: 'healing', body: 'Of body\nand of mind.', photos: [] }, on(1, 1))
     await start(e.id, on(1, 2))
     const id = `experiment:${e.id}.request`
     expect((await db.texts.get(id))?.body).toBe('[… healing]')
