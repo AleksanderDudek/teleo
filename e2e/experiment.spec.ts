@@ -17,7 +17,7 @@ test('an experiment: a prayer, the closing moment for the request, a note, and t
   await page.getByRole('button', { name: /^(Zapisz|Save)/ }).click()
 
   // From the prayer's page to the form; seven days and an intention.
-  await page.getByRole('link', { name: /^(Eksperyment|Experiment)$/ }).click()
+  await page.getByRole('link', { name: /Zacznij eksperyment z tą modlitwą|Begin an experiment with this prayer/ }).click()
   await expect(page.getByText(/czas na własne słowa, najwyżej 10:00|time for your own words, up to 10:00/)).toBeVisible()
   await page.getByRole('button', { name: /^7 (dni|days)$/ }).click()
   await page.getByLabel(/O co prosisz Boga|What do you ask God for/).fill('peace at home')

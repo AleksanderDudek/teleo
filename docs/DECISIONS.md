@@ -1802,3 +1802,20 @@ an independent critic before it was built; its findings decided the points marke
     - **The set-up's buttons stay in sight** (a sticky foot, as on the summary): on a short screen the third step with
       the grammatical form under its four choices pushed *Next* under the fold.
     - The microphone step stays in the set-up: it was where the crash showed, not its cause.
+
+## Prayer experiments (owner request, 2027-01-01)
+
+188. **A prayer experiment** (`/experiments`): one prayer or one novena said every day of a fixed period — 7, 15, 30, 60, 90 or
+    any 1–365 days — with an intention and one note per day, to see what changes. The period is **calendar time**: a missed
+    day stays a gap and the last day does not move (unlike a novena, #182, where a missed day is forgiven). A **novena**
+    repeats in rounds and its day follows the prayers said, so a missed day skips none of its words; its lengths are offered
+    in whole rounds. An **ordinary prayer** is followed by one closing moment for one's own words (#181: microphone off,
+    clock, the global 30 s / 10 min limits) showing the intention, unless the prayer holds a moment of its own; that closing
+    moment's button reads *It is done. Teleo. AMEN* (*Wykonało się. Teleo. AMEN*, John 19:30 UBG) — only there, since
+    elsewhere the prayer goes on. The run plays the **real prayer** and then a hidden one-sentence text
+    (`experiment:<id>.request`, `source: 'experiment'`), so the prayer keeps its own history; a novena's day is a hidden
+    text without the `novena` field, so a novena prayed on its own screen is not moved. The day counts in `finishRun`, once
+    a calendar day, when every sentence was said or skipped. Any number of experiments run side by side. Table
+    `experiments` (Dexie v14), in backups. Ways in: a prayer's page, a novena's page (`?novena=<id>`), the library, Today's card; the summary asks for the
+    day's note. Left out: a different prayer per day, achievements, reminders of its own,
+    sharing, exporting the journal, changing prayer or length mid-way, hearing or transcribing the request.

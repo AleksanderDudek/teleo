@@ -147,7 +147,10 @@ export default function Experiment() {
               <p className="mb-2 flex items-center gap-2 font-semibold">
                 {entry.prayed && <Icon name="check-circle" size={18} className="text-ok" />}
                 {t('experiment.dayNumber', { day: entry.number })}
-                <span className="text-sm font-normal text-ink-soft">· {entry.prayed ? t('experiment.dayPrayed') : t('experiment.dayMissed')}</span>
+                {/* Today is not missed yet. */}
+                {(entry.prayed || entry.day !== today || !active) && (
+                  <span className="text-sm font-normal text-ink-soft">· {entry.prayed ? t('experiment.dayPrayed') : t('experiment.dayMissed')}</span>
+                )}
               </p>
               <DayNote key={entry.day} experimentId={row.id} day={entry.day} number={entry.number} initial={entry.note} />
             </li>

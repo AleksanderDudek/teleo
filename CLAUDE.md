@@ -77,6 +77,11 @@ npm run typecheck    # tsc -b
   `src/content/novenas/{pl,en}.json` (same ids, held by `src/content/novenas.test.ts`). Pure rules `src/domain/novena/` (`progress`,
   `calendar`), `src/services/novenas.ts` (hidden texts `novena:<lang>.<id>.<textIndex>`, day counted in `finishRun`), table `novenas`
   (Dexie v13, one row per id for both languages), screens `src/screens/Novenas/` (`NovenaCard` on Today).
+- Prayer experiments (DECISIONS #188): pure rules `src/domain/experiment/rules.ts` (calendar period, a missed day stays a gap;
+  a novena's day follows the prayers said), `src/services/experiments.ts` (hidden texts `experiment:<id>.request` /
+  `experiment:<id>.novena.<n>`, `source: 'experiment'`; `startRun({ kind: 'experiment' })`; day counted in `finishRun`), table
+  `experiments` (Dexie v14; notes live in the row), screens `src/screens/Experiments/` (`ExperimentCard` on Today, `DayNote` on
+  the summary). The closing moment's button (*It is done. Teleo. AMEN*) is the player's only change.
 - Prayer library & needs (DECISIONS #125–#126): taxonomy in `src/domain/text/needs.ts` (labels `needs.*` in i18n), library
   filters in the URL (`src/domain/text/libraryFilter.ts`; *Said* / *Not said yet* = `isSaid`, DECISIONS #152); search +
   filter chips are a sticky bar over the app bar (`--sticky-extra` scroll padding, #153). The library prayers are lazy chunks `src/content/prayers/{en,pl}.json` (the Orthodox prayer book in `prayers/orthodox/{en,pl}.json`, DECISIONS #138)

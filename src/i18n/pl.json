@@ -2832,7 +2832,7 @@
     "prayerGone": "Modlitwy tego eksperymentu nie ma już na tym urządzeniu. Notatki nadal tu są.",
     "loadError": "Nie udało się wczytać nowenny. Połącz się z internetem i spróbuj ponownie.",
     "startError": "Nie udało się rozpocząć modlitwy.",
-    "tile": "Eksperyment",
+    "withPrayer": "Zacznij eksperyment z tą modlitwą",
     "withNovena": "Zacznij eksperyment z tą nowenną",
     "toExperiment": "Do eksperymentu",
     "summaryDay": "Eksperyment: dzień {{day}} z {{total}}"

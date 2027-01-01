@@ -2732,7 +2732,7 @@
     "prayerGone": "The prayer of this experiment is no longer on this device. Your notes are still here.",
     "loadError": "The novena could not be loaded. Connect to the internet and try again.",
     "startError": "The prayer could not be started.",
-    "tile": "Experiment",
+    "withPrayer": "Begin an experiment with this prayer",
     "withNovena": "Begin an experiment with this novena",
     "toExperiment": "To the experiment",
     "summaryDay": "Experiment: day {{day}} of {{total}}"

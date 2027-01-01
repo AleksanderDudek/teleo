@@ -147,7 +147,7 @@ export default function TextDetail() {
         <Button data-tour="say" size="lg" block onClick={() => void sayNow()} disabled={starting || segments.length === 0} icon="mic-halo">
           {t('textDetail.sayNow')}
         </Button>
-        <ActionTiles count={isShareable(text) ? 5 : 4}>
+        <ActionTiles count={isShareable(text) ? 4 : 3}>
           <ActionTile
             data-tour="memory"
             icon="brain"
@@ -156,14 +156,16 @@ export default function TextDetail() {
             disabled={starting || segments.length === 0}
           />
           <ActionTileLink data-tour="task" to={`/tasks/new?text=${encodedId}`} icon="list-checks" label={t('textDetail.taskTile')} />
-          {/* A prayer experiment with this prayer (DECISIONS #188). */}
-          <ActionTileLink to={`/experiments/new?text=${encodedId}`} icon="hourglass" label={t('experiment.tile')} />
           {isShareable(text) && (
             <ActionTile icon="share-network" label={t('sharePrayer.button')} onClick={() => setSharing(true)} aria-haspopup="dialog" />
           )}
           {/* Copy/edit, hide and delete are kept apart from the practice buttons (DECISIONS #128). */}
           <ActionTile icon="dots-three" label={t('common.more')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" />
         </ActionTiles>
+        {/* A prayer experiment with this prayer (DECISIONS #188): a fifth tile would not fit a phone. */}
+        <ButtonLink to={`/experiments/new?text=${encodedId}`} variant="ghost" icon="hourglass" block className="mt-1">
+          {t('experiment.withPrayer')}
+        </ButtonLink>
       </div>
 
       <SetStrip text={text} backTo={backTo} />
