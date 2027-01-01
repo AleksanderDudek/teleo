@@ -140,6 +140,8 @@ function Player({ data }: { data: PlayerData }) {
 
   // A place for one's own words (DECISIONS #181): no microphone, a clock and a button instead.
   const ownWords = segment && !finished ? ownWordsPrompt(segment.content) : null
+  // The moment an experiment adds is the day's last act: its button closes the prayer (DECISIONS #188).
+  const closingMoment = ownWords !== null && !!run.experimentId && index === run.plan.length - 1
   const limits: OwnWordsLimits = { minSeconds: app.ownWordsMin, maxSeconds: app.ownWordsMax }
 
   const engineState = useSpeechEngine(SPEECH_LANG[lang])
@@ -693,7 +695,7 @@ function Player({ data }: { data: PlayerData }) {
         {ownWords !== null && (
           <div className="flex w-full max-w-sm flex-col items-center gap-2 pb-2">
             <Button size="hero" block icon="check" disabled={!timer.canFinish} onClick={endMoment}>
-              {t('ownWords.finish')}
+              {t(closingMoment ? 'experiment.amen' : 'ownWords.finish')}
             </Button>
             <p role="status" className="min-h-5 text-center text-sm font-medium text-ink-soft">
               {timer.canFinish ? t('ownWords.ready') : <span aria-hidden>{t('ownWords.opensIn', { time: clockLabel(timer.untilFinish) })}</span>}

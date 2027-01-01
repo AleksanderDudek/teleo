@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
 import { SentenceText } from '@/components/speech/SentenceText'
 import { ArchFrame } from '@/components/ui/ArchFrame'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressRing } from '@/components/ui/Progress'
@@ -119,6 +119,13 @@ export default function Novena() {
         </ul>
       )}
       {!!row && row.rounds > 0 && <p className="mt-4 text-sm font-semibold text-ok">{t('novena.rounds', { count: row.rounds })}</p>}
+
+      {/* The same novena as a prayer experiment: a fixed period, an intention and a note a day (DECISIONS #188). */}
+      <div className="mt-4 text-center">
+        <ButtonLink to={`/experiments/new?novena=${encodeURIComponent(entry.id)}`} variant="ghost" icon="hourglass">
+          {t('experiment.withNovena')}
+        </ButtonLink>
+      </div>
 
       <details className="card mt-6 px-4">
         <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-primary">{t('novena.words', { day: standing.day })}</summary>

@@ -21,6 +21,7 @@ import { dayKeyFor } from '@/domain/time/dayKey'
 import type { DayKey, EngineId } from '@/domain/types'
 import { newId } from '@/lib/id'
 import { useSettingsStore } from '@/stores/settings'
+import { countExperimentDay } from './experiments'
 import { countNovenaDay } from './novenas'
 import { emptyDailyStats, PROGRESS_TABLES, unlockAchievements, type UnlockedAchievement } from './progress'
 import { keepRecitation, keepsRecitations, RECITATION_TABLES } from './recitations'
@@ -87,6 +88,8 @@ export interface FinishOutcome extends ProgressOutcome {
   courseLesson?: { lessonId: string; first: boolean }
   /** Set when the run went through a day of a novena (`counted`: it moved the novena on; `finished`: to its end). */
   novenaDay?: { counted: boolean; finished: boolean }
+  /** Set when the run went through a day of a prayer experiment (`counted`: today counted now; `finished`: it was the last day). */
+  experimentDay?: { id: string; counted: boolean; finished: boolean }
 }
 
 export type PracticeErrorCode = 'runNotFound' | 'notRunning' | 'outOfOrder' | 'segmentMissing'
@@ -100,7 +103,7 @@ export class PracticeError extends Error {
   }
 }
 
-const TABLES = [...new Set([db.sessionRuns, db.attempts, db.tasks, db.taskLog, ...PROGRESS_TABLES, ...RECITATION_TABLES])]
+const TABLES = [...new Set([db.sessionRuns, db.attempts, db.tasks, db.taskLog, db.experiments, ...PROGRESS_TABLES, ...RECITATION_TABLES])]
 
 function emptyTextStats(textId: string): TextStats {
   return {
@@ -333,7 +336,7 @@ export async function recordAttempt(input: AttemptInput): Promise<AttemptOutcome
 
     // Bible readings, lesson prayers and days of a novena are not texts one repeats: no per-text achievements for them (they would flood
     // the gallery).
-    const perText = text.source !== 'bible' && text.source !== 'course' && text.source !== 'novena' && !isRetiredText(text)
+    const perText = text.source !== 'bible' && text.source !== 'course' && text.source !== 'novena' && text.source !== 'experiment' && !isRetiredText(text)
     const unlocked = await unlockAchievements({ game, dayKey, now, textIds: perText ? [text.id] : [] })
     const achievementXp = unlocked.reduce((sum, u) => sum + u.xp, 0)
     run.xpEarned += achievementXp
@@ -450,6 +453,10 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
     const novenaDay =
       text?.novena && accepted > 0 && run.entries.every((e) => e.status !== 'pending') ? await countNovenaDay(text.novena, dayKey, now) : undefined
 
+    // A day of a prayer experiment, the same way: once a calendar day (DECISIONS #188).
+    const experimentDay =
+      run.experimentId && accepted > 0 && run.entries.every((e) => e.status !== 'pending') ? await countExperimentDay(run.experimentId, dayKey, now) : undefined
+
     if (clean && !alreadyCompleted) {
       await db.xpLedger.add({ timestamp: now, dayKey, reason: 'sessionComplete', amount: XP_RULES.sessionComplete, refId: run.id })
       gained = XP_RULES.sessionComplete
@@ -475,6 +482,7 @@ export async function finishRun(runId: string, now = Date.now()): Promise<Finish
       bibleReading,
       courseLesson,
       novenaDay,
+      experimentDay,
       xpGained: gained + achievementXp,
       unlocked,
       levelUp: levelAfter > levelBefore ? { from: levelBefore, to: levelAfter } : undefined,

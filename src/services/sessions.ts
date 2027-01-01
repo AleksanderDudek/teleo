@@ -33,6 +33,8 @@ export type StartRunInput =
   /** A daily task: its text, repeated for what is left of today's target (at least once). */
   | { kind: 'task'; taskId: string; memoryLevel?: MemoryLevel }
   | { kind: 'daily'; title: string }
+  /** A day of a prayer experiment (DECISIONS #188): the prayer, then the moment for the request. */
+  | { kind: 'experiment'; experimentId: string; title: string; items: TemplateItem[] }
 
 /** Active segments for every text referenced by `items` (texts that no longer exist are absent). */
 export async function segmentsByText(items: readonly TemplateItem[]): Promise<Map<string, Segment[]>> {
@@ -146,6 +148,7 @@ export async function startRun(input: StartRunInput, now = Date.now()): Promise<
   let templateId: string | undefined
   let textId: string | undefined
   let taskId: string | undefined
+  let experimentId: string | undefined
   const dayKey = dayKeyFor(now, app.dayStartHour)
 
   if (input.kind === 'task') {
@@ -171,6 +174,10 @@ export async function startRun(input: StartRunInput, now = Date.now()): Promise<
     items = [{ textId: text.id, repeat: 1 }]
     title = text.title
     textId = text.id
+  } else if (input.kind === 'experiment') {
+    items = input.items
+    title = input.title
+    experimentId = input.experimentId
   } else {
     items = await dailyItems(now)
     title = input.title
@@ -179,11 +186,13 @@ export async function startRun(input: StartRunInput, now = Date.now()): Promise<
   const { plan } = expandTemplate(items, await segmentsByText(items))
   if (plan.length === 0) throw new SessionError('empty')
 
+  const memoryLevel = 'memoryLevel' in input ? input.memoryLevel : undefined
   const run: SessionRun = {
     id: newId(),
     templateId,
     textId,
     ...(taskId ? { taskId } : {}),
+    ...(experimentId ? { experimentId } : {}),
     title,
     dayKey,
     startedAt: now,
@@ -193,8 +202,8 @@ export async function startRun(input: StartRunInput, now = Date.now()): Promise<
     cursor: 0,
     xpEarned: 0,
     lastActivityAt: now,
-    mode: input.kind !== 'daily' && input.memoryLevel ? 'memory' : 'read',
-    ...(input.kind !== 'daily' && input.memoryLevel ? { memoryLevel: input.memoryLevel } : {}),
+    mode: memoryLevel ? 'memory' : 'read',
+    ...(memoryLevel ? { memoryLevel } : {}),
   }
   await db.transaction('rw', [db.sessionRuns, db.sessionTemplates], async () => {
     await markRunningRunsPartial()

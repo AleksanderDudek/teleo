@@ -79,7 +79,7 @@ export type ImportResult = { ok: true } | { ok: false; code: BackupErrorCode | '
 
 /**
  * Whether the user has anything of their own here (DECISIONS #177): a try, an own text or session, a favourite, a saved
- * sentence, a task, a finished reading or lesson. The seeded library is not theirs — `changedSince(0)` counts it.
+ * sentence, a task, a finished reading or lesson, a prayer experiment. The seeded library is not theirs — `changedSince(0)` counts it.
  */
 export async function hasOwnData(): Promise<boolean> {
   const counts = await Promise.all([
@@ -92,6 +92,7 @@ export async function hasOwnData(): Promise<boolean> {
     db.bibleReadings.count(),
     db.courseLessons.count(),
     db.novenas.count(),
+    db.experiments.count(),
   ])
   return counts.some((count) => count > 0)
 }
@@ -111,6 +112,8 @@ export async function changedSince(since = 0): Promise<boolean> {
     db.savedSentences.where('createdAt').above(since).count(),
     db.tasks.filter((task) => task.createdAt > since).count(),
     db.sessionTemplates.filter((template) => (template.source === 'user' || template.archived || template.pinned) && template.updatedAt > since).count(),
+    // An experiment and its notes are the user's own writing (DECISIONS #188).
+    db.experiments.filter((experiment) => experiment.updatedAt > since).count(),
   ])
   if (counts.some((count) => count > 0)) return true
   // Readings and lessons are finished by saying them, so they only matter for a device that never made a copy.

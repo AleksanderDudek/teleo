@@ -162,6 +162,10 @@ export default function TextDetail() {
           {/* Copy/edit, hide and delete are kept apart from the practice buttons (DECISIONS #128). */}
           <ActionTile icon="dots-three" label={t('common.more')} onClick={() => setMoreOpen(true)} aria-haspopup="dialog" />
         </ActionTiles>
+        {/* A prayer experiment with this prayer (DECISIONS #188): a fifth tile would not fit a phone. */}
+        <ButtonLink to={`/experiments/new?text=${encodedId}`} variant="ghost" icon="hourglass" block className="mt-1">
+          {t('experiment.withPrayer')}
+        </ButtonLink>
       </div>
 
       <SetStrip text={text} backTo={backTo} />
