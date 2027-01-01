@@ -1,3 +1,4 @@
+import type { Experiment } from '@/domain/experiment/rules'
 import type { NovenaProgress } from '@/domain/novena/progress'
 import type { BackupFile, BackupKey, BackupSummary } from '@/domain/backup'
 import type { BibleTranslation } from '@/domain/bible/types'
@@ -34,7 +35,8 @@ export interface TextItem {
    * `course`: the prayer of a course lesson (DECISIONS #163), materialised the same way.
    * `novena`: a day of a novena (DECISIONS #182), likewise.
    */
-  source: 'builtin' | 'user' | 'bible' | 'course' | 'novena'
+  /** `experiment`: the closing moment or a novena day of a prayer experiment (DECISIONS #188), hidden likewise. */
+  source: 'builtin' | 'user' | 'bible' | 'course' | 'novena' | 'experiment'
   tags: string[]
   /**
    * What it is prayed for: need ids of `src/domain/text/needs.ts`, main need first (DECISIONS #125). Not indexed;
@@ -97,6 +99,8 @@ export interface SessionRun {
   textId?: string
   /** Set for runs started from a daily task (its text repeated for what was left that day). */
   taskId?: string
+  /** Set for a day of a prayer experiment (DECISIONS #188): counted when the run is gone through. */
+  experimentId?: string
   title: string
   dayKey: DayKey
   startedAt: number
@@ -221,6 +225,9 @@ export interface CourseLessonRow {
 
 /** Where someone stands in a novena (DECISIONS #182); shared by both languages. */
 export type NovenaRow = NovenaProgress
+
+/** A prayer experiment (DECISIONS #188). */
+export type ExperimentRow = Experiment
 
 /**
  * The other version of the data, kept on this device (DECISIONS #113): what the latest restore replaced

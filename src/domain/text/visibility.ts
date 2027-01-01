@@ -9,11 +9,11 @@ import type { Lang } from '@/domain/types'
 
 /**
  * Texts the library, pickers and the session of the day offer: this language, never Bible readings nor the prayers
- * of course lessons (each has its place, DECISIONS #163) — nor texts of a retired feature (DECISIONS #118), which a
+ * of course lessons (each has its place, DECISIONS #163), nor the hidden texts of a prayer experiment (#188) — nor texts of a retired feature (DECISIONS #118), which a
  * tab still running an older version could write after the upgrade.
  */
 export function isListedText(text: { source: string; lang: Lang }, lang: Lang): boolean {
-  return text.source !== 'bible' && text.source !== 'course' && text.source !== 'novena' && !isRetiredText(text) && text.lang === lang
+  return text.source !== 'bible' && text.source !== 'course' && text.source !== 'novena' && text.source !== 'experiment' && !isRetiredText(text) && text.lang === lang
 }
 
 /**

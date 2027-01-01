@@ -1,9 +1,11 @@
+import { EXPERIMENT_DAYS, NOTE_MAX } from '@/domain/experiment/rules'
 import { TASK_LIMITS } from '@/domain/tasks'
 import type {
   AchievementRow,
   Attempt,
   BibleReadingRow,
   CourseLessonRow,
+  ExperimentRow,
   NovenaRow,
   FriendRow,
   DailyStats,
@@ -42,7 +44,7 @@ export const BACKUP_TABLES = [
 export type BackupTable = (typeof BACKUP_TABLES)[number]
 
 /** Tables added after the first backup format: optional on import (read as empty when missing). */
-export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas'] as const
+export const OPTIONAL_BACKUP_TABLES = ['bibleReadings', 'friends', 'tasks', 'taskLog', 'recitations', 'favorites', 'savedSentences', 'courseLessons', 'novenas', 'experiments'] as const
 export type OptionalBackupTable = (typeof OPTIONAL_BACKUP_TABLES)[number]
 
 export interface BackupData {
@@ -66,6 +68,7 @@ export interface BackupData {
   savedSentences?: SavedSentenceRow[]
   courseLessons?: CourseLessonRow[]
   novenas?: NovenaRow[]
+  experiments?: ExperimentRow[]
 }
 
 export interface BackupFile {
@@ -245,7 +248,7 @@ const texts: Checker = objectFields([
   ['lang', enumOf('pl', 'en')],
   // 'dialogue': language dialogues left Teleo (DECISIONS #117), but backups made while they existed must still
   // restore; their rows are dropped before anything is written (`withoutRetiredRows`, #118).
-  ['source', enumOf('builtin', 'user', 'bible', 'course', 'novena', 'dialogue')],
+  ['source', enumOf('builtin', 'user', 'bible', 'course', 'novena', 'experiment', 'dialogue')],
   ['archived', boolean_],
   ['splitMode', enumOf('sentence', 'line')],
   ['createdAt', finiteNumber],
@@ -342,6 +345,7 @@ const sessionRuns: Checker = (v) => {
     ['templateId', optional(string_)],
     ['textId', optional(string_)],
     ['taskId', optional(string_)],
+    ['experimentId', optional(string_)],
     ['endedAt', optional(finiteNumber)],
   ])(v)
   if (flat !== undefined) return flat
@@ -535,6 +539,35 @@ const novenas: Checker = objectFields([
   ['updatedAt', finiteNumber],
 ])
 
+const DAY_KEY_SHAPE = /^\d{4}-\d{2}-\d{2}$/
+
+const experimentPrayer: Checker = leaf(
+  (v) =>
+    isObject(v) &&
+    ((v.kind === 'text' && typeof v.textId === 'string' && v.textId.length > 0) ||
+      (v.kind === 'novena' && typeof v.novenaId === 'string' && v.novenaId.length > 0)),
+)
+
+const experimentNotes: Checker = leaf(
+  (v) => isObject(v) && Object.entries(v).every(([key, note]) => DAY_KEY_SHAPE.test(key) && typeof note === 'string' && note.length <= NOTE_MAX),
+)
+
+/** Prayer experiments (DECISIONS #188). */
+const experiments: Checker = objectFields([
+  ['id', string_],
+  ['lang', enumOf('pl', 'en')],
+  ['title', string_],
+  ['intention', string_],
+  ['prayer', experimentPrayer],
+  ['startDay', dayKey],
+  ['days', leaf((v) => isInt(v) && v >= EXPERIMENT_DAYS.min && v <= EXPERIMENT_DAYS.max)],
+  ['prayed', arrayOf(dayKey)],
+  ['notes', experimentNotes],
+  ['stoppedDay', optional(dayKey)],
+  ['createdAt', finiteNumber],
+  ['updatedAt', finiteNumber],
+])
+
 const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   bibleReadings,
   friends,
@@ -545,6 +578,7 @@ const OPTIONAL_ROW_CHECKERS: Record<OptionalBackupTable, Checker> = {
   savedSentences,
   courseLessons,
   novenas,
+  experiments,
 }
 
 const ROW_CHECKERS: Record<BackupTable, Checker> = {

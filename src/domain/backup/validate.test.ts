@@ -208,12 +208,37 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(result.ok && result.backup.data.savedSentences).toEqual([])
     expect(result.ok && result.backup.data.courseLessons).toEqual([])
     expect(result.ok && result.backup.data.novenas).toEqual([])
+    expect(result.ok && result.backup.data.experiments).toEqual([])
   })
 
   it('accepts novenas and rejects malformed ones with a precise path (DECISIONS #182)', () => {
     const row = { novenaId: 'st-jude', days: ['2026-12-26'], rounds: 0, prayed: 1, updatedAt: 1 }
     expect(validateBackup(backupWith({ ...emptyData(), novenas: [row] })).ok).toBe(true)
     expect(validateBackup(backupWith({ ...emptyData(), novenas: [{ ...row, days: ['soon'] }] }))).toMatchObject({ ok: false, path: 'data.novenas[0].days[0]' })
+  })
+
+  it('accepts experiments and rejects malformed ones with a precise path (DECISIONS #188)', () => {
+    const row = {
+      id: 'e1',
+      lang: 'en' as const,
+      title: 'Psalm 51',
+      intention: 'peace',
+      prayer: { kind: 'text' as const, textId: 't1' },
+      startDay: '2027-01-01',
+      days: 30,
+      prayed: ['2027-01-01'],
+      notes: { '2027-01-01': 'calm' },
+      createdAt: 1,
+      updatedAt: 2,
+    }
+    expect(validateBackup(backupWith({ ...emptyData(), experiments: [row] })).ok).toBe(true)
+    expect(validateBackup(backupWith({ ...emptyData(), experiments: [{ ...row, stoppedDay: '2027-01-05', prayer: { kind: 'novena', novenaId: 'st-jude' } }] })).ok).toBe(true)
+    expect(validateBackup(backupWith({ ...emptyData(), experiments: [{ ...row, days: 0 }] }))).toMatchObject({ ok: false, path: 'data.experiments[0].days' })
+    expect(validateBackup(backupWith({ ...emptyData(), experiments: [{ ...row, prayer: { kind: 'text' } }] } as unknown as BackupData))).toMatchObject({
+      ok: false,
+      path: 'data.experiments[0].prayer',
+    })
+    expect(validateBackup(backupWith({ ...emptyData(), experiments: [{ ...row, notes: { soon: 'x' } }] }))).toMatchObject({ ok: false, path: 'data.experiments[0].notes' })
   })
 
   it('accepts favourites and saved sentences and rejects malformed ones with a precise path (DECISIONS #154)', () => {
