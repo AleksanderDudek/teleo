@@ -25,6 +25,18 @@ An experiment always has a place for the user's own request:
 | How many at once | Any number of experiments side by side; one free-text note per day. |
 | Prayer per day | One prayer (or one novena) for the whole period. |
 
+## The request step in the player
+
+The step is the own-words moment exactly as DECISIONS #181 made it: the microphone is off for the whole moment
+(nothing is heard, transcribed or stored), a clock counts up, the button opens after `ownWordsMin` (30 s by default)
+and at `ownWordsMax` (600 s by default, ten minutes) the run ends by itself. Both limits stay the global settings;
+an experiment has no length of its own for the moment.
+
+One thing differs: in this step the button reads **"It is done. Teleo. AMEN"** (Polish: **"Wykonało się. Teleo.
+AMEN"**, after John 19:30 in UBG) instead of *I have finished*. It is the closing act of the day's prayer. The label
+applies only to the request step an experiment adds — the last entry of an experiment's run — and not to moments
+inside a novena or any other prayer, where the prayer goes on after the button.
+
 ## Rules — `src/domain/experiment/` (pure, written test-first)
 
 - **Length.** Presets 7, 15, 30, 60, 90. Custom: a whole number from 1 to 365. When a novena is chosen the presets
