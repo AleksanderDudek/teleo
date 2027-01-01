@@ -622,7 +622,7 @@ function Player({ data }: { data: PlayerData }) {
               </Button>
             </div>
           )}
-          {ownWords !== null && <OwnWordsStage key={index} prompt={ownWords} seconds={timer.seconds} maxSeconds={limits.maxSeconds} />}
+          {ownWords !== null && <OwnWordsStage key={index} prompt={ownWords} seconds={timer.seconds} maxSeconds={limits.maxSeconds} experimentId={run.experimentId} />}
           {segment && ownWords === null && (
             <SegmentStage
               previous={previous}

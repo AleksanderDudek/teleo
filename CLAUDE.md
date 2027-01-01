@@ -82,6 +82,12 @@ npm run typecheck    # tsc -b
   `experiment:<id>.novena.<n>`, `source: 'experiment'`; `startRun({ kind: 'experiment' })`; day counted in `finishRun`), table
   `experiments` (Dexie v14; notes live in the row), screens `src/screens/Experiments/` (`ExperimentCard` on Today, `DayNote` on
   the summary). The closing moment's button (*It is done. Teleo. AMEN*) is the player's only change.
+- Dream gallery (DECISIONS #189): intentions with words (plain text, line breaks kept) and up to six photographs; pure rules
+  `src/domain/intention/rules.ts` (limits, `intentionTitle`/`intentionText`, `isPhotoData` — the only pictures let into an `<img>`),
+  `src/lib/photo.ts` (optimised before kept: 1280 px, WebP or JPEG, as data URLs), `src/services/intentions.ts`, tables `intentions` +
+  `intentionPhotos` (Dexie v15, in backups; lists read rows only, each carries its `cover`), screens `src/screens/Dreams/` (`/dreams`),
+  shared UI `src/components/intention/` (`IntentionView`, `PhotoStrip`, `IntentionPicker`). An experiment links one by `intentionId`
+  (words typed in its form become a gallery intention); `OwnWordsStage` shows it in every moment of an experiment's run.
 - Prayer library & needs (DECISIONS #125–#126): taxonomy in `src/domain/text/needs.ts` (labels `needs.*` in i18n), library
   filters in the URL (`src/domain/text/libraryFilter.ts`; *Said* / *Not said yet* = `isSaid`, DECISIONS #152); search +
   filter chips are a sticky bar over the app bar (`--sticky-extra` scroll padding, #153). The library prayers are lazy chunks `src/content/prayers/{en,pl}.json` (the Orthodox prayer book in `prayers/orthodox/{en,pl}.json`, DECISIONS #138)

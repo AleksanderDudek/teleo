@@ -60,6 +60,9 @@ test('backup → delete everything → restore brings the history back, after sh
   expect(saved.data.courseLessons).toEqual([])
   expect(saved.data.novenas).toEqual([])
   expect(saved.data.experiments).toEqual([])
+  // The dream gallery and its photographs too (DECISIONS #189).
+  expect(saved.data.intentions).toEqual([])
+  expect(saved.data.intentionPhotos).toEqual([])
 
   await page.getByRole('button', { name: 'Usuń wszystkie dane' }).click()
   await page.getByRole('dialog').getByRole('textbox').fill('USUŃ')

@@ -3,14 +3,16 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Icon } from '@/components/icons/Icon'
+import { IntentionPicker } from '@/components/intention/IntentionPicker'
+import { IntentionView } from '@/components/intention/IntentionView'
 import { ArchFrame } from '@/components/ui/ArchFrame'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Dialog } from '@/components/ui/Dialog'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { db } from '@/db/schema'
-import { dayGrid, experimentStanding, INTENTION_MAX, journal } from '@/domain/experiment/rules'
+import { dayGrid, experimentStanding, journal } from '@/domain/experiment/rules'
 import { novenaDayTitle, useToday } from '@/screens/Novenas/useNovenas'
-import { deleteExperiment, startExperimentDay, stopExperiment, updateIntention } from '@/services/experiments'
+import { deleteExperiment, startExperimentDay, setExperimentIntention, stopExperiment } from '@/services/experiments'
 import { loadNovena } from '@/services/novenas'
 import { protectionChanged } from '@/hooks/useProtection'
 import { toast } from '@/stores/ui'
@@ -29,10 +31,10 @@ export default function Experiment() {
   const prayerThere = useLiveQuery(async () => (textId ? !!(await db.texts.get(textId)) : true), [textId])
   const [starting, setStarting] = useState(false)
   const [asking, setAsking] = useState<'stop' | 'delete' | null>(null)
-  const [editing, setEditing] = useState(false)
-  const [intention, setIntention] = useState('')
+  const [choosing, setChoosing] = useState(false)
+  const intentions = useLiveQuery(() => db.intentions.toArray(), [])
 
-  if (row === undefined || prayerThere === undefined) return null
+  if (row === undefined || prayerThere === undefined || intentions === undefined) return null
   if (row === null) {
     return (
       <>
@@ -46,6 +48,8 @@ export default function Experiment() {
 
   const standing = experimentStanding(row, today)
   const active = standing.state === 'active'
+  const hasIntention = !!row.intentionId && intentions.some((item) => item.id === row.intentionId)
+  const open = intentions.filter((item) => item.answeredAt === undefined)
 
   const pray = async () => {
     setStarting(true)
@@ -68,43 +72,26 @@ export default function Experiment() {
 
       <ArchFrame glow className="mt-6 px-5 pt-8 pb-6 text-center">
         <p className="rubric">{t('experiment.intention')}</p>
-        {editing ? (
-          <form
-            className="mt-2 flex flex-col gap-3"
-            onSubmit={async (event) => {
-              event.preventDefault()
-              await updateIntention(row.id, intention)
-              protectionChanged()
-              setEditing(false)
-            }}
-          >
-            <input
-              value={intention}
-              maxLength={INTENTION_MAX}
-              onChange={(event) => setIntention(event.target.value)}
-              aria-label={t('experiment.fieldIntention')}
-              className="h-12 rounded-full border border-line-strong bg-surface px-4 text-center"
-            />
-            <Button type="submit" variant="secondary">
-              {t('experiment.saveIntention')}
-            </Button>
-          </form>
-        ) : (
-          <>
-            {row.intention && <p className="mt-2 font-serif text-2xl font-semibold">{row.intention}</p>}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="mt-1"
-              onClick={() => {
-                setIntention(row.intention)
-                setEditing(true)
-              }}
-            >
-              {t('experiment.editIntention')}
-            </Button>
-          </>
-        )}
+        {row.intention && <p className="mt-2 font-serif text-2xl font-semibold">{row.intention}</p>}
+        <IntentionView intentionId={row.intentionId} brief className="mt-4" />
+        <div className="mt-2 flex flex-wrap justify-center gap-x-2">
+          {hasIntention ? (
+            <ButtonLink variant="ghost" size="sm" to={`/dreams/${row.intentionId}`}>
+              {t('experiment.openIntention')}
+            </ButtonLink>
+          ) : (
+            <>
+              <ButtonLink variant="ghost" size="sm" to={`/dreams/new?experiment=${row.id}`}>
+                {row.intention ? t('experiment.editIntention') : t('experiment.addIntention')}
+              </ButtonLink>
+              {open.length > 0 && (
+                <Button variant="ghost" size="sm" onClick={() => setChoosing(true)}>
+                  {t('experiment.fromGallery')}
+                </Button>
+              )}
+            </>
+          )}
+        </div>
 
         <DayGrid marks={dayGrid(row, today)} className="mt-5" />
         <p className="mt-3 text-sm text-ink-soft">
@@ -172,6 +159,16 @@ export default function Experiment() {
         </div>
       </details>
 
+      <IntentionPicker
+        open={choosing}
+        intentions={open}
+        onClose={() => setChoosing(false)}
+        onPick={async (picked) => {
+          setChoosing(false)
+          await setExperimentIntention(row.id, picked.id)
+          protectionChanged()
+        }}
+      />
       <Dialog
         open={asking !== null}
         onClose={() => setAsking(null)}

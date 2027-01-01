@@ -150,6 +150,7 @@ function realisticData(): BackupData {
         lang: 'en',
         title: 'Psalm 51',
         intention: 'peace at home',
+        intentionId: 'i1',
         prayer: { kind: 'text', textId: 't1' },
         startDay: '2027-01-01',
         days: 30,
@@ -159,6 +160,8 @@ function realisticData(): BackupData {
         updatedAt: 2000,
       },
     ],
+    intentions: [{ id: 'i1', title: 'Peace at home', body: 'For all of us.\n\nAnd for the neighbours.', cover: 'data:image/webp;base64,AAAA', photoCount: 1, answeredAt: 3000, createdAt: 1000, updatedAt: 2000 }],
+    intentionPhotos: [{ id: 'p1', intentionId: 'i1', order: 0, data: 'data:image/jpeg;base64,AAAA', thumb: 'data:image/jpeg;base64,AAAA', width: 1280, height: 960, createdAt: 1000 }],
   }
 }
 
@@ -224,6 +227,18 @@ describe('validateBackup: tables added later (v1.3)', () => {
     expect(result.ok && result.backup.data.courseLessons).toEqual([])
     expect(result.ok && result.backup.data.novenas).toEqual([])
     expect(result.ok && result.backup.data.experiments).toEqual([])
+    expect(result.ok && result.backup.data.intentions).toEqual([])
+    expect(result.ok && result.backup.data.intentionPhotos).toEqual([])
+  })
+
+  it('accepts the dream gallery and lets in no picture but a WebP or JPEG data URL (DECISIONS #189)', () => {
+    const intention = { id: 'i1', title: '', body: 'A home.\nWith a garden.', photoCount: 1, createdAt: 1, updatedAt: 1 }
+    const photo = { id: 'p1', intentionId: 'i1', order: 0, data: 'data:image/webp;base64,AAAA', thumb: 'data:image/webp;base64,AAAA', width: 10, height: 10, createdAt: 1 }
+    expect(validateBackup(backupWith({ ...emptyData(), intentions: [intention], intentionPhotos: [photo] })).ok).toBe(true)
+    expect(validateBackup(backupWith({ ...emptyData(), intentionPhotos: [{ ...photo, data: 'data:image/svg+xml;base64,AAAA' }] }))).toMatchObject({ ok: false, path: 'data.intentionPhotos[0].data' })
+    expect(validateBackup(backupWith({ ...emptyData(), intentionPhotos: [{ ...photo, data: 'https://example.com/a.jpg' }] }))).toMatchObject({ ok: false, path: 'data.intentionPhotos[0].data' })
+    expect(validateBackup(backupWith({ ...emptyData(), intentions: [{ ...intention, cover: 'javascript:alert(1)' }] }))).toMatchObject({ ok: false, path: 'data.intentions[0].cover' })
+    expect(validateBackup(backupWith({ ...emptyData(), intentions: [{ ...intention, photoCount: 99 }] }))).toMatchObject({ ok: false, path: 'data.intentions[0].photoCount' })
   })
 
   it('accepts novenas and rejects malformed ones with a precise path (DECISIONS #182)', () => {

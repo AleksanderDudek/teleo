@@ -1819,3 +1819,30 @@ an independent critic before it was built; its findings decided the points marke
     `experiments` (Dexie v14), in backups. Ways in: a prayer's page, a novena's page (`?novena=<id>`), the library, Today's card; the summary asks for the
     day's note. Left out: a different prayer per day, achievements, reminders of its own,
     sharing, exporting the journal, changing prayer or length mid-way, hearing or transcribing the request.
+
+## The dream gallery (owner request, 2027-01-01)
+
+189. **Intentions with words and photographs, kept in a gallery, usable in an experiment.** The owner found an experiment's
+    one-line intention too short: it should hold formatted text with line breaks, to scroll through at the end of the
+    prayer, and photographs; together they should form a *dream gallery* (*Galeria marzeń*) of single intentions, each
+    usable in an experiment. So an intention is its own thing (`/dreams`): an optional **name** (else the first line names
+    it), **words** up to 5000 characters kept as plain text with their line breaks (shown `pre-wrap`; no markup language —
+    nothing to learn, nothing to sanitise), up to **six photographs**, and a mark **answered** with its date (owner's free
+    hand: a gallery of requests is also a record of what was granted; answered ones sort last and are not offered to a new
+    experiment). **Photographs are optimised before they are kept** (`src/lib/photo.ts`): turned upright, fitted within
+    1280 px, written as WebP at 0.8 (JPEG where the browser cannot write WebP), a 480 px cover beside each; a picture that
+    stays over 1.5 MB as a data URL is tried lighter and then refused. They are stored as **data URLs in IndexedDB**
+    (tables `intentions`, `intentionPhotos`, Dexie v15), not as Blobs: the whole backup pipeline is JSON (export, restore
+    point, the browser's own copies, folder copies), so a string travels through all of it unchanged, and Safari's history
+    with Blobs in IndexedDB is avoided. The price is size — about 150–250 kB a photograph in every copy — which the two
+    limits bound (six per intention, 1280 px). A backup file is not trusted: the validator and the service let in only
+    `data:image/webp|jpeg;base64,…` of a bounded length, so nothing else ever reaches an `<img>`. The gallery's list reads
+    rows only (each carries its cover); full pictures are read where one intention is shown.
+    **In an experiment** the intention is a link (`intentionId`) plus its name kept in the row (`intention`, the closing
+    moment's sentence, and what remains if the intention is deleted). Words typed in the experiment's form become a gallery
+    intention, so there is one place to edit and to add photographs; the form can also take one from the gallery, and an
+    intention's page starts an experiment (`?intention=<id>`). Every own-words moment of an experiment's run — the closing
+    one and a novena's own — shows the words and photographs under the prompt, in the player's scrolling area; a tap opens
+    a photograph whole. The experiment's page shows the first lines only, so the day's prayer stays in reach. Nothing of
+    this leaves the device. Left out: rich text, reordering photographs (remove and add again), sharing an intention,
+    captions, video.

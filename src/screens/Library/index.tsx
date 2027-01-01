@@ -320,6 +320,11 @@ export default function Library() {
               <IconHalo icon="hourglass" size={32} iconSize={16} />
               {t('experiment.libraryTitle')}
             </Link>
+            {/* The dream gallery (DECISIONS #189). */}
+            <Link to="/dreams" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
+              <IconHalo icon="sparkle" size={32} iconSize={16} />
+              {t('dreams.libraryTitle')}
+            </Link>
             <Link to="/course" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
               <IconHalo icon="book-open-text" size={32} iconSize={16} />
               {t('course.libraryTitle')}
