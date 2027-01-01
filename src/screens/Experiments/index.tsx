@@ -31,6 +31,9 @@ export default function Experiments() {
         }
       />
       <p className="mt-2 max-w-prose text-ink-soft">{t('experiment.intro')}</p>
+      <ButtonLink to="/dreams" variant="ghost" icon="sparkle" className="mt-1 -ml-3">
+        {t('dreams.title')}
+      </ButtonLink>
 
       {rows.length === 0 && (
         <ButtonLink to="/experiments/new" size="hero" block icon="plus" className="mt-6">
