@@ -315,6 +315,11 @@ export default function Library() {
               <IconHalo icon="church" size={32} iconSize={16} />
               {t('novena.libraryTitle')}
             </Link>
+            {/* Prayer experiments (DECISIONS #188). */}
+            <Link to="/experiments" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
+              <IconHalo icon="hourglass" size={32} iconSize={16} />
+              {t('experiment.libraryTitle')}
+            </Link>
             <Link to="/course" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full pr-1 text-sm font-semibold text-gold-ink">
               <IconHalo icon="book-open-text" size={32} iconSize={16} />
               {t('course.libraryTitle')}

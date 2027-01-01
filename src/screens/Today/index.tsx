@@ -31,6 +31,7 @@ import { cn } from '@/lib/cn'
 import { BackupNotice } from './BackupNotice'
 import { BibleCard } from '@/screens/Bible/BibleCard'
 import { CourseCard } from '@/screens/Course/CourseCard'
+import { ExperimentCard } from '@/screens/Experiments/ExperimentCard'
 import { NovenaCard } from '@/screens/Novenas/NovenaCard'
 import { useBibleShare } from '@/screens/Bible/useBible'
 
@@ -257,6 +258,8 @@ export default function Today() {
 
       {/* A novena under way waits for its day (DECISIONS #182). */}
       <NovenaCard className="mt-8" />
+      {/* A prayer experiment under way waits for its day, too (DECISIONS #188). */}
+      <ExperimentCard className="mt-8" />
 
       {/* The course: its next lesson, read and then prayed (DECISIONS #163). */}
       <CourseCard className="mt-8" />

@@ -59,6 +59,7 @@ test('backup → delete everything → restore brings the history back, after sh
   // The course's finished lessons travel with it too (DECISIONS #163); none yet on this device.
   expect(saved.data.courseLessons).toEqual([])
   expect(saved.data.novenas).toEqual([])
+  expect(saved.data.experiments).toEqual([])
 
   await page.getByRole('button', { name: 'Usuń wszystkie dane' }).click()
   await page.getByRole('dialog').getByRole('textbox').fill('USUŃ')

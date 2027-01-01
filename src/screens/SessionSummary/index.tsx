@@ -22,6 +22,7 @@ import { ProgressRing } from '@/components/ui/Progress'
 import { RecitationReview, ReviewNeedsTranscripts } from '@/components/review/RecitationReview'
 import { db } from '@/db/schema'
 import { collapseMilestones, computeStreak, dayMarksFrom, levelInfo } from '@/domain/gamification'
+import { experimentStanding } from '@/domain/experiment/rules'
 import { summarizeRun } from '@/domain/session'
 import { dayKeyFor } from '@/domain/time/dayKey'
 import { achievementDescription, achievementName, achievementQuip, levelName } from '@/i18n/dynamic'
@@ -31,6 +32,7 @@ import { useAppSettings, useGameState } from '@/stores/settings'
 import { isDeuterocanonical } from '@/domain/bible/books'
 import { startNextReading, useBibleShare } from '@/screens/Bible/useBible'
 import { useNextLesson } from '@/screens/Course/useCourse'
+import { DayNote } from '@/screens/Experiments/DayNote'
 import { toast, useUiStore } from '@/stores/ui'
 
 const JUST_ENDED_MS = 10 * 60_000
@@ -68,6 +70,8 @@ export default function SessionSummary() {
     const lessonDone = said && course ? (await db.courseLessons.get(`${said.lang}.${course.lesson}`)) !== undefined : false
     // A day of a novena leads back to it (DECISIONS #182).
     const novena = said?.novena
+    // A day of a prayer experiment leads back to it, and asks for today's note (DECISIONS #188).
+    const experiment = run.experimentId ? await db.experiments.get(run.experimentId) : undefined
     // The daily tasks this run advanced, with where they stand now.
     const advanced = new Set((await db.taskLog.where('runId').equals(run.id).toArray()).map((row) => row.taskId))
     const tasks = advanced.size > 0 ? (await taskViews(now)).filter((view) => advanced.has(view.task.id)) : []
@@ -85,6 +89,7 @@ export default function SessionSummary() {
       nextPart,
       course,
       novena,
+      experiment,
       courseLang: said?.lang,
       lessonDone,
       // A session of one prayer: that prayer can be passed on from here (DECISIONS #149).
@@ -107,7 +112,7 @@ export default function SessionSummary() {
     )
   }
 
-  const { run, daily, achievements, titles, today, bible, set, nextPart, course, novena, lessonDone, shareable, tasks, justEnded, recitations } = data
+  const { run, daily, achievements, titles, today, bible, set, nextPart, course, novena, experiment, lessonDone, shareable, tasks, justEnded, recitations } = data
   // Reviews are what was said: without transcripts there are none to show, and the summary says how to get them.
   const reviewsOff = !app.saveTranscripts && !bible && run.plan.some((entry) => entry.fullText)
   const summary = summarizeRun(run.plan, run.entries)
@@ -122,6 +127,8 @@ export default function SessionSummary() {
   const sameDay = run.dayKey === today
   const levelBefore = levelInfo(game.totalXp - run.xpEarned).level
   const levelNow = levelInfo(game.totalXp).level
+  // Only while the experiment runs is today one of its days.
+  const experimentDay = experiment && experimentStanding(experiment, today).state === 'active' ? experimentStanding(experiment, today) : null
   const again: StartRunInput | null = run.taskId
     ? { kind: 'task', taskId: run.taskId }
     : run.templateId
@@ -161,6 +168,12 @@ export default function SessionSummary() {
             {t('summary.novenaDay', { day: novena.day, total: novena.of })}
           </p>
         )}
+        {experimentDay && (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-ink">
+            <Icon name="hourglass" size={16} />
+            {t('experiment.summaryDay', { day: experimentDay.day, total: experiment!.days })}
+          </p>
+        )}
         {summary.skipped > 0 && <p className="mt-2 text-ink-soft">{t('summary.skipped', { count: summary.skipped })}</p>}
         {sameDay && levelNow > levelBefore && (
           <p className="mx-auto mt-4 inline-flex rounded-full bg-gold-soft px-4 py-1.5 font-semibold text-gold-ink shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--gold)_45%,transparent)] animate-rise">
@@ -187,6 +200,13 @@ export default function SessionSummary() {
           </p>
         )}
       </ArchFrame>
+
+      {/* The day's note, while the prayer is fresh (DECISIONS #188). */}
+      {experiment && experimentDay && sameDay && (
+        <section className="card mt-6 p-4 text-left">
+          <DayNote key={today} experimentId={experiment.id} day={today} number={experimentDay.day} initial={experiment.notes[today] ?? ''} label={t('experiment.noteToday')} />
+        </section>
+      )}
 
       <dl className="mt-6 grid grid-cols-2 gap-3">
         <StatTile sunk label={t('summary.accepted')} value={`${summary.accepted}/${summary.total}`} />
@@ -377,6 +397,15 @@ export default function SessionSummary() {
                 </Link>
                 <ButtonLink to={`/novenas/${novena.id}`} size="lg" icon="church" className="flex-1">
                   {t('summary.toNovena')}
+                </ButtonLink>
+              </>
+            ) : experiment ? (
+              <>
+                <Link to="/" aria-label={t('summary.home')} title={t('summary.home')} className={buttonClasses({ variant: 'secondary', size: 'lg', className: 'w-14 shrink-0 px-0' })}>
+                  <Icon name="house-simple" size={22} />
+                </Link>
+                <ButtonLink to={`/experiments/${experiment.id}`} size="lg" icon="hourglass" className="flex-1">
+                  {t('experiment.toExperiment')}
                 </ButtonLink>
               </>
             ) : (
