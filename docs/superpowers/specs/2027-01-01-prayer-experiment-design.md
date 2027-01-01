@@ -12,7 +12,7 @@ An experiment always has a place for the user's own request:
 
 - **A novena** already holds timed moments for one's own words, so it is prayed as it stands.
 - **An ordinary prayer** is followed by one extra step: the existing own-words moment (microphone off, clock running)
-  showing the intention the user wrote when setting the experiment up. The step is left out when the prayer already
+  showing the intention the user wrote when setting the experiment up (a general prompt when none was written). The step is left out when the prayer already
   holds an own-words moment of its own.
 
 ## Decisions taken with the owner
@@ -65,7 +65,9 @@ inside a novena or any other prayer, where the prayer goes on after the button.
 interface ExperimentRow {
   id: string
   lang: Lang
-  /** What the user asks God for; shown in the request step and on the experiment's page. May be empty for a novena. */
+  /** The prayer's title when the experiment began: shown even when the prayer is gone. */
+  title: string
+  /** What the user asks God for; shown in the request step and on the experiment's page. May be empty. */
   intention: string
   prayer: { kind: 'text'; textId: string } | { kind: 'novena'; novenaId: string }
   startDay: DayKey
@@ -73,7 +75,8 @@ interface ExperimentRow {
   /** Days on which the prayer was gone through to the end, in order. */
   prayed: DayKey[]
   notes: Record<DayKey, string>
-  stoppedAt?: number
+  /** Set when it was ended early: the last day that counts. */
+  stoppedDay?: DayKey
   createdAt: number
   updatedAt: number
 }
@@ -111,7 +114,7 @@ An experiment is listed under the interface language it was created in, like tex
 - **`/experiments`** — the experiments under way, then finished and stopped ones. Header button *New experiment*
   (secondary). Empty state explains the idea in two sentences and holds the one lit button.
 - **`/experiments/new`** (route handle `{ form: true }`) — three fields: the prayer (picker over the listed library
-  and own prayers, with a switch to novenas), the period (preset chips plus a custom number), the intention. One lit
+  and own prayers; a novena is chosen from its own page, which opens this form with `?novena=<id>`), the period (preset chips plus a custom number), the intention. One lit
   button, *Begin*. Opened from a prayer's page, the prayer is filled in already.
 - **`/experiments/:id`** — the intention; a day grid (prayed, missed, today, ahead); the lit button *Pray today*
   (secondary and reading *Pray again* once today is prayed); the journal: every day from the first to today, newest
