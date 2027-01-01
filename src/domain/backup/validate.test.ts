@@ -144,6 +144,21 @@ function realisticData(): BackupData {
     savedSentences: [SAVED],
     courseLessons: [{ id: 'en.new-birth', lang: 'en', lessonId: 'new-birth', completedAt: 1000, dayKey: '2026-12-13', skipped: 0 }],
     novenas: [{ novenaId: 'st-jude', days: ['2026-12-26'], rounds: 0, prayed: 1, updatedAt: 1000 }],
+    experiments: [
+      {
+        id: 'e1',
+        lang: 'en',
+        title: 'Psalm 51',
+        intention: 'peace at home',
+        prayer: { kind: 'text', textId: 't1' },
+        startDay: '2027-01-01',
+        days: 30,
+        prayed: ['2027-01-01'],
+        notes: { '2027-01-01': 'A calmer evening.' },
+        createdAt: 1000,
+        updatedAt: 2000,
+      },
+    ],
   }
 }
 
