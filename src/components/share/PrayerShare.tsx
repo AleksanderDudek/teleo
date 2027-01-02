@@ -8,6 +8,7 @@ import { buttonClasses } from '@/components/ui/buttonClasses'
 import { Dialog } from '@/components/ui/Dialog'
 import type { Segment, TextItem } from '@/db/types'
 import { prayerFrameKey, prayerTimeline } from '@/domain/share/media'
+import { isOwnWords } from '@/domain/text/ownWords'
 import { useText } from '@/hooks/useText'
 import { cn } from '@/lib/cn'
 import { MediaKit } from './MediaKit'
@@ -29,6 +30,8 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
   const [link, setLink] = useState<string | null | undefined>(undefined)
   const [note, setNote] = useState<string | null>(null)
   const sentences = useMemo(() => segments.map((segment) => segment.content), [segments])
+  // A moment for own words is nothing to read on a picture or in a film; the words sent as text keep it.
+  const shown = useMemo(() => sentences.filter((sentence) => !isOwnWords(sentence)), [sentences])
 
   useEffect(() => {
     let live = true
@@ -67,7 +70,7 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
   const art: PrayerArt = {
     rubric: t(`textTypes.${text.type}`),
     title: text.title,
-    sentences,
+    sentences: shown,
     more: t('media.art.more'),
     invite: t('media.art.invite'),
     closing: t('media.art.closing'),
@@ -81,7 +84,7 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
       <figure className="rounded-2xl bg-sunk px-4 py-3">
         <p className="rubric text-[0.75rem]">{t(`textTypes.${text.type}`)}</p>
         <p className="font-serif text-lg font-semibold">{text.title}</p>
-        {sentences[0] && <p className="mt-1 line-clamp-2 font-serif text-ink-soft italic">{sentences[0]}</p>}
+        {shown[0] && <p className="mt-1 line-clamp-2 font-serif text-ink-soft italic">{shown[0]}</p>}
       </figure>
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -137,7 +140,7 @@ function SharePanel({ text, segments }: { text: TextItem; segments: Segment[] })
           prepare={fontsReady}
           paintImage={(ctx, format) => paintPrayerImage(ctx, format, art)}
           film={(format) => {
-            const timeline = prayerTimeline(sentences)
+            const timeline = prayerTimeline(shown)
             const cache = new Map()
             return {
               duration: timeline.duration,

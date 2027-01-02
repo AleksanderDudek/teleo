@@ -16887,5 +16887,92 @@
       "Boże Ojcze, Jezu Chryste, Duchu Święty, w zamian biorę uzdrowienie i Twoją cichą radość.",
       "Dziękuję Ci, że uzdrawiasz moje złamane serce i opatrujesz moje rany. Amen."
     ]
+  },
+  {
+    "key": "pl.guardian-angel-request",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Do mojego Anioła Stróża, z moją prośbą",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "protection",
+      "thanksgiving",
+      "breakthrough"
+    ],
+    "note": "„Albowiem Aniołom swoim przykazał o tobie, aby cię strzegli na wszystkich drogach twoich. Na rękach nosić cię będą, byś snać nie obraził o kamień nogi twojej.” — Ps 91,11-12 (Biblia Gdańska)\n\nW środku tej modlitwy mikrofon się wyłącza i biegnie zegar: powiedz własnymi słowami, z czym się zmagasz i o co prosisz. Nic z tego nie jest słuchane ani zapisywane.\n\nAby modlić się tak z jedną prośbą przez dziewięć dni lub dłużej, zacznij eksperyment modlitewny ze strony tej modlitwy.",
+    "segments": [
+      "Dziękuję Bogu za kolejny dzień na ziemi.",
+      "Dziękuję Ci, Jezu. Dziękuję Ci, Jezu. Dziękuję Ci, Jezu.",
+      "Panie Boże Wszechmogący, Panie Jezu, dziękuję Ci za posługę aniołów i za aniołów, których posłałeś mi do pomocy.",
+      "Dziękuję Ci, że aniołowie czuwają nad moim bezpieczeństwem na wszystkich moich drogach i niosą mnie, aby moja stopa nie doznała krzywdy.",
+      "Mój Aniele Stróżu, dziękuję Bogu za Twoją obecność.",
+      "Dziękuję Ci i doceniam Twoją pomoc dzisiaj.",
+      "Zmagam się z tymi sprawami:",
+      "[… nazwij to, z czym się zmagasz i o co prosisz]",
+      "Wstawiaj się za mną, toruj mi drogę, przygotuj dla mnie grunt.",
+      "Każdą moc, każdy zasób i każdy sposób, które dał Ci Bóg, wykorzystaj, aby mi pomóc.",
+      "A jeśli możesz przekazać te prośby dalej, aby mi pomóc, zrób to.",
+      "Proszę, abyś uważnie słuchał mnie w ciągu dnia i działał, aby mi pomóc w każdy sposób, który ma sens w szerszym kontekście woli Bożej dla mnie i dla wszystkich moich modlitw."
+    ]
+  },
+  {
+    "key": "pl.breaking-every-curse",
+    "lang": "pl",
+    "type": "prayer",
+    "title": "Złamanie każdego przekleństwa",
+    "splitMode": "sentence",
+    "tags": [],
+    "needs": [
+      "bloodline",
+      "words",
+      "witchcraft"
+    ],
+    "note": "„Ale Chrystus odkupił nas z przeklęstwa zakonu, stawszy się za nas przeklęstwem, (albowiem napisane: Przeklęty każdy, który wisi na drzewie).” — Ga 3,13 (Biblia Gdańska)\n\nModlitwa opiera się też na Rz 10,10 („usty wyznanie dzieje się ku zbawieniu”) i na błogosławieństwach z Pwt 28,1-14.\n\nAchab i Jezabel to król i królowa z 1 Krl 16–21; ich imiona oznaczają tu wzorce ich domu, nigdy osobę, którą znasz. Rozkazy są kierowane do złych duchów, nigdy przeciwko ludziom (Rz 12,14).\n\nMódl się tak obok pomocy lekarskiej, psychologicznej i duszpasterskiej, nigdy zamiast niej.",
+    "segments": [
+      "Ojcze Niebieski, żałuję za wszelkie grzechy w moim życiu i w życiu moich przodków, które sprowadziły przekleństwo.",
+      "Żałuję za wszelkie nieposłuszeństwo, bunt, czary, bałwochwalstwo, pożądliwość, perwersję, cudzołóstwo, nierząd, krzywdzenie innych, morderstwo, oszustwo, kłamstwo, czarnoksięstwo, wróżbiarstwo i zaangażowanie w okultyzm.",
+      "I proszę Cię o przebaczenie i oczyszczenie przez krew Pana Jezusa Chrystusa.",
+      "Biorę władzę nad każdym przekleństwem ciążącym na moim życiu i łamię je w imię Jezusa.",
+      "Łamię wszelkie przekleństwa ubóstwa, braku, długów, zniszczenia, choroby, śmierci i tułaczki.",
+      "Łamię wszelkie przekleństwa nad moim małżeństwem, moją rodziną, moimi dziećmi, moim domem i moimi relacjami.",
+      "Łamię przekleństwa odrzucenia, pychy, buntu, pożądliwości, zranienia, kazirodztwa, Achaba, Jezabel, lęku, obłędu, szaleństwa i zamętu.",
+      "Łamię wszelkie przekleństwa dotykające moich finansów, mojego umysłu, mojej seksualności, moich emocji, mojej woli i moich relacji.",
+      "Łamię każdy urok, każdą klątwę, każde zaklęcie i każde przekleństwo wypowiedziane nad moim życiem.",
+      "Łamię wszelkie pęta i kajdany, każdy łańcuch, każdy sznur, każdy nawyk i każdy cykl, które są skutkiem przekleństwa.",
+      {
+        "m": "Zgodnie z Listem do Galacjan zostałem odkupiony od przekleństwa prawa przez ofiarę Jezusa.",
+        "f": "Zgodnie z Listem do Galacjan zostałam odkupiona od przekleństwa prawa przez ofiarę Jezusa.",
+        "n": "Zgodnie z Listem do Galacjan ofiara Jezusa odkupiła mnie od przekleństwa prawa."
+      },
+      "Używam mojej wiary w krew Jezusa i uwalniam siebie i moich potomków od każdego przekleństwa.",
+      "Przyjmuję przebaczenie przez krew Jezusa za grzechy ojców.",
+      "Wszystkie moje grzechy zostały odpuszczone i uwalniam się od przekleństwa, które przyszło wskutek wszelkiego nieposłuszeństwa i buntu wobec słowa Bożego.",
+      "Używam mojej wiary i wiem, że wyznanie prowadzi do zbawienia, zgodnie z Listem do Rzymian.",
+      "Dlatego wyznaję, że błogosławieństwa Abrahama należą do mnie.",
+      {
+        "m": "Nie jestem przeklęty, lecz jestem błogosławiony.",
+        "f": "Nie jestem przeklęta, lecz jestem błogosławiona.",
+        "n": "Nie ciąży na mnie przekleństwo, lecz spoczywa na mnie błogosławieństwo."
+      },
+      "Jestem głową, a nie ogonem.",
+      "Jestem na górze, a nie na dole.",
+      "Udzielam pożyczek, a nie zaciągam ich.",
+      {
+        "m": "Jestem błogosławiony, gdy wchodzę, i błogosławiony, gdy wychodzę.",
+        "f": "Jestem błogosławiona, gdy wchodzę, i błogosławiona, gdy wychodzę.",
+        "n": "Mam błogosławieństwo, gdy wchodzę, i błogosławieństwo, gdy wychodzę."
+      },
+      {
+        "m": "Jestem błogosławiony, a tego, co Bóg pobłogosławił, nie można przekląć.",
+        "f": "Jestem błogosławiona, a tego, co Bóg pobłogosławił, nie można przekląć.",
+        "n": "Spoczywa na mnie błogosławieństwo, a tego, co Bóg pobłogosławił, nie można przekląć."
+      },
+      "Rozkazuję duchom odrzucenia, zranienia, goryczy, nieprzebaczenia, zniewolenia, udręki, śmierci, zniszczenia, lęku, pożądliwości, perwersji, kontroli umysłu i czarów, aby wyszły w imię Jezusa.",
+      "Rozkazuję duchom ubóstwa, braku, długów, chwiejności, choroby, zamętu, niemocy i bólu, aby wyszły w imię Jezusa.",
+      "Rozkazuję duchom rozwodu, rozłąki, niezgody, kłótni, depresji, smutku, samotności, użalania się nad sobą i odrzucenia samego siebie, aby wyszły w imię Jezusa.",
+      "Rozkazuję duchom gniewu, wściekłości, zapalczywości, udręczenia, tułaczki, niepewności, poczucia niższości, przemocy i uzależnienia, aby wyszły w imię Jezusa.",
+      "Panie, dziękuję Ci, że uwalniasz mnie od każdego przekleństwa i od każdego ducha, który działał w moim życiu wskutek przekleństwa. Amen."
+    ]
   }
 ]
