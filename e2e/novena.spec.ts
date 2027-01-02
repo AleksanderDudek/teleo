@@ -69,3 +69,29 @@ test('own words go on by themselves at the longest time, and the limits are sett
   await page.clock.fastForward(121_000)
   await page.waitForURL(/summary$/, { timeout: 30_000 })
 })
+
+test('a library prayer stops for the request and goes on to its end (DECISIONS #190)', async ({ page }) => {
+  test.setTimeout(150_000)
+  await page.clock.install()
+  await installFakeSpeech(page, { live: true, wordDelayMs: 5 })
+  await finishOnboarding(page)
+
+  await page.goto('./#/library')
+  const polish = /^pl/.test(await page.evaluate(() => document.documentElement.lang))
+  await page.getByRole('searchbox').fill(polish ? 'Anioła Stróża z moją prośbą' : 'Guardian Angel with My Request')
+  await page.getByRole('link', { name: /Do mojego Anioła Stróża, z moją prośbą|To My Guardian Angel, with My Request/ }).first().click()
+  // The page shows the moment as a prompt, not as brackets.
+  await expect(page.getByText(/nazwij to, z czym się zmagasz|name what you struggle with/i).first()).toBeVisible()
+  await page.getByRole('button', { name: /^(Powiedz teraz|Say it now)/ }).click()
+  await page.getByRole('button', { name: /^(Mów|Speak)$/ }).click()
+  await page.getByRole('button', { name: /Rozumiem – dalej|I understand — continue/ }).click()
+
+  const moment = page.getByTestId('own-words')
+  await expect(moment).toBeVisible({ timeout: 60_000 })
+  await expect(moment).toContainText(/nazwij to, z czym się zmagasz|name what you struggle with/i)
+  const before = await starts(page)
+  await page.clock.fastForward(30_000)
+  await page.getByRole('button', { name: /^(Skończone, dalej|I have finished)$/ }).click()
+  await page.waitForURL(/summary$/, { timeout: 90_000 })
+  expect(await starts(page)).toBeGreaterThan(before)
+})

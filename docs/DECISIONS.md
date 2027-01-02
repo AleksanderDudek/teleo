@@ -1846,3 +1846,17 @@ an independent critic before it was built; its findings decided the points marke
     a photograph whole. The experiment's page shows the first lines only, so the day's prayer stays in reach. Nothing of
     this leaves the device. Left out: rich text, reordering photographs (remove and add again), sharing an intention,
     captions, video.
+
+## A request inside a library prayer, and a prayer against every curse (owner request, 2027-01-02)
+
+190. **A library prayer may stop for one's own words.** The owner gave a prayer of thanks for the angels that turns to the
+    guardian angel and names what one struggles with (`*.guardian-angel-request`). Until now a builtin sentence held no
+    bracket at all (#132: a fill-in cannot be checked by ear and belongs in the note); moments for own words (#181) lived
+    only in novenas and own prayers. The rule is now the novenas' rule: no fill-ins, but a sentence that *is* a moment
+    (`[… prompt]`, `isOwnWords`) is allowed — the microphone stops, the clock runs, nothing is heard. An experiment adds no
+    closing moment to such a prayer (#188), so nine days with one request need no novena file: a nine-day experiment from
+    the prayer's page is that novena. A prayer's picture and film skip the moment (`PrayerShare`); the words sent as text
+    keep it. The owner's second text, `*.breaking-every-curse`, follows the library's rules: chapter and verse moved out of
+    the sentences into the note (Galatians 3:13, Romans 10:10, Deuteronomy 28), the long list of spirits said in four
+    sentences, the doubled lines of the pasted text said once, Polish first-person sentences in three forms; the note says
+    that the commands are for spirits, never against people. `SEED_VERSION` 27.

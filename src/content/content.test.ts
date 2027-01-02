@@ -4,6 +4,7 @@ import { MAX_SEGMENTS_PER_TEXT } from '@/domain/segmenter'
 import { MAX_SESSION_SEGMENTS } from '@/domain/session'
 import { countWords } from '@/domain/text/countWords'
 import { NEED_IDS, needsOf } from '@/domain/text/needs'
+import { isOwnWords } from '@/domain/text/ownWords'
 import { BUILTIN_SESSIONS, builtinSegments, CORE_TEXTS, expandLibraryText, loadBuiltinTexts, type LibraryTextDef } from './index'
 
 const FORMS = ['m', 'f', 'n'] as const
@@ -91,8 +92,13 @@ describe('builtin content', () => {
   it('keeps what is read before praying apart from what is said (DECISIONS #132)', () => {
     const problems = BUILTIN_TEXTS.flatMap((def) => [
       ...(def.note === undefined || (def.note.trim() !== '' && !def.note.includes('\n\n\n')) ? [] : [`${def.key}: empty note or paragraph`]),
-      // A fill-in like "[name it]" cannot be checked by ear: it belongs in the note, said in one's own words.
-      ...FORMS.flatMap((form) => builtinSegments(def, form).filter((segment) => /[[\]]/.test(segment)).map((segment) => `${def.key}/${form}: ${segment}`)),
+      // A fill-in like "[name it]" cannot be checked by ear: it belongs in the note, said in one's own words — or the
+      // prayer stops for it: a moment for own words, `[… prompt]` (DECISIONS #181, #190).
+      ...FORMS.flatMap((form) =>
+        builtinSegments(def, form)
+          .filter((segment) => /[[\]]/.test(segment) && !isOwnWords(segment))
+          .map((segment) => `${def.key}/${form}: ${segment}`),
+      ),
     ])
     expect(problems).toEqual([])
     const strongholds = BUILTIN_TEXTS.filter((def) => def.key.includes('.stronghold-'))
@@ -192,6 +198,15 @@ describe('builtin content', () => {
       }
     }
     expect(problems).toEqual([])
+  })
+
+  it('stops the prayer to the guardian angel for the request, at the same sentence in both languages (DECISIONS #190)', () => {
+    const moments = (lang: string) =>
+      builtinSegments(BUILTIN_TEXTS.find((def) => def.key === `${lang}.guardian-angel-request`)!, 'n').map(isOwnWords)
+    expect(moments('en').filter(Boolean)).toHaveLength(1)
+    expect(moments('pl')).toEqual(moments('en'))
+    // The prayer against every curse names its verses in the note, as every library prayer does.
+    for (const lang of ['en', 'pl']) expect(BUILTIN_TEXTS.find((def) => def.key === `${lang}.breaking-every-curse`)?.note).toBeTruthy()
   })
 
   it('expands inline m/f/n sentences of the library into variants', () => {
